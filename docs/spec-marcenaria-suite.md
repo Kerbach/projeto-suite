@@ -94,7 +94,7 @@
 
 - **DecisÃ£o (2026-12-12):** O armÃ¡rio Norte vai **atÃ© o fundo (parede Leste)** como cabideiro, idÃªntico ao outro lado. A **Torre Sapateira do fundo foi MANTIDA** (`x=3075..3635`, `z=560..1485`, `560 Ã— 925 Ã— 2800 mm`, 10 prateleiras ~165 mm, abre para o corredor). Ela fica entre o armÃ¡rio Norte (`zâ‰¤560`) e a divisÃ³ria (`zâ‰¥1485`), sem sobreposiÃ§Ã£o; os cabideiros dos dois lados passam por trÃ¡s/ao lado dela em `z` diferentes.
 - **DimensÃµes:** `2780 Ã— 560 Ã— 2800 mm` (`x=855..3635`, `z=0..560`). Corredor livre do closet: `925 mm`.
-- **ConstruÃ§Ã£o (igual Ã  divisÃ³ria):** topo lateral `Nodo` Oeste (`x=855..870`), rodapÃ© `60 mm`, `4` divisÃ³rias verticais (`x=870/1790/2340/3620`), interior `527 mm` de profundidade (`z=33..560`), fundo `6 mm` em `z=27..33` (folga de `27 mm` para prumo/eletroduto), tampo + rÃ©gua de teto `20 mm`.
+- **ConstruÃ§Ã£o (igual Ã  divisÃ³ria):** topo lateral `Nodo` Oeste (`x=855..870`), rodapÃ© `60 mm`, `4` divisÃ³rias verticais (`x=870/1790/2340/3620`), caixaria `554 mm` de profundidade (`z=6..560`), fundo `6 mm` em `z=0..6` encostado na parede Norte, tampo + rÃ©gua de teto `20 mm`.
 - **VÃ£os (espelho):** Oeste `905 mm` cabideiro simples (haste `y=2050`) | Centro `535 mm` colmeia 5 prateleiras | Leste `1265 mm` cabideiro duplo (hastes `y=2050` e `y=1080`), maleiro em `y=2210`.
 
 ### Zona 3 â€” Parede Sul (TV, Prateleiras e Janela)

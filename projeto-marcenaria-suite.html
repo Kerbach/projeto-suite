@@ -285,11 +285,11 @@ td.note{color:var(--ink-2);font-size:12px;min-width:220px}
       { id: 'Z2-3', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Bases, Maleiros e Prateleiras (905 / 535 / 1265)', qtd: 11, l: 905, a: 527, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: '3 bases (y=60) + 3 bases maleiro (y=2210) + 5 prateleiras colmeia de 535 mm no vão central. Vãos de cabideiro: oeste 905 (simples) e leste 1265 (duplo).' },
       { id: 'Z2-4', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Tampo Superior + Régua Teto (2x)', qtd: 2, l: 1382, a: 527, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#cbd5e1', fita: '1C', obs: 'x=870..3635 até a parede Leste. Régua de ajuste 20 mm.' },
       { id: 'Z2-5', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Base', peca: 'Rodapé / Base Recuada (2x)', qtd: 2, l: 1382, a: 60, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: '1C', obs: 'Nivelamento (0..60 mm), igual à divisória.' },
-      { id: 'Z2-7', elev: 'armario-norte', zona: 'Zona 2 - Fundos', modulo: 'Fundo', peca: 'Fundo 6 mm contra alvenaria (2x)', qtd: 2, l: 1382, a: 2720, e: 6, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'z=27..33, deixa 27 mm de folga p/ prumo da parede e eletroduto.' },
+      { id: 'Z2-7', elev: 'armario-norte', zona: 'Zona 2 - Fundos', modulo: 'Fundo', peca: 'Fundo 6 mm contra alvenaria (2x)', qtd: 2, l: 1382, a: 2720, e: 6, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'z=0..6, encostado diretamente na parede Norte.' },
 
       // Zona 2 - Torre Sapateira (móvel do fundo, mantido) x=3075..3635, z=560..1485
       { id: 'Z2-8', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Laterais Sapateira (2x Inf 2150 + 2x Sup 555)', qtd: 4, l: 560, a: 2150, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f8fafc', fita: '1C', obs: 'z=560..575 e z=1470..1485. Fica no fim do corredor, ao lado do armário Norte e da divisória, sem encostar nos vãos deles.' },
-      { id: 'Z2-9', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Prateleiras Sapateira (10x + base maleiro)', qtd: 11, l: 895, a: 545, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: 'Espaçamento ~165 mm (y=140..1760 a cada 180) + base do maleiro em y=2210. Abre para o corredor.' },
+      { id: 'Z2-9', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Base + Prateleiras Sapateira (10x + base + maleiro)', qtd: 11, l: 895, a: 545, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: 'Base inferior em y=60 (apoiada no rodapé) + 10 prateleiras (y=225..1845) + maleiro y=2210. Abre para o corredor.' },
       { id: 'Z2-10', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Tampo + Régua Teto Sapateira', qtd: 1, l: 560, a: 925, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#cbd5e1', fita: '1C', obs: 'x=3075..3635, y=2780 + régua 20 mm.' },
       { id: 'Z2-11', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Rodapé Sapateira', qtd: 1, l: 895, a: 60, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: '1C', obs: 'Base recuada 0..60 mm, igual aos demais módulos.' },
       { id: 'Z2-12', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Fundo 6 mm Sapateira', qtd: 1, l: 895, a: 2720, e: 6, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'x=3629..3635 contra a parede Leste.' },
@@ -840,31 +840,32 @@ function init3D() {
       });
 
       // === ZONA 2: ARMÁRIO NORTE — ESPELHO DA DIVISÓRIA (x=855..3635, z=0..560) ===
-      // z=0..27 folga alvenaria | z=27..33 fundo 6 mm | z=33..560 interior 527 mm (igual à divisória)
+      // Encostado 100% na parede Norte: z=0..6 fundo 6 mm | z=6..560 caixaria 554 mm
       addBoard('Z2-1', 855, 0, 0, 15, 2265, 560, matNodo);
       addBoard('Z2-1', 855, 2265, 0, 15, 535, 560, matNodo);
-      addBoard('Z2-7', 870, 60, 27, 2765, 2720, 6, matBrancoTx);
-      addBoard('Z2-5', 870, 0, 33, 2765, 60, 497, matBrancoTx);
+      addBoard('Z2-7', 870, 0, 0, 2765, 2780, 6, matBrancoTx);
+      addBoard('Z2-5', 870, 0, 6, 2765, 60, 524, matBrancoTx);
       [870, 1790, 2340, 3620].forEach(xPos => {
-        addBoard('Z2-2', xPos, 60, 33, 15, 2720, 527, matBranco);
+        addBoard('Z2-2', xPos, 60, 6, 15, 2720, 554, matBranco);
       });
       [[885, 905], [1805, 535], [2355, 1265]].forEach(v => {
-        addBoard('Z2-3', v[0], 60, 33, v[1], 15, 527, matBranco);
-        addBoard('Z2-3', v[0], 2210, 33, v[1], 15, 527, matBranco);
+        addBoard('Z2-3', v[0], 60, 6, v[1], 15, 554, matBranco);
+        addBoard('Z2-3', v[0], 2210, 6, v[1], 15, 554, matBranco);
       });
       for (let i = 1; i <= 5; i++) {
-        addBoard('Z2-3', 1805, 60 + i*350, 33, 535, 15, 527, matBranco);
+        addBoard('Z2-3', 1805, 60 + i*350, 6, 535, 15, 554, matBranco);
       }
-      addBoard('Z2-4', 870, 2780, 33, 2765, 20, 527, matBrancoTx);
-      // === TORRE SAPATEIRA (móvel do fundo, MANTIDO): x=3075..3635, z=560..1485, abre para o corredor (oeste) ===
-      addBoard('Z2-8', 3075, 60, 560, 560, 2720, 15, matBranco);
-      addBoard('Z2-8', 3075, 60, 1470, 560, 2720, 15, matBranco);
-      addBoard('Z2-11', 3075, 0, 575, 60, 60, 895, matBrancoTx);
+      addBoard('Z2-4', 870, 2780, 0, 2765, 20, 560, matBrancoTx);
+      // === TORRE SAPATEIRA (móvel do fundo, MANTIDO): x=3075..3635, z=560..1485, encostada na parede Leste ===
+      addBoard('Z2-8', 3075, 0, 560, 560, 2780, 15, matBranco);
+      addBoard('Z2-8', 3075, 0, 1470, 560, 2780, 15, matBranco);
+      addBoard('Z2-11', 3105, 0, 575, 524, 60, 895, matBrancoTx);
+      addBoard('Z2-9', 3075, 60, 575, 554, 15, 895, matBranco);
       for (let i = 0; i < 10; i++) {
-        addBoard('Z2-9', 3080, 140 + i*180, 575, 545, 15, 895, matBranco);
+        addBoard('Z2-9', 3075, 225 + i*180, 575, 554, 15, 895, matBranco);
       }
-      addBoard('Z2-9', 3080, 2210, 575, 545, 15, 895, matBranco);
-      addBoard('Z2-12', 3629, 60, 575, 6, 2720, 895, matBrancoTx);
+      addBoard('Z2-9', 3075, 2210, 575, 554, 15, 895, matBranco);
+      addBoard('Z2-12', 3629, 0, 575, 6, 2780, 895, matBrancoTx);
       addBoard('Z2-10', 3075, 2780, 560, 560, 20, 925, matBrancoTx);
       // Cabideiros espelhados (z=296 = centro do interior; divisória usa z=1748)
       [ {x1:895,x2:1780,y:2050}, {x1:2365,x2:3610,y:2050}, {x1:2365,x2:3610,y:1080} ].forEach(r => {
