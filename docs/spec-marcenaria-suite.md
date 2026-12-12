@@ -172,3 +172,21 @@ Validar as medidas conferidas em obra (especialmente parede Leste e pÃ©-direit
   - **Madeira clara e uniforme (aparente):** **Duratex Itapuã** (*Linha Essencial Wood*, `15 mm`) — madeira clara, tom neutro/aconchegante, poros sutis e poucos veios. *(Alternativas diretas Duratex com proposta similar: **Carvalho Avelã** [Linha Design] ou **Freijó Puro** [Linha Essencial Wood]).*
   - **Caixaria interna e estrutura:** **Duratex Branco Ártico Tx** (`15 mm` caixaria, `18 mm` estrutural/rodapés/sarrafos, `6 mm` fundos).
   - **Prateleiras parede da TV:** **Duratex Preto Tx** (`25 mm` nativo de fábrica, sem necessidade de engrossamento).
+
+---
+
+## 11. Estimativa de Preço e Referências de Compra (2026-12-12)
+
+> Valores de referência calculados sobre a área líquida das peças (aproveitamento de 80% em chapa Duratex `2750 × 1840 mm`), sujeitos a variação regional, frete e orçamento local.
+
+- **Chapas Duratex MaDeFibra BP (`24` chapas estimadas):**
+  - `5` chapas **Duratex Itapuã 15 mm** (~`R$ 510` un. | faixa `R$ 494–533`) = `R$ 2.550`
+  - `11` chapas **Duratex Branco Ártico Tx 15 mm** (~`R$ 285` un. | faixa `R$ 250–320`) = `R$ 3.135`
+  - `4` chapas **Duratex Branco Ártico Tx 18 mm** (~`R$ 350` un. | faixa `R$ 290–490`) = `R$ 1.400`
+  - `3` chapas **Duratex Branco Ártico Tx 6 mm** (~`R$ 225` un. | faixa `R$ 200–250`) = `R$ 675`
+  - `1` chapa **Duratex Preto Tx 25 mm** (~`R$ 850` un. ou ~`R$ 350` usando retalho/meia chapa para os `0,53 m²` das 4 prateleiras) = `R$ 850`
+  - **Subtotal Chapas:** `R$ 8.610` (`R$ 8.110` com retalho nas prateleiras)
+- **Ferragens + Fita de Borda PVC (~120 m):** ~`R$ 1.300`
+- **Total só Material:** ~`R$ 9.910` (+ ~`R$ 2.200` se terceirizar corte/borda em central)
+- **Marcenaria Completa (estimativa chave na mão):** `R$ 19.800 – R$ 25.800`
+- **Distribuidores confiáveis de referência:** Leo Madeiras (`leomadeiras.com.br`), Gasômetro Madeiras (`madeirasgasometro.com.br`) e Rede GMAD (`gmad.com.br`).

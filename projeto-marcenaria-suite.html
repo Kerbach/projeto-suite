@@ -103,6 +103,22 @@ td.note{color:var(--ink-2);font-size:12px;min-width:220px}
 .badge{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .empty-row td{padding:28px;text-align:center;color:var(--ink-2)}
 
+/* estimativa */
+.est-wrap{flex:1;min-height:0;overflow:auto;padding:16px;display:grid;gap:16px;align-content:start;background:var(--paper)}
+.est-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.est-card{border:1px solid var(--line);background:var(--panel);padding:12px 14px;border-left:4px solid var(--ink)}
+.est-card.hl{border-left-color:var(--pencil);background:#fffdf0}
+.est-card small{display:block;font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+.est-card b{display:block;font-family:var(--f-display);font-size:32px;line-height:1.05;margin-top:4px}
+.est-card span{display:block;font-size:12px;color:var(--ink-2);margin-top:2px}
+.est-note{padding:10px 12px;background:#fff6b8;border-left:4px solid var(--ink);font-size:12.5px}
+.store-link{color:var(--cobalt);font-weight:600;text-decoration:none}
+.store-link:hover{text-decoration:underline}
+.est-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.est-box{border:1px solid var(--line);background:var(--panel);padding:12px 14px}
+.est-box h4{margin:0 0 8px;font:600 13px var(--f-body);text-transform:uppercase;letter-spacing:.04em}
+.est-box ul{margin:0;padding-left:18px;font-size:12.5px;display:grid;gap:5px}
+
 /* ---------- etiqueta ---------- */
 .label{grid-area:label;overflow:auto;padding:16px 20px 16px 16px;scrollbar-width:thin}
 .label>h2{margin:0 0 8px;font:500 11px/1 var(--f-mono);letter-spacing:.14em;color:var(--ink-2);text-transform:uppercase}
@@ -129,6 +145,70 @@ td.note{color:var(--ink-2);font-size:12px;min-width:220px}
 .zone-info .dim .num{font-size:26px;font-family:var(--f-mono);font-weight:500}
 .empty{border:2px dashed var(--ink-2);padding:22px 18px;color:var(--ink-2);font-size:14px}
 .empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+
+function renderEstimativa() {
+  const sheetArea = 2.75 * 1.84;
+  const catalog = [
+    { mat: 'Duratex Itapuã', e: 15, unit: 510, faixa: 'R$ 494 – R$ 533', uso: 'Painéis cabeceira, parede TV e topos visíveis', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Itapua+15mm' },
+    { mat: 'Duratex Branco Ártico Tx', e: 15, unit: 285, faixa: 'R$ 250 – R$ 320', uso: 'Caixaria interna do closet, divisórias, prateleiras e sapateira', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+15mm' },
+    { mat: 'Duratex Branco Ártico Tx', e: 18, unit: 350, faixa: 'R$ 290 – R$ 490', uso: 'Miolo estrutural da divisória, rodapés e sarrafos da TV', loja: 'Gasômetro Madeiras', url: 'https://www.madeirasgasometro.com.br/busca?q=Duratex+Branco+Artico+18mm' },
+    { mat: 'Duratex Branco Ártico Tx', e: 6, unit: 225, faixa: 'R$ 200 – R$ 250', uso: 'Fundos 6 mm encaixados contra alvenaria', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+6mm' },
+    { mat: 'Duratex Preto Tx', e: 25, unit: 850, faixa: 'R$ 750 – R$ 1.000 (ou ~R$ 350 retalho/18mm)', uso: '4 prateleiras da parede da TV (apenas 0,53 m²)', loja: 'Gasômetro Madeiras', url: 'https://www.madeirasgasometro.com.br/busca?q=Duratex+Preto+25mm' }
+  ];
+  let totalChapas = 0, totalMat = 0;
+  const rows = catalog.map(c => {
+    const area = PIECES.filter(p => p.mat === c.mat && p.e === c.e).reduce((a, p) => a + p.qtd * p.l * p.a, 0) / 1e6;
+    const qtd = Math.max(1, Math.ceil(area / (sheetArea * 0.8)));
+    const sub = qtd * c.unit;
+    totalChapas += qtd; totalMat += sub;
+    return `<tr>
+      <td><b>${c.mat} (${c.e} mm)</b><div class="zn">${c.uso}</div></td>
+      <td class="med">${area.toFixed(2)} m²</td>
+      <td class="med">${qtd} ch.</td>
+      <td class="med">R$ ${c.unit.toLocaleString('pt-BR')}</td>
+      <td class="med"><b>R$ ${sub.toLocaleString('pt-BR')}</b><div class="zn">${c.faixa}</div></td>
+      <td><a class="store-link" href="${c.url}" target="_blank" rel="noopener">Ver na ${c.loja} ↗</a></td>
+    </tr>`;
+  }).join('');
+  const ferragens = 1300;
+  const totalInsumos = totalMat + ferragens;
+  const corteTerceirizado = 2200;
+  const marcenariaMin = Math.round(totalInsumos * 2.0 / 100) * 100;
+  const marcenariaMax = Math.round(totalInsumos * 2.6 / 100) * 100;
+  $('#est-body').innerHTML = `
+    <div class="est-note">
+      <b>Estimativa de referência (dez/2026):</b> Cálculo baseado na área líquida das peças (com 80% de aproveitamento por chapa Duratex <code>2750×1840 mm</code>) e preços médios à vista em distribuidoras oficiais. Valores reais variam conforme região, frete, plano de corte otimizado e mão de obra.
+    </div>
+    <div class="est-cards">
+      <div class="est-card"><small>Chapas Duratex (${totalChapas} un.)</small><b>R$ ${totalMat.toLocaleString('pt-BR')}</b><span>Itapuã + Branco Ártico + Preto 25 mm</span></div>
+      <div class="est-card"><small>Ferragens + Fita PVC (~120 m)</small><b>~R$ ${ferragens.toLocaleString('pt-BR')}</b><span>Cabideiros, minifix, pés, pinos invisíveis</span></div>
+      <div class="est-card"><small>Só Material (Chapas + Ferragens)</small><b>R$ ${totalInsumos.toLocaleString('pt-BR')}</b><span>+ ~R$ ${corteTerceirizado.toLocaleString('pt-BR')} se terceirizar corte/borda</span></div>
+      <div class="est-card hl"><small>Marcenaria Completa (estimativa)</small><b>R$ ${(marcenariaMin/1000).toFixed(1)}k – ${(marcenariaMax/1000).toFixed(1)}k</b><span>Projeto, corte, ferragens, frete e montagem</span></div>
+    </div>
+    <div class="tablewrap" style="border:1px solid var(--line);background:#fff">
+      <table>
+        <thead><tr><th>Chapa Duratex MaDeFibra BP</th><th>Área líquida</th><th>Qtd est.</th><th>Preço ref.</th><th>Subtotal</th><th>Onde comprar (referência)</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <div class="est-grid2">
+      <div class="est-box">
+        <h4>Distribuidores confiáveis (Brasil)</h4>
+        <ul>
+          <li><a class="store-link" href="https://www.leomadeiras.com.br" target="_blank" rel="noopener">Leo Madeiras ↗</a> — maior rede nacional; vende chapa inteira, meia chapa (Itapuã) e faz plano de corte + fita de borda.</li>
+          <li><a class="store-link" href="https://www.madeirasgasometro.com.br" target="_blank" rel="noopener">Gasômetro Madeiras ↗</a> — forte em Duratex MaDeFibra BP (15/18/25 mm), ferragens e corte sob medida.</li>
+          <li><a class="store-link" href="https://www.gmad.com.br" target="_blank" rel="noopener">Rede GMAD ↗</a> — lojas regionais para retirada local e entrega rápida para marceneiros.</li>
+        </ul>
+      </div>
+      <div class="est-box">
+        <h4>Dicas para economizar no orçamento</h4>
+        <ul>
+          <li><b>Prateleiras Pretas (0,53 m²):</b> Em vez de comprar 1 chapa inteira de 25 mm (~R$ 850), pergunte se o marceneiro tem retalho de Preto 18/25 mm ou use meia chapa (~R$ 350).</li>
+          <li><b>Central de Corte (Cortecloud):</b> Comprar as chapas já cortadas e fitadas na Leo Madeiras/GMAD reduz muito o custo se você contratar montador autônomo.</li>
+        </ul>
+      </div>
+    </div>`;
+}
 
 /* ---------- rodapé ---------- */
 .strip{grid-area:strip;background:#d3d8d2;border-top:1px solid var(--line);padding:8px 20px;display:flex;flex-wrap:wrap;gap:4px 22px;font:400 12px/1.4 var(--f-mono);color:var(--ink)}
@@ -198,6 +278,7 @@ td.note{color:var(--ink-2);font-size:12px;min-width:220px}
         <button role="tab" data-view="planta" aria-selected="false">Planta</button>
         <button role="tab" data-view="elev" aria-selected="false">Elevação</button>
         <button role="tab" data-view="corte" aria-selected="false">Lista de corte</button>
+        <button role="tab" data-view="estimativa" aria-selected="false">Estimativa de preço</button>
       </div>
       <div class="tools" id="tools-3d">
         <button class="chip" type="button" data-cam="overview">Visão geral</button>
@@ -245,6 +326,9 @@ td.note{color:var(--ink-2);font-size:12px;min-width:220px}
             </table>
           </div>
         </div>
+      </div>
+      <div class="view" id="view-estimativa">
+        <div class="est-wrap" id="est-body"></div>
       </div>
     </div>
   </section>
@@ -360,6 +444,7 @@ function setView(v) {
   if (v === 'planta') fitSvg($('#svg-planta'));
   if (v === 'elev') drawElev();
   if (v === 'corte') renderCutTable();
+  if (v === 'estimativa') renderEstimativa();
   if (v === '3d') { const z = ZONES.find(x => x.id === state.zone); setCamPreset(z.cam); }
 }
 
@@ -626,6 +711,70 @@ function exportCSV() {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = 'plano-de-corte-suite-casal.csv'; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 500);
+}
+
+function renderEstimativa() {
+  const sheetArea = 2.75 * 1.84;
+  const catalog = [
+    { mat: 'Duratex Itapuã', e: 15, unit: 510, faixa: 'R$ 494 – R$ 533', uso: 'Painéis cabeceira, parede TV e topos visíveis', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Itapua+15mm' },
+    { mat: 'Duratex Branco Ártico Tx', e: 15, unit: 285, faixa: 'R$ 250 – R$ 320', uso: 'Caixaria interna do closet, divisórias, prateleiras e sapateira', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+15mm' },
+    { mat: 'Duratex Branco Ártico Tx', e: 18, unit: 350, faixa: 'R$ 290 – R$ 490', uso: 'Miolo estrutural da divisória, rodapés e sarrafos da TV', loja: 'Gasômetro Madeiras', url: 'https://www.madeirasgasometro.com.br/busca?q=Duratex+Branco+Artico+18mm' },
+    { mat: 'Duratex Branco Ártico Tx', e: 6, unit: 225, faixa: 'R$ 200 – R$ 250', uso: 'Fundos 6 mm encaixados contra alvenaria', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+6mm' },
+    { mat: 'Duratex Preto Tx', e: 25, unit: 850, faixa: 'R$ 750 – R$ 1.000 (ou ~R$ 350 retalho/18mm)', uso: '4 prateleiras da parede da TV (apenas 0,53 m²)', loja: 'Gasômetro Madeiras', url: 'https://www.madeirasgasometro.com.br/busca?q=Duratex+Preto+25mm' }
+  ];
+  let totalChapas = 0, totalMat = 0;
+  const rows = catalog.map(c => {
+    const area = PIECES.filter(p => p.mat === c.mat && p.e === c.e).reduce((a, p) => a + p.qtd * p.l * p.a, 0) / 1e6;
+    const qtd = Math.max(1, Math.ceil(area / (sheetArea * 0.8)));
+    const sub = qtd * c.unit;
+    totalChapas += qtd; totalMat += sub;
+    return `<tr>
+      <td><b>${c.mat} (${c.e} mm)</b><div class="zn">${c.uso}</div></td>
+      <td class="med">${area.toFixed(2)} m²</td>
+      <td class="med">${qtd} ch.</td>
+      <td class="med">R$ ${c.unit.toLocaleString('pt-BR')}</td>
+      <td class="med"><b>R$ ${sub.toLocaleString('pt-BR')}</b><div class="zn">${c.faixa}</div></td>
+      <td><a class="store-link" href="${c.url}" target="_blank" rel="noopener">Ver na ${c.loja} ↗</a></td>
+    </tr>`;
+  }).join('');
+  const ferragens = 1300;
+  const totalInsumos = totalMat + ferragens;
+  const corteTerceirizado = 2200;
+  const marcenariaMin = Math.round(totalInsumos * 2.0 / 100) * 100;
+  const marcenariaMax = Math.round(totalInsumos * 2.6 / 100) * 100;
+  $('#est-body').innerHTML = `
+    <div class="est-note">
+      <b>Estimativa de referência (dez/2026):</b> Cálculo baseado na área líquida das peças (com 80% de aproveitamento por chapa Duratex <code>2750×1840 mm</code>) e preços médios à vista em distribuidoras oficiais. Valores reais variam conforme região, frete, plano de corte otimizado e mão de obra.
+    </div>
+    <div class="est-cards">
+      <div class="est-card"><small>Chapas Duratex (${totalChapas} un.)</small><b>R$ ${totalMat.toLocaleString('pt-BR')}</b><span>Itapuã + Branco Ártico + Preto 25 mm</span></div>
+      <div class="est-card"><small>Ferragens + Fita PVC (~120 m)</small><b>~R$ ${ferragens.toLocaleString('pt-BR')}</b><span>Cabideiros, minifix, pés, pinos invisíveis</span></div>
+      <div class="est-card"><small>Só Material (Chapas + Ferragens)</small><b>R$ ${totalInsumos.toLocaleString('pt-BR')}</b><span>+ ~R$ ${corteTerceirizado.toLocaleString('pt-BR')} se terceirizar corte/borda</span></div>
+      <div class="est-card hl"><small>Marcenaria Completa (estimativa)</small><b>R$ ${(marcenariaMin/1000).toFixed(1)}k – ${(marcenariaMax/1000).toFixed(1)}k</b><span>Projeto, corte, ferragens, frete e montagem</span></div>
+    </div>
+    <div class="tablewrap" style="border:1px solid var(--line);background:#fff">
+      <table>
+        <thead><tr><th>Chapa Duratex MaDeFibra BP</th><th>Área líquida</th><th>Qtd est.</th><th>Preço ref.</th><th>Subtotal</th><th>Onde comprar (referência)</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <div class="est-grid2">
+      <div class="est-box">
+        <h4>Distribuidores confiáveis (Brasil)</h4>
+        <ul>
+          <li><a class="store-link" href="https://www.leomadeiras.com.br" target="_blank" rel="noopener">Leo Madeiras ↗</a> — maior rede nacional; vende chapa inteira, meia chapa (Itapuã) e faz plano de corte + fita de borda.</li>
+          <li><a class="store-link" href="https://www.madeirasgasometro.com.br" target="_blank" rel="noopener">Gasômetro Madeiras ↗</a> — forte em Duratex MaDeFibra BP (15/18/25 mm), ferragens e corte sob medida.</li>
+          <li><a class="store-link" href="https://www.gmad.com.br" target="_blank" rel="noopener">Rede GMAD ↗</a> — lojas regionais para retirada local e entrega rápida para marceneiros.</li>
+        </ul>
+      </div>
+      <div class="est-box">
+        <h4>Dicas para economizar no orçamento</h4>
+        <ul>
+          <li><b>Prateleiras Pretas (0,53 m²):</b> Em vez de comprar 1 chapa inteira de 25 mm (~R$ 850), pergunte se o marceneiro tem retalho de Preto 18/25 mm ou use meia chapa (~R$ 350).</li>
+          <li><b>Central de Corte (Cortecloud):</b> Comprar as chapas já cortadas e fitadas na Leo Madeiras/GMAD reduz muito o custo se você contratar montador autônomo.</li>
+        </ul>
+      </div>
+    </div>`;
 }
 
 /* ---------- rodapé ---------- */
@@ -1036,7 +1185,7 @@ buildRail(); buildStrip(); renderEmptyLabel(); renderPlanta(); init3D();
 const [hv, hz, hs, hh] = location.hash.slice(1).split('/');
 if (hh) { $('#t-hour').value = hh; setTime(+hh); }
 if (hz && ZONES.some(z => z.id === hz)) setZone(hz);
-if (['3d','planta','elev','corte'].includes(hv)) setView(hv);
+if (['3d','planta','elev','corte','estimativa'].includes(hv)) setView(hv);
 if (hs && BYID[hs]) selectPiece(hs, 'hash');
 </script>
 </body>
