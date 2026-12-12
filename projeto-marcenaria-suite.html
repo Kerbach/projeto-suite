@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projeto Executivo de Marcenaria — Suíte Casal</title>
+  <style>
+    :root {
+      --bg: #f4f3ef;
+      --surface: #ffffff;
+      --surface-alt: #faf9f6;
+      --border: #ddd8ce;
+      --text: #1f2421;
+      --text-muted: #5c635e;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --accent-dark: #78350f;
+      --nodo: #9c7a5b;
+      --nodo-dark: #7d5e42;
+      --branco: #f8fafc;
+      --preto: #27272a;
+      --wall: #3f4441;
+      --dim: #0f766e;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: #1c201e;
+      color: #f8fafc;
+      padding: 18px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    .btn-secondary {
+      background: #2f3633;
+      color: #f1f5f9;
+      border-color: #475569;
+    }
+    .btn-secondary:hover { background: #3e4743; }
+
+    .kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      padding: 16px 28px 0;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 3px;
+      color: var(--text);
+    }
+
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 18px 28px 0;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 8px 8px 0 0;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      background: #e7e4dc;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      border-top: 3px solid var(--accent);
+    }
+
+    main {
+      max-width: 1440px;
+      margin: 0 auto 36px;
+      padding: 0 28px;
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0 var(--radius) var(--radius) var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .tab-panel.active { display: block; }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    .canvas-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .canvas-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .canvas-header h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .elevation-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    svg.cad {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    .clickable-piece {
+      cursor: pointer;
+      transition: opacity 0.15s, stroke 0.15s, stroke-width 0.15s;
+    }
+
+    .clickable-piece:hover {
+      opacity: 0.86;
+      stroke: var(--accent) !important;
+      stroke-width: 2.5px !important;
+    }
+
+    .clickable-piece.selected {
+      stroke: #dc2626 !important;
+      stroke-width: 3px !important;
+      filter: drop-shadow(0 0 4px rgba(220, 38, 38, 0.35));
+    }
+
+    .inspector {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      position: sticky;
+      top: 16px;
+    }
+
+    .inspector h3 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-dark);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .inspector-empty {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 16px 0;
+    }
+
+    .prop-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .prop-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 12px;
+    }
+
+    .prop-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .prop-val {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid #94a3b8;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .filters input, .filters select {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.88rem;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+    }
+
+    tbody tr {
+      cursor: pointer;
+    }
+
+    tbody tr:hover {
+      background: var(--accent-soft);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .cards-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .info-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .info-box h3 {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: var(--accent-dark);
+    }
+
+    .info-box ul {
+      padding-left: 18px;
+      font-size: 0.86rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    .alert-obra {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-left: 5px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+    }
+
+    @media print {
+      header .header-actions, .tabs-nav, .filters, .hint, .pill { display: none !important; }
+      body { background: #fff; }
+      .tab-panel { display: block !important; border: none; box-shadow: none; page-break-after: always; }
+      .workspace-grid { grid-template-columns: 1fr; }
+      .inspector { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Projeto Executivo de Marcenaria — Suíte Casal</h1>
+      <p>Extraído do Mooble (<code>suite-casal_frZ5LftF</code>) • Medidas em milímetros (mm)</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-secondary" onclick="exportCSV()">⬇ Exportar CSV (Excel / Cortecloud)</button>
+      <button class="btn btn-primary" onclick="window.print()">🖨 Imprimir / Salvar PDF</button>
+    </div>
+  </header>
+
+  <section class="kpi-bar">
+    <div class="kpi">
+      <div class="kpi-label">Pé-Direito</div>
+      <div class="kpi-value">2800 / 2810 mm</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Total de Peças</div>
+      <div class="kpi-value" id="kpi-pecas">—</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Chapas Estimadas (2750×1840)</div>
+      <div class="kpi-value">~17 a 19 chapas</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Acabamentos</div>
+      <div class="kpi-value">Nodo • Branco • Preto</div>
+    </div>
+  </section>
+
+  <nav class="tabs-nav" role="tablist">
+    <button class="tab-btn active" onclick="switchTab('tab-planta', this)">1. Planta Baixa (2D Cotada)</button>
+    <button class="tab-btn" onclick="switchTab('tab-elevacoes', this)">2. Elevações (Chapas Clicáveis)</button>
+    <button class="tab-btn" onclick="switchTab('tab-corte', this)">3. Plano de Corte & Ferragens</button>
+  </nav>
+
+  <main>
+    <!-- ABA 1: PLANTA BAIXA -->
+    <section id="tab-planta" class="tab-panel active">
+      <div class="alert-obra">
+        <strong>Atenção antes do corte:</strong> Conferir com trena laser em obra o comprimento da <strong>Parede Leste</strong> (<code>4986 mm</code> no Mooble vs. <code>4920 mm</code> na planta manuscrita) e o <strong>pé-direito</strong> exato (<code>2810 mm</code> vs. <code>2800 mm</code>).
+      </div>
+      <div class="workspace-grid">
+        <div class="canvas-card">
+          <div class="canvas-header">
+            <h2>Planta Baixa Cotada (Escala Proporcional)</h2>
+            <span class="hint">Clique em qualquer zona colorida para ver detalhes e abrir a elevação</span>
+          </div>
+          <svg id="svg-planta" class="cad" viewBox="0 0 760 980" aria-label="Planta baixa cotada da suíte"></svg>
+          <div class="legend-row">
+            <span class="legend-item"><span class="swatch" style="background:var(--nodo)"></span> MDF Nodo (Painéis)</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--branco)"></span> MDF Branco (Caixaria Closet)</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--preto)"></span> MDF Preto (Prateleiras)</span>
+            <span class="legend-item"><span class="swatch" style="background:#bae6fd"></span> Janela Leste (2070 mm)</span>
+          </div>
+        </div>
+        <aside class="inspector" id="inspector-planta">
+          <h3>Detalhes da Zona / Item</h3>
+          <div class="inspector-empty">Clique em qualquer móvel, painel ou parede na planta ao lado para inspecionar as medidas exatas.</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABA 2: ELEVAÇÕES CLICÁVEIS -->
+    <section id="tab-elevacoes" class="tab-panel">
+      <div class="elevation-pills">
+        <button class="pill active" onclick="selectElevation('cabeceira', this)">Zona 1A: Cabeceira (Face Cama — Nodo)</button>
+        <button class="pill" onclick="selectElevation('closet-divisoria', this)">Zona 1B: Divisória (Face Closet — Branco)</button>
+        <button class="pill" onclick="selectElevation('armario-norte', this)">Zona 2: Armário Norte + Sapateira</button>
+        <button class="pill" onclick="selectElevation('parede-tv', this)">Zona 3: Parede Sul (TV + Prateleiras)</button>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="canvas-card">
+          <div class="canvas-header">
+            <h2 id="elev-title">Zona 1A — Cabeceira (Face Cama)</h2>
+            <span class="hint">Clique diretamente em qualquer chapa/peça para ver medidas, espessura e fita de borda</span>
+          </div>
+          <svg id="svg-elevacao" class="cad" viewBox="0 0 820 560" aria-label="Elevação técnica clicável"></svg>
+        </div>
+        <aside class="inspector" id="inspector-elev">
+          <h3>Ficha da Chapa / Peça</h3>
+          <div class="inspector-empty">Clique em uma chapa no desenho ao lado para visualizar todas as medidas de corte, material e fita de borda.</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABA 3: PLANO DE CORTE E FERRAGENS -->
+    <section id="tab-corte" class="tab-panel">
+      <div class="filters">
+        <input type="text" id="filter-search" placeholder="Buscar peça ou zona..." oninput="renderCutTable()" />
+        <select id="filter-mat" onchange="renderCutTable()">
+          <option value="">Todos os materiais</option>
+          <option value="MDF Nodo">MDF Nodo (15 mm)</option>
+          <option value="MDF Branco Mat">MDF Branco Mat (15 mm)</option>
+          <option value="MDF Branco Tx">MDF Branco Tx (18 mm / 6 mm)</option>
+          <option value="MDF Preto Tx">MDF Preto Tx (25 mm)</option>
+        </select>
+        <button class="btn btn-primary" onclick="exportCSV()">⬇ Baixar CSV para Marceneiro</button>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Zona</th>
+              <th>Peça</th>
+              <th>Qtd</th>
+              <th>Largura (mm)</th>
+              <th>Alt./Comp. (mm)</th>
+              <th>Esp.</th>
+              <th>Material</th>
+              <th>Fita</th>
+              <th>Observação</th>
+            </tr>
+          </thead>
+          <tbody id="cut-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="cards-2col">
+        <div class="info-box">
+          <h3>Lista de Ferragens e Acessórios</h3>
+          <ul>
+            <li><strong>Tubos cabideiro oval + suportes:</strong> 4 a 5 barras (~800–950 mm cada)</li>
+            <li><strong>Pés niveladores / sapatas reguláveis:</strong> 24 a 30 unidades (base divisória + armário Norte)</li>
+            <li><strong>Kit Minifix / Cavilhas / Parafusos:</strong> Montagem limpa sem parafusos aparentes no closet</li>
+            <li><strong>Cantoneiras metálicas reforçadas + buchas 8 mm:</strong> 16 a 20 un. (ancoragem na parede Leste e teto)</li>
+            <li><strong>Suportes invisíveis (pino Ø10–12 mm):</strong> 10 a 12 un. (para as 4 prateleiras pretas da TV)</li>
+            <li><strong>Fita de borda PVC (Nodo, Branco, Preto):</strong> ~120 metros lineares</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>Pontos de Elétrica & Iluminação (Pré-montagem)</h3>
+          <ul>
+            <li><strong>Closet (teto):</strong> 2 barras lineares LED (~1936 mm) + 6 spots embutidos (2 fileiras de 3)</li>
+            <li><strong>Cabeceira (divisória):</strong> 2 pontos de arandela acima dos criados-mudos + tomada/interruptor lateral</li>
+            <li><strong>Parede Sul (TV 40"):</strong> Tomada alta + conduíte embutido para HDMI/antena/rede atrás do painel</li>
+            <li><strong>Emenda de chapas (2800 mm):</strong> Todas as peças verticais dividem-se em <code>2265 mm</code> + <code>535 mm</code> na linha do maleiro (chapa padrão tem <code>2750 mm</code>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PIECES = [
+      // Zona 1A - Cabeceira Face Cama
+      { id: 'Z1A-1', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior (Esq)', qtd: 1, l: 920, a: 2265, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'Respeitar veio vertical. Prever furo para arandela esquerda.' },
+      { id: 'Z1A-2', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior (Centro)', qtd: 1, l: 900, a: 2265, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'Alinhado aos demais painéis.' },
+      { id: 'Z1A-3', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior (Dir)', qtd: 1, l: 920, a: 2265, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'Respeitar veio vertical. Prever furo para arandela direita.' },
+      { id: 'Z1A-4', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Maleiro Cabeceira (Esq)', qtd: 1, l: 920, a: 535, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'Emenda planejada a 2265 mm do piso.' },
+      { id: 'Z1A-5', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Maleiro Cabeceira (Centro)', qtd: 1, l: 900, a: 535, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'Emenda planejada a 2265 mm do piso.' },
+      { id: 'Z1A-6', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Maleiro Cabeceira (Dir)', qtd: 1, l: 920, a: 535, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'Emenda planejada a 2265 mm do piso.' },
+      { id: 'Z1A-7', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Inferior', qtd: 1, l: 556, a: 2265, e: 15, mat: 'MDF Nodo', cor: '#8c6b4d', fita: '4L', obs: 'Face visível do corredor Oeste.' },
+      { id: 'Z1A-8', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Superior', qtd: 1, l: 544, a: 535, e: 15, mat: 'MDF Nodo', cor: '#8c6b4d', fita: '4L', obs: 'Face visível superior do corredor Oeste.' },
+
+      // Zona 1B - Divisória Face Closet
+      { id: 'Z1B-0', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Miolo Estrutural', peca: 'Fundo Estrutural Central (3x Inf + 3x Sup)', qtd: 6, l: 920, a: 2265, e: 18, mat: 'MDF Branco Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: '3 peças 920x2265 + 3 peças 920x535. Dá rigidez à divisória autoportante.' },
+      { id: 'Z1B-1', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Divisória Vertical Interna Inf. (4x)', qtd: 4, l: 520, a: 2150, e: 15, mat: 'MDF Branco Mat', cor: '#f8fafc', fita: '1C', obs: 'Forma os 3 vãos do closet na divisória.' },
+      { id: 'Z1B-2', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Divisória Vertical Interna Sup. (4x)', qtd: 4, l: 520, a: 535, e: 15, mat: 'MDF Branco Mat', cor: '#f8fafc', fita: '1C', obs: 'Divisórias superiores do maleiro.' },
+      { id: 'Z1B-3', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Base / Prateleira Maleiro (3x)', qtd: 3, l: 900, a: 520, e: 15, mat: 'MDF Branco Mat', cor: '#f1f5f9', fita: '1C', obs: 'Ajustar à largura exata dos 3 vãos (Oeste, Centro, Leste).' },
+      { id: 'Z1B-4', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Prateleiras Colmeia Central (5x)', qtd: 5, l: 530, a: 520, e: 15, mat: 'MDF Branco Mat', cor: '#f1f5f9', fita: '1C', obs: 'Vão central da divisória.' },
+      { id: 'Z1B-5', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Tampo Superior (Oeste 1800 / Leste 980)', qtd: 2, l: 545, a: 1800, e: 15, mat: 'MDF Branco Mat', cor: '#e2e8f0', fita: '1C', obs: '1x 545x1800 mm + 1x 545x980 mm. Fixado ao teto.' },
+      { id: 'Z1B-6', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Base', peca: 'Rodapé / Base Recuada (2x)', qtd: 2, l: 1380, a: 50, e: 18, mat: 'MDF Branco Tx', cor: '#cbd5e1', fita: '1C', obs: 'Nivelamento e proteção contra umidade.' },
+
+      // Zona 2 - Armário Parede Norte + Sapateira Leste
+      { id: 'Z2-1', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste (Inf. 2265 / Sup. 535)', qtd: 2, l: 556, a: 2265, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: '1x 556x2265 + 1x 565x535 mm visível junto à porta NW.' },
+      { id: 'Z2-2', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Divisórias Verticais Norte (4x Inf + 4x Sup)', qtd: 8, l: 545, a: 2150, e: 15, mat: 'MDF Branco Mat', cor: '#f8fafc', fita: '1C', obs: '4 peças 545x2150 + 4 peças 545x535 mm.' },
+      { id: 'Z2-3', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Prateleiras Internas Armário Norte (6x)', qtd: 6, l: 750, a: 545, e: 15, mat: 'MDF Branco Mat', cor: '#f1f5f9', fita: '1C', obs: 'Bases e prateleiras baixas dos 3 vãos.' },
+      { id: 'Z2-4', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Tampo Superior Norte (1800 / 988)', qtd: 2, l: 560, a: 1800, e: 15, mat: 'MDF Branco Mat', cor: '#e2e8f0', fita: '1C', obs: '1x 560x1800 mm + 1x 560x988 mm.' },
+      { id: 'Z2-5', elev: 'armario-norte', zona: 'Zona 2 - Sapateira Leste', modulo: 'Torre Sapateira', peca: 'Laterais Sapateira Leste (2x Inf + 2x Sup)', qtd: 4, l: 545, a: 2265, e: 15, mat: 'MDF Branco Mat', cor: '#f8fafc', fita: '1C', obs: 'Canto NE entre Armário Norte e Janela Leste.' },
+      { id: 'Z2-6', elev: 'armario-norte', zona: 'Zona 2 - Sapateira Leste', modulo: 'Torre Sapateira', peca: 'Prateleiras Rasas Sapateira (10x)', qtd: 10, l: 850, a: 520, e: 15, mat: 'MDF Branco Mat', cor: '#f1f5f9', fita: '1C', obs: 'Espaçamento ~165 mm entre prateleiras para calçados.' },
+      { id: 'Z2-7', elev: 'armario-norte', zona: 'Zona 2 - Fundos', peca: 'Fundos Alvenaria (3x)', qtd: 3, l: 920, a: 2750, e: 6, mat: 'MDF Branco Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'MDF 6 mm encaixado/parafusado contra a parede.' },
+
+      // Zona 3 - Parede Sul (TV + Prateleiras)
+      { id: 'Z3-1', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Inferior (Esq)', qtd: 1, l: 900, a: 2265, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'Lado esquerdo (junto à janela). Recebe as 3 prateleiras curtas.' },
+      { id: 'Z3-2', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Inferior (Centro)', qtd: 1, l: 900, a: 2265, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'Centro do painel.' },
+      { id: 'Z3-3', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Inferior (Dir)', qtd: 1, l: 900, a: 2265, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'Lado direito (junto ao corredor). Área principal da TV 40".' },
+      { id: 'Z3-4', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Superior (2x 900 + 1x 910)', qtd: 3, l: 900, a: 535, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: '2x 900x535 + 1x 910x535 mm fechando 2710 mm.' },
+      { id: 'Z3-5', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Prateleiras', peca: 'Prateleira Superior Longa', qtd: 1, l: 1728, a: 150, e: 25, mat: 'MDF Preto Tx', cor: '#27272a', fita: '4L', obs: 'Engrossada 25 mm com pinos invisíveis para não empenar.' },
+      { id: 'Z3-6', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Prateleiras', peca: 'Prateleiras Curtas Lado Janela (3x)', qtd: 3, l: 600, a: 150, e: 25, mat: 'MDF Preto Tx', cor: '#27272a', fita: '4L', obs: 'Empilhadas à esquerda da TV, próximas à janela.' },
+      { id: 'Z3-7', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Estrutura', peca: 'Sarrafos de Afastamento (6x)', qtd: 6, l: 80, a: 2650, e: 18, mat: 'MDF Branco Tx', cor: '#cbd5e1', fita: 'Nenhuma', obs: 'Afastamento de 18 mm para passagem oculta de cabos da TV.' }
+    ];
+
+    document.getElementById('kpi-pecas').textContent = PIECES.reduce((acc, p) => acc + p.qtd, 0) + ' peças';
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function showInspector(targetId, data) {
+      const el = document.getElementById(targetId);
+      el.innerHTML = `
+        <h3>Ficha Técnica da Peça</h3>
+        <div class="prop-list">
+          <div class="prop-item"><div class="prop-label">Peça</div><div class="prop-val">${data.peca}</div></div>
+          <div class="prop-item"><div class="prop-label">Zona / Módulo</div><div class="prop-val">${data.zona} — ${data.modulo}</div></div>
+          <div class="prop-item"><div class="prop-label">Dimensões Exatas</div><div class="prop-val">${data.l} × ${data.a} × ${data.e} mm <span style="color:#64748b;font-size:0.8rem">(${(data.l/10).toFixed(1)} × ${(data.a/10).toFixed(1)} cm)</span></div></div>
+          <div class="prop-item"><div class="prop-label">Material / Acabamento</div><div class="prop-val"><span class="swatch" style="background:${data.cor}"></span> ${data.mat} (${data.e} mm)</div></div>
+          <div class="prop-item"><div class="prop-label">Quantidade & Fita de Borda</div><div class="prop-val">${data.qtd} un. &nbsp;|&nbsp; Fita: <strong>${data.fita}</strong></div></div>
+          <div class="prop-item"><div class="prop-label">Nota para o Marceneiro</div><div class="prop-val" style="font-weight:400;font-size:0.86rem">${data.obs}</div></div>
+        </div>
+      `;
+    }
+
+    function renderPlanta() {
+      const svg = document.getElementById('svg-planta');
+      // Escala: 1000 mm = 135 px | Origem sala (0,0) em (130, 80)
+      const ox = 130, oy = 80, s = 0.135;
+      const mm = v => v * s;
+
+      svg.innerHTML = `
+        <!-- Piso -->
+        <polygon points="${ox},${oy} ${ox+mm(3635)},${oy} ${ox+mm(3635)},${oy+mm(4986)} ${ox+mm(925)},${oy+mm(4986)} ${ox+mm(925)},${oy+mm(5906)} ${ox},${oy+mm(5906)}"
+          fill="#f5efe6" stroke="none" />
+
+        <!-- Paredes -->
+        <path d="M ${ox},${oy} H ${ox+mm(3635)} V ${oy+mm(4986)} H ${ox+mm(925)} V ${oy+mm(5906)} H ${ox} Z"
+          fill="none" stroke="#3f4441" stroke-width="14" stroke-linejoin="miter" />
+
+        <!-- Porta NW (847 mm) -->
+        <rect x="${ox+mm(20)}" y="${oy-7}" width="${mm(847)}" height="14" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
+        <text x="${ox+mm(420)}" y="${oy-14}" font-size="11" text-anchor="middle" fill="#0f766e" font-weight="700">Porta NW 847 mm</text>
+
+        <!-- Porta SW Entrada (920 mm) -->
+        <rect x="${ox+mm(10)}" y="${oy+mm(5906)-7}" width="${mm(905)}" height="14" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
+        <text x="${ox+mm(460)}" y="${oy+mm(5906)+24}" font-size="11" text-anchor="middle" fill="#0f766e" font-weight="700">Porta Entrada 920 mm</text>
+
+        <!-- Janela Leste (2070 mm, a 220 mm da parede sul) -->
+        <rect x="${ox+mm(3635)-7}" y="${oy+mm(4986-220-2070)}" width="14" height="${mm(2070)}" fill="#bae6fd" stroke="#0284c7" stroke-width="2" />
+        <text x="${ox+mm(3635)+18}" y="${oy+mm(4986-220-1035)}" font-size="11" fill="#0284c7" font-weight="700" transform="rotate(90, ${ox+mm(3635)+18}, ${oy+mm(4986-220-1035)})" text-anchor="middle">Janela 2070×1680 (Peitoril 461)</text>
+
+        <!-- Zona 2: Armário Norte + Sapateira Leste -->
+        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 2 — Armário Norte + Sapateira Leste', '2788 × 560 × 2800 mm (Norte) + Torre 560 × 900 mm (Leste)', 'Corredor interno livre de 920 mm. Armário Norte em 3 vãos + Sapateira com 10 prateleiras rasas.', 'armario-norte', this)">
+          <rect x="${ox+mm(847)}" y="${oy+mm(5)}" width="${mm(2788)}" height="${mm(560)}" fill="#f8fafc" stroke="#64748b" stroke-width="2" />
+          <rect x="${ox+mm(847)}" y="${oy+mm(5)}" width="${mm(20)}" height="${mm(560)}" fill="#9c7a5b" />
+          <rect x="${ox+mm(3635-560)}" y="${oy+mm(565)}" width="${mm(560)}" height="${mm(900)}" fill="#f8fafc" stroke="#64748b" stroke-width="2" />
+          <text x="${ox+mm(2200)}" y="${oy+mm(290)}" font-size="12" text-anchor="middle" font-weight="700" fill="#334155">Armário Norte (2788×560)</text>
+          <text x="${ox+mm(3355)}" y="${oy+mm(1020)}" font-size="10" text-anchor="middle" font-weight="700" fill="#334155">Sapateira</text>
+        </g>
+
+        <!-- Zona 1: Divisória Cabeceira x Closet -->
+        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 1 — Divisória Cabeceira × Closet', '2780 × 560 × 2800 mm (Autoportante Piso-Teto)', 'Passagem livre no corredor Oeste: 855 mm. Face Norte com 3 vãos de closet; Face Sul em MDF Nodo para cabeceira.', 'cabeceira', this)">
+          <rect x="${ox+mm(855)}" y="${oy+mm(1485)}" width="${mm(2780)}" height="${mm(560)}" fill="#9c7a5b" stroke="#5c4028" stroke-width="2" />
+          <rect x="${ox+mm(855)}" y="${oy+mm(1485)}" width="${mm(2780)}" height="${mm(260)}" fill="#f8fafc" opacity="0.88" />
+          <text x="${ox+mm(2245)}" y="${oy+mm(1790)}" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">Divisória Cabeceira / Closet (2780×560)</text>
+        </g>
+
+        <!-- Cama + Criados-mudos (Referência) -->
+        <g opacity="0.85">
+          <rect x="${ox+mm(1030)}" y="${oy+mm(2060)}" width="${mm(450)}" height="${mm(400)}" fill="#e2e8f0" stroke="#64748b" />
+          <text x="${ox+mm(1255)}" y="${oy+mm(2270)}" font-size="9" text-anchor="middle" fill="#475569">Criado 450</text>
+          <rect x="${ox+mm(3635-550)}" y="${oy+mm(2060)}" width="${mm(450)}" height="${mm(400)}" fill="#e2e8f0" stroke="#64748b" />
+          <text x="${ox+mm(3635-325)}" y="${oy+mm(2270)}" font-size="9" text-anchor="middle" fill="#475569">Criado 450</text>
+          <rect x="${ox+mm(1530)}" y="${oy+mm(2060)}" width="${mm(1680)}" height="${mm(2108)}" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+          <text x="${ox+mm(2370)}" y="${oy+mm(3100)}" font-size="13" text-anchor="middle" font-weight="700" fill="#475569">Cama Queen (1680×2108)</text>
+        </g>
+
+        <!-- Zona 3: Parede Sul / TV + Prateleiras -->
+        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 3 — Parede Sul (Painel TV + Prateleiras)', '2710 × 2800 mm (Painel Nodo) + 4 Prateleiras Pretas', '3 painéis verticais de 900 mm com afastamento de 18 mm para cabos + TV 40 polegadas + prateleiras 1728 mm e 600 mm.', 'parede-tv', this)">
+          <rect x="${ox+mm(925)}" y="${oy+mm(4986-45)}" width="${mm(2710)}" height="${mm(40)}" fill="#9c7a5b" stroke="#5c4028" stroke-width="2" />
+          <rect x="${ox+mm(1550)}" y="${oy+mm(4986-195)}" width="${mm(1728)}" height="${mm(150)}" fill="#27272a" opacity="0.9" />
+          <text x="${ox+mm(2414)}" y="${oy+mm(4986-110)}" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="700">Painel TV + Prateleiras (2710 mm)</text>
+        </g>
+
+        <!-- Cotas Principais -->
+        <g stroke="#0f766e" stroke-width="1.2" fill="#0f766e" font-size="11" font-weight="700">
+          <!-- Norte 3635 -->
+          <line x1="${ox}" y1="${oy-36}" x2="${ox+mm(3635)}" y2="${oy-36}" />
+          <text x="${ox+mm(1817)}" y="${oy-42}" text-anchor="middle" stroke="none">3635 mm (Parede Norte)</text>
+          <!-- Sul 2710 -->
+          <line x1="${ox+mm(925)}" y1="${oy+mm(4986)+30}" x2="${ox+mm(3635)}" y2="${oy+mm(4986)+30}" />
+          <text x="${ox+mm(2280)}" y="${oy+mm(4986)+46}" text-anchor="middle" stroke="none">2710 mm (Parede TV)</text>
+          <!-- Passagem Oeste 855 -->
+          <line x1="${ox}" y1="${oy+mm(1765)}" x2="${ox+mm(855)}" y2="${oy+mm(1765)}" />
+          <text x="${ox+mm(427)}" y="${oy+mm(1755)}" text-anchor="middle" stroke="none">855 mm</text>
+          <!-- Corredor Closet 920 -->
+          <line x1="${ox+mm(1800)}" y1="${oy+mm(565)}" x2="${ox+mm(1800)}" y2="${oy+mm(1485)}" />
+          <text x="${ox+mm(1860)}" y="${oy+mm(1030)}" stroke="none">920 mm (Closet)</text>
+          <!-- Parede Leste 4986 -->
+          <line x1="${ox+mm(3635)+42}" y1="${oy}" x2="${ox+mm(3635)+42}" y2="${oy+mm(4986)}" />
+          <text x="${ox+mm(3635)+56}" y="${oy+mm(2200)}" transform="rotate(90, ${ox+mm(3635)+56}, ${oy+mm(2200)})" stroke="none">4986 mm (Parede Leste)</text>
+        </g>
+      `;
+    }
+
+    function inspectPlantaZona(titulo, dim, desc, elevId, el) {
+      document.querySelectorAll('#svg-planta .clickable-piece').forEach(n => n.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('inspector-planta').innerHTML = `
+        <h3>Detalhes da Zona</h3>
+        <div class="prop-list">
+          <div class="prop-item"><div class="prop-label">Zona</div><div class="prop-val">${titulo}</div></div>
+          <div class="prop-item"><div class="prop-label">Dimensões</div><div class="prop-val">${dim}</div></div>
+          <div class="prop-item"><div class="prop-label">Resumo Construtivo</div><div class="prop-val" style="font-weight:400;font-size:0.86rem">${desc}</div></div>
+          <button class="btn btn-primary" style="justify-content:center;margin-top:6px" onclick="jumpToElevation('${elevId}')">Abrir Chapas desta Zona →</button>
+        </div>
+      `;
+    }
+
+    function jumpToElevation(elevId) {
+      const tabs = document.querySelectorAll('.tab-btn');
+      switchTab('tab-elevacoes', tabs[1]);
+      const pill = [...document.querySelectorAll('.pill')].find(p => p.getAttribute('onclick').includes(elevId));
+      if (pill) selectElevation(elevId, pill);
+    }
+
+    function selectElevation(elevId, btn) {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const titles = {
+        'cabeceira': 'Zona 1A — Cabeceira (Face Cama — MDF Nodo)',
+        'closet-divisoria': 'Zona 1B — Divisória (Face Closet — MDF Branco Mat)',
+        'armario-norte': 'Zona 2 — Armário Parede Norte + Torre Sapateira Leste',
+        'parede-tv': 'Zona 3 — Parede Sul (Painel TV + Prateleiras Pretas)'
+      };
+      document.getElementById('elev-title').textContent = titles[elevId];
+      renderElevation(elevId);
+    }
+
+    function pieceRect(id, x, y, w, h, fill, label, sublabel) {
+      const p = PIECES.find(item => item.id === id);
+      const textFill = (fill === '#27272a' || fill === '#9c7a5b' || fill === '#8c6b4d') ? '#ffffff' : '#1e293b';
+      return `
+        <g class="clickable-piece" onclick="clickPiece('${id}', this)">
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="#475569" stroke-width="1.4" />
+          ${label ? `<text x="${x+w/2}" y="${y+h/2 - (sublabel?6:0)}" font-size="11" font-weight="700" text-anchor="middle" fill="${textFill}">${label}</text>` : ''}
+          ${sublabel ? `<text x="${x+w/2}" y="${y+h/2 + 10}" font-size="10" text-anchor="middle" fill="${textFill}" opacity="0.9">${sublabel}</text>` : ''}
+        </g>
+      `;
+    }
+
+    function clickPiece(id, el) {
+      document.querySelectorAll('#svg-elevacao .clickable-piece').forEach(n => n.classList.remove('selected'));
+      el.classList.add('selected');
+      const p = PIECES.find(item => item.id === id);
+      if (p) showInspector('inspector-elev', p);
+    }
+
+    function renderElevation(elevId) {
+      const svg = document.getElementById('svg-elevacao');
+      // Escala padrão: x0=90, y_teto=50, altura 2800 mm = 420 px -> s = 0.15 px/mm
+      const s = 0.15, ox = 90, oy = 55;
+      const mm = v => v * s;
+      let content = '';
+
+      if (elevId === 'cabeceira') {
+        // Largura 2740 + topo lateral 556 separado à esquerda
+        content += pieceRect('Z1A-8', ox, oy, mm(544), mm(535), '#8c6b4d', 'Topo Sup.', '544×535');
+        content += pieceRect('Z1A-7', ox, oy+mm(535), mm(556), mm(2265), '#8c6b4d', 'Topo Inf.', '556×2265');
+
+        const px = ox + mm(750);
+        content += pieceRect('Z1A-4', px, oy, mm(920), mm(535), '#9c7a5b', 'Maleiro Esq', '920×535');
+        content += pieceRect('Z1A-5', px+mm(920), oy, mm(900), mm(535), '#9c7a5b', 'Maleiro Centro', '900×535');
+        content += pieceRect('Z1A-6', px+mm(1820), oy, mm(920), mm(535), '#9c7a5b', 'Maleiro Dir', '920×535');
+
+        content += pieceRect('Z1A-1', px, oy+mm(535), mm(920), mm(2265), '#9c7a5b', 'Painel Esq', '920×2265');
+        content += pieceRect('Z1A-2', px+mm(920), oy+mm(535), mm(900), mm(2265), '#9c7a5b', 'Painel Centro', '900×2265');
+        content += pieceRect('Z1A-3', px+mm(1820), oy+mm(535), mm(920), mm(2265), '#9c7a5b', 'Painel Dir', '920×2265');
+
+        // Referência visual da cabeceira estofada e arandelas (não bloqueia clique nos painéis se pointer-events:none)
+        content += `<rect x="${px+mm(570)}" y="${oy+mm(2800-1250)}" width="${mm(1600)}" height="${mm(1250)}" rx="6" fill="#d6d3d1" opacity="0.65" stroke="#57534e" pointer-events="none"/>`;
+        content += `<text x="${px+mm(1370)}" y="${oy+mm(2800-600)}" font-size="11" font-weight="700" text-anchor="middle" fill="#44403c" pointer-events="none">Cabeceira Estofada (1600×1250)</text>`;
+        content += `<circle cx="${px+mm(320)}" cy="${oy+mm(1350)}" r="10" fill="#fef08a" stroke="#ca8a04" stroke-width="2" pointer-events="none"/>`;
+        content += `<circle cx="${px+mm(2420)}" cy="${oy+mm(1350)}" r="10" fill="#fef08a" stroke="#ca8a04" stroke-width="2" pointer-events="none"/>`;
+      } else if (elevId === 'closet-divisoria') {
+        const w = mm(2760);
+        // Fundo estrutural atrás
+        content += pieceRect('Z1B-0', ox, oy, w, mm(2800), '#e2e8f0', '', '');
+        // Tampo teto
+        content += pieceRect('Z1B-5', ox, oy, w, mm(25), '#cbd5e1', 'Tampo Superior (1800 + 980)', '');
+        // Maleiro base
+        content += pieceRect('Z1B-3', ox, oy+mm(535), w, mm(20), '#f1f5f9', 'Base Maleiro (3 vãos)', '');
+        // 4 divisórias verticais
+        [0, 900, 1450, 2740].forEach(pos => {
+          content += pieceRect('Z1B-2', ox+mm(pos), oy+mm(25), mm(20), mm(510), '#f8fafc', '', '');
+          content += pieceRect('Z1B-1', ox+mm(pos), oy+mm(555), mm(20), mm(2195), '#f8fafc', '', '');
+        });
+        // Colmeia central (5 prateleiras)
+        for (let i = 1; i <= 5; i++) {
+          content += pieceRect('Z1B-4', ox+mm(920), oy+mm(555 + i*350), mm(530), mm(20), '#f1f5f9', 'Prat.', '');
+        }
+        // Cabideiros referência
+        content += `<line x1="${ox+mm(40)}" y1="${oy+mm(680)}" x2="${ox+mm(880)}" y2="${oy+mm(680)}" stroke="#64748b" stroke-width="4" pointer-events="none"/>`;
+        content += `<text x="${ox+mm(460)}" y="${oy+mm(660)}" font-size="10" text-anchor="middle" fill="#475569" pointer-events="none">Cabideiro Oeste</text>`;
+        content += `<line x1="${ox+mm(1490)}" y1="${oy+mm(680)}" x2="${ox+mm(2720)}" y2="${oy+mm(680)}" stroke="#64748b" stroke-width="4" pointer-events="none"/>`;
+        content += `<line x1="${ox+mm(1490)}" y1="${oy+mm(1650)}" x2="${ox+mm(2720)}" y2="${oy+mm(1650)}" stroke="#64748b" stroke-width="4" pointer-events="none"/>`;
+        content += `<text x="${ox+mm(2100)}" y="${oy+mm(660)}" font-size="10" text-anchor="middle" fill="#475569" pointer-events="none">Cabideiro Duplo Leste</text>`;
+        // Rodapé
+        content += pieceRect('Z1B-6', ox, oy+mm(2750), w, mm(50), '#cbd5e1', 'Rodapé Recuado 50 mm', '');
+      } else if (elevId === 'armario-norte') {
+        content += pieceRect('Z2-7', ox, oy, mm(2788), mm(2800), '#e2e8f0', '', '');
+        content += pieceRect('Z2-1', ox, oy, mm(45), mm(2800), '#9c7a5b', '', '');
+        content += pieceRect('Z2-4', ox+mm(45), oy, mm(2743), mm(25), '#cbd5e1', 'Tampo Superior Norte (1800 + 988)', '');
+        [45, 950, 1520, 2220].forEach(pos => {
+          content += pieceRect('Z2-2', ox+mm(pos), oy+mm(25), mm(20), mm(2725), '#f8fafc', '', '');
+        });
+        content += pieceRect('Z2-3', ox+mm(65), oy+mm(540), mm(2155), mm(20), '#f1f5f9', 'Prateleiras & Bases Norte', '');
+        // Torre sapateira à direita (10 prateleiras)
+        content += pieceRect('Z2-5', ox+mm(2220), oy+mm(25), mm(568), mm(2725), '#f8fafc', '', '');
+        for (let i = 1; i <= 10; i++) {
+          content += pieceRect('Z2-6', ox+mm(2240), oy+mm(650 + i*185), mm(528), mm(18), '#f1f5f9', i===5?'10 Prateleiras Sapateira':'', '');
+        }
+      } else if (elevId === 'parede-tv') {
+        content += pieceRect('Z3-4', ox, oy, mm(2710), mm(535), '#9c7a5b', 'Painel TV Superior (2×900 + 1×910)', '535 mm altura');
+        content += pieceRect('Z3-1', ox, oy+mm(535), mm(900), mm(2265), '#9c7a5b', 'Painel Esq', '900×2265');
+        content += pieceRect('Z3-2', ox+mm(900), oy+mm(535), mm(900), mm(2265), '#9c7a5b', 'Painel Centro', '900×2265');
+        content += pieceRect('Z3-3', ox+mm(1800), oy+mm(535), mm(910), mm(2265), '#9c7a5b', 'Painel Dir', '910×2265');
+        // Prateleiras pretas
+        content += pieceRect('Z3-5', ox+mm(120), oy+mm(780), mm(1728), mm(32), '#27272a', 'Prateleira Longa 1728×150×25', '');
+        content += pieceRect('Z3-6', ox+mm(120), oy+mm(1050), mm(600), mm(32), '#27272a', '600×150', '');
+        content += pieceRect('Z3-6', ox+mm(120), oy+mm(1320), mm(600), mm(32), '#27272a', '600×150', '');
+        content += pieceRect('Z3-6', ox+mm(120), oy+mm(1590), mm(600), mm(32), '#27272a', '600×150', '');
+        // TV 40"
+        content += `<rect x="${ox+mm(980)}" y="${oy+mm(1020)}" width="${mm(950)}" height="${mm(570)}" rx="4" fill="#0f172a" stroke="#334155" stroke-width="3" pointer-events="none"/>`;
+        content += `<text x="${ox+mm(1455)}" y="${oy+mm(1310)}" font-size="12" font-weight="700" text-anchor="middle" fill="#e2e8f0" pointer-events="none">TV 40" (950×570)</text>`;
+      }
+
+      // Linha de cota vertical total 2800 mm
+      content += `
+        <line x1="${ox-32}" y1="${oy}" x2="${ox-32}" y2="${oy+mm(2800)}" stroke="#0f766e" stroke-width="1.5"/>
+        <line x1="${ox-38}" y1="${oy}" x2="${ox-26}" y2="${oy}" stroke="#0f766e" stroke-width="1.5"/>
+        <line x1="${ox-38}" y1="${oy+mm(535)}" x2="${ox-26}" y2="${oy+mm(535)}" stroke="#0f766e" stroke-width="1.5"/>
+        <line x1="${ox-38}" y1="${oy+mm(2800)}" x2="${ox-26}" y2="${oy+mm(2800)}" stroke="#0f766e" stroke-width="1.5"/>
+        <text x="${ox-44}" y="${oy+mm(267)}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">535</text>
+        <text x="${ox-44}" y="${oy+mm(1660)}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">2265</text>
+        <text x="${ox-44}" y="${oy+mm(2800)}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">0 mm</text>
+      `;
+
+      svg.innerHTML = content;
+    }
+
+    function renderCutTable() {
+      const q = document.getElementById('filter-search').value.toLowerCase();
+      const m = document.getElementById('filter-mat').value;
+      const tbody = document.getElementById('cut-table-body');
+      const rows = PIECES.filter(p => {
+        const matchQ = !q || p.peca.toLowerCase().includes(q) || p.zona.toLowerCase().includes(q) || p.modulo.toLowerCase().includes(q);
+        const matchM = !m || p.mat === m;
+        return matchQ && matchM;
+      });
+      tbody.innerHTML = rows.map(p => `
+        <tr onclick="jumpToPiece('${p.elev}', '${p.id}')">
+          <td>${p.zona}</td>
+          <td><strong>${p.peca}</strong></td>
+          <td>${p.qtd}</td>
+          <td>${p.l}</td>
+          <td>${p.a}</td>
+          <td>${p.e} mm</td>
+          <td><span class="badge"><span class="swatch" style="width:10px;height:10px;background:${p.cor};vertical-align:middle;margin-right:4px"></span>${p.mat}</span></td>
+          <td>${p.fita}</td>
+          <td style="color:var(--text-muted);font-size:0.8rem">${p.obs}</td>
+        </tr>
+      `).join('');
+    }
+
+    function jumpToPiece(elevId, pieceId) {
+      jumpToElevation(elevId);
+      const p = PIECES.find(item => item.id === pieceId);
+      if (p) showInspector('inspector-elev', p);
+    }
+
+    function exportCSV() {
+      const header = 'Zona;Modulo;Peca;Qtd;Largura_mm;Altura_Comp_mm;Espessura_mm;Material;Fita_Borda;Observacao';
+      const lines = PIECES.map(p => [p.zona, p.modulo, p.peca, p.qtd, p.l, p.a, p.e, p.mat, p.fita, p.obs].join(';'));
+      const csv = '\uFEFF' + [header, ...lines].join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'plano-de-corte-suite-casal.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderPlanta();
+    renderElevation('cabeceira');
+    renderCutTable();
+  </script>
+</body>
+</html>

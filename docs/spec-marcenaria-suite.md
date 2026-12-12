@@ -10,7 +10,9 @@
 
 - **Uma branch por entrega:** Toda evolução ou entrega deste projeto é feita em uma branch dedicada a partir de `main`.
 - **Documentação viva:** Esta spec registra as medidas reais extraídas do Mooble, a reconciliação com a planta manuscrita, as decisões construtivas de marcenaria e os próximos passos.
-- **Documento complementar para o marceneiro:** [`plano-de-corte-e-materiais.md`](./plano-de-corte-e-materiais.md).
+- **Documento complementar para o marceneiro:** [`plano-de-corte-e-materiais.md`](./plano-de-corte-e-materiais.md)
+- **Visualizador interativo (HTML clicável + PDF):** [`projeto-marcenaria-suite.html`](../projeto-marcenaria-suite.html)
+- **Planilha exportável (Excel / Cortecloud):** [`plano-de-corte-marceneiro.csv`](../plano-de-corte-marceneiro.csv)
 
 ---
 

@@ -1,0 +1,34 @@
+﻿Zona;Modulo;Peca;Qtd;Largura_mm;Altura_Comp_mm;Espessura_mm;Material;Fita_Borda;Observacao
+Zona 1 - Divisoria;Cabeceira Face Sul;Painel Cabeceira Inferior (Esq/Dir);2;920;2265;15;MDF Nodo;4L;Respeitar veio vertical
+Zona 1 - Divisoria;Cabeceira Face Sul;Painel Cabeceira Inferior (Centro);1;900;2265;15;MDF Nodo;4L;Alinhado aos demais
+Zona 1 - Divisoria;Cabeceira Face Sul;Painel Cabeceira Superior Maleiro (Esq/Dir);2;920;535;15;MDF Nodo;4L;Emenda a 2265 mm
+Zona 1 - Divisoria;Cabeceira Face Sul;Painel Cabeceira Superior Maleiro (Centro);1;900;535;15;MDF Nodo;4L;Emenda a 2265 mm
+Zona 1 - Divisoria;Topo Corredor Oeste;Topo Lateral Oeste Inferior;1;556;2265;15;MDF Nodo;4L;Face visivel do corredor
+Zona 1 - Divisoria;Topo Corredor Oeste;Topo Lateral Oeste Superior;1;544;535;15;MDF Nodo;4L;Face visivel do corredor
+Zona 1 - Divisoria;Miolo Estrutural;Fundo Estrutural Central;3;920;2265;18;MDF Branco Tx;Nenhuma;Estrutura autoportante + fixacao arandelas
+Zona 1 - Divisoria;Miolo Estrutural;Fundo Estrutural Superior Maleiro;3;920;535;18;MDF Branco Tx;Nenhuma;Continuacao do fundo estrutural
+Zona 1 - Divisoria;Closet Face Norte;Divisoria Vertical Interna Inf.;4;520;2150;15;MDF Branco Mat;1C;Forma os 3 vaos do closet
+Zona 1 - Divisoria;Closet Face Norte;Divisoria Vertical Interna Sup.;4;520;535;15;MDF Branco Mat;1C;Divisorias do maleiro
+Zona 1 - Divisoria;Closet Face Norte;Tampo Superior Oeste;1;545;1800;15;MDF Branco Mat;1C;Fechamento teto trecho Oeste
+Zona 1 - Divisoria;Closet Face Norte;Tampo Superior Leste;1;545;980;15;MDF Branco Mat;1C;Fechamento teto trecho Leste
+Zona 1 - Divisoria;Closet Face Norte;Prateleira Base / Maleiro;3;900;520;15;MDF Branco Mat;1C;Ajustar a largura exata dos 3 vaos
+Zona 1 - Divisoria;Closet Face Norte;Prateleiras Colmeia Central;5;530;520;15;MDF Branco Mat;1C;Vao central da divisoria
+Zona 1 - Divisoria;Base;Rodape / Base Recuada;2;1380;50;18;MDF Branco Tx;1C;Nivelamento e apoio no piso
+Zona 2 - Armario Norte;Topo Corredor Oeste;Topo Lateral Oeste Inferior;1;556;2265;15;MDF Nodo;4L;Face visivel ao entrar pela porta NW
+Zona 2 - Armario Norte;Topo Corredor Oeste;Topo Lateral Oeste Superior;1;565;535;15;MDF Nodo;4L;Emenda a 2265 mm
+Zona 2 - Armario Norte;Caixaria Norte;Divisoria Vertical Norte Inf.;4;545;2150;15;MDF Branco Mat;1C;Forma os 3 vaos da parede Norte
+Zona 2 - Armario Norte;Caixaria Norte;Divisoria Vertical Norte Sup.;4;545;535;15;MDF Branco Mat;1C;Maleiro parede Norte
+Zona 2 - Armario Norte;Caixaria Norte;Tampo Superior Armario Norte (Oeste);1;560;1800;15;MDF Branco Mat;1C;Fechamento superior
+Zona 2 - Armario Norte;Caixaria Norte;Tampo Superior Armario Norte (Leste);1;560;988;15;MDF Branco Mat;1C;Fechamento canto NE
+Zona 2 - Armario Norte;Caixaria Norte;Prateleiras Internas Armario Norte;6;750;545;15;MDF Branco Mat;1C;Bases + prateleiras baixas dos 3 vaos
+Zona 2 - Sapateira Leste;Torre Sapateira;Lateral Vertical Sapateira Inf.;2;545;2265;15;MDF Branco Mat;1C;Canto NE entre armario Norte e janela
+Zona 2 - Sapateira Leste;Torre Sapateira;Lateral Superior Sapateira Sup.;2;545;535;15;MDF Branco Mat;1C;Continuacao ate o teto
+Zona 2 - Sapateira Leste;Torre Sapateira;Prateleiras Rasas Sapateira;10;850;520;15;MDF Branco Mat;1C;Espacamento ~165 mm entre prateleiras
+Zona 2 - Fundos;Fundos Alvenaria;Fundos Armario Norte + Sapateira;3;920;2750;6;MDF Branco Tx;Nenhuma;Encaixado/parafusado contra alvenaria
+Zona 2 - Base;Base;Rodape / Base Recuada Norte;2;1400;50;18;MDF Branco Tx;1C;Nivelamento
+Zona 3 - Parede TV;Painel Sul;Painel TV Inferior;3;900;2265;15;MDF Nodo;4L;Veio vertical (2700 mm total + folga)
+Zona 3 - Parede TV;Painel Sul;Painel TV Superior (Esq/Centro);2;900;535;15;MDF Nodo;4L;Alinhado com paineis inferiores
+Zona 3 - Parede TV;Painel Sul;Painel TV Superior (Canto);1;910;535;15;MDF Nodo;4L;Fecha ate 2710 mm
+Zona 3 - Parede TV;Estrutura;Sarrafos de Afastamento (Mao-amiga);6;80;2650;18;MDF Branco Tx;Nenhuma;Afastamento 18 mm para cabos da TV
+Zona 3 - Parede TV;Prateleiras;Prateleira Superior Longa;1;1728;150;25;MDF Preto Tx;4L;Engrossado 25 mm para evitar empeno
+Zona 3 - Parede TV;Prateleiras;Prateleiras Curtas (Lado Janela);3;600;150;25;MDF Preto Tx;4L;Empilhadas a esquerda da TV
