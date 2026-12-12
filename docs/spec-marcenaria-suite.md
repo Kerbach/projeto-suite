@@ -1,7 +1,7 @@
 # Spec: Projeto Executivo de Marcenaria — Suíte Casal
 
 **Branch:** `feat/projeto-marcenaria-suite`
-**Status:** Em andamento — Aguardando extração completa do Mooble (`suite-casal_frZ5LftF`)
+**Status:** Pausado — Agente de navegador atingiu limite de cota (`RESOURCE_EXHAUSTED 429`, reset em ~4h30m)
 **Última atualização:** 2026-12-11
 
 ---
@@ -16,7 +16,7 @@
 ## 2. Fontes de Dados do Projeto
 
 1. **Projeto Mooble:** `https://planner.mooble.com/br/projeto/suite-casal_frZ5LftF/editar/cozinha/cozinhas-moduladas`
-   - Status: Extração em andamento pelo agente de navegador (planta 2D, lista de orçamento/módulos, dados da cena 3D e vistas de cada zona).
+   - Status: Extração interrompida por erro de cota no modelo do agente de navegador (`flash` — `RESOURCE_EXHAUSTED 429`). Pode ser retomada após o reset da cota, com outro modelo autorizado pelo usuário, ou com prints/exportação manual do botão "2D" e "Orçamento".
 2. **Planta manuscrita de referência:** [`planta-quarto-closet.jpeg`](../planta-quarto-closet.jpeg)
 3. **Captura inicial da tela do Mooble:** fornecida pelo usuário no início da sessão.
 
