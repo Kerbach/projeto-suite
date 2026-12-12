@@ -1,594 +1,253 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projeto Executivo de Marcenaria 3D — Suíte Casal</title>
-  <style>
-    :root {
-      --bg: #0f1115;
-      --bg-panel: #171a21;
-      --bg-card: #1e222b;
-      --border: #2c323f;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent: #d97706;
-      --accent-hover: #b45309;
-      --accent-glow: rgba(217, 119, 6, 0.18);
-      --teal: #14b8a6;
-      --radius: 12px;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suíte Casal — projeto de marcenaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e2e5e0; --panel:#f6f7f4; --paper:#fbfbf9; --ink:#14171a; --ink-2:#50585e; --line:#c3c9c3;
+  --cobalt:#1f3df0; --pencil:#ffd400; --nodo:#8a6847;
+  --f-display:'Big Shoulders Display','Arial Narrow','Roboto Condensed',Impact,sans-serif;
+  --f-body:'Instrument Sans','Segoe UI',system-ui,sans-serif;
+  --f-mono:'DM Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.mono{font-family:var(--f-mono)}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+.app{height:100dvh;display:grid;grid-template-columns:248px minmax(0,1fr) 352px;grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-areas:"top top top" "rail stage label" "strip strip strip"}
 
-    body {
-      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-    }
+/* ---------- topo ---------- */
+.top{grid-area:top;background:var(--ink);color:#f4f5f2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:14px;min-width:0}
+.mark::before{content:"";width:6px;height:34px;background:var(--pencil);transform:skewX(-14deg);flex:none}
+.mark h1{margin:0;font-family:var(--f-display);font-weight:800;font-size:30px;letter-spacing:.05em;line-height:1;text-transform:uppercase}
+.mark p{margin:3px 0 0;font:400 12px/1.3 var(--f-mono);color:#a9b1b6}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid #4a535a;background:transparent;color:inherit;padding:8px 14px;border-radius:3px;cursor:pointer;font-weight:600;font-size:13px;transition:background .15s,border-color .15s}
+.btn:hover{background:#262c31;border-color:#7b868e}
+.btn.solid{background:var(--pencil);border-color:var(--pencil);color:var(--ink)}
+.btn.solid:hover{background:#ffe24a;border-color:#ffe24a}
 
-    header {
-      background: linear-gradient(180deg, #161920 0%, #111318 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 28px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
+/* ---------- lista de zonas ---------- */
+.rail{grid-area:rail;overflow:auto;padding:16px 12px 16px 20px;scrollbar-width:thin}
+#zone-list{display:contents}.rail h2{margin:0 0 8px;font:500 11px/1 var(--f-mono);letter-spacing:.14em;color:var(--ink-2);text-transform:uppercase}
+.zone{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;text-align:left;padding:11px 12px 11px 14px;margin:0 0 -1px;border:1px solid var(--line);border-left:5px solid transparent;background:transparent;cursor:pointer;position:relative}
+.zone:hover{background:var(--panel)}
+.zone b{font-weight:650;font-size:14px}
+.zone small{grid-column:1;color:var(--ink-2);font-size:12px;line-height:1.3}
+.zone .n{grid-row:1;grid-column:2;font:500 12px var(--f-mono);align-self:start;color:var(--ink-2)}
+.zone[aria-pressed="true"]{background:var(--ink);color:#f4f5f2;border-color:var(--ink);border-left-color:var(--pencil);z-index:1}
+.zone[aria-pressed="true"] small,.zone[aria-pressed="true"] .n{color:#b8c0c5}
+.legend{margin-top:18px;display:grid;gap:7px;font-size:12px;color:var(--ink-2)}
+.legend span{display:flex;align-items:center;gap:8px}
+.sw{width:14px;height:14px;border:1px solid rgba(0,0,0,.35);display:inline-block;flex:none}
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+/* ---------- palco ---------- */
+.stage{grid-area:stage;display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--panel);border:1px solid var(--line);border-width:0 1px}
+.stage-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 14px;border-bottom:1px solid var(--line);background:var(--paper)}
+.seg{display:flex;gap:2px;flex-wrap:wrap}
+.seg button{background:none;border:0;padding:14px 12px 11px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink-2);border-bottom:3px solid transparent}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--pencil);box-shadow:inset 0 -1px 0 var(--ink)}
+.tools{display:flex;gap:6px;flex-wrap:wrap;padding:6px 0}
+.chip{border:1px solid var(--line);background:var(--panel);padding:5px 10px;border-radius:2px;font:500 12px var(--f-mono);cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.views{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:none}
+.view.is-on{display:flex;flex-direction:column}
+#viewport-3d{position:absolute;inset:0;overflow:hidden;background-color:#eceee9;
+  background-image:linear-gradient(#d4d9d3 1px,transparent 1px),linear-gradient(90deg,#d4d9d3 1px,transparent 1px);background-size:32px 32px}
+#viewport-3d canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;left:12px;bottom:12px;margin:0;padding:6px 10px;background:var(--ink);color:#e9ecea;font:400 11.5px/1.3 var(--f-mono);max-width:calc(100% - 24px);pointer-events:none}
+.offline{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--ink-2)}
+.drawing{flex:1;min-height:0;padding:14px;display:flex;flex-direction:column;gap:10px;background-color:var(--paper);
+  background-image:radial-gradient(#cfd4ce 1px,transparent 1px);background-size:20px 20px}
+.drawing h3{margin:0;font:600 13px var(--f-body)}
+.drawing h3 span{font:400 12px var(--f-mono);color:var(--ink-2);margin-left:8px}
+svg.cad{flex:1;min-height:0;width:100%;height:100%;display:block}
+.clickable-piece{cursor:pointer}
+.clickable-piece:hover{opacity:.88;stroke:var(--cobalt)!important;stroke-width:2.5px!important}
+.clickable-piece.selected{stroke:var(--cobalt)!important;stroke-width:3.5px!important}
 
-    .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #d97706, #92400e);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1rem;
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
-    }
+/* lista de corte */
+.cut{display:flex;flex-direction:column;min-height:0;flex:1}
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--paper)}
+.filters input,.filters select{padding:8px 10px;border:1px solid var(--line);background:#fff;border-radius:2px;min-width:0}
+.filters input{flex:1 1 140px}.filters select{flex:0 1 190px;max-width:100%}
+.tablewrap{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+table{border-collapse:collapse;width:100%;min-width:780px;font-size:13px}
+thead th{position:sticky;top:0;background:var(--ink);color:#e9ecea;text-align:left;font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:9px 12px;white-space:nowrap}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#fff}
+tbody tr[aria-selected="true"]{background:#fff6b8;box-shadow:inset 4px 0 0 var(--ink)}
+td.med{font:500 13px var(--f-mono);white-space:nowrap}
+td.zn{color:var(--ink-2);font-size:12px}
+td.note{color:var(--ink-2);font-size:12px;min-width:220px}
+.badge{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.empty-row td{padding:28px;text-align:center;color:var(--ink-2)}
 
-    .brand h1 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
+/* ---------- etiqueta ---------- */
+.label{grid-area:label;overflow:auto;padding:16px 20px 16px 16px;scrollbar-width:thin}
+.label>h2{margin:0 0 8px;font:500 11px/1 var(--f-mono);letter-spacing:.14em;color:var(--ink-2);text-transform:uppercase}
+.tag{background:var(--paper);border:2px solid var(--ink);animation:tagin .22s ease-out}
+@keyframes tagin{from{transform:translateY(6px);opacity:.4}to{transform:none;opacity:1}}
+.tag-head{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#e9ecea;padding:6px 12px;font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
+.tag-head b{background:var(--pencil);color:var(--ink);padding:1px 8px;font-weight:500}
+.tag-body{padding:14px 14px 16px}
+.tag h3{margin:0;font-size:17px;line-height:1.25;font-weight:650}
+.tag .where{margin:3px 0 0;color:var(--ink-2);font-size:12.5px}
+.dim{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:14px 0 4px;font-family:var(--f-display);font-weight:800;line-height:.95}
+.dim .num{font-size:58px;letter-spacing:.01em}
+.dim .x{font-size:30px;color:var(--ink-2);font-weight:600}
+.dim .u{font:500 12px var(--f-mono);color:var(--ink-2);margin-left:2px}
+.mat{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-size:13.5px}
+.edge{display:flex;gap:14px;align-items:center;margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--ink-2)}
+.edge svg{flex:none;width:132px;height:96px;overflow:visible}
+.edge p{margin:0;font-size:12.5px;line-height:1.35}
+.edge p b{display:block;font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt);margin-bottom:3px}
+.tag-note{margin:14px 0 0;padding:10px 12px;background:var(--panel);border-left:4px solid var(--pencil);font-size:13px}
+.tag-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn.line{border-color:var(--ink);color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.zone-info .dim .num{font-size:26px;font-family:var(--f-mono);font-weight:500}
+.empty{border:2px dashed var(--ink-2);padding:22px 18px;color:var(--ink-2);font-size:14px}
+.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
 
-    .brand p {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
+/* ---------- rodapé ---------- */
+.strip{grid-area:strip;background:#d3d8d2;border-top:1px solid var(--line);padding:8px 20px;display:flex;flex-wrap:wrap;gap:4px 22px;font:400 12px/1.4 var(--f-mono);color:var(--ink)}
+.strip b{font-weight:500;color:var(--ink-2)}
+.strip .warn{background:var(--pencil);padding:0 8px}
 
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 9px 15px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      font-size: 0.83rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      background: var(--bg-card);
-      color: var(--text);
-    }
-
-    .btn:hover { background: #282d39; border-color: #475569; }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-
-    .kpi-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      padding: 16px 28px 0;
-      max-width: 1520px;
-      margin: 0 auto;
-    }
-
-    .kpi {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-    }
-
-    .kpi-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .kpi-value {
-      font-size: 1.08rem;
-      font-weight: 700;
-      margin-top: 3px;
-      color: #fff;
-    }
-
-    .tabs-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 18px 28px 0;
-      max-width: 1520px;
-      margin: 0 auto;
-    }
-
-    .tab-btn {
-      padding: 10px 18px;
-      border-radius: 10px 10px 0 0;
-      border: 1px solid var(--border);
-      border-bottom: none;
-      background: #13161c;
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .tab-btn:hover { color: var(--text); }
-
-    .tab-btn.active {
-      background: var(--bg-panel);
-      color: #fbbf24;
-      border-top: 2px solid var(--accent);
-    }
-
-    main {
-      max-width: 1520px;
-      margin: 0 auto 36px;
-      padding: 0 28px;
-    }
-
-    .tab-panel {
-      display: none;
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 0 var(--radius) var(--radius) var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .tab-panel.active { display: block; }
-
-    .workspace-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 350px;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 1024px) {
-      .workspace-grid { grid-template-columns: 1fr; }
-    }
-
-    .canvas-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-    }
-
-    .toolbar-3d {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-panel);
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .pill:hover { color: var(--text); border-color: #475569; }
-
-    .pill.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    #viewport-3d {
-      width: 100%;
-      height: 580px;
-      border-radius: 8px;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 35%, #262b36 0%, #12141a 100%);
-      border: 1px solid var(--border);
-      position: relative;
-    }
-
-    .viewport-hint {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      background: rgba(15, 17, 21, 0.78);
-      backdrop-filter: blur(6px);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      color: #cbd5e1;
-      pointer-events: none;
-    }
-
-    svg.cad {
-      width: 100%;
-      height: auto;
-      display: block;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
-    .clickable-piece {
-      cursor: pointer;
-      transition: opacity 0.15s, stroke 0.15s;
-    }
-
-    .clickable-piece:hover {
-      opacity: 0.85;
-      stroke: #f59e0b !important;
-      stroke-width: 2.5px !important;
-    }
-
-    .clickable-piece.selected {
-      stroke: #dc2626 !important;
-      stroke-width: 3px !important;
-    }
-
-    .inspector {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      position: sticky;
-      top: 16px;
-    }
-
-    .inspector h3 {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #fbbf24;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-    }
-
-    .inspector-empty {
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      padding: 12px 0;
-    }
-
-    .prop-list { display: grid; gap: 10px; }
-
-    .prop-item {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-    }
-
-    .prop-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .prop-val {
-      font-size: 0.92rem;
-      font-weight: 600;
-      margin-top: 3px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #f8fafc;
-    }
-
-    .swatch {
-      width: 15px;
-      height: 15px;
-      border-radius: 4px;
-      border: 1px solid #64748b;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-
-    .audit-banner {
-      background: rgba(20, 184, 166, 0.08);
-      border: 1px solid rgba(20, 184, 166, 0.35);
-      border-left: 4px solid var(--teal);
-      border-radius: 8px;
-      padding: 11px 15px;
-      margin-bottom: 16px;
-      font-size: 0.83rem;
-      color: #ccfbf1;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .filters input, .filters select {
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.85rem;
-      background: var(--bg-card);
-      color: var(--text);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.83rem;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      background: var(--bg-card);
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-    }
-
-    tbody tr { cursor: pointer; }
-    tbody tr:hover { background: var(--accent-glow); }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-    }
-
-    .cards-2col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-      margin-top: 18px;
-    }
-
-    .info-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-    }
-
-    .info-box h3 {
-      font-size: 0.92rem;
-      margin-bottom: 10px;
-      color: #fbbf24;
-    }
-
-    .info-box ul {
-      padding-left: 18px;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      display: grid;
-      gap: 6px;
-    }
-
-    @media print {
-      header .header-actions, .tabs-nav, .toolbar-3d, .filters, .viewport-hint, .pill { display: none !important; }
-      body { background: #fff; color: #000; }
-      .tab-panel { display: block !important; background: #fff; border: none; box-shadow: none; page-break-after: always; }
-      #tab-3d { display: none !important; }
-      .workspace-grid { grid-template-columns: 1fr; }
-      .inspector { display: none; }
-      th, td { color: #000; border-color: #cbd5e1; }
-    }
-  </style>
+/* ---------- responsivo ---------- */
+@media (max-width:1100px){
+  .app{height:auto;min-height:100dvh;grid-template-columns:minmax(0,1fr);grid-template-rows:none;
+    grid-template-areas:"top" "rail" "stage" "label" "strip"}
+  .rail{display:flex;gap:6px;overflow-x:auto;padding:12px 14px}
+  .rail h2,.legend{display:none}
+  .zone{flex:0 0 auto;width:auto;min-width:168px;margin:0;border-left-width:1px}
+  .zone[aria-pressed="true"]{border-left-width:5px}
+  .stage{height:min(76dvh,720px);min-height:420px;border-width:1px 0}
+  .label{padding:16px 14px}
+  .dim .num{font-size:48px}
+}
+@media (max-width:700px){table{min-width:0}.badge{white-space:normal;align-items:flex-start}thead th:nth-child(n+4),tbody td:nth-child(n+4){display:none}}
+@media (max-width:560px){
+  .mark h1{font-size:24px}.mark p{display:none}
+  .stage{height:70dvh}
+  .seg button{padding:12px 9px 9px;font-size:13px}
+  .edge{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  body{background:#fff}.app{display:block;height:auto}
+  .top-actions,.rail,.label,.stage-bar,.hint,.filters,.view:not(#view-corte){display:none!important}
+  .top{background:#fff;color:#000;padding:0 0 8px}.mark p{color:#444}
+  .stage{border:0;height:auto;display:block}.views{position:static}
+  #view-corte{position:static;display:block!important}.tablewrap{overflow:visible}
+  table{min-width:0;font-size:10.5px}thead th{position:static;background:#ddd;color:#000}
+  .strip{background:none;border:0;padding:8px 0}
+}
+</style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="brand-badge">3D</div>
+<div class="app">
+  <header class="top">
+    <div class="mark">
       <div>
-        <h1>Projeto Executivo de Marcenaria — Suíte Casal</h1>
-        <p>Auditoria milimétrica sem sobreposições • Mooble <code>suite-casal_frZ5LftF</code></p>
+        <h1>Suíte Casal</h1>
+        <p>projeto de marcenaria · Mooble suite-casal_frZ5LftF · medidas em mm</p>
       </div>
     </div>
-    <div class="header-actions">
-      <button class="btn" onclick="exportCSV()">⬇ Exportar CSV (Cortecloud / Excel)</button>
-      <button class="btn btn-primary" onclick="window.print()">🖨 Imprimir / Salvar PDF</button>
+    <div class="top-actions">
+      <button class="btn" type="button" onclick="window.print()">Imprimir / salvar PDF</button>
+      <button class="btn solid" type="button" onclick="exportCSV()">Baixar lista de corte (CSV)</button>
     </div>
   </header>
 
-  <section class="kpi-bar">
-    <div class="kpi"><div class="kpi-label">Pé-Direito de Projeto</div><div class="kpi-value">2800 mm <span style="font-size:0.78rem;color:#94a3b8">(régua 20 mm)</span></div></div>
-    <div class="kpi"><div class="kpi-label">Ambiente Auditado</div><div class="kpi-value">3635 × 4986 mm</div></div>
-    <div class="kpi"><div class="kpi-label">Total de Peças</div><div class="kpi-value" id="kpi-pecas">—</div></div>
-    <div class="kpi"><div class="kpi-label">Chapas Estimadas (2750×1840)</div><div class="kpi-value">~17 a 19 chapas</div></div>
-  </section>
-
-  <nav class="tabs-nav" role="tablist">
-    <button class="tab-btn active" onclick="switchTab('tab-3d', this)">1. Vista 3D Interativa</button>
-    <button class="tab-btn" onclick="switchTab('tab-planta', this)">2. Planta Baixa (2D Cotada)</button>
-    <button class="tab-btn" onclick="switchTab('tab-elevacoes', this)">3. Elevações (Chapas Clicáveis)</button>
-    <button class="tab-btn" onclick="switchTab('tab-corte', this)">4. Plano de Corte & Ferragens</button>
+  <nav class="rail" aria-label="Zonas do projeto">
+    <h2>Zonas</h2>
+    <div id="zone-list"></div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="sw" style="background:#8a6847"></i>MDF Nodo (aparente)</span>
+      <span><i class="sw" style="background:#f6f7f4"></i>MDF branco (caixaria)</span>
+      <span><i class="sw" style="background:#27272a"></i>MDF preto (prateleiras)</span>
+    </div>
   </nav>
 
-  <main>
-    <!-- ABA 1: 3D INTERATIVO -->
-    <section id="tab-3d" class="tab-panel active">
-      <div class="audit-banner">
-        <strong>Auditoria de Arquiteto Sênior aplicada (0% sobreposição):</strong> Armário Norte (<code>x=855..3635, z=0..560</code>) é <strong>espelho</strong> da Divisória: mesmos vãos <code>905 / 535 / 1265</code>, cabideiro simples + colmeia + cabideiro duplo, indo até a parede Leste. Divisória <code>527 + 18 + 15 = 560 mm</code>; Norte <code>27 folga + 6 fundo + 527 = 560 mm</code>; Corredor Closet = <code>925 mm</code>; Passagem Oeste = <code>855 mm</code>.
+  <section class="stage" aria-label="Visualização">
+    <div class="stage-bar">
+      <div class="seg" role="tablist" aria-label="Tipo de vista">
+        <button role="tab" data-view="3d" aria-selected="true">Modelo 3D</button>
+        <button role="tab" data-view="planta" aria-selected="false">Planta</button>
+        <button role="tab" data-view="elev" aria-selected="false">Elevação</button>
+        <button role="tab" data-view="corte" aria-selected="false">Lista de corte</button>
       </div>
-      <div class="workspace-grid">
-        <div class="canvas-card">
-          <div class="toolbar-3d">
-            <div class="pill-group">
-              <button class="pill active" onclick="setCamPreset('overview', this)">Visão Geral</button>
-              <button class="pill" onclick="setCamPreset('closet', this)">Dentro do Closet</button>
-              <button class="pill" onclick="setCamPreset('cabeceira', this)">Cabeceira & Cama</button>
-              <button class="pill" onclick="setCamPreset('tv', this)">Parede TV & Janela</button>
-            </div>
-            <div class="pill-group">
-              <button class="pill" id="btn-cutaway" onclick="toggleCutaway(this)">Paredes Baixas: ON</button>
-              <button class="pill" id="btn-bed" onclick="toggleBed(this)">Cama: ON</button>
-            </div>
+      <div class="tools" id="tools-3d">
+        <button class="chip" type="button" data-cam="overview">Visão geral</button>
+        <button class="chip" type="button" id="t-walls" aria-pressed="true">Paredes transparentes</button>
+        <button class="chip" type="button" id="t-bed" aria-pressed="true">Cama</button>
+      </div>
+    </div>
+    <div class="views">
+      <div class="view is-on" id="view-3d">
+        <div id="viewport-3d"></div>
+        <p class="hint">arrastar: girar · roda: zoom · botão direito: mover · clique numa chapa: ver etiqueta</p>
+      </div>
+      <div class="view" id="view-planta">
+        <div class="drawing">
+          <h3>Planta baixa <span>clique numa zona para ver detalhes</span></h3>
+          <svg id="svg-planta" class="cad" viewBox="0 0 760 980" role="img" aria-label="Planta baixa cotada"></svg>
+        </div>
+      </div>
+      <div class="view" id="view-elev">
+        <div class="drawing">
+          <h3 id="elev-title">Elevação</h3>
+          <svg id="svg-elevacao" class="cad" viewBox="0 0 820 560" role="img" aria-label="Elevação técnica"></svg>
+        </div>
+      </div>
+      <div class="view" id="view-corte">
+        <div class="cut">
+          <div class="filters">
+            <input id="f-q" type="search" placeholder="Buscar peça (ex.: prateleira, topo, fundo)" aria-label="Buscar peça">
+            <select id="f-mat" aria-label="Filtrar por material">
+              <option value="">Todos os materiais</option>
+              <option>MDF Nodo</option><option>MDF Branco Mat</option><option>MDF Branco Tx</option><option>MDF Preto Tx</option>
+            </select>
           </div>
-          <div id="viewport-3d">
-            <div class="viewport-hint">Arraste para girar • Scroll para zoom • Botão direito para mover • <strong>Clique em qualquer chapa</strong> para ver medidas</div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Peça</th><th>Qtd</th><th>Largura × comp. (mm)</th><th>Esp.</th><th>Material</th><th>Fita</th><th>Nota para o marceneiro</th></tr></thead>
+              <tbody id="cut-body"></tbody>
+            </table>
           </div>
         </div>
-        <aside class="inspector" id="inspector-3d">
-          <h3>Ficha Técnica da Chapa 3D</h3>
-          <div class="inspector-empty">Clique em qualquer painel, divisória ou prateleira no modelo 3D ao lado para inspecionar suas dimensões exatas em milímetros, espessura e fita de borda.</div>
-        </aside>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ABA 2: PLANTA BAIXA -->
-    <section id="tab-planta" class="tab-panel">
-      <div class="workspace-grid">
-        <div class="canvas-card">
-          <svg id="svg-planta" class="cad" viewBox="0 0 760 980" aria-label="Planta baixa cotada"></svg>
-        </div>
-        <aside class="inspector" id="inspector-planta">
-          <h3>Detalhes da Zona</h3>
-          <div class="inspector-empty">Clique em qualquer zona na planta ao lado para ver as cotas e abrir suas chapas.</div>
-        </aside>
-      </div>
-    </section>
+  <aside class="label" aria-live="polite">
+    <h2>Etiqueta da peça</h2>
+    <div id="label-body"></div>
+  </aside>
 
-    <!-- ABA 3: ELEVAÇÕES -->
-    <section id="tab-elevacoes" class="tab-panel">
-      <div class="pill-group" style="margin-bottom:14px">
-        <button class="pill active" onclick="selectElevation('cabeceira', this)">Zona 1A: Cabeceira (Nodo)</button>
-        <button class="pill" onclick="selectElevation('closet-divisoria', this)">Zona 1B: Divisória (Closet)</button>
-        <button class="pill" onclick="selectElevation('armario-norte', this)">Zona 2: Armário Norte (espelho)</button>
-        <button class="pill" onclick="selectElevation('sapateira', this)">Zona 2B: Torre Sapateira (fundo)</button>
-        <button class="pill" onclick="selectElevation('parede-tv', this)">Zona 3: Parede Sul (TV + Prateleiras)</button>
-      </div>
-      <div class="workspace-grid">
-        <div class="canvas-card">
-          <h2 id="elev-title" style="font-size:0.98rem;margin-bottom:10px;">Zona 1A — Cabeceira (Face Cama — MDF Nodo)</h2>
-          <svg id="svg-elevacao" class="cad" viewBox="0 0 820 560" aria-label="Elevação técnica clicável"></svg>
-        </div>
-        <aside class="inspector" id="inspector-elev">
-          <h3>Ficha Técnica da Chapa</h3>
-          <div class="inspector-empty">Clique em qualquer chapa na elevação ao lado para ver medidas e fita de borda.</div>
-        </aside>
-      </div>
-    </section>
+  <footer class="strip" id="strip"></footer>
+</div>
 
-    <!-- ABA 4: PLANO DE CORTE -->
-    <section id="tab-corte" class="tab-panel">
-      <div class="filters">
-        <input type="text" id="filter-search" placeholder="Buscar peça ou zona..." oninput="renderCutTable()" />
-        <select id="filter-mat" onchange="renderCutTable()">
-          <option value="">Todos os materiais</option>
-          <option value="MDF Nodo">MDF Nodo (15 mm)</option>
-          <option value="MDF Branco Mat">MDF Branco Mat (15 mm)</option>
-          <option value="MDF Branco Tx">MDF Branco Tx (18 mm / 6 mm)</option>
-          <option value="MDF Preto Tx">MDF Preto Tx (25 mm)</option>
-        </select>
-        <button class="btn btn-primary" onclick="exportCSV()">⬇ Baixar CSV para Marceneiro</button>
-      </div>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>Zona</th><th>Peça</th><th>Qtd</th><th>Largura (mm)</th><th>Alt./Comp. (mm)</th><th>Esp.</th><th>Material</th><th>Fita</th><th>Observação</th>
-            </tr>
-          </thead>
-          <tbody id="cut-table-body"></tbody>
-        </table>
-      </div>
-      <div class="cards-2col">
-        <div class="info-box">
-          <h3>Ferragens e Acessórios</h3>
-          <ul>
-            <li><strong>Tubos cabideiro oval + suportes:</strong> 4 a 5 barras (~800–1250 mm)</li>
-            <li><strong>Pés niveladores / sapatas reguláveis:</strong> 24 a 30 un. (rodapés de 60 mm)</li>
-            <li><strong>Kit Minifix / Cavilhas / Parafusos:</strong> Montagem limpa sem parafusos aparentes</li>
-            <li><strong>Cantoneiras metálicas + buchas 8 mm:</strong> Ancoragem da divisória na parede Leste e teto</li>
-            <li><strong>Suportes invisíveis (pino Ø10–12 mm):</strong> 10 a 12 un. para as 4 prateleiras pretas</li>
-            <li><strong>Fita de borda PVC (Nodo, Branco, Preto):</strong> ~120 metros lineares</li>
-          </ul>
-        </div>
-        <div class="info-box">
-          <h3>Elétrica & Conferência em Obra</h3>
-          <ul>
-            <li><strong>Closet:</strong> 2 barras LED (~1936 mm) + 6 spots no teto do corredor</li>
-            <li><strong>Cabeceira:</strong> 2 pontos de arandela + tomada/interruptor junto aos criados-mudos</li>
-            <li><strong>Parede TV:</strong> Tomada alta + conduíte embutido atrás do painel (sarrafo 18 mm)</li>
-            <li><strong>Conferência a laser:</strong> Validar Parede Leste (<code>4986</code> vs <code>4920 mm</code>) e pé-direito (<code>2810</code> vs <code>2800 mm</code>).</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-
-  <script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
     const PIECES = [
       // Zona 1A - Cabeceira Face Cama
       { id: 'Z1A-1', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior (Esq)', qtd: 1, l: 920, a: 2265, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'x=870..1790. Respeitar veio vertical. Prever furo arandela esquerda.' },
@@ -633,75 +292,370 @@
       { id: 'Z3-7', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Estrutura', peca: 'Sarrafos de Afastamento (6x)', qtd: 6, l: 80, a: 2650, e: 18, mat: 'MDF Branco Tx', cor: '#94a3b8', fita: 'Nenhuma', obs: 'Afastamento de 18 mm para passagem oculta de cabos da TV.' }
     ];
 
-    document.getElementById('kpi-pecas').textContent = PIECES.reduce((acc, p) => acc + p.qtd, 0) + ' peças';
 
-    function switchTab(id, btn) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      btn.classList.add('active');
-      if (id === 'tab-3d' && renderer3D) handleResize3D();
-    }
+const BYID = Object.fromEntries(PIECES.map(p => [p.id, p]));
+const $ = (q, r = document) => r.querySelector(q);
+const $$ = (q, r = document) => [...r.querySelectorAll(q)];
 
-    function showInspector(targetId, data) {
-      document.getElementById(targetId).innerHTML = `
-        <h3>Ficha Técnica da Chapa</h3>
-        <div class="prop-list">
-          <div class="prop-item"><div class="prop-label">Peça</div><div class="prop-val">${data.peca}</div></div>
-          <div class="prop-item"><div class="prop-label">Zona / Módulo</div><div class="prop-val">${data.zona} — ${data.modulo}</div></div>
-          <div class="prop-item"><div class="prop-label">Dimensões Exatas</div><div class="prop-val">${data.l} × ${data.a} × ${data.e} mm <span style="color:#94a3b8;font-size:0.78rem">(${(data.l/10).toFixed(1)} × ${(data.a/10).toFixed(1)} cm)</span></div></div>
-          <div class="prop-item"><div class="prop-label">Material / Acabamento</div><div class="prop-val"><span class="swatch" style="background:${data.cor}"></span> ${data.mat} (${data.e} mm)</div></div>
-          <div class="prop-item"><div class="prop-label">Quantidade & Fita de Borda</div><div class="prop-val">${data.qtd} un. &nbsp;|&nbsp; Fita: <strong style="color:#fbbf24">${data.fita}</strong></div></div>
-          <div class="prop-item"><div class="prop-label">Nota Construtiva</div><div class="prop-val" style="font-weight:400;font-size:0.84rem;color:#cbd5e1">${data.obs}</div></div>
-        </div>
+const ZONES = [
+  { id: 'all', nome: 'Todas as zonas', sub: 'Projeto completo', cam: 'overview' },
+  { id: 'cabeceira', nome: 'Cabeceira', sub: 'Divisória, face da cama (Nodo)', cam: 'cabeceira' },
+  { id: 'closet-divisoria', nome: 'Closet — divisória', sub: 'Face voltada ao corredor', cam: 'divisoria' },
+  { id: 'armario-norte', nome: 'Closet — parede Norte', sub: 'Espelho da divisória', cam: 'norte' },
+  { id: 'sapateira', nome: 'Torre sapateira', sub: 'Fundo do corredor', cam: 'sapateira' },
+  { id: 'parede-tv', nome: 'Parede da TV', sub: 'Painel Nodo + prateleiras', cam: 'tv' }
+];
+const ELEV_TITLES = {
+  'cabeceira': 'Cabeceira — face da cama (MDF Nodo)',
+  'closet-divisoria': 'Divisória — face do closet (MDF branco)',
+  'armario-norte': 'Armário Norte — espelho da divisória',
+  'sapateira': 'Torre sapateira — vista do corredor (925 mm)',
+  'parede-tv': 'Parede Sul — painel da TV e prateleiras pretas'
+};
+const CAMS = {
+  overview:  { p: [-2.9, 4.9, 7.2], t: [1.85, 0.9, 2.6] },
+  cabeceira: { p: [1.9, 1.8, 4.5], t: [2.2, 1.3, 2.0] },
+  divisoria: { p: [0.3, 1.9, 0.95], t: [2.6, 1.2, 1.5] },
+  norte:     { p: [0.3, 1.9, 1.05], t: [2.6, 1.2, 0.4] },
+  sapateira: { p: [1.6, 1.7, 1.0], t: [3.4, 1.2, 1.0] },
+  tv:        { p: [1.5, 1.7, 2.6], t: [2.3, 1.4, 4.9] }
+};
+const state = { view: '3d', zone: 'all', sel: null };
+
+/* ---------- zonas ---------- */
+function buildRail() {
+  $('#zone-list').innerHTML = ZONES.map(z => {
+    const n = PIECES.filter(p => z.id === 'all' || p.elev === z.id).reduce((a, p) => a + p.qtd, 0);
+    return `<button class="zone" type="button" data-zone="${z.id}" aria-pressed="${z.id === state.zone}">
+      <b>${z.nome}</b><span class="n">${n} pç</span><small>${z.sub}</small></button>`;
+  }).join('');
+  $$('.zone').forEach(b => b.addEventListener('click', () => setZone(b.dataset.zone)));
+}
+function setZone(id) {
+  state.zone = id;
+  $$('.zone').forEach(b => b.setAttribute('aria-pressed', b.dataset.zone === id));
+  applyZone3D();
+  const z = ZONES.find(x => x.id === id);
+  if (state.view === '3d') setCamPreset(z.cam);
+  if (state.view === 'elev') drawElev();
+  if (state.view === 'corte') renderCutTable();
+}
+function setView(v) {
+  state.view = v;
+  $$('.seg button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
+  $$('.view').forEach(el => el.classList.toggle('is-on', el.id === 'view-' + v));
+  $('#tools-3d').hidden = v !== '3d';
+  if (v === 'planta') fitSvg($('#svg-planta'));
+  if (v === 'elev') drawElev();
+  if (v === 'corte') renderCutTable();
+  if (v === '3d') { const z = ZONES.find(x => x.id === state.zone); setCamPreset(z.cam); }
+}
+
+/* ---------- etiqueta ---------- */
+function edgeSVG(p) {
+  const f = p.fita;
+  const longH = p.l >= p.a;
+  const ratio = Math.min(Math.max(p.l / p.a, 0.18), 5.5);
+  let w = 120, h = 80;
+  if (ratio >= 1.5) { h = Math.max(14, 120 / ratio); } else { w = Math.max(14, 80 * ratio); }
+  w = Math.min(w, 120); h = Math.min(h, 84);
+  const x0 = (132 - w) / 2, y0 = (96 - h) / 2;
+  const on = { t: false, b: false, l: false, r: false };
+  const longs = longH ? ['t', 'b'] : ['l', 'r'];
+  const shorts = longH ? ['l', 'r'] : ['t', 'b'];
+  if (f === '4L') Object.keys(on).forEach(k => on[k] = true);
+  else if (f === '1C') on[longs[0]] = true;
+  else if (f === '2C') longs.forEach(k => on[k] = true);
+  else if (f === '1L') on[shorts[0]] = true;
+  else if (f === '2L') shorts.forEach(k => on[k] = true);
+  const line = (k, x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on[k] ? '#1f3df0' : '#8a9298'}" stroke-width="${on[k] ? 5 : 1.5}" ${on[k] ? '' : 'stroke-dasharray="3 3"'} stroke-linecap="square"/>`;
+  const txt = { '4L': 'Fita nas 4 bordas', '2C': 'Fita nas 2 bordas maiores', '1C': 'Fita em 1 borda maior', '2L': 'Fita nas 2 bordas menores', '1L': 'Fita em 1 borda menor', 'Nenhuma': 'Sem fita de borda (face oculta)' }[f] || f;
+  return `<div class="edge">
+    <svg viewBox="0 0 132 96" aria-hidden="true">
+      <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="${p.cor}" stroke="none"/>
+      ${line('t', x0, y0, x0 + w, y0)}${line('b', x0, y0 + h, x0 + w, y0 + h)}${line('l', x0, y0, x0, y0 + h)}${line('r', x0 + w, y0, x0 + w, y0 + h)}
+    </svg>
+    <p><b>Fita de borda · ${f}</b>${txt}.<br>Linha azul = borda com fita.</p></div>`;
+}
+function renderLabel(p) {
+  $('#label-body').innerHTML = `
+  <article class="tag">
+    <div class="tag-head"><span>${p.id}</span><b>× ${p.qtd}</b></div>
+    <div class="tag-body">
+      <h3>${p.peca}</h3>
+      <p class="where">${p.zona}${p.modulo ? ' · ' + p.modulo : ''}</p>
+      <div class="dim"><span class="num">${p.l}</span><span class="x">×</span><span class="num">${p.a}</span><span class="u">mm</span></div>
+      <p class="mat"><i class="sw" style="background:${p.cor}"></i>${p.mat} · espessura <b>${p.e} mm</b></p>
+      ${edgeSVG(p)}
+      <p class="tag-note">${p.obs}</p>
+      <div class="tag-actions">
+        <button class="btn line" type="button" id="b-copy">Copiar medidas</button>
+        <button class="btn line" type="button" id="b-show">Ver no 3D</button>
+      </div>
+    </div>
+  </article>`;
+  $('#b-copy').onclick = e => {
+    const t = `${p.peca}: ${p.l} x ${p.a} x ${p.e} mm, ${p.qtd} un., ${p.mat}, fita ${p.fita}`;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => e.target.textContent = 'Copiado', () => e.target.textContent = 'Copie manualmente');
+    setTimeout(() => e.target.textContent = 'Copiar medidas', 1600);
+  };
+  $('#b-show').onclick = () => { setView('3d'); if (p.elev) { state.zone = p.elev; $$('.zone').forEach(b => b.setAttribute('aria-pressed', b.dataset.zone === p.elev)); applyZone3D(); setCamPreset(ZONES.find(z => z.id === p.elev).cam); } };
+}
+function renderEmptyLabel() {
+  $('#label-body').innerHTML = `<div class="empty"><b>Nenhuma peça selecionada</b>Clique numa chapa no modelo 3D, na elevação ou numa linha da lista de corte. A etiqueta mostra a medida exata, o material e em quais bordas vai fita.</div>`;
+}
+function selectPiece(id, from) {
+  const p = BYID[id]; if (!p) return;
+  state.sel = id;
+  renderLabel(p);
+  highlight3D(id);
+  $$('#cut-body tr').forEach(tr => tr.setAttribute('aria-selected', tr.dataset.id === id));
+  if (from === 'table' && matchMedia('(max-width:1100px)').matches) $('.label').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function clickPiece(id, el) {
+  $$('#svg-elevacao .clickable-piece').forEach(n => n.classList.remove('selected'));
+  el.classList.add('selected');
+  selectPiece(id, 'svg');
+}
+function inspectPlantaZona(titulo, dim, desc, elevId, el) {
+  $$('#svg-planta .clickable-piece').forEach(n => n.classList.remove('selected'));
+  el.classList.add('selected');
+  $('#label-body').innerHTML = `
+  <article class="tag zone-info">
+    <div class="tag-head"><span>Zona</span><b>planta</b></div>
+    <div class="tag-body">
+      <h3>${titulo}</h3>
+      <div class="dim"><span class="num">${dim}</span></div>
+      <p class="tag-note">${desc}</p>
+      <div class="tag-actions">
+        <button class="btn line" type="button" id="z-elev">Ver elevação</button>
+        <button class="btn line" type="button" id="z-3d">Ver no 3D</button>
+      </div>
+    </div>
+  </article>`;
+  $('#z-elev').onclick = () => { setZone(elevId); setView('elev'); };
+  $('#z-3d').onclick = () => { setView('3d'); setZone(elevId); };
+}
+
+/* ---------- planta e elevação ---------- */
+    function renderPlanta() {
+      const svg = document.getElementById('svg-planta');
+      const ox = 130, oy = 80, s = 0.135;
+      const mm = v => v * s;
+      svg.innerHTML = `
+        <polygon points="${ox},${oy} ${ox+mm(3635)},${oy} ${ox+mm(3635)},${oy+mm(4986)} ${ox+mm(925)},${oy+mm(4986)} ${ox+mm(925)},${oy+mm(5906)} ${ox},${oy+mm(5906)}" fill="#f5efe6" />
+        <path d="M ${ox},${oy} H ${ox+mm(3635)} V ${oy+mm(4986)} H ${ox+mm(925)} V ${oy+mm(5906)} H ${ox} Z" fill="none" stroke="#334155" stroke-width="14" />
+        <rect x="${ox+mm(10)}" y="${oy-7}" width="${mm(837)}" height="14" fill="#fff" stroke="#1f3df0" stroke-width="2" />
+        <text x="${ox+mm(420)}" y="${oy-14}" font-size="11" text-anchor="middle" fill="#1f3df0" font-weight="700">Porta NW 847 mm</text>
+        <rect x="${ox+mm(10)}" y="${oy+mm(5906)-7}" width="${mm(905)}" height="14" fill="#fff" stroke="#1f3df0" stroke-width="2" />
+        <text x="${ox+mm(460)}" y="${oy+mm(5906)+24}" font-size="11" text-anchor="middle" fill="#1f3df0" font-weight="700">Porta Entrada 920 mm</text>
+        <rect x="${ox+mm(3635)-7}" y="${oy+mm(2696)}" width="14" height="${mm(2070)}" fill="#bae6fd" stroke="#0284c7" stroke-width="2" />
+        <text x="${ox+mm(3635)+18}" y="${oy+mm(3731)}" font-size="11" fill="#0284c7" font-weight="700" transform="rotate(90, ${ox+mm(3635)+18}, ${oy+mm(3731)})" text-anchor="middle">Janela 2070×1680 (Peitoril 461)</text>
+        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 2 — Armário Norte (espelho) + Torre Sapateira do fundo', 'Norte: 2780 × 560 (x=855..3635, z=0..560) | Sapateira: 560 × 925 (x=3075..3635, z=560..1485)', 'Armário vai até a parede Leste; a Sapateira permanece no fim do corredor, sem sobrepor. Idêntico à face do closet da divisória: cabideiro 905 | colmeia 535 | cabideiro duplo 1265. Corredor livre 925 mm.', 'armario-norte', this)">
+          <rect x="${ox+mm(870)}" y="${oy}" width="${mm(2765)}" height="${mm(560)}" fill="#f8fafc" stroke="#64748b" stroke-width="2" />
+          <rect x="${ox+mm(855)}" y="${oy}" width="${mm(15)}" height="${mm(560)}" fill="#9c7a5b" />
+          <rect x="${ox+mm(3075)}" y="${oy+mm(560)}" width="${mm(560)}" height="${mm(925)}" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
+          <text x="${ox+mm(3355)}" y="${oy+mm(1030)}" font-size="10" text-anchor="middle" font-weight="700" fill="#1e293b">Sapateira</text>
+          <text x="${ox+mm(2250)}" y="${oy+mm(290)}" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">Armário Norte (2765×560) — espelho</text>
+        </g>
+        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 1 — Divisória Cabeceira × Closet', '2780 × 560 × 2800 mm (x=855..3635, z=1485..2045)', 'Passagem Oeste: 855 mm. Miolo: 527 mm closet + 18 mm fundo estrutural + 15 mm Nodo.', 'cabeceira', this)">
+          <rect x="${ox+mm(855)}" y="${oy+mm(1485)}" width="${mm(2780)}" height="${mm(560)}" fill="#9c7a5b" stroke="#5c4028" stroke-width="2" />
+          <rect x="${ox+mm(855)}" y="${oy+mm(1485)}" width="${mm(2780)}" height="${mm(527)}" fill="#f8fafc" opacity="0.88" />
+          <text x="${ox+mm(2245)}" y="${oy+mm(1790)}" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">Divisória (2780×560)</text>
+        </g>
+        <g opacity="0.85">
+          <rect x="${ox+mm(845)}" y="${oy+mm(2045)}" width="${mm(450)}" height="${mm(400)}" fill="#e2e8f0" stroke="#64748b" />
+          <rect x="${ox+mm(3085)}" y="${oy+mm(2045)}" width="${mm(450)}" height="${mm(400)}" fill="#e2e8f0" stroke="#64748b" />
+          <rect x="${ox+mm(1350)}" y="${oy+mm(2045)}" width="${mm(1680)}" height="${mm(2108)}" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="2" />
+          <text x="${ox+mm(2190)}" y="${oy+mm(3100)}" font-size="13" text-anchor="middle" font-weight="700" fill="#475569">Cama Queen (1680×2108)</text>
+        </g>
+        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 3 — Parede Sul (TV + Prateleiras)', '2710 × 2800 mm (900 + 910 + 900 mm)', 'Sarrafo 18 mm + Painel 15 mm. Circulação aos pés da cama = 800 mm livres.', 'parede-tv', this)">
+          <rect x="${ox+mm(925)}" y="${oy+mm(4953)}" width="${mm(2710)}" height="${mm(33)}" fill="#9c7a5b" stroke="#5c4028" stroke-width="2" />
+          <rect x="${ox+mm(1787)}" y="${oy+mm(4803)}" width="${mm(1728)}" height="${mm(150)}" fill="#27272a" />
+          <text x="${ox+mm(2650)}" y="${oy+mm(4885)}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">Painel TV + Prateleiras (2710 mm)</text>
+        </g>
+        <g stroke="#1f3df0" stroke-width="1.2" fill="#1f3df0" font-size="11" font-weight="700">
+          <line x1="${ox}" y1="${oy-36}" x2="${ox+mm(3635)}" y2="${oy-36}" />
+          <text x="${ox+mm(1817)}" y="${oy-42}" text-anchor="middle" stroke="none">3635 mm (Parede Norte)</text>
+          <line x1="${ox+mm(925)}" y1="${oy+mm(4986)+30}" x2="${ox+mm(3635)}" y2="${oy+mm(4986)+30}" />
+          <text x="${ox+mm(2280)}" y="${oy+mm(4986)+46}" text-anchor="middle" stroke="none">2710 mm (Parede TV)</text>
+          <text x="${ox+mm(427)}" y="${oy+mm(1755)}" text-anchor="middle" stroke="none">855 mm</text>
+          <text x="${ox+mm(1900)}" y="${oy+mm(1030)}" stroke="none">925 mm (Closet)</text>
+        </g>
       `;
     }
 
-    /* ======================== 3D WEBGL ENGINE (THREE.JS) ======================== */
-    let scene3D, camera3D, renderer3D, controls3D;
-    let clickableMeshes = [];
-    let wallMeshes = [];
-    let bedGroup = null;
-    let selectedMesh = null;
-    let cutawayOn = true;
-    let bedOn = true;
+    function pieceRect(id, x, y, w, h, fill, label, sublabel) {
+      const textFill = (fill === '#27272a' || fill === '#9c7a5b' || fill === '#8c6b4d') ? '#ffffff' : '#1e293b';
+      return `
+        <g class="clickable-piece" onclick="clickPiece('${id}', this)">
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="#475569" stroke-width="1.4" />
+          ${label && h >= 14 ? `<text x="${x+w/2}" y="${y+h/2 - (sublabel?6:0)}" font-size="11" font-weight="700" text-anchor="middle" fill="${textFill}">${label}</text>` : ''}
+          ${sublabel && h >= 14 ? `<text x="${x+w/2}" y="${y+h/2 + 10}" font-size="10" text-anchor="middle" fill="${textFill}" opacity="0.9">${sublabel}</text>` : ''}
+        </g>
+      `;
+    }
 
-    function init3D() {
-      const container = document.getElementById('viewport-3d');
-      if (typeof THREE === 'undefined') {
-        container.innerHTML = '<div style="padding:40px;text-align:center;color:#94a3b8;">Conecte-se à internet para carregar o motor 3D WebGL. As abas <strong>Planta Baixa</strong>, <strong>Elevações</strong> e <strong>Plano de Corte</strong> funcionam 100% offline.</div>';
-        return;
+    function renderElevation(elevId) {
+      const svg = document.getElementById('svg-elevacao');
+      const s = 0.15, ox = 90, oy = 55;
+      const mm = v => v * s;
+      let content = '';
+
+      if (elevId === 'cabeceira') {
+        content += pieceRect('Z1A-8', ox, oy, mm(560), mm(535), '#8c6b4d', 'Topo Sup.', '560×535');
+        content += pieceRect('Z1A-7', ox, oy+mm(535), mm(560), mm(2265), '#8c6b4d', 'Topo Inf.', '560×2265');
+        const px = ox + mm(750);
+        content += pieceRect('Z1A-4', px, oy, mm(920), mm(535), '#9c7a5b', 'Maleiro Esq', '920×535');
+        content += pieceRect('Z1A-5', px+mm(920), oy, mm(925), mm(535), '#9c7a5b', 'Maleiro Centro', '925×535');
+        content += pieceRect('Z1A-6', px+mm(1845), oy, mm(920), mm(535), '#9c7a5b', 'Maleiro Dir', '920×535');
+        content += pieceRect('Z1A-1', px, oy+mm(535), mm(920), mm(2265), '#9c7a5b', 'Painel Esq', '920×2265');
+        content += pieceRect('Z1A-2', px+mm(920), oy+mm(535), mm(925), mm(2265), '#9c7a5b', 'Painel Centro', '925×2265');
+        content += pieceRect('Z1A-3', px+mm(1845), oy+mm(535), mm(920), mm(2265), '#9c7a5b', 'Painel Dir', '920×2265');
+        content += `<rect x="${px+mm(582)}" y="${oy+mm(2800-1250)}" width="${mm(1600)}" height="${mm(1250)}" rx="6" fill="#d6d3d1" opacity="0.6" stroke="#57534e" pointer-events="none"/>`;
+        content += `<text x="${px+mm(1382)}" y="${oy+mm(2800-600)}" font-size="11" font-weight="700" text-anchor="middle" fill="#44403c" pointer-events="none">Cabeceira Estofada (1600×1250)</text>`;
+      } else if (elevId === 'closet-divisoria') {
+        const w = mm(2765);
+        content += pieceRect('Z1B-0', ox, oy, w, mm(2800), '#e2e8f0', '', '');
+        content += pieceRect('Z1B-5', ox, oy, w, mm(20), '#cbd5e1', 'Tampo + Régua Teto (20 mm)', '');
+        content += pieceRect('Z1B-3', ox, oy+mm(575), w, mm(15), '#f1f5f9', 'Bases Maleiro (920 / 550 / 1295)', '');
+        [0, 920, 1470, 2750].forEach(pos => {
+          content += pieceRect('Z1B-1', ox+mm(pos), oy+mm(20), mm(20), mm(2720), '#f8fafc', '', '');
+        });
+        for (let i = 1; i <= 5; i++) {
+          content += pieceRect('Z1B-4', ox+mm(935), oy+mm(2725 - i*350), mm(535), mm(15), '#f1f5f9', 'Prat.', '');
+        }
+        content += pieceRect('Z1B-6', ox, oy+mm(2740), w, mm(60), '#cbd5e1', 'Rodapé Recuado 60 mm', '');
+      } else if (elevId === 'armario-norte') {
+        const w = mm(2765);
+        content += pieceRect('Z2-7', ox, oy, w, mm(2800), '#e2e8f0', '', '');
+        content += pieceRect('Z2-4', ox, oy, w, mm(20), '#cbd5e1', 'Tampo + Régua Teto (20 mm)', '');
+        content += pieceRect('Z2-3', ox, oy+mm(575), w, mm(15), '#f1f5f9', 'Bases Maleiro (905 / 535 / 1265)', '');
+        [0, 920, 1470, 2750].forEach(pos => {
+          content += pieceRect('Z2-2', ox+mm(pos), oy+mm(20), mm(15), mm(2720), '#f8fafc', '', '');
+        });
+        for (let i = 1; i <= 5; i++) {
+          content += pieceRect('Z2-3', ox+mm(935), oy+mm(2725 - i*350), mm(535), mm(15), '#f1f5f9', 'Prat.', '');
+        }
+        content += pieceRect('Z2-5', ox, oy+mm(2740), w, mm(60), '#cbd5e1', 'Rodapé Recuado 60 mm', '');
+        content += `<line x1="${ox+mm(25)}" y1="${oy+mm(750)}" x2="${ox+mm(910)}" y2="${oy+mm(750)}" stroke="#475569" stroke-width="4" pointer-events="none"/>`;
+        content += `<line x1="${ox+mm(1495)}" y1="${oy+mm(750)}" x2="${ox+mm(2740)}" y2="${oy+mm(750)}" stroke="#475569" stroke-width="4" pointer-events="none"/>`;
+        content += `<line x1="${ox+mm(1495)}" y1="${oy+mm(1720)}" x2="${ox+mm(2740)}" y2="${oy+mm(1720)}" stroke="#475569" stroke-width="4" pointer-events="none"/>`;
+        content += `<text x="${ox+mm(465)}" y="${oy+mm(730)}" font-size="10" text-anchor="middle" fill="#334155" pointer-events="none">Cabideiro</text>`;
+        content += `<text x="${ox+mm(2117)}" y="${oy+mm(730)}" font-size="10" text-anchor="middle" fill="#334155" pointer-events="none">Cabideiro Duplo</text>`;
+      } else if (elevId === 'sapateira') {
+        const w = mm(925);
+        content += pieceRect('Z2-12', ox, oy, w, mm(2800), '#e2e8f0', '', '');
+        content += pieceRect('Z2-10', ox, oy, w, mm(20), '#cbd5e1', 'Tampo + Régua', '');
+        content += pieceRect('Z2-8', ox, oy+mm(20), mm(15), mm(2720), '#f8fafc', '', '');
+        content += pieceRect('Z2-8', ox+mm(910), oy+mm(20), mm(15), mm(2720), '#f8fafc', '', '');
+        content += pieceRect('Z2-9', ox+mm(15), oy+mm(2800-2210-15), mm(895), mm(15), '#f1f5f9', 'Base maleiro', '');
+        for (let i = 0; i < 10; i++) {
+          content += pieceRect('Z2-9', ox+mm(15), oy+mm(2800-(140+i*180)-15), mm(895), mm(15), '#f1f5f9', i===4?'10 Prateleiras (~165 mm)':'', '');
+        }
+        content += pieceRect('Z2-11', ox, oy+mm(2740), w, mm(60), '#cbd5e1', 'Rodapé 60', '');
+      } else if (elevId === 'parede-tv') {
+        content += pieceRect('Z3-4', ox, oy, mm(2710), mm(535), '#9c7a5b', 'Painel TV Superior (900 + 910 + 900)', '535 mm altura');
+        content += pieceRect('Z3-1', ox, oy+mm(535), mm(900), mm(2265), '#9c7a5b', 'Painel Esq', '900×2265');
+        content += pieceRect('Z3-2', ox+mm(900), oy+mm(535), mm(910), mm(2265), '#9c7a5b', 'Painel Centro', '910×2265');
+        content += pieceRect('Z3-3', ox+mm(1810), oy+mm(535), mm(900), mm(2265), '#9c7a5b', 'Painel Dir', '900×2265');
+        content += pieceRect('Z3-5', ox+mm(862), oy+mm(840), mm(1728), mm(30), '#27272a', 'Prateleira Longa 1728×150×25', '');
+        content += pieceRect('Z3-6', ox+mm(1990), oy+mm(1120), mm(600), mm(30), '#27272a', '600×150', '');
+        content += pieceRect('Z3-6', ox+mm(1990), oy+mm(1390), mm(600), mm(30), '#27272a', '600×150', '');
+        content += pieceRect('Z3-6', ox+mm(1990), oy+mm(1660), mm(600), mm(30), '#27272a', '600×150', '');
+        content += `<rect x="${ox+mm(825)}" y="${oy+mm(1060)}" width="${mm(950)}" height="${mm(570)}" rx="4" fill="#0f172a" stroke="#334155" stroke-width="3" pointer-events="none"/>`;
+        content += `<text x="${ox+mm(1300)}" y="${oy+mm(1350)}" font-size="12" font-weight="700" text-anchor="middle" fill="#e2e8f0" pointer-events="none">TV 40" (950×570)</text>`;
       }
 
-      scene3D = new THREE.Scene();
-      const w = container.clientWidth || 800;
-      const h = container.clientHeight || 580;
+      content += `
+        <line x1="${ox-32}" y1="${oy}" x2="${ox-32}" y2="${oy+mm(2800)}" stroke="#1f3df0" stroke-width="1.5"/>
+        <text x="${ox-44}" y="${oy+mm(267)}" font-size="10" font-weight="700" fill="#1f3df0" text-anchor="end">535</text>
+        <text x="${ox-44}" y="${oy+mm(1660)}" font-size="10" font-weight="700" fill="#1f3df0" text-anchor="end">2265</text>
+        <text x="${ox-44}" y="${oy+mm(2800)}" font-size="10" font-weight="700" fill="#1f3df0" text-anchor="end">0 mm</text>
+      `;
+      svg.innerHTML = content;
+    }
 
-      camera3D = new THREE.PerspectiveCamera(45, w / h, 0.1, 50);
-      camera3D.position.set(-2.2, 4.4, 6.2);
+function drawElev() {
+  const id = state.zone === 'all' ? 'cabeceira' : state.zone;
+  $('#elev-title').innerHTML = ELEV_TITLES[id] + (state.zone === 'all' ? '<span>escolha outra zona na lista à esquerda</span>' : '');
+  renderElevation(id);
+  fitSvg($('#svg-elevacao'));
+}
+function fitSvg(svg) {
+  const b = svg.getBBox();
+  if (b.width > 0) svg.setAttribute('viewBox', [b.x - 28, b.y - 20, b.width + 56, b.height + 40].join(' '));
+}
 
-      renderer3D = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer3D.setSize(w, h);
-      renderer3D.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer3D.shadowMap.enabled = true;
-      renderer3D.shadowMap.type = THREE.PCFSoftShadowMap;
-      container.insertBefore(renderer3D.domElement, container.firstChild);
+/* ---------- lista de corte ---------- */
+function renderCutTable() {
+  const q = $('#f-q').value.trim().toLowerCase(), m = $('#f-mat').value;
+  const rows = PIECES.filter(p => (state.zone === 'all' || p.elev === state.zone) &&
+    (!q || (p.peca + ' ' + p.zona + ' ' + (p.modulo || '')).toLowerCase().includes(q)) && (!m || p.mat === m));
+  $('#cut-body').innerHTML = rows.length ? rows.map(p => `
+    <tr data-id="${p.id}" tabindex="0" aria-selected="${p.id === state.sel}">
+      <td><span class="badge"><i class="sw" style="background:${p.cor}"></i><b>${p.peca}</b></span><div class="zn">${p.zona}</div></td>
+      <td class="med">${p.qtd}</td>
+      <td class="med">${p.l} × ${p.a}</td>
+      <td class="med">${p.e}</td>
+      <td>${p.mat}</td>
+      <td class="med">${p.fita}</td>
+      <td class="note">${p.obs}</td></tr>`).join('')
+    : '<tr class="empty-row"><td colspan="7">Nenhuma peça com esse filtro. Limpe a busca ou escolha “Todas as zonas”.</td></tr>';
+  $$('#cut-body tr[data-id]').forEach(tr => {
+    tr.addEventListener('click', () => selectPiece(tr.dataset.id, 'table'));
+    tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectPiece(tr.dataset.id, 'table'); } });
+  });
+}
+function exportCSV() {
+  const head = 'Zona;Modulo;Peca;Qtd;Largura_mm;Altura_Comp_mm;Espessura_mm;Material;Fita_Borda;Observacao';
+  const lines = PIECES.map(p => [p.zona, p.modulo || '', p.peca, p.qtd, p.l, p.a, p.e, p.mat, p.fita, p.obs].join(';'));
+  const blob = new Blob(['\uFEFF' + [head, ...lines].join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'plano-de-corte-suite-casal.csv'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 500);
+}
 
-      controls3D = new THREE.OrbitControls(camera3D, renderer3D.domElement);
-      controls3D.enableDamping = true;
-      controls3D.dampingFactor = 0.06;
-      controls3D.target.set(1.85, 1.1, 2.3);
+/* ---------- rodapé ---------- */
+function buildStrip() {
+  const n = PIECES.reduce((a, p) => a + p.qtd, 0);
+  const area = PIECES.reduce((a, p) => a + p.qtd * p.l * p.a, 0) / 1e6;
+  const sheets = Math.ceil(area / (2.75 * 1.84) / 0.8);
+  $('#strip').innerHTML = `
+    <span><b>pé-direito</b> 2800 + régua 20</span>
+    <span><b>ambiente</b> 3635 × 4986</span>
+    <span><b>corredor do closet</b> 925</span>
+    <span><b>passagem oeste</b> 855</span>
+    <span><b>peças</b> ${n}</span>
+    <span><b>chapas 2750×1840 (estimativa)</b> ~${sheets}</span>
+    <span class="warn">conferir em obra: parede Leste 4986 (Mooble) × 4920 (planta à mão); pé-direito 2810 × 2800</span>`;
+}
 
-      // Lights
-      scene3D.add(new THREE.AmbientLight(0xffffff, 0.68));
-      const dir1 = new THREE.DirectionalLight(0xfff7ed, 0.75);
-      dir1.position.set(5, 8, 6);
-      dir1.castShadow = true;
-      dir1.shadow.mapSize.set(2048, 2048);
-      scene3D.add(dir1);
-      const dir2 = new THREE.DirectionalLight(0xe0f2fe, 0.35);
-      dir2.position.set(-4, 5, -3);
-      scene3D.add(dir2);
+/* ---------- 3D ---------- */
+let scene3D, camera3D, renderer3D, controls3D, bedGroup = null, wallMeshes = [], clickableMeshes = [];
+function init3D() {
+  const host = $('#viewport-3d');
+  if (typeof THREE === 'undefined' || !THREE.OrbitControls) {
+    host.innerHTML = '<div class="offline"><p><b>O modelo 3D precisa de internet</b> para carregar a biblioteca gráfica.<br>Planta, elevação e lista de corte funcionam offline.</p></div>';
+    return;
+  }
+  try {
+    renderer3D = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  } catch (e) {
+    host.innerHTML = '<div class="offline"><p><b>Este navegador não conseguiu iniciar o 3D (WebGL).</b><br>Use as outras vistas ou abra o arquivo no Chrome ou Edge.</p></div>';
+    return;
+  }
+  scene3D = new THREE.Scene();
+  camera3D = new THREE.PerspectiveCamera(42, 1, 0.1, 60);
+  renderer3D.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer3D.shadowMap.enabled = true;
+  renderer3D.shadowMap.type = THREE.PCFSoftShadowMap;
+  host.appendChild(renderer3D.domElement);
+  controls3D = new THREE.OrbitControls(camera3D, renderer3D.domElement);
+  controls3D.enableDamping = true; controls3D.dampingFactor = 0.07;
+  scene3D.add(new THREE.AmbientLight(0xffffff, 0.72));
+  const d1 = new THREE.DirectionalLight(0xffffff, 0.7); d1.position.set(5, 8, 6); d1.castShadow = true; d1.shadow.mapSize.set(2048, 2048); scene3D.add(d1);
+  const d2 = new THREE.DirectionalLight(0xdfe8ff, 0.3); d2.position.set(-4, 5, -3); scene3D.add(d2);
 
       const M = v => v / 1000; // mm -> meters
 
@@ -758,6 +712,9 @@
         mesh.receiveShadow = true;
         mesh.userData.pieceId = pieceId;
         scene3D.add(mesh);
+        const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x1b1f23, transparent: true, opacity: 0.55 }));
+        mesh.add(edges);
+        mesh.userData.edges = edges;
         clickableMeshes.push(mesh);
       }
 
@@ -874,306 +831,74 @@
       bedGroup.add(cm2);
       scene3D.add(bedGroup);
 
-      // Raycaster click
-      const raycaster = new THREE.Raycaster();
-      const mouse = new THREE.Vector2();
-      let downPos = { x: 0, y: 0 };
 
-      renderer3D.domElement.addEventListener('pointerdown', e => {
-        downPos = { x: e.clientX, y: e.clientY };
-      });
+  const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+  let down = { x: 0, y: 0 };
+  const el = renderer3D.domElement;
+  el.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+  el.addEventListener('pointerup', e => {
+    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) return;
+    const hit = pick(e);
+    if (hit) selectPiece(hit.object.userData.pieceId, '3d');
+  });
+  el.addEventListener('pointermove', e => { if (e.buttons) return; el.style.cursor = pick(e) ? 'pointer' : 'grab'; });
+  function pick(e) {
+    const r = el.getBoundingClientRect();
+    mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    mouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+    ray.setFromCamera(mouse, camera3D);
+    return ray.intersectObjects(clickableMeshes.filter(m => m.material.opacity > 0.5))[0];
+  }
+  new ResizeObserver(() => {
+    const w = host.clientWidth, h = host.clientHeight;
+    if (!w || !h) return;
+    camera3D.aspect = w / h; camera3D.updateProjectionMatrix(); renderer3D.setSize(w, h, false);
+  }).observe(host);
+  (function loop() {
+    requestAnimationFrame(loop);
+    if (state.view !== '3d') return;
+    controls3D.update(); renderer3D.render(scene3D, camera3D);
+  })();
+  setCamPreset('overview');
+}
+function setCamPreset(name) {
+  if (!camera3D) return;
+  const c = CAMS[name] || CAMS.overview;
+  camera3D.position.set(...c.p); controls3D.target.set(...c.t); controls3D.update();
+}
+function applyZone3D() {
+  clickableMeshes.forEach(m => {
+    const p = BYID[m.userData.pieceId];
+    const on = state.zone === 'all' || (p && p.elev === state.zone);
+    m.material.transparent = !on; m.material.opacity = on ? 1 : 0.1; m.material.depthWrite = on;
+    if (m.userData.edges) m.userData.edges.material.opacity = on ? 0.55 : 0.08;
+  });
+}
+function highlight3D(id) {
+  clickableMeshes.forEach(m => m.material.emissive.setHex(m.userData.pieceId === id ? 0x7a6400 : 0x000000));
+}
 
-      renderer3D.domElement.addEventListener('pointerup', e => {
-        if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 5) return;
-        const rect = renderer3D.domElement.getBoundingClientRect();
-        mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-        raycaster.setFromCamera(mouse, camera3D);
-        const hits = raycaster.intersectObjects(clickableMeshes);
-        if (hits.length > 0) {
-          if (selectedMesh) selectedMesh.material.emissive.setHex(0x000000);
-          selectedMesh = hits[0].object;
-          selectedMesh.material.emissive.setHex(0x78350f);
-          const p = PIECES.find(item => item.id === selectedMesh.userData.pieceId);
-          if (p) showInspector('inspector-3d', p);
-        }
-      });
-
-      window.addEventListener('resize', handleResize3D);
-      animate3D();
-    }
-
-    function handleResize3D() {
-      const container = document.getElementById('viewport-3d');
-      if (!renderer3D || !container.clientWidth) return;
-      camera3D.aspect = container.clientWidth / container.clientHeight;
-      camera3D.updateProjectionMatrix();
-      renderer3D.setSize(container.clientWidth, container.clientHeight);
-    }
-
-    function animate3D() {
-      requestAnimationFrame(animate3D);
-      if (controls3D) controls3D.update();
-      if (renderer3D && scene3D && camera3D) renderer3D.render(scene3D, camera3D);
-    }
-
-    function setCamPreset(preset, btn) {
-      document.querySelectorAll('.toolbar-3d .pill-group:first-child .pill').forEach(p => p.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      if (!camera3D || !controls3D) return;
-      if (preset === 'overview') {
-        camera3D.position.set(-2.2, 4.4, 6.2);
-        controls3D.target.set(1.85, 1.1, 2.3);
-      } else if (preset === 'closet') {
-        camera3D.position.set(-0.6, 2.2, 1.05);
-        controls3D.target.set(2.4, 1.3, 1.0);
-      } else if (preset === 'cabeceira') {
-        camera3D.position.set(1.9, 1.8, 4.5);
-        controls3D.target.set(2.2, 1.3, 2.0);
-      } else if (preset === 'tv') {
-        camera3D.position.set(1.5, 1.7, 2.6);
-        controls3D.target.set(2.3, 1.4, 4.9);
-      }
-      controls3D.update();
-    }
-
-    function toggleCutaway(btn) {
-      cutawayOn = !cutawayOn;
-      btn.textContent = 'Paredes Baixas: ' + (cutawayOn ? 'ON' : 'OFF');
-      wallMeshes.forEach(w => {
-        w.material.opacity = cutawayOn ? 0.32 : 0.92;
-      });
-    }
-
-    function toggleBed(btn) {
-      bedOn = !bedOn;
-      btn.textContent = 'Cama: ' + (bedOn ? 'ON' : 'OFF');
-      if (bedGroup) bedGroup.visible = bedOn;
-    }
-
-    /* ======================== 2D PLANTA & ELEVAÇÕES ======================== */
-    function renderPlanta() {
-      const svg = document.getElementById('svg-planta');
-      const ox = 130, oy = 80, s = 0.135;
-      const mm = v => v * s;
-      svg.innerHTML = `
-        <polygon points="${ox},${oy} ${ox+mm(3635)},${oy} ${ox+mm(3635)},${oy+mm(4986)} ${ox+mm(925)},${oy+mm(4986)} ${ox+mm(925)},${oy+mm(5906)} ${ox},${oy+mm(5906)}" fill="#f5efe6" />
-        <path d="M ${ox},${oy} H ${ox+mm(3635)} V ${oy+mm(4986)} H ${ox+mm(925)} V ${oy+mm(5906)} H ${ox} Z" fill="none" stroke="#334155" stroke-width="14" />
-        <rect x="${ox+mm(10)}" y="${oy-7}" width="${mm(837)}" height="14" fill="#fff" stroke="#0f766e" stroke-width="2" />
-        <text x="${ox+mm(420)}" y="${oy-14}" font-size="11" text-anchor="middle" fill="#0f766e" font-weight="700">Porta NW 847 mm</text>
-        <rect x="${ox+mm(10)}" y="${oy+mm(5906)-7}" width="${mm(905)}" height="14" fill="#fff" stroke="#0f766e" stroke-width="2" />
-        <text x="${ox+mm(460)}" y="${oy+mm(5906)+24}" font-size="11" text-anchor="middle" fill="#0f766e" font-weight="700">Porta Entrada 920 mm</text>
-        <rect x="${ox+mm(3635)-7}" y="${oy+mm(2696)}" width="14" height="${mm(2070)}" fill="#bae6fd" stroke="#0284c7" stroke-width="2" />
-        <text x="${ox+mm(3635)+18}" y="${oy+mm(3731)}" font-size="11" fill="#0284c7" font-weight="700" transform="rotate(90, ${ox+mm(3635)+18}, ${oy+mm(3731)})" text-anchor="middle">Janela 2070×1680 (Peitoril 461)</text>
-        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 2 — Armário Norte (espelho) + Torre Sapateira do fundo', 'Norte: 2780 × 560 (x=855..3635, z=0..560) | Sapateira: 560 × 925 (x=3075..3635, z=560..1485)', 'Armário vai até a parede Leste; a Sapateira permanece no fim do corredor, sem sobrepor. Idêntico à face do closet da divisória: cabideiro 905 | colmeia 535 | cabideiro duplo 1265. Corredor livre 925 mm.', 'armario-norte', this)">
-          <rect x="${ox+mm(870)}" y="${oy}" width="${mm(2765)}" height="${mm(560)}" fill="#f8fafc" stroke="#64748b" stroke-width="2" />
-          <rect x="${ox+mm(855)}" y="${oy}" width="${mm(15)}" height="${mm(560)}" fill="#9c7a5b" />
-          <rect x="${ox+mm(3075)}" y="${oy+mm(560)}" width="${mm(560)}" height="${mm(925)}" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
-          <text x="${ox+mm(3355)}" y="${oy+mm(1030)}" font-size="10" text-anchor="middle" font-weight="700" fill="#1e293b">Sapateira</text>
-          <text x="${ox+mm(2250)}" y="${oy+mm(290)}" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">Armário Norte (2765×560) — espelho</text>
-        </g>
-        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 1 — Divisória Cabeceira × Closet', '2780 × 560 × 2800 mm (x=855..3635, z=1485..2045)', 'Passagem Oeste: 855 mm. Miolo: 527 mm closet + 18 mm fundo estrutural + 15 mm Nodo.', 'cabeceira', this)">
-          <rect x="${ox+mm(855)}" y="${oy+mm(1485)}" width="${mm(2780)}" height="${mm(560)}" fill="#9c7a5b" stroke="#5c4028" stroke-width="2" />
-          <rect x="${ox+mm(855)}" y="${oy+mm(1485)}" width="${mm(2780)}" height="${mm(527)}" fill="#f8fafc" opacity="0.88" />
-          <text x="${ox+mm(2245)}" y="${oy+mm(1790)}" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">Divisória (2780×560)</text>
-        </g>
-        <g opacity="0.85">
-          <rect x="${ox+mm(845)}" y="${oy+mm(2045)}" width="${mm(450)}" height="${mm(400)}" fill="#e2e8f0" stroke="#64748b" />
-          <rect x="${ox+mm(3085)}" y="${oy+mm(2045)}" width="${mm(450)}" height="${mm(400)}" fill="#e2e8f0" stroke="#64748b" />
-          <rect x="${ox+mm(1350)}" y="${oy+mm(2045)}" width="${mm(1680)}" height="${mm(2108)}" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="2" />
-          <text x="${ox+mm(2190)}" y="${oy+mm(3100)}" font-size="13" text-anchor="middle" font-weight="700" fill="#475569">Cama Queen (1680×2108)</text>
-        </g>
-        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 3 — Parede Sul (TV + Prateleiras)', '2710 × 2800 mm (900 + 910 + 900 mm)', 'Sarrafo 18 mm + Painel 15 mm. Circulação aos pés da cama = 800 mm livres.', 'parede-tv', this)">
-          <rect x="${ox+mm(925)}" y="${oy+mm(4953)}" width="${mm(2710)}" height="${mm(33)}" fill="#9c7a5b" stroke="#5c4028" stroke-width="2" />
-          <rect x="${ox+mm(1787)}" y="${oy+mm(4803)}" width="${mm(1728)}" height="${mm(150)}" fill="#27272a" />
-          <text x="${ox+mm(2650)}" y="${oy+mm(4885)}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">Painel TV + Prateleiras (2710 mm)</text>
-        </g>
-        <g stroke="#0f766e" stroke-width="1.2" fill="#0f766e" font-size="11" font-weight="700">
-          <line x1="${ox}" y1="${oy-36}" x2="${ox+mm(3635)}" y2="${oy-36}" />
-          <text x="${ox+mm(1817)}" y="${oy-42}" text-anchor="middle" stroke="none">3635 mm (Parede Norte)</text>
-          <line x1="${ox+mm(925)}" y1="${oy+mm(4986)+30}" x2="${ox+mm(3635)}" y2="${oy+mm(4986)+30}" />
-          <text x="${ox+mm(2280)}" y="${oy+mm(4986)+46}" text-anchor="middle" stroke="none">2710 mm (Parede TV)</text>
-          <text x="${ox+mm(427)}" y="${oy+mm(1755)}" text-anchor="middle" stroke="none">855 mm</text>
-          <text x="${ox+mm(1900)}" y="${oy+mm(1030)}" stroke="none">925 mm (Closet)</text>
-        </g>
-      `;
-    }
-
-    function inspectPlantaZona(titulo, dim, desc, elevId, el) {
-      document.querySelectorAll('#svg-planta .clickable-piece').forEach(n => n.classList.remove('selected'));
-      el.classList.add('selected');
-      document.getElementById('inspector-planta').innerHTML = `
-        <h3>Detalhes da Zona</h3>
-        <div class="prop-list">
-          <div class="prop-item"><div class="prop-label">Zona</div><div class="prop-val">${titulo}</div></div>
-          <div class="prop-item"><div class="prop-label">Dimensões Auditadas</div><div class="prop-val">${dim}</div></div>
-          <div class="prop-item"><div class="prop-label">Resumo</div><div class="prop-val" style="font-weight:400;font-size:0.84rem;color:#cbd5e1">${desc}</div></div>
-          <button class="btn btn-primary" style="justify-content:center;margin-top:6px" onclick="jumpToElevation('${elevId}')">Abrir Chapas desta Zona →</button>
-        </div>
-      `;
-    }
-
-    function jumpToElevation(elevId) {
-      const tabs = document.querySelectorAll('.tab-btn');
-      switchTab('tab-elevacoes', tabs[2]);
-      const pill = [...document.querySelectorAll('#tab-elevacoes .pill')].find(p => p.getAttribute('onclick').includes(elevId));
-      if (pill) selectElevation(elevId, pill);
-    }
-
-    function selectElevation(elevId, btn) {
-      document.querySelectorAll('#tab-elevacoes .pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      const titles = {
-        'cabeceira': 'Zona 1A — Cabeceira (Face Cama — MDF Nodo)',
-        'closet-divisoria': 'Zona 1B — Divisória (Face Closet — MDF Branco Mat)',
-        'armario-norte': 'Zona 2 — Armário Norte (espelho da Divisória, até a parede Leste)',
-        'sapateira': 'Zona 2B — Torre Sapateira do fundo (vista do corredor, 925 mm)',
-        'parede-tv': 'Zona 3 — Parede Sul (Painel TV 2710 mm + Prateleiras Pretas)'
-      };
-      document.getElementById('elev-title').textContent = titles[elevId];
-      renderElevation(elevId);
-    }
-
-    function pieceRect(id, x, y, w, h, fill, label, sublabel) {
-      const textFill = (fill === '#27272a' || fill === '#9c7a5b' || fill === '#8c6b4d') ? '#ffffff' : '#1e293b';
-      return `
-        <g class="clickable-piece" onclick="clickPiece('${id}', this)">
-          <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="#475569" stroke-width="1.4" />
-          ${label ? `<text x="${x+w/2}" y="${y+h/2 - (sublabel?6:0)}" font-size="11" font-weight="700" text-anchor="middle" fill="${textFill}">${label}</text>` : ''}
-          ${sublabel ? `<text x="${x+w/2}" y="${y+h/2 + 10}" font-size="10" text-anchor="middle" fill="${textFill}" opacity="0.9">${sublabel}</text>` : ''}
-        </g>
-      `;
-    }
-
-    function clickPiece(id, el) {
-      document.querySelectorAll('#svg-elevacao .clickable-piece').forEach(n => n.classList.remove('selected'));
-      el.classList.add('selected');
-      const p = PIECES.find(item => item.id === id);
-      if (p) showInspector('inspector-elev', p);
-    }
-
-    function renderElevation(elevId) {
-      const svg = document.getElementById('svg-elevacao');
-      const s = 0.15, ox = 90, oy = 55;
-      const mm = v => v * s;
-      let content = '';
-
-      if (elevId === 'cabeceira') {
-        content += pieceRect('Z1A-8', ox, oy, mm(560), mm(535), '#8c6b4d', 'Topo Sup.', '560×535');
-        content += pieceRect('Z1A-7', ox, oy+mm(535), mm(560), mm(2265), '#8c6b4d', 'Topo Inf.', '560×2265');
-        const px = ox + mm(750);
-        content += pieceRect('Z1A-4', px, oy, mm(920), mm(535), '#9c7a5b', 'Maleiro Esq', '920×535');
-        content += pieceRect('Z1A-5', px+mm(920), oy, mm(925), mm(535), '#9c7a5b', 'Maleiro Centro', '925×535');
-        content += pieceRect('Z1A-6', px+mm(1845), oy, mm(920), mm(535), '#9c7a5b', 'Maleiro Dir', '920×535');
-        content += pieceRect('Z1A-1', px, oy+mm(535), mm(920), mm(2265), '#9c7a5b', 'Painel Esq', '920×2265');
-        content += pieceRect('Z1A-2', px+mm(920), oy+mm(535), mm(925), mm(2265), '#9c7a5b', 'Painel Centro', '925×2265');
-        content += pieceRect('Z1A-3', px+mm(1845), oy+mm(535), mm(920), mm(2265), '#9c7a5b', 'Painel Dir', '920×2265');
-        content += `<rect x="${px+mm(582)}" y="${oy+mm(2800-1250)}" width="${mm(1600)}" height="${mm(1250)}" rx="6" fill="#d6d3d1" opacity="0.6" stroke="#57534e" pointer-events="none"/>`;
-        content += `<text x="${px+mm(1382)}" y="${oy+mm(2800-600)}" font-size="11" font-weight="700" text-anchor="middle" fill="#44403c" pointer-events="none">Cabeceira Estofada (1600×1250)</text>`;
-      } else if (elevId === 'closet-divisoria') {
-        const w = mm(2765);
-        content += pieceRect('Z1B-0', ox, oy, w, mm(2800), '#e2e8f0', '', '');
-        content += pieceRect('Z1B-5', ox, oy, w, mm(20), '#cbd5e1', 'Tampo + Régua Teto (20 mm)', '');
-        content += pieceRect('Z1B-3', ox, oy+mm(575), w, mm(15), '#f1f5f9', 'Bases Maleiro (920 / 550 / 1295)', '');
-        [0, 920, 1470, 2750].forEach(pos => {
-          content += pieceRect('Z1B-1', ox+mm(pos), oy+mm(20), mm(20), mm(2720), '#f8fafc', '', '');
-        });
-        for (let i = 1; i <= 5; i++) {
-          content += pieceRect('Z1B-4', ox+mm(935), oy+mm(2725 - i*350), mm(535), mm(15), '#f1f5f9', 'Prat.', '');
-        }
-        content += pieceRect('Z1B-6', ox, oy+mm(2740), w, mm(60), '#cbd5e1', 'Rodapé Recuado 60 mm', '');
-      } else if (elevId === 'armario-norte') {
-        const w = mm(2765);
-        content += pieceRect('Z2-7', ox, oy, w, mm(2800), '#e2e8f0', '', '');
-        content += pieceRect('Z2-4', ox, oy, w, mm(20), '#cbd5e1', 'Tampo + Régua Teto (20 mm)', '');
-        content += pieceRect('Z2-3', ox, oy+mm(575), w, mm(15), '#f1f5f9', 'Bases Maleiro (905 / 535 / 1265)', '');
-        [0, 920, 1470, 2750].forEach(pos => {
-          content += pieceRect('Z2-2', ox+mm(pos), oy+mm(20), mm(15), mm(2720), '#f8fafc', '', '');
-        });
-        for (let i = 1; i <= 5; i++) {
-          content += pieceRect('Z2-3', ox+mm(935), oy+mm(2725 - i*350), mm(535), mm(15), '#f1f5f9', 'Prat.', '');
-        }
-        content += pieceRect('Z2-5', ox, oy+mm(2740), w, mm(60), '#cbd5e1', 'Rodapé Recuado 60 mm', '');
-        content += `<line x1="${ox+mm(25)}" y1="${oy+mm(750)}" x2="${ox+mm(910)}" y2="${oy+mm(750)}" stroke="#475569" stroke-width="4" pointer-events="none"/>`;
-        content += `<line x1="${ox+mm(1495)}" y1="${oy+mm(750)}" x2="${ox+mm(2740)}" y2="${oy+mm(750)}" stroke="#475569" stroke-width="4" pointer-events="none"/>`;
-        content += `<line x1="${ox+mm(1495)}" y1="${oy+mm(1720)}" x2="${ox+mm(2740)}" y2="${oy+mm(1720)}" stroke="#475569" stroke-width="4" pointer-events="none"/>`;
-        content += `<text x="${ox+mm(465)}" y="${oy+mm(730)}" font-size="10" text-anchor="middle" fill="#334155" pointer-events="none">Cabideiro</text>`;
-        content += `<text x="${ox+mm(2117)}" y="${oy+mm(730)}" font-size="10" text-anchor="middle" fill="#334155" pointer-events="none">Cabideiro Duplo</text>`;
-      } else if (elevId === 'sapateira') {
-        const w = mm(925);
-        content += pieceRect('Z2-12', ox, oy, w, mm(2800), '#e2e8f0', '', '');
-        content += pieceRect('Z2-10', ox, oy, w, mm(20), '#cbd5e1', 'Tampo + Régua', '');
-        content += pieceRect('Z2-8', ox, oy+mm(20), mm(15), mm(2720), '#f8fafc', '', '');
-        content += pieceRect('Z2-8', ox+mm(910), oy+mm(20), mm(15), mm(2720), '#f8fafc', '', '');
-        content += pieceRect('Z2-9', ox+mm(15), oy+mm(2800-2210-15), mm(895), mm(15), '#f1f5f9', 'Base maleiro', '');
-        for (let i = 0; i < 10; i++) {
-          content += pieceRect('Z2-9', ox+mm(15), oy+mm(2800-(140+i*180)-15), mm(895), mm(15), '#f1f5f9', i===4?'10 Prateleiras (~165 mm)':'', '');
-        }
-        content += pieceRect('Z2-11', ox, oy+mm(2740), w, mm(60), '#cbd5e1', 'Rodapé 60', '');
-      } else if (elevId === 'parede-tv') {
-        content += pieceRect('Z3-4', ox, oy, mm(2710), mm(535), '#9c7a5b', 'Painel TV Superior (900 + 910 + 900)', '535 mm altura');
-        content += pieceRect('Z3-1', ox, oy+mm(535), mm(900), mm(2265), '#9c7a5b', 'Painel Esq', '900×2265');
-        content += pieceRect('Z3-2', ox+mm(900), oy+mm(535), mm(910), mm(2265), '#9c7a5b', 'Painel Centro', '910×2265');
-        content += pieceRect('Z3-3', ox+mm(1810), oy+mm(535), mm(900), mm(2265), '#9c7a5b', 'Painel Dir', '900×2265');
-        content += pieceRect('Z3-5', ox+mm(862), oy+mm(840), mm(1728), mm(30), '#27272a', 'Prateleira Longa 1728×150×25', '');
-        content += pieceRect('Z3-6', ox+mm(1990), oy+mm(1120), mm(600), mm(30), '#27272a', '600×150', '');
-        content += pieceRect('Z3-6', ox+mm(1990), oy+mm(1390), mm(600), mm(30), '#27272a', '600×150', '');
-        content += pieceRect('Z3-6', ox+mm(1990), oy+mm(1660), mm(600), mm(30), '#27272a', '600×150', '');
-        content += `<rect x="${ox+mm(825)}" y="${oy+mm(1060)}" width="${mm(950)}" height="${mm(570)}" rx="4" fill="#0f172a" stroke="#334155" stroke-width="3" pointer-events="none"/>`;
-        content += `<text x="${ox+mm(1300)}" y="${oy+mm(1350)}" font-size="12" font-weight="700" text-anchor="middle" fill="#e2e8f0" pointer-events="none">TV 40" (950×570)</text>`;
-      }
-
-      content += `
-        <line x1="${ox-32}" y1="${oy}" x2="${ox-32}" y2="${oy+mm(2800)}" stroke="#0f766e" stroke-width="1.5"/>
-        <text x="${ox-44}" y="${oy+mm(267)}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">535</text>
-        <text x="${ox-44}" y="${oy+mm(1660)}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">2265</text>
-        <text x="${ox-44}" y="${oy+mm(2800)}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">0 mm</text>
-      `;
-      svg.innerHTML = content;
-    }
-
-    function renderCutTable() {
-      const q = document.getElementById('filter-search').value.toLowerCase();
-      const m = document.getElementById('filter-mat').value;
-      const rows = PIECES.filter(p => (!q || p.peca.toLowerCase().includes(q) || p.zona.toLowerCase().includes(q)) && (!m || p.mat === m));
-      document.getElementById('cut-table-body').innerHTML = rows.map(p => `
-        <tr onclick="jumpToPiece('${p.elev}', '${p.id}')">
-          <td>${p.zona}</td>
-          <td><strong>${p.peca}</strong></td>
-          <td>${p.qtd}</td>
-          <td>${p.l}</td>
-          <td>${p.a}</td>
-          <td>${p.e} mm</td>
-          <td><span class="badge"><span class="swatch" style="width:10px;height:10px;background:${p.cor}"></span>${p.mat}</span></td>
-          <td>${p.fita}</td>
-          <td style="color:var(--text-muted);font-size:0.78rem">${p.obs}</td>
-        </tr>
-      `).join('');
-    }
-
-    function jumpToPiece(elevId, pieceId) {
-      jumpToElevation(elevId);
-      const p = PIECES.find(item => item.id === pieceId);
-      if (p) showInspector('inspector-elev', p);
-    }
-
-    function exportCSV() {
-      const header = 'Zona;Modulo;Peca;Qtd;Largura_mm;Altura_Comp_mm;Espessura_mm;Material;Fita_Borda;Observacao';
-      const lines = PIECES.map(p => [p.zona, p.modulo, p.peca, p.qtd, p.l, p.a, p.e, p.mat, p.fita, p.obs].join(';'));
-      const csv = '\uFEFF' + [header, ...lines].join('\r\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'plano-de-corte-suite-casal.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    init3D();
-    renderPlanta();
-    renderElevation('cabeceira');
-    renderCutTable();
-  </script>
+/* ---------- init ---------- */
+$$('.seg button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+$('[data-cam]').addEventListener('click', () => { state.zone = 'all'; $$('.zone').forEach(b => b.setAttribute('aria-pressed', b.dataset.zone === 'all')); applyZone3D(); setCamPreset('overview'); });
+$('#t-walls').addEventListener('click', e => {
+  const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+  e.currentTarget.setAttribute('aria-pressed', on);
+  wallMeshes.forEach(w => w.material.opacity = on ? 0.3 : 0.92);
+});
+$('#t-bed').addEventListener('click', e => {
+  const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+  e.currentTarget.setAttribute('aria-pressed', on);
+  if (bedGroup) bedGroup.visible = on;
+});
+$('#f-q').addEventListener('input', renderCutTable);
+$('#f-mat').addEventListener('change', renderCutTable);
+buildRail(); buildStrip(); renderEmptyLabel(); renderPlanta(); init3D();
+// atalho: arquivo.html#vista/zona/idPeca  (ex.: #elev/sapateira/Z2-9)
+const [hv, hz, hs] = location.hash.slice(1).split('/');
+if (hz && ZONES.some(z => z.id === hz)) setZone(hz);
+if (['3d','planta','elev','corte'].includes(hv)) setView(hv);
+if (hs && BYID[hs]) selectPiece(hs, 'hash');
+</script>
 </body>
 </html>

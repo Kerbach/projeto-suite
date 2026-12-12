@@ -132,3 +132,12 @@
 ## 7. PrÃ³ximo Passo para Retomada
 
 Validar as medidas conferidas em obra (especialmente parede Leste e pÃ©-direito exato) e enviar [`spec-marcenaria-suite.md`](./spec-marcenaria-suite.md) + [`plano-de-corte-e-materiais.md`](./plano-de-corte-e-materiais.md) para orÃ§amento com marceneiros.
+
+---
+
+## 8. Visualizador HTML (redesenho 2026-12-12)
+
+- [projeto-marcenaria-suite.html](../projeto-marcenaria-suite.html): lista de zonas à esquerda, palco (3D, planta, elevação, lista de corte) ao centro e *etiqueta da peça* à direita (medida, material e diagrama de fita de borda).
+- Atalho por URL: `arquivo.html#vista/zona/idPeca` (ex.: `#elev/sapateira/Z2-9`). Vistas: `3d`, `planta`, `elev`, `corte`.
+- O 3D e as fontes carregam de CDN (precisa de internet); planta, elevação e lista de corte funcionam offline.
+
