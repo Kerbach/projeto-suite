@@ -59,7 +59,16 @@
 
 ## 4. Projeto Executivo de Marcenaria por Zona
 
-> **Diretriz construtiva principal:** No Mooble o projeto foi montado com painéis soltos `MDP BP 15mm` (`Luciane ACE 730` nas cores `Nodo` e `Branco Mat`). Para execução real em marcenaria, **os painéis viram caixaria estrutural em MDF** com bases recuadas/niveladores, fundos estruturais, fita de borda em todas as faces aparentes e **emenda planejada a `2265 mm` de altura** (pois a chapa padrão de MDF mede `2750 × 1840 mm` e o pé-direito é `2800–2810 mm`).
+> **Diretriz construtiva principal:** No Mooble o projeto foi montado com painéis soltos `MDP BP 15mm` (`Luciane ACE 730` nas cores `Nodo` e `Branco Mat`). Para execução real em marcenaria, **os painéis viram caixaria estrutural em MDF** com bases recuadas/niveladores (`60 mm`), fundos estruturais (`18 mm`), fita de borda em todas as faces aparentes e **emenda planejada a `2265 mm` de altura** (pois a chapa padrão de MDF mede `2750 × 1840 mm` e o pé-direito é `2800–2810 mm`).
+
+### 4.1. Auditoria Milimétrica Sem Sobreposições (Eixos X, Y, Z)
+
+- **Eixo X (Parede Norte `3635 mm` — Oeste → Leste):** `847 mm` (Porta NW) + `15 mm` (Topo `Nodo`) + `900 mm` (Módulo N1) + `520 mm` (Módulo N2) + `793 mm` (Módulo N3 Canto) + `560 mm` (Prof. Sapateira Leste) = **`3635 mm` exatos** (zero sobreposição no canto NE).
+- **Eixo X (Divisória Cabeceira `3635 mm`):** `855 mm` (Passagem livre alinhada à porta NW) + `15 mm` (Topo `Nodo` Oeste) + `920 + 925 + 920 mm` (`2765 mm` painéis `Nodo`) = **`3635 mm` exatos**.
+- **Eixo Z (Closet `1485 mm` — Norte → Divisória):** `560 mm` (Prof. Armário Norte) + `925 mm` (Corredor livre do closet / Largura da Sapateira Leste entre Armário Norte e Divisória) = **`1485 mm` exatos**.
+- **Eixo Z (Profundidade da Divisória `560 mm`):** `527 mm` (Caixaria Closet Face Norte) + `18 mm` (Fundo Estrutural Central) + `15 mm` (Painel Cabeceira `Nodo`) = **`560 mm` exatos**.
+- **Eixo Z (Quarto até Parede TV `4986 mm`):** `1485 + 560` (Divisória até `2045 mm`) + `2108 mm` (Cama Queen até `4153 mm`) + `800 mm` (Circulação livre aos pés da cama) + `33 mm` (`18 mm` sarrafo + `15 mm` painel TV) = **`4986 mm` exatos**.
+- **Eixo X (Parede Sul TV `2710 mm`):** `900 + 910 + 900 mm` = **`2710 mm` exatos**. Prateleiras curtas (`600 mm`) afastadas `120 mm` da parede Leste (folga livre para cortina/persiana).
 
 ### Zona 1 — Divisória Cabeceira × Closet (Móvel Autoportante Piso–Teto)
 
