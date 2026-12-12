@@ -160,3 +160,15 @@ Validar as medidas conferidas em obra (especialmente parede Leste e pÃ©-direit
 **Pendências de obra**
 - Conferir com trena laser: parede Leste (4986 Mooble × 4920 planta à mão) e pé-direito (2810 × 2800).
 - Enviar HTML + CSV + PDF ao marceneiro.
+
+---
+
+## 10. Especificação Oficial de Chapas — Duratex MaDeFibra BP (2026-12-12)
+
+- **Fabricante / Linha:** **Duratex — MaDeFibra BP** (proteção antibacteriana *Protekto*, certificação *FSC®*).
+- **Espessuras padrão de fábrica utilizadas:** `6 mm` (fundos), `15 mm` (painéis e caixaria), `18 mm` (miolo estrutural da divisória, rodapés e sarrafos), `25 mm` (prateleiras da parede da TV).
+- **Formato padrão das chapas:** `2750 × 1840 mm` (Linhas *Design* / *Essencial Wood*; linhas *Velluto* / *Acetinatta* usam `2750 × 1850 mm`). A emenda dos painéis a `2265 mm` respeita o limite de `2750 mm` da chapa.
+- **Padrões especificados:**
+  - **Madeira clara e uniforme (aparente):** **Duratex Itapuã** (*Linha Essencial Wood*, `15 mm`) — madeira clara, tom neutro/aconchegante, poros sutis e poucos veios. *(Alternativas diretas Duratex com proposta similar: **Carvalho Avelã** [Linha Design] ou **Freijó Puro** [Linha Essencial Wood]).*
+  - **Caixaria interna e estrutura:** **Duratex Branco Ártico Tx** (`15 mm` caixaria, `18 mm` estrutural/rodapés/sarrafos, `6 mm` fundos).
+  - **Prateleiras parede da TV:** **Duratex Preto Tx** (`25 mm` nativo de fábrica, sem necessidade de engrossamento).

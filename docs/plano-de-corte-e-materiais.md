@@ -12,11 +12,11 @@
 
 | Material / Acabamento | Espessura | Uso Principal | Qtd Estimada (Chapas `2750×1840`) |
 | :--- | :---: | :--- | :---: |
-| **MDF Amadeirado (`Nodo` ou equivalente)** | `15 mm` | Painéis da cabeceira, painel da TV e fechamentos laterais aparentes | `5 a 6 chapas` |
-| **MDF Branco Tx / Fosco (`Branco Mat`)** | `15 mm` | Caixaria interna do closet (laterais, prateleiras, divisórias, maleiros, sapateira) e sarrafos | `7 a 8 chapas` |
-| **MDF Branco Tx / Structural (`Branco Mat`)** | `18 mm` | Fundo estrutural da divisória autoportante (entre cabeceira e closet) e bases | `2 chapas` |
-| **MDF Branco Tx** | `6 mm` | Fundo dos módulos encostados em alvenaria (Armário Norte e Sapateira Leste) | `2 chapas` |
-| **MDF Preto Tx** | `15 mm` (ou `25 mm` engrossado) | `4` prateleiras da parede da TV | `1 chapa` (ou sobra/recorte) |
+| **Duratex Itapuã (Linha Essencial Wood)** — madeira clara uniforme | `15 mm` | Painéis da cabeceira, painel da TV e fechamentos laterais aparentes | `5 a 6 chapas` |
+| **Duratex Branco Ártico Tx** | `15 mm` | Caixaria interna do closet (laterais, prateleiras, divisórias, maleiros, sapateira) e sarrafos | `7 a 8 chapas` |
+| **Duratex Branco Ártico Tx (Estrutural)** | `18 mm` | Fundo estrutural da divisória autoportante (entre cabeceira e closet) e bases | `2 chapas` |
+| **Duratex Branco Ártico** | `6 mm` | Fundo dos módulos encostados em alvenaria (Armário Norte e Sapateira Leste) | `2 chapas` |
+| **Duratex Preto Tx (25 mm nativo)** | `25 mm` (espessura de fábrica Duratex) | `4` prateleiras da parede da TV | `1 chapa` (ou sobra/recorte) |
 
 ---
 

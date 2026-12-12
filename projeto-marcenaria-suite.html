@@ -10,7 +10,7 @@
 <style>
 :root{
   --bg:#e2e5e0; --panel:#f6f7f4; --paper:#fbfbf9; --ink:#14171a; --ink-2:#50585e; --line:#c3c9c3;
-  --cobalt:#1f3df0; --pencil:#ffd400; --nodo:#8a6847;
+  --cobalt:#1f3df0; --pencil:#ffd400; --nodo:#c8ae8d;
   --f-display:'Big Shoulders Display','Arial Narrow','Roboto Condensed',Impact,sans-serif;
   --f-body:'Instrument Sans','Segoe UI',system-ui,sans-serif;
   --f-mono:'DM Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
@@ -172,7 +172,7 @@ td.note{color:var(--ink-2);font-size:12px;min-width:220px}
     <div class="mark">
       <div>
         <h1>Suíte Casal</h1>
-        <p>projeto de marcenaria · Mooble suite-casal_frZ5LftF · medidas em mm</p>
+        <p>projeto de marcenaria · chapas Duratex MaDeFibra BP · medidas em mm</p>
       </div>
     </div>
     <div class="top-actions">
@@ -185,9 +185,9 @@ td.note{color:var(--ink-2);font-size:12px;min-width:220px}
     <h2>Zonas</h2>
     <div id="zone-list"></div>
     <div class="legend" aria-hidden="true">
-      <span><i class="sw" style="background:#8a6847"></i>MDF Nodo (aparente)</span>
-      <span><i class="sw" style="background:#f6f7f4"></i>MDF branco (caixaria)</span>
-      <span><i class="sw" style="background:#27272a"></i>MDF preto (prateleiras)</span>
+      <span><i class="sw" style="background:#c8ae8d"></i>Duratex Itapuã (madeira clara)</span>
+      <span><i class="sw" style="background:#f6f7f4"></i>Duratex Branco Ártico Tx</span>
+      <span><i class="sw" style="background:#27272a"></i>Duratex Preto Tx (25 mm)</span>
     </div>
   </nav>
 
@@ -235,7 +235,7 @@ td.note{color:var(--ink-2);font-size:12px;min-width:220px}
             <input id="f-q" type="search" placeholder="Buscar peça (ex.: prateleira, topo, fundo)" aria-label="Buscar peça">
             <select id="f-mat" aria-label="Filtrar por material">
               <option value="">Todos os materiais</option>
-              <option>MDF Nodo</option><option>MDF Branco Mat</option><option>MDF Branco Tx</option><option>MDF Preto Tx</option>
+              <option>Duratex Itapuã</option><option>Duratex Branco Ártico Tx</option><option>Duratex Preto Tx</option>
             </select>
           </div>
           <div class="tablewrap">
@@ -262,46 +262,46 @@ td.note{color:var(--ink-2);font-size:12px;min-width:220px}
 <script>
     const PIECES = [
       // Zona 1A - Cabeceira Face Cama
-      { id: 'Z1A-1', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior (Esq)', qtd: 1, l: 920, a: 2265, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'x=870..1790. Respeitar veio vertical. Prever furo arandela esquerda.' },
-      { id: 'Z1A-2', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior (Centro)', qtd: 1, l: 925, a: 2265, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'x=1790..2715. Centralizado atrás da cama.' },
-      { id: 'Z1A-3', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior (Dir)', qtd: 1, l: 920, a: 2265, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'x=2715..3635. Prever furo arandela direita.' },
-      { id: 'Z1A-4', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Maleiro Cabeceira (Esq)', qtd: 1, l: 920, a: 535, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'Emenda planejada a 2265 mm do piso.' },
-      { id: 'Z1A-5', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Maleiro Cabeceira (Centro)', qtd: 1, l: 925, a: 535, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'Emenda planejada a 2265 mm do piso.' },
-      { id: 'Z1A-6', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Maleiro Cabeceira (Dir)', qtd: 1, l: 920, a: 535, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'Emenda planejada a 2265 mm do piso.' },
-      { id: 'Z1A-7', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Inferior', qtd: 1, l: 560, a: 2265, e: 15, mat: 'MDF Nodo', cor: '#8c6b4d', fita: '4L', obs: 'x=855..870, z=1485..2045. Face visível do corredor.' },
-      { id: 'Z1A-8', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Superior', qtd: 1, l: 560, a: 535, e: 15, mat: 'MDF Nodo', cor: '#8c6b4d', fita: '4L', obs: 'Continuação superior do topo Oeste.' },
+      { id: 'Z1A-1', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior (Esq)', qtd: 1, l: 920, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=870..1790. Respeitar veio vertical. Prever furo arandela esquerda.' },
+      { id: 'Z1A-2', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior (Centro)', qtd: 1, l: 925, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1790..2715. Centralizado atrás da cama.' },
+      { id: 'Z1A-3', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior (Dir)', qtd: 1, l: 920, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=2715..3635. Prever furo arandela direita.' },
+      { id: 'Z1A-4', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Maleiro Cabeceira (Esq)', qtd: 1, l: 920, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'Emenda planejada a 2265 mm do piso.' },
+      { id: 'Z1A-5', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Maleiro Cabeceira (Centro)', qtd: 1, l: 925, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'Emenda planejada a 2265 mm do piso.' },
+      { id: 'Z1A-6', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Maleiro Cabeceira (Dir)', qtd: 1, l: 920, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'Emenda planejada a 2265 mm do piso.' },
+      { id: 'Z1A-7', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Inferior', qtd: 1, l: 560, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#bfa380', fita: '4L', obs: 'x=855..870, z=1485..2045. Face visível do corredor.' },
+      { id: 'Z1A-8', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Superior', qtd: 1, l: 560, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#bfa380', fita: '4L', obs: 'Continuação superior do topo Oeste.' },
 
       // Zona 1B - Divisória Face Closet
-      { id: 'Z1B-0', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Miolo Estrutural', peca: 'Fundo Estrutural Central (3x Inf + 3x Sup)', qtd: 6, l: 922, a: 2265, e: 18, mat: 'MDF Branco Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'z=2012..2030. Dá rigidez autoportante + fixação das arandelas.' },
-      { id: 'Z1B-1', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Divisórias Verticais Closet (4x Inf + 4x Sup)', qtd: 8, l: 527, a: 2150, e: 15, mat: 'MDF Branco Mat', cor: '#f8fafc', fita: '1C', obs: 'z=1485..2012. Divide os 3 vãos: 920 / 550 / 1295 mm.' },
-      { id: 'Z1B-3', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Bases / Maleiros (920 / 550 / 1295)', qtd: 6, l: 920, a: 527, e: 15, mat: 'MDF Branco Mat', cor: '#f1f5f9', fita: '1C', obs: 'Bases inferiores (y=60) + bases do maleiro (y=2210).' },
-      { id: 'Z1B-4', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Prateleiras Colmeia Central (5x)', qtd: 5, l: 520, a: 527, e: 15, mat: 'MDF Branco Mat', cor: '#f1f5f9', fita: '1C', obs: '5 prateleiras internas no vão central (550 mm).' },
-      { id: 'Z1B-5', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Tampo Superior + Régua Teto (2x)', qtd: 2, l: 1382, a: 545, e: 15, mat: 'MDF Branco Mat', cor: '#cbd5e1', fita: '1C', obs: 'Fecha o topo em y=2780 mm + régua de ajuste de 20 mm.' },
-      { id: 'Z1B-6', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Base', peca: 'Rodapé / Base Recuada (2x)', qtd: 2, l: 1382, a: 60, e: 18, mat: 'MDF Branco Tx', cor: '#94a3b8', fita: '1C', obs: 'Nivelamento e apoio no piso (0..60 mm).' },
+      { id: 'Z1B-0', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Miolo Estrutural', peca: 'Fundo Estrutural Central (3x Inf + 3x Sup)', qtd: 6, l: 922, a: 2265, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'z=2012..2030. Dá rigidez autoportante + fixação das arandelas.' },
+      { id: 'Z1B-1', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Divisórias Verticais Closet (4x Inf + 4x Sup)', qtd: 8, l: 527, a: 2150, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f8fafc', fita: '1C', obs: 'z=1485..2012. Divide os 3 vãos: 920 / 550 / 1295 mm.' },
+      { id: 'Z1B-3', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Bases / Maleiros (920 / 550 / 1295)', qtd: 6, l: 920, a: 527, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: 'Bases inferiores (y=60) + bases do maleiro (y=2210).' },
+      { id: 'Z1B-4', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Prateleiras Colmeia Central (5x)', qtd: 5, l: 520, a: 527, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: '5 prateleiras internas no vão central (550 mm).' },
+      { id: 'Z1B-5', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Tampo Superior + Régua Teto (2x)', qtd: 2, l: 1382, a: 545, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#cbd5e1', fita: '1C', obs: 'Fecha o topo em y=2780 mm + régua de ajuste de 20 mm.' },
+      { id: 'Z1B-6', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Base', peca: 'Rodapé / Base Recuada (2x)', qtd: 2, l: 1382, a: 60, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: '1C', obs: 'Nivelamento e apoio no piso (0..60 mm).' },
 
       // Zona 2 - Armário Parede Norte (ESPELHO da face do closet da divisória)
-      { id: 'Z2-1', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste (Inf. 2265 + Sup. 535)', qtd: 2, l: 560, a: 2265, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'x=855..870, z=0..560. Alinhado ao topo Nodo da divisória (mesmo x).' },
-      { id: 'Z2-2', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Divisórias Verticais Norte (4x Inf 2150 + 4x Sup 555)', qtd: 8, l: 527, a: 2150, e: 15, mat: 'MDF Branco Mat', cor: '#f8fafc', fita: '1C', obs: 'x=870, 1790, 2340, 3620; z=33..560. Idênticas às da divisória (vãos 905 / 535 / 1265).' },
-      { id: 'Z2-3', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Bases, Maleiros e Prateleiras (905 / 535 / 1265)', qtd: 11, l: 905, a: 527, e: 15, mat: 'MDF Branco Mat', cor: '#f1f5f9', fita: '1C', obs: '3 bases (y=60) + 3 bases maleiro (y=2210) + 5 prateleiras colmeia de 535 mm no vão central. Vãos de cabideiro: oeste 905 (simples) e leste 1265 (duplo).' },
-      { id: 'Z2-4', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Tampo Superior + Régua Teto (2x)', qtd: 2, l: 1382, a: 527, e: 15, mat: 'MDF Branco Mat', cor: '#cbd5e1', fita: '1C', obs: 'x=870..3635 até a parede Leste. Régua de ajuste 20 mm.' },
-      { id: 'Z2-5', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Base', peca: 'Rodapé / Base Recuada (2x)', qtd: 2, l: 1382, a: 60, e: 18, mat: 'MDF Branco Tx', cor: '#94a3b8', fita: '1C', obs: 'Nivelamento (0..60 mm), igual à divisória.' },
-      { id: 'Z2-7', elev: 'armario-norte', zona: 'Zona 2 - Fundos', modulo: 'Fundo', peca: 'Fundo 6 mm contra alvenaria (2x)', qtd: 2, l: 1382, a: 2720, e: 6, mat: 'MDF Branco Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'z=27..33, deixa 27 mm de folga p/ prumo da parede e eletroduto.' },
+      { id: 'Z2-1', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste (Inf. 2265 + Sup. 535)', qtd: 2, l: 560, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=855..870, z=0..560. Alinhado ao topo Itapuã da divisória (mesmo x).' },
+      { id: 'Z2-2', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Divisórias Verticais Norte (4x Inf 2150 + 4x Sup 555)', qtd: 8, l: 527, a: 2150, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f8fafc', fita: '1C', obs: 'x=870, 1790, 2340, 3620; z=33..560. Idênticas às da divisória (vãos 905 / 535 / 1265).' },
+      { id: 'Z2-3', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Bases, Maleiros e Prateleiras (905 / 535 / 1265)', qtd: 11, l: 905, a: 527, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: '3 bases (y=60) + 3 bases maleiro (y=2210) + 5 prateleiras colmeia de 535 mm no vão central. Vãos de cabideiro: oeste 905 (simples) e leste 1265 (duplo).' },
+      { id: 'Z2-4', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Tampo Superior + Régua Teto (2x)', qtd: 2, l: 1382, a: 527, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#cbd5e1', fita: '1C', obs: 'x=870..3635 até a parede Leste. Régua de ajuste 20 mm.' },
+      { id: 'Z2-5', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Base', peca: 'Rodapé / Base Recuada (2x)', qtd: 2, l: 1382, a: 60, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: '1C', obs: 'Nivelamento (0..60 mm), igual à divisória.' },
+      { id: 'Z2-7', elev: 'armario-norte', zona: 'Zona 2 - Fundos', modulo: 'Fundo', peca: 'Fundo 6 mm contra alvenaria (2x)', qtd: 2, l: 1382, a: 2720, e: 6, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'z=27..33, deixa 27 mm de folga p/ prumo da parede e eletroduto.' },
 
       // Zona 2 - Torre Sapateira (móvel do fundo, mantido) x=3075..3635, z=560..1485
-      { id: 'Z2-8', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Laterais Sapateira (2x Inf 2150 + 2x Sup 555)', qtd: 4, l: 560, a: 2150, e: 15, mat: 'MDF Branco Mat', cor: '#f8fafc', fita: '1C', obs: 'z=560..575 e z=1470..1485. Fica no fim do corredor, ao lado do armário Norte e da divisória, sem encostar nos vãos deles.' },
-      { id: 'Z2-9', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Prateleiras Sapateira (10x + base maleiro)', qtd: 11, l: 895, a: 545, e: 15, mat: 'MDF Branco Mat', cor: '#f1f5f9', fita: '1C', obs: 'Espaçamento ~165 mm (y=140..1760 a cada 180) + base do maleiro em y=2210. Abre para o corredor.' },
-      { id: 'Z2-10', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Tampo + Régua Teto Sapateira', qtd: 1, l: 560, a: 925, e: 15, mat: 'MDF Branco Mat', cor: '#cbd5e1', fita: '1C', obs: 'x=3075..3635, y=2780 + régua 20 mm.' },
-      { id: 'Z2-11', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Rodapé Sapateira', qtd: 1, l: 895, a: 60, e: 18, mat: 'MDF Branco Tx', cor: '#94a3b8', fita: '1C', obs: 'Base recuada 0..60 mm, igual aos demais módulos.' },
-      { id: 'Z2-12', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Fundo 6 mm Sapateira', qtd: 1, l: 895, a: 2720, e: 6, mat: 'MDF Branco Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'x=3629..3635 contra a parede Leste.' },
+      { id: 'Z2-8', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Laterais Sapateira (2x Inf 2150 + 2x Sup 555)', qtd: 4, l: 560, a: 2150, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f8fafc', fita: '1C', obs: 'z=560..575 e z=1470..1485. Fica no fim do corredor, ao lado do armário Norte e da divisória, sem encostar nos vãos deles.' },
+      { id: 'Z2-9', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Prateleiras Sapateira (10x + base maleiro)', qtd: 11, l: 895, a: 545, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: 'Espaçamento ~165 mm (y=140..1760 a cada 180) + base do maleiro em y=2210. Abre para o corredor.' },
+      { id: 'Z2-10', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Tampo + Régua Teto Sapateira', qtd: 1, l: 560, a: 925, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#cbd5e1', fita: '1C', obs: 'x=3075..3635, y=2780 + régua 20 mm.' },
+      { id: 'Z2-11', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Rodapé Sapateira', qtd: 1, l: 895, a: 60, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: '1C', obs: 'Base recuada 0..60 mm, igual aos demais módulos.' },
+      { id: 'Z2-12', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Fundo 6 mm Sapateira', qtd: 1, l: 895, a: 2720, e: 6, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'x=3629..3635 contra a parede Leste.' },
 
       // Zona 3 - Parede Sul (TV + Prateleiras)
-      { id: 'Z3-1', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Inferior (Esq)', qtd: 1, l: 900, a: 2265, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'x=925..1825.' },
-      { id: 'Z3-2', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Inferior (Centro)', qtd: 1, l: 910, a: 2265, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'x=1825..2735. Soma total = 2710 mm.' },
-      { id: 'Z3-3', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Inferior (Dir)', qtd: 1, l: 900, a: 2265, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'x=2735..3635 (junto à janela). Recebe as 3 prateleiras.' },
-      { id: 'Z3-4', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Superior (2x 900 + 1x 910)', qtd: 3, l: 900, a: 535, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'Emenda a 2265 mm fechando 2710 mm.' },
-      { id: 'Z3-5', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Prateleiras', peca: 'Prateleira Superior Longa', qtd: 1, l: 1728, a: 150, e: 25, mat: 'MDF Preto Tx', cor: '#27272a', fita: '4L', obs: 'x=1787..3515. Engrossada 25 mm com pinos invisíveis.' },
-      { id: 'Z3-6', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Prateleiras', peca: 'Prateleiras Curtas Lado Janela (3x)', qtd: 3, l: 600, a: 150, e: 25, mat: 'MDF Preto Tx', cor: '#27272a', fita: '4L', obs: 'x=2915..3515 (120 mm de folga da janela/cortina).' },
-      { id: 'Z3-7', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Estrutura', peca: 'Sarrafos de Afastamento (6x)', qtd: 6, l: 80, a: 2650, e: 18, mat: 'MDF Branco Tx', cor: '#94a3b8', fita: 'Nenhuma', obs: 'Afastamento de 18 mm para passagem oculta de cabos da TV.' }
+      { id: 'Z3-1', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Inferior (Esq)', qtd: 1, l: 900, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=925..1825.' },
+      { id: 'Z3-2', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Inferior (Centro)', qtd: 1, l: 910, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1825..2735. Soma total = 2710 mm.' },
+      { id: 'Z3-3', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Inferior (Dir)', qtd: 1, l: 900, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=2735..3635 (junto à janela). Recebe as 3 prateleiras.' },
+      { id: 'Z3-4', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Superior (2x 900 + 1x 910)', qtd: 3, l: 900, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'Emenda a 2265 mm fechando 2710 mm.' },
+      { id: 'Z3-5', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Prateleiras', peca: 'Prateleira Superior Longa', qtd: 1, l: 1728, a: 150, e: 25, mat: 'Duratex Preto Tx', cor: '#27272a', fita: '4L', obs: 'x=1787..3515. Chapa nativa 25 mm Duratex com pinos invisíveis.' },
+      { id: 'Z3-6', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Prateleiras', peca: 'Prateleiras Curtas Lado Janela (3x)', qtd: 3, l: 600, a: 150, e: 25, mat: 'Duratex Preto Tx', cor: '#27272a', fita: '4L', obs: 'x=2915..3515 (120 mm de folga da janela/cortina).' },
+      { id: 'Z3-7', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Estrutura', peca: 'Sarrafos de Afastamento (6x)', qtd: 6, l: 80, a: 2650, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: 'Nenhuma', obs: 'Afastamento de 18 mm para passagem oculta de cabos da TV.' }
     ];
 
 
@@ -311,15 +311,15 @@ const $$ = (q, r = document) => [...r.querySelectorAll(q)];
 
 const ZONES = [
   { id: 'all', nome: 'Todas as zonas', sub: 'Projeto completo', cam: 'overview' },
-  { id: 'cabeceira', nome: 'Cabeceira', sub: 'Divisória, face da cama (Nodo)', cam: 'cabeceira' },
+  { id: 'cabeceira', nome: 'Cabeceira', sub: 'Divisória, face da cama (Itapuã)', cam: 'cabeceira' },
   { id: 'closet-divisoria', nome: 'Closet — divisória', sub: 'Face voltada ao corredor', cam: 'divisoria' },
   { id: 'armario-norte', nome: 'Closet — parede Norte', sub: 'Espelho da divisória', cam: 'norte' },
   { id: 'sapateira', nome: 'Torre sapateira', sub: 'Fundo do corredor', cam: 'sapateira' },
-  { id: 'parede-tv', nome: 'Parede da TV', sub: 'Painel Nodo + prateleiras', cam: 'tv' }
+  { id: 'parede-tv', nome: 'Parede da TV', sub: 'Painel Itapuã + prateleiras', cam: 'tv' }
 ];
 const ELEV_TITLES = {
-  'cabeceira': 'Cabeceira — face da cama (MDF Nodo)',
-  'closet-divisoria': 'Divisória — face do closet (MDF branco)',
+  'cabeceira': 'Cabeceira — face da cama (Duratex Itapuã)',
+  'closet-divisoria': 'Divisória — face do closet (Duratex Branco Ártico)',
   'armario-norte': 'Armário Norte — espelho da divisória',
   'sapateira': 'Torre sapateira — vista do corredor (925 mm)',
   'parede-tv': 'Parede Sul — painel da TV e prateleiras pretas'
@@ -465,13 +465,13 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
         <text x="${ox+mm(3635)+18}" y="${oy+mm(3731)}" font-size="11" fill="#0284c7" font-weight="700" transform="rotate(90, ${ox+mm(3635)+18}, ${oy+mm(3731)})" text-anchor="middle">Janela 2070×1680 (Peitoril 461)</text>
         <g class="clickable-piece" onclick="inspectPlantaZona('Zona 2 — Armário Norte (espelho) + Torre Sapateira do fundo', 'Norte: 2780 × 560 (x=855..3635, z=0..560) | Sapateira: 560 × 925 (x=3075..3635, z=560..1485)', 'Armário vai até a parede Leste; a Sapateira permanece no fim do corredor, sem sobrepor. Idêntico à face do closet da divisória: cabideiro 905 | colmeia 535 | cabideiro duplo 1265. Corredor livre 925 mm.', 'armario-norte', this)">
           <rect x="${ox+mm(870)}" y="${oy}" width="${mm(2765)}" height="${mm(560)}" fill="#f8fafc" stroke="#64748b" stroke-width="2" />
-          <rect x="${ox+mm(855)}" y="${oy}" width="${mm(15)}" height="${mm(560)}" fill="#9c7a5b" />
+          <rect x="${ox+mm(855)}" y="${oy}" width="${mm(15)}" height="${mm(560)}" fill="#c8ae8d" />
           <rect x="${ox+mm(3075)}" y="${oy+mm(560)}" width="${mm(560)}" height="${mm(925)}" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
           <text x="${ox+mm(3355)}" y="${oy+mm(1030)}" font-size="10" text-anchor="middle" font-weight="700" fill="#1e293b">Sapateira</text>
           <text x="${ox+mm(2250)}" y="${oy+mm(290)}" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">Armário Norte (2765×560) — espelho</text>
         </g>
-        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 1 — Divisória Cabeceira × Closet', '2780 × 560 × 2800 mm (x=855..3635, z=1485..2045)', 'Passagem Oeste: 855 mm. Miolo: 527 mm closet + 18 mm fundo estrutural + 15 mm Nodo.', 'cabeceira', this)">
-          <rect x="${ox+mm(855)}" y="${oy+mm(1485)}" width="${mm(2780)}" height="${mm(560)}" fill="#9c7a5b" stroke="#5c4028" stroke-width="2" />
+        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 1 — Divisória Cabeceira × Closet', '2780 × 560 × 2800 mm (x=855..3635, z=1485..2045)', 'Passagem Oeste: 855 mm. Miolo: 527 mm closet + 18 mm fundo estrutural + 15 mm Itapuã.', 'cabeceira', this)">
+          <rect x="${ox+mm(855)}" y="${oy+mm(1485)}" width="${mm(2780)}" height="${mm(560)}" fill="#c8ae8d" stroke="#5c4028" stroke-width="2" />
           <rect x="${ox+mm(855)}" y="${oy+mm(1485)}" width="${mm(2780)}" height="${mm(527)}" fill="#f8fafc" opacity="0.88" />
           <text x="${ox+mm(2245)}" y="${oy+mm(1790)}" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">Divisória (2780×560)</text>
         </g>
@@ -482,7 +482,7 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
           <text x="${ox+mm(2190)}" y="${oy+mm(3100)}" font-size="13" text-anchor="middle" font-weight="700" fill="#475569">Cama Queen (1680×2108)</text>
         </g>
         <g class="clickable-piece" onclick="inspectPlantaZona('Zona 3 — Parede Sul (TV + Prateleiras)', '2710 × 2800 mm (900 + 910 + 900 mm)', 'Sarrafo 18 mm + Painel 15 mm. Circulação aos pés da cama = 800 mm livres.', 'parede-tv', this)">
-          <rect x="${ox+mm(925)}" y="${oy+mm(4953)}" width="${mm(2710)}" height="${mm(33)}" fill="#9c7a5b" stroke="#5c4028" stroke-width="2" />
+          <rect x="${ox+mm(925)}" y="${oy+mm(4953)}" width="${mm(2710)}" height="${mm(33)}" fill="#c8ae8d" stroke="#5c4028" stroke-width="2" />
           <rect x="${ox+mm(1787)}" y="${oy+mm(4803)}" width="${mm(1728)}" height="${mm(150)}" fill="#27272a" />
           <text x="${ox+mm(2650)}" y="${oy+mm(4885)}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">Painel TV + Prateleiras (2710 mm)</text>
         </g>
@@ -498,7 +498,7 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
     }
 
     function pieceRect(id, x, y, w, h, fill, label, sublabel) {
-      const textFill = (fill === '#27272a' || fill === '#9c7a5b' || fill === '#8c6b4d') ? '#ffffff' : '#1e293b';
+      const textFill = (fill === '#27272a' || fill === '#c8ae8d' || fill === '#bfa380') ? '#ffffff' : '#1e293b';
       return `
         <g class="clickable-piece" onclick="clickPiece('${id}', this)">
           <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="#475569" stroke-width="1.4" />
@@ -515,15 +515,15 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
       let content = '';
 
       if (elevId === 'cabeceira') {
-        content += pieceRect('Z1A-8', ox, oy, mm(560), mm(535), '#8c6b4d', 'Topo Sup.', '560×535');
-        content += pieceRect('Z1A-7', ox, oy+mm(535), mm(560), mm(2265), '#8c6b4d', 'Topo Inf.', '560×2265');
+        content += pieceRect('Z1A-8', ox, oy, mm(560), mm(535), '#bfa380', 'Topo Sup.', '560×535');
+        content += pieceRect('Z1A-7', ox, oy+mm(535), mm(560), mm(2265), '#bfa380', 'Topo Inf.', '560×2265');
         const px = ox + mm(750);
-        content += pieceRect('Z1A-4', px, oy, mm(920), mm(535), '#9c7a5b', 'Maleiro Esq', '920×535');
-        content += pieceRect('Z1A-5', px+mm(920), oy, mm(925), mm(535), '#9c7a5b', 'Maleiro Centro', '925×535');
-        content += pieceRect('Z1A-6', px+mm(1845), oy, mm(920), mm(535), '#9c7a5b', 'Maleiro Dir', '920×535');
-        content += pieceRect('Z1A-1', px, oy+mm(535), mm(920), mm(2265), '#9c7a5b', 'Painel Esq', '920×2265');
-        content += pieceRect('Z1A-2', px+mm(920), oy+mm(535), mm(925), mm(2265), '#9c7a5b', 'Painel Centro', '925×2265');
-        content += pieceRect('Z1A-3', px+mm(1845), oy+mm(535), mm(920), mm(2265), '#9c7a5b', 'Painel Dir', '920×2265');
+        content += pieceRect('Z1A-4', px, oy, mm(920), mm(535), '#c8ae8d', 'Maleiro Esq', '920×535');
+        content += pieceRect('Z1A-5', px+mm(920), oy, mm(925), mm(535), '#c8ae8d', 'Maleiro Centro', '925×535');
+        content += pieceRect('Z1A-6', px+mm(1845), oy, mm(920), mm(535), '#c8ae8d', 'Maleiro Dir', '920×535');
+        content += pieceRect('Z1A-1', px, oy+mm(535), mm(920), mm(2265), '#c8ae8d', 'Painel Esq', '920×2265');
+        content += pieceRect('Z1A-2', px+mm(920), oy+mm(535), mm(925), mm(2265), '#c8ae8d', 'Painel Centro', '925×2265');
+        content += pieceRect('Z1A-3', px+mm(1845), oy+mm(535), mm(920), mm(2265), '#c8ae8d', 'Painel Dir', '920×2265');
         content += `<rect x="${px+mm(582)}" y="${oy+mm(2800-1250)}" width="${mm(1600)}" height="${mm(1250)}" rx="6" fill="#d6d3d1" opacity="0.6" stroke="#57534e" pointer-events="none"/>`;
         content += `<text x="${px+mm(1382)}" y="${oy+mm(2800-600)}" font-size="11" font-weight="700" text-anchor="middle" fill="#44403c" pointer-events="none">Cabeceira Estofada (1600×1250)</text>`;
       } else if (elevId === 'closet-divisoria') {
@@ -567,10 +567,10 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
         }
         content += pieceRect('Z2-11', ox, oy+mm(2740), w, mm(60), '#cbd5e1', 'Rodapé 60', '');
       } else if (elevId === 'parede-tv') {
-        content += pieceRect('Z3-4', ox, oy, mm(2710), mm(535), '#9c7a5b', 'Painel TV Superior (900 + 910 + 900)', '535 mm altura');
-        content += pieceRect('Z3-1', ox, oy+mm(535), mm(900), mm(2265), '#9c7a5b', 'Painel Esq', '900×2265');
-        content += pieceRect('Z3-2', ox+mm(900), oy+mm(535), mm(910), mm(2265), '#9c7a5b', 'Painel Centro', '910×2265');
-        content += pieceRect('Z3-3', ox+mm(1810), oy+mm(535), mm(900), mm(2265), '#9c7a5b', 'Painel Dir', '900×2265');
+        content += pieceRect('Z3-4', ox, oy, mm(2710), mm(535), '#c8ae8d', 'Painel TV Superior (900 + 910 + 900)', '535 mm altura');
+        content += pieceRect('Z3-1', ox, oy+mm(535), mm(900), mm(2265), '#c8ae8d', 'Painel Esq', '900×2265');
+        content += pieceRect('Z3-2', ox+mm(900), oy+mm(535), mm(910), mm(2265), '#c8ae8d', 'Painel Centro', '910×2265');
+        content += pieceRect('Z3-3', ox+mm(1810), oy+mm(535), mm(900), mm(2265), '#c8ae8d', 'Painel Dir', '900×2265');
         content += pieceRect('Z3-5', ox+mm(862), oy+mm(840), mm(1728), mm(30), '#27272a', 'Prateleira Longa 1728×150×25', '');
         content += pieceRect('Z3-6', ox+mm(1990), oy+mm(1120), mm(600), mm(30), '#27272a', '600×150', '');
         content += pieceRect('Z3-6', ox+mm(1990), oy+mm(1390), mm(600), mm(30), '#27272a', '600×150', '');
@@ -682,24 +682,25 @@ function init3D() {
         return tx;
       };
       const woodTex = canvasTex(512, 512, (ctx, w, h) => {
-        ctx.fillStyle = '#80603f'; ctx.fillRect(0, 0, w, h);
-        const r = lcg(7);
-        for (let i = 0; i < 70; i++) { // faixas de tom
-          const x = r() * w, bw = 20 + r() * 80;
-          ctx.fillStyle = r() < .5 ? `rgba(70,44,24,${.04 + r() * .08})` : `rgba(210,170,125,${.03 + r() * .07})`;
+        // Duratex Itapuã: madeira clara, tom neutro/amendoado suave, alta uniformidade e poucos veios
+        ctx.fillStyle = '#cbb395'; ctx.fillRect(0, 0, w, h);
+        const r = lcg(17);
+        for (let i = 0; i < 36; i++) { // variação sutil de lâmina uniforme
+          const x = r() * w, bw = 35 + r() * 90;
+          ctx.fillStyle = r() < .5 ? `rgba(165,135,102,${.025 + r() * .035})` : `rgba(232,216,194,${.025 + r() * .04})`;
           for (const dx of [-w, 0, w]) ctx.fillRect(x + dx, 0, bw, h);
         }
-        for (let i = 0; i < 700; i++) { // veios verticais ondulados (repetem sem emenda)
-          const x = r() * w, lw = .4 + r() * 1.1, amp = 1 + r() * 3, ph = r() * 6.28, k = 1 + Math.floor(r() * 3);
-          ctx.strokeStyle = r() < .55 ? `rgba(55,34,18,${.03 + r() * .09})` : `rgba(215,178,135,${.03 + r() * .07})`;
+        for (let i = 0; i < 240; i++) { // poros finos e retos, baixa ondulação
+          const x = r() * w, lw = .35 + r() * .7, amp = .3 + r() * 1.1, ph = r() * 6.28;
+          ctx.strokeStyle = r() < .55 ? `rgba(142,112,80,${.03 + r() * .05})` : `rgba(235,222,202,${.025 + r() * .04})`;
           ctx.lineWidth = lw;
           for (const dx of [-w, 0, w]) {
             ctx.beginPath();
-            for (let y = 0; y <= h; y += 8) { const xx = x + dx + Math.sin(y / h * 6.283 * k + ph) * amp; y ? ctx.lineTo(xx, y) : ctx.moveTo(xx, y); }
+            for (let y = 0; y <= h; y += 16) { const xx = x + dx + Math.sin(y / h * 6.283 + ph) * amp; y ? ctx.lineTo(xx, y) : ctx.moveTo(xx, y); }
             ctx.stroke();
           }
         }
-        for (let i = 0; i < 1100; i++) { ctx.fillStyle = `rgba(40,24,12,${r() * .12})`; ctx.fillRect(r() * w, r() * h, 1, 2 + r() * 9); }
+        for (let i = 0; i < 450; i++) { ctx.fillStyle = `rgba(120,92,64,${r() * .06})`; ctx.fillRect(r() * w, r() * h, 1, 2 + r() * 5); }
       });
       const melaminaTex = (base, grain, seed) => canvasTex(256, 256, (ctx, w, h) => {
         ctx.fillStyle = base; ctx.fillRect(0, 0, w, h);
@@ -736,7 +737,7 @@ function init3D() {
         uv.needsUpdate = true;
       }
       function boxUV(dx, dy, dz) { const g = new THREE.BoxGeometry(M(dx), M(dy), M(dz)); scaleUV(g, dx, dy, dz); return g; }
-      const texMat = (map, rough, bump) => new THREE.MeshStandardMaterial({ color: 0xffffff, map, roughness: rough, bumpMap: bump || null, bumpScale: bump ? 0.2 : 0 });
+      const texMat = (map, rough, bump) => new THREE.MeshStandardMaterial({ color: 0xffffff, map, roughness: rough, bumpMap: bump || null, bumpScale: bump ? 0.08 : 0 });
 
       // Materials
       const matFloor = new THREE.MeshStandardMaterial({ color: 0xffffff, map: carvalhoTex, roughness: 0.5, bumpMap: carvalhoTex, bumpScale: 0.2 });
