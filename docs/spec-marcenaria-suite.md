@@ -141,3 +141,23 @@ Validar as medidas conferidas em obra (especialmente parede Leste e pÃ©-direito 
 - Atalho por URL: `arquivo.html#vista/zona/idPeca` (ex.: `#elev/sapateira/Z2-9`). Vistas: `3d`, `planta`, `elev`, `corte`.
 - O 3D e as fontes carregam de CDN (precisa de internet); planta, elevação e lista de corte funcionam offline.
 
+
+---
+
+## 9. Estado atual e como retomar (2026-12-12)
+
+**Branch:** `feat/projeto-marcenaria-suite` (tudo commitado).
+
+**Feito**
+- Extração do Mooble, spec, plano de corte (`plano-de-corte-marceneiro.csv`), auditoria de medidas sem sobreposição.
+- Armário Norte espelhado até a parede Leste + Torre Sapateira mantida no fundo.
+- HTML redesenhado (lista de zonas, palco 3D/planta/elevação/corte, etiqueta da peça com diagrama de fita).
+- Iluminação dinâmica (slider "Luz do dia", presets, "Luz interna" com 6 spots + 2 arandelas, sombras) e texturas procedurais (veio Nodo, melamina, piso carvalho).
+
+**Bug aberto (próximo passo)**
+- No **3D à noite** (horas com sol abaixo do horizonte, ex.: `#3d/all//19` e `//21`) a vista fica vazia/escura. De dia funciona. O renderer desenha (173 draw calls, sem erro de JS), então é problema de iluminação/exposição noturna ou de visibilidade. Investigar `setTime()` (hemi/moon/interior lights), talvez subir exposição à noite ou checar se as peças ficam pretas sobre o fundo `.night`.
+- Os screenshots de teste usam Edge headless (`--enable-unsafe-swiftshader`); o gerador do HTML está em `scratch/build_ui.py` (fora do repo, na pasta do conversation) e o HTML final é o arquivo do repo.
+
+**Pendências de obra**
+- Conferir com trena laser: parede Leste (4986 Mooble × 4920 planta à mão) e pé-direito (2810 × 2800).
+- Enviar HTML + CSV + PDF ao marceneiro.

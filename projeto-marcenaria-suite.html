@@ -60,6 +60,12 @@ button,input,select{font:inherit;color:inherit}
 .seg button:hover{color:var(--ink)}
 .seg button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--pencil);box-shadow:inset 0 -1px 0 var(--ink)}
 .tools{display:flex;gap:6px;flex-wrap:wrap;padding:6px 0}
+.sep{width:1px;background:var(--line);margin:2px 4px}
+.hour{display:flex;align-items:center;gap:8px;font:500 12px var(--f-mono);padding:0 4px}
+.hour input{width:120px;accent-color:var(--ink)}
+.hour output{min-width:42px;text-align:right}
+#viewport-3d{transition:background-color .5s}
+#viewport-3d.night{background-color:#1b2233;background-image:linear-gradient(#273049 1px,transparent 1px),linear-gradient(90deg,#273049 1px,transparent 1px)}
 .chip{border:1px solid var(--line);background:var(--panel);padding:5px 10px;border-radius:2px;font:500 12px var(--f-mono);cursor:pointer}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -198,6 +204,13 @@ td.note{color:var(--ink-2);font-size:12px;min-width:220px}
         <button class="chip" type="button" data-cam="overview">Visão geral</button>
         <button class="chip" type="button" id="t-walls" aria-pressed="true">Paredes transparentes</button>
         <button class="chip" type="button" id="t-bed" aria-pressed="true">Cama</button>
+        <span class="sep" aria-hidden="true"></span>
+        <label class="hour">Luz do dia <input id="t-hour" type="range" min="5" max="21" step="0.25" value="15"><output id="t-hour-o">15:00</output></label>
+        <button class="chip" type="button" data-hour="8.5">Manhã</button>
+        <button class="chip" type="button" data-hour="12">Meio-dia</button>
+        <button class="chip" type="button" data-hour="17.5">Fim de tarde</button>
+        <button class="chip" type="button" data-hour="20.5">Noite</button>
+        <button class="chip" type="button" id="t-lights" aria-pressed="true">Luz interna</button>
       </div>
     </div>
     <div class="views">
@@ -632,6 +645,7 @@ function buildStrip() {
 }
 
 /* ---------- 3D ---------- */
+let sun, hemi, moonL, winLight, fixtures, interiorLights = [];
 let scene3D, camera3D, renderer3D, controls3D, bedGroup = null, wallMeshes = [], clickableMeshes = [];
 function init3D() {
   const host = $('#viewport-3d');
@@ -650,32 +664,98 @@ function init3D() {
   renderer3D.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer3D.shadowMap.enabled = true;
   renderer3D.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer3D.outputEncoding = THREE.sRGBEncoding;
+  renderer3D.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer3D.toneMappingExposure = 1.15;
   host.appendChild(renderer3D.domElement);
   controls3D = new THREE.OrbitControls(camera3D, renderer3D.domElement);
   controls3D.enableDamping = true; controls3D.dampingFactor = 0.07;
-  scene3D.add(new THREE.AmbientLight(0xffffff, 0.72));
-  const d1 = new THREE.DirectionalLight(0xffffff, 0.7); d1.position.set(5, 8, 6); d1.castShadow = true; d1.shadow.mapSize.set(2048, 2048); scene3D.add(d1);
-  const d2 = new THREE.DirectionalLight(0xdfe8ff, 0.3); d2.position.set(-4, 5, -3); scene3D.add(d2);
 
       const M = v => v / 1000; // mm -> meters
+      // ---- texturas procedurais (sem arquivos externos) ----
+      const lcg = seed => { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
+      const canvasTex = (w, h, draw, srgb = true) => {
+        const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+        const tx = new THREE.CanvasTexture(c);
+        tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
+        tx.anisotropy = renderer3D.capabilities.getMaxAnisotropy();
+        if (srgb) tx.encoding = THREE.sRGBEncoding;
+        return tx;
+      };
+      const woodTex = canvasTex(512, 512, (ctx, w, h) => {
+        ctx.fillStyle = '#80603f'; ctx.fillRect(0, 0, w, h);
+        const r = lcg(7);
+        for (let i = 0; i < 70; i++) { // faixas de tom
+          const x = r() * w, bw = 20 + r() * 80;
+          ctx.fillStyle = r() < .5 ? `rgba(70,44,24,${.04 + r() * .08})` : `rgba(210,170,125,${.03 + r() * .07})`;
+          for (const dx of [-w, 0, w]) ctx.fillRect(x + dx, 0, bw, h);
+        }
+        for (let i = 0; i < 700; i++) { // veios verticais ondulados (repetem sem emenda)
+          const x = r() * w, lw = .4 + r() * 1.1, amp = 1 + r() * 3, ph = r() * 6.28, k = 1 + Math.floor(r() * 3);
+          ctx.strokeStyle = r() < .55 ? `rgba(55,34,18,${.03 + r() * .09})` : `rgba(215,178,135,${.03 + r() * .07})`;
+          ctx.lineWidth = lw;
+          for (const dx of [-w, 0, w]) {
+            ctx.beginPath();
+            for (let y = 0; y <= h; y += 8) { const xx = x + dx + Math.sin(y / h * 6.283 * k + ph) * amp; y ? ctx.lineTo(xx, y) : ctx.moveTo(xx, y); }
+            ctx.stroke();
+          }
+        }
+        for (let i = 0; i < 1100; i++) { ctx.fillStyle = `rgba(40,24,12,${r() * .12})`; ctx.fillRect(r() * w, r() * h, 1, 2 + r() * 9); }
+      });
+      const melaminaTex = (base, grain, seed) => canvasTex(256, 256, (ctx, w, h) => {
+        ctx.fillStyle = base; ctx.fillRect(0, 0, w, h);
+        const r = lcg(seed);
+        for (let i = 0; i < 2600; i++) { ctx.fillStyle = `rgba(${grain},${r() * .07})`; ctx.fillRect(r() * w, r() * h, 1 + r() * 2, 1); }
+      });
+      const brancoMapTex = melaminaTex('#f3f4f1', '90,95,100', 11);
+      const brancoTxMapTex = melaminaTex('#e4e7e5', '70,78,84', 23);
+      const pretoMapTex = melaminaTex('#222226', '255,255,255', 31);
+      const carvalhoTex = canvasTex(512, 512, (ctx, w, h) => { // piso: tábuas ao longo da profundidade
+        const r = lcg(99), n = 6, pw = w / n;
+        for (let i = 0; i < n; i++) {
+          const tone = 168 + Math.floor(r() * 26);
+          ctx.fillStyle = `rgb(${tone + 22},${tone},${tone - 38})`; ctx.fillRect(i * pw, 0, pw, h);
+          for (let g = 0; g < 40; g++) {
+            ctx.strokeStyle = r() < .5 ? `rgba(90,62,34,${.05 + r() * .1})` : `rgba(235,205,160,${.05 + r() * .1})`;
+            ctx.lineWidth = .6 + r() * 1.4;
+            const gx = i * pw + 4 + r() * (pw - 8), amp = 1 + r() * 3, ph = r() * 6.28;
+            ctx.beginPath();
+            for (let y = 0; y <= h; y += 8) { const xx = gx + Math.sin(y / h * 6.283 + ph) * amp; y ? ctx.lineTo(xx, y) : ctx.moveTo(xx, y); }
+            ctx.stroke();
+          }
+          const cut = r() * h; // emenda da tábua
+          ctx.fillStyle = 'rgba(40,26,14,.55)'; ctx.fillRect(i * pw, cut, pw, 1.5);
+          ctx.fillStyle = 'rgba(40,26,14,.6)'; ctx.fillRect(i * pw, 0, 1.5, h);
+        }
+      });
+      // UV em escala real (1 repetição = 1 m), para o veio não esticar em peças de tamanhos diferentes
+      function scaleUV(geo, dx, dy, dz) {
+        const uv = geo.attributes.uv, dims = [[dz, dy], [dz, dy], [dx, dz], [dx, dz], [dx, dy], [dx, dy]];
+        for (let f = 0; f < 6; f++) for (let k = 0; k < 4; k++) {
+          const i = f * 4 + k; uv.setXY(i, uv.getX(i) * dims[f][0] / 1000, uv.getY(i) * dims[f][1] / 1000);
+        }
+        uv.needsUpdate = true;
+      }
+      function boxUV(dx, dy, dz) { const g = new THREE.BoxGeometry(M(dx), M(dy), M(dz)); scaleUV(g, dx, dy, dz); return g; }
+      const texMat = (map, rough, bump) => new THREE.MeshStandardMaterial({ color: 0xffffff, map, roughness: rough, bumpMap: bump || null, bumpScale: bump ? 0.2 : 0 });
 
       // Materials
-      const matFloor = new THREE.MeshStandardMaterial({ color: 0xd6c7b2, roughness: 0.75 });
+      const matFloor = new THREE.MeshStandardMaterial({ color: 0xffffff, map: carvalhoTex, roughness: 0.5, bumpMap: carvalhoTex, bumpScale: 0.2 });
       const matWall = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.85, transparent: true, opacity: 0.32 });
-      const matNodo = new THREE.MeshStandardMaterial({ color: 0x9c7a5b, roughness: 0.55 });
-      const matBranco = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45 });
-      const matBrancoTx = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.5 });
-      const matPreto = new THREE.MeshStandardMaterial({ color: 0x222226, roughness: 0.4 });
-      const matMetal = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.75, roughness: 0.25 });
+      const matNodo = texMat(woodTex, 0.48, woodTex);
+      const matBranco = texMat(brancoMapTex, 0.42);
+      const matBrancoTx = texMat(brancoTxMapTex, 0.55);
+      const matPreto = texMat(pretoMapTex, 0.38);
+      const matMetal = new THREE.MeshStandardMaterial({ color: 0xb8c0c8, metalness: 0.45, roughness: 0.32 });
       const matGlass = new THREE.MeshStandardMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.45, roughness: 0.1 });
 
       // Floor (L-shape)
-      const floorMain = new THREE.Mesh(new THREE.BoxGeometry(M(3635), 0.04, M(4986)), matFloor);
+      const floorMain = new THREE.Mesh(boxUV(3635, 40, 4986), matFloor);
       floorMain.position.set(M(3635/2), -0.02, M(4986/2));
       floorMain.receiveShadow = true;
       scene3D.add(floorMain);
 
-      const floorCorridor = new THREE.Mesh(new THREE.BoxGeometry(M(925), 0.04, M(920)), matFloor);
+      const floorCorridor = new THREE.Mesh(boxUV(925, 40, 920), matFloor);
       floorCorridor.position.set(M(925/2), -0.02, M(4986 + 920/2));
       floorCorridor.receiveShadow = true;
       scene3D.add(floorCorridor);
@@ -706,6 +786,7 @@ function init3D() {
       // Helper to add clickable board (x0, y0, z0 = min corner in mm; dx, dy, dz = dimensions in mm)
       function addBoard(pieceId, x0, y0, z0, dx, dy, dz, material) {
         const geo = new THREE.BoxGeometry(M(dx), M(dy), M(dz));
+        scaleUV(geo, dx, dy, dz);
         const mesh = new THREE.Mesh(geo, material.clone());
         mesh.position.set(M(x0 + dx/2), M(y0 + dy/2), M(z0 + dz/2));
         mesh.castShadow = true;
@@ -829,9 +910,38 @@ function init3D() {
       const cm2 = new THREE.Mesh(new THREE.BoxGeometry(M(450), M(620), M(400)), matBranco);
       cm2.position.set(M(3310), M(310), M(2045 + 200));
       bedGroup.add(cm2);
+      bedGroup.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
       scene3D.add(bedGroup);
 
 
+
+  // ---- iluminação dinâmica ----
+  hemi = new THREE.HemisphereLight(0xcfe3ff, 0xb8a58a, 0.6); scene3D.add(hemi);
+  sun = new THREE.DirectionalLight(0xfff1dc, 1.0);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 0.5, far: 30 });
+  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+  sun.target.position.set(1.85, 0.5, 2.5); scene3D.add(sun, sun.target);
+  moonL = new THREE.DirectionalLight(0x7f9cff, 0); moonL.position.set(-4, 8, 3); scene3D.add(moonL);
+  winLight = new THREE.PointLight(0xdbeaff, 0, 6, 2); winLight.position.set(3.2, 1.4, 3.7); scene3D.add(winLight);
+
+  // luminárias do projeto: 6 spots no corredor do closet + 2 arandelas na cabeceira
+  fixtures = new THREE.Group();
+  const glowMat = new THREE.MeshBasicMaterial({ color: 0xfff4d6 });
+  const glowWarm = new THREE.MeshBasicMaterial({ color: 0xffc278 });
+  [[1.5, 0.78], [2.3, 0.78], [3.0, 0.78], [1.5, 1.26], [2.3, 1.26], [3.0, 1.26]].forEach(([x, z]) => {
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.012, 20), glowMat); disc.position.set(x, 2.79, z); fixtures.add(disc);
+    const pl = new THREE.PointLight(0xfff0d2, 1.5, 4.2, 2); pl.position.set(x, 2.68, z); fixtures.add(pl); interiorLights.push(pl);
+  });
+  [1.19, 3.29].forEach(x => {
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), glowWarm); bulb.position.set(x, 1.35, 2.08); fixtures.add(bulb);
+    const pl = new THREE.PointLight(0xffb866, 1.6, 4, 2); pl.position.set(x, 1.35, 2.15); fixtures.add(pl); interiorLights.push(pl);
+  });
+  scene3D.add(fixtures);
+  // cores sólidas (sem textura) estavam em sRGB: converter para linear por causa da saída sRGB
+  const seen = new Set();
+  scene3D.traverse(o => { const m = o.material; if (m && !seen.has(m) && !m.map && m.color) { seen.add(m); m.color.convertSRGBToLinear(); } });
+  setTime(+$('#t-hour').value);
   const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
   let down = { x: 0, y: 0 };
   const el = renderer3D.domElement;
@@ -860,6 +970,27 @@ function init3D() {
     controls3D.update(); renderer3D.render(scene3D, camera3D);
   })();
   setCamPreset('overview');
+}
+function fmtHour(h) { const hh = Math.floor(h), mm = Math.round((h - hh) * 60); return String(hh).padStart(2, '0') + ':' + String(mm % 60).padStart(2, '0'); }
+function setTime(h) {
+  $('#t-hour-o').textContent = fmtHour(h);
+  if (!sun) return;
+  const a = Math.PI * (h - 6) / 12, elev = Math.sin(a), day = Math.max(0, elev);
+  const k = Math.min(1, Math.max(0, elev / 0.55));
+  sun.position.set(1.85 + Math.cos(a) * 9, Math.max(elev, 0.04) * 9 + 0.4, 2.5 + Math.cos(a * 0.5) * 3);
+  sun.color.setRGB(1, 0.58 + 0.4 * k, 0.32 + 0.6 * k);
+  sun.intensity = day > 0 ? 0.25 + 1.15 * Math.pow(k, 0.7) : 0;
+  const mix = (c1, c2, t) => new THREE.Color(c1).lerp(new THREE.Color(c2), t);
+  hemi.color.copy(mix(0x3b4c80, 0xd2e4ff, Math.min(1, day * 1.4)));
+  hemi.groundColor.copy(mix(0x2a2622, 0xb9a98c, Math.min(1, day * 1.4)));
+  hemi.intensity = 0.5 + 0.25 * Math.min(1, day * 1.3);
+  moonL.intensity = 0.9 * (1 - Math.min(1, day * 3));
+  winLight.intensity = 1.1 * Math.min(1, day * 1.5);
+  $('#viewport-3d').classList.toggle('night', elev < 0.04);
+}
+function setInterior(on) {
+  if (fixtures) fixtures.visible = on;
+  interiorLights.forEach(l => l.visible = on);
 }
 function setCamPreset(name) {
   if (!camera3D) return;
@@ -891,11 +1022,18 @@ $('#t-bed').addEventListener('click', e => {
   e.currentTarget.setAttribute('aria-pressed', on);
   if (bedGroup) bedGroup.visible = on;
 });
+$('#t-hour').addEventListener('input', e => setTime(+e.target.value));
+$$('[data-hour]').forEach(b => b.addEventListener('click', () => { $('#t-hour').value = b.dataset.hour; setTime(+b.dataset.hour); }));
+$('#t-lights').addEventListener('click', e => {
+  const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+  e.currentTarget.setAttribute('aria-pressed', on); setInterior(on);
+});
 $('#f-q').addEventListener('input', renderCutTable);
 $('#f-mat').addEventListener('change', renderCutTable);
 buildRail(); buildStrip(); renderEmptyLabel(); renderPlanta(); init3D();
-// atalho: arquivo.html#vista/zona/idPeca  (ex.: #elev/sapateira/Z2-9)
-const [hv, hz, hs] = location.hash.slice(1).split('/');
+// atalho: arquivo.html#vista/zona/idPeca  (ex.: #elev/sapateira/Z2-9; 4º item opcional = hora, ex.: #3d/all//20.5)
+const [hv, hz, hs, hh] = location.hash.slice(1).split('/');
+if (hh) { $('#t-hour').value = hh; setTime(+hh); }
 if (hz && ZONES.some(z => z.id === hz)) setZone(hz);
 if (['3d','planta','elev','corte'].includes(hv)) setView(hv);
 if (hs && BYID[hs]) selectPiece(hs, 'hash');
