@@ -476,7 +476,7 @@
     <!-- ABA 1: 3D INTERATIVO -->
     <section id="tab-3d" class="tab-panel active">
       <div class="audit-banner">
-        <strong>Auditoria de Arquiteto Sênior aplicada (0% sobreposição):</strong> Armário Norte (<code>862..3075</code>) encaixa na Sapateira Leste (<code>x=3075..3635, z=560..1485</code>); Divisória (<code>x=855..3635, z=1485..2045</code>) soma <code>527 + 18 + 15 = 560 mm</code> exatos; Passagem Oeste = <code>855 mm</code>; Corredor Closet = <code>925 mm</code>.
+        <strong>Auditoria de Arquiteto Sênior aplicada (0% sobreposição):</strong> Armário Norte (<code>x=855..3635, z=0..560</code>) é <strong>espelho</strong> da Divisória: mesmos vãos <code>905 / 535 / 1265</code>, cabideiro simples + colmeia + cabideiro duplo, indo até a parede Leste. Divisória <code>527 + 18 + 15 = 560 mm</code>; Norte <code>27 folga + 6 fundo + 527 = 560 mm</code>; Corredor Closet = <code>925 mm</code>; Passagem Oeste = <code>855 mm</code>.
       </div>
       <div class="workspace-grid">
         <div class="canvas-card">
@@ -521,7 +521,7 @@
       <div class="pill-group" style="margin-bottom:14px">
         <button class="pill active" onclick="selectElevation('cabeceira', this)">Zona 1A: Cabeceira (Nodo)</button>
         <button class="pill" onclick="selectElevation('closet-divisoria', this)">Zona 1B: Divisória (Closet)</button>
-        <button class="pill" onclick="selectElevation('armario-norte', this)">Zona 2: Armário Norte + Sapateira</button>
+        <button class="pill" onclick="selectElevation('armario-norte', this)">Zona 2: Armário Norte (espelho)</button>
         <button class="pill" onclick="selectElevation('parede-tv', this)">Zona 3: Parede Sul (TV + Prateleiras)</button>
       </div>
       <div class="workspace-grid">
@@ -607,14 +607,13 @@
       { id: 'Z1B-5', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Tampo Superior + Régua Teto (2x)', qtd: 2, l: 1382, a: 545, e: 15, mat: 'MDF Branco Mat', cor: '#cbd5e1', fita: '1C', obs: 'Fecha o topo em y=2780 mm + régua de ajuste de 20 mm.' },
       { id: 'Z1B-6', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Base', peca: 'Rodapé / Base Recuada (2x)', qtd: 2, l: 1382, a: 60, e: 18, mat: 'MDF Branco Tx', cor: '#94a3b8', fita: '1C', obs: 'Nivelamento e apoio no piso (0..60 mm).' },
 
-      // Zona 2 - Armário Parede Norte + Sapateira Leste
-      { id: 'Z2-1', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste (Inf. 2265 + Sup. 535)', qtd: 2, l: 560, a: 2265, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'x=847..862, z=0..560. Face visível ao entrar pela porta NW.' },
-      { id: 'Z2-2', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Laterais Módulos N1/N2/N3 (6x Inf + 6x Sup)', qtd: 12, l: 545, a: 2150, e: 15, mat: 'MDF Branco Mat', cor: '#f8fafc', fita: '1C', obs: 'N1=900, N2=520, N3=793 mm (x=862..3075). Zero colisão.' },
-      { id: 'Z2-3', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Prateleiras & Bases Norte (N1/N2/N3)', qtd: 9, l: 763, a: 545, e: 15, mat: 'MDF Branco Mat', cor: '#f1f5f9', fita: '1C', obs: 'Bases inferiores, prateleiras internas e bases de maleiro.' },
-      { id: 'Z2-4', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Tampo Superior Norte (2x)', qtd: 2, l: 1106, a: 560, e: 15, mat: 'MDF Branco Mat', cor: '#cbd5e1', fita: '1C', obs: 'Fecha x=862..3075 no teto.' },
-      { id: 'Z2-5', elev: 'armario-norte', zona: 'Zona 2 - Sapateira Leste', modulo: 'Torre Sapateira', peca: 'Laterais Sapateira Leste (2x Inf + 2x Sup)', qtd: 4, l: 560, a: 2150, e: 15, mat: 'MDF Branco Mat', cor: '#f8fafc', fita: '1C', obs: 'x=3075..3635, z=560..1485 (925 mm livres sem colisão).' },
-      { id: 'Z2-6', elev: 'armario-norte', zona: 'Zona 2 - Sapateira Leste', modulo: 'Torre Sapateira', peca: 'Prateleiras Rasas Sapateira (10x)', qtd: 10, l: 895, a: 540, e: 15, mat: 'MDF Branco Mat', cor: '#f1f5f9', fita: '1C', obs: 'Espaçamento ~165 mm entre prateleiras.' },
-      { id: 'Z2-7', elev: 'armario-norte', zona: 'Zona 2 - Fundos', peca: 'Fundos Alvenaria 6 mm (4x)', qtd: 4, l: 920, a: 2750, e: 6, mat: 'MDF Branco Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'MDF 6 mm encaixado contra alvenaria.' },
+      // Zona 2 - Armário Parede Norte (ESPELHO da face do closet da divisória)
+      { id: 'Z2-1', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste (Inf. 2265 + Sup. 535)', qtd: 2, l: 560, a: 2265, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'x=855..870, z=0..560. Alinhado ao topo Nodo da divisória (mesmo x).' },
+      { id: 'Z2-2', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Divisórias Verticais Norte (4x Inf 2150 + 4x Sup 555)', qtd: 8, l: 527, a: 2150, e: 15, mat: 'MDF Branco Mat', cor: '#f8fafc', fita: '1C', obs: 'x=870, 1790, 2340, 3620; z=33..560. Idênticas às da divisória (vãos 905 / 535 / 1265).' },
+      { id: 'Z2-3', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Bases, Maleiros e Prateleiras (905 / 535 / 1265)', qtd: 11, l: 905, a: 527, e: 15, mat: 'MDF Branco Mat', cor: '#f1f5f9', fita: '1C', obs: '3 bases (y=60) + 3 bases maleiro (y=2210) + 5 prateleiras colmeia de 535 mm no vão central. Vãos de cabideiro: oeste 905 (simples) e leste 1265 (duplo).' },
+      { id: 'Z2-4', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Tampo Superior + Régua Teto (2x)', qtd: 2, l: 1382, a: 527, e: 15, mat: 'MDF Branco Mat', cor: '#cbd5e1', fita: '1C', obs: 'x=870..3635 até a parede Leste. Régua de ajuste 20 mm.' },
+      { id: 'Z2-5', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Base', peca: 'Rodapé / Base Recuada (2x)', qtd: 2, l: 1382, a: 60, e: 18, mat: 'MDF Branco Tx', cor: '#94a3b8', fita: '1C', obs: 'Nivelamento (0..60 mm), igual à divisória.' },
+      { id: 'Z2-7', elev: 'armario-norte', zona: 'Zona 2 - Fundos', modulo: 'Fundo', peca: 'Fundo 6 mm contra alvenaria (2x)', qtd: 2, l: 1382, a: 2720, e: 6, mat: 'MDF Branco Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'z=27..33, deixa 27 mm de folga p/ prumo da parede e eletroduto.' },
 
       // Zona 3 - Parede Sul (TV + Prateleiras)
       { id: 'Z3-1', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Inferior (Esq)', qtd: 1, l: 900, a: 2265, e: 15, mat: 'MDF Nodo', cor: '#9c7a5b', fita: '4L', obs: 'x=925..1825.' },
@@ -794,32 +793,30 @@
         scene3D.add(rod);
       });
 
-      // === ZONA 2: ARMÁRIO NORTE (x=847..3075, z=0..560) + SAPATEIRA LESTE (x=3075..3635, z=560..1485) ===
-      addBoard('Z2-1', 847, 0, 0, 15, 2265, 560, matNodo);
-      addBoard('Z2-1', 847, 2265, 0, 15, 535, 560, matNodo);
-      // Laterais N1 (862..1762), N2 (1762..2282), N3 (2282..3075)
-      [862, 1747, 1762, 2267, 2282, 3060].forEach(xPos => {
-        addBoard('Z2-2', xPos, 60, 15, 15, 2720, 545, matBranco);
+      // === ZONA 2: ARMÁRIO NORTE — ESPELHO DA DIVISÓRIA (x=855..3635, z=0..560) ===
+      // z=0..27 folga alvenaria | z=27..33 fundo 6 mm | z=33..560 interior 527 mm (igual à divisória)
+      addBoard('Z2-1', 855, 0, 0, 15, 2265, 560, matNodo);
+      addBoard('Z2-1', 855, 2265, 0, 15, 535, 560, matNodo);
+      addBoard('Z2-7', 870, 60, 27, 2765, 2720, 6, matBrancoTx);
+      addBoard('Z2-5', 870, 0, 33, 2765, 60, 497, matBrancoTx);
+      [870, 1790, 2340, 3620].forEach(xPos => {
+        addBoard('Z2-2', xPos, 60, 33, 15, 2720, 527, matBranco);
       });
-      // Bases e prateleiras Norte
-      addBoard('Z2-3', 877, 60, 15, 870, 15, 545, matBranco);
-      addBoard('Z2-3', 877, 2210, 15, 870, 15, 545, matBranco);
-      addBoard('Z2-3', 1777, 60, 15, 490, 15, 545, matBranco);
-      addBoard('Z2-3', 1777, 450, 15, 490, 15, 545, matBranco);
-      addBoard('Z2-3', 1777, 850, 15, 490, 15, 545, matBranco);
-      addBoard('Z2-3', 1777, 2210, 15, 490, 15, 545, matBranco);
-      addBoard('Z2-3', 2297, 60, 15, 763, 15, 545, matBranco);
-      addBoard('Z2-3', 2297, 2210, 15, 763, 15, 545, matBranco);
-      addBoard('Z2-4', 862, 2780, 0, 2213, 20, 560, matBrancoTx);
-
-      // Sapateira Leste (x=3075..3635, z=560..1485)
-      addBoard('Z2-5', 3075, 60, 560, 560, 2720, 15, matBranco);
-      addBoard('Z2-5', 3075, 60, 1470, 560, 2720, 15, matBranco);
-      for (let i = 0; i < 10; i++) {
-        addBoard('Z2-6', 3080, 140 + i*180, 575, 540, 15, 895, matBranco);
+      [[885, 905], [1805, 535], [2355, 1265]].forEach(v => {
+        addBoard('Z2-3', v[0], 60, 33, v[1], 15, 527, matBranco);
+        addBoard('Z2-3', v[0], 2210, 33, v[1], 15, 527, matBranco);
+      });
+      for (let i = 1; i <= 5; i++) {
+        addBoard('Z2-3', 1805, 60 + i*350, 33, 535, 15, 527, matBranco);
       }
-      addBoard('Z2-5', 3075, 2210, 575, 550, 15, 895, matBranco);
-      addBoard('Z2-4', 3075, 2780, 560, 560, 20, 925, matBrancoTx);
+      addBoard('Z2-4', 870, 2780, 33, 2765, 20, 527, matBrancoTx);
+      // Cabideiros espelhados (z=296 = centro do interior; divisória usa z=1748)
+      [ {x1:895,x2:1780,y:2050}, {x1:2365,x2:3610,y:2050}, {x1:2365,x2:3610,y:1080} ].forEach(r => {
+        const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, M(r.x2-r.x1), 12), matMetal);
+        rod.rotation.z = Math.PI/2;
+        rod.position.set(M((r.x1+r.x2)/2), M(r.y), M(296));
+        scene3D.add(rod);
+      });
 
       // === ZONA 3: PAREDE SUL / TV (x=925..3635, z=4953..4986) ===
       addBoard('Z3-1', 925, 0, 4953, 900, 2265, 15, matNodo);
@@ -950,12 +947,10 @@
         <text x="${ox+mm(460)}" y="${oy+mm(5906)+24}" font-size="11" text-anchor="middle" fill="#0f766e" font-weight="700">Porta Entrada 920 mm</text>
         <rect x="${ox+mm(3635)-7}" y="${oy+mm(2696)}" width="14" height="${mm(2070)}" fill="#bae6fd" stroke="#0284c7" stroke-width="2" />
         <text x="${ox+mm(3635)+18}" y="${oy+mm(3731)}" font-size="11" fill="#0284c7" font-weight="700" transform="rotate(90, ${ox+mm(3635)+18}, ${oy+mm(3731)})" text-anchor="middle">Janela 2070×1680 (Peitoril 461)</text>
-        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 2 — Armário Norte + Sapateira Leste', 'Norte: 862..3075 (2213 mm) | Sapateira: 560 × 925 mm (z=560..1485)', 'Encaixe em L 100% sem sobreposição. Corredor interno livre de 925 mm.', 'armario-norte', this)">
-          <rect x="${ox+mm(862)}" y="${oy}" width="${mm(2213)}" height="${mm(560)}" fill="#f8fafc" stroke="#64748b" stroke-width="2" />
-          <rect x="${ox+mm(847)}" y="${oy}" width="${mm(15)}" height="${mm(560)}" fill="#9c7a5b" />
-          <rect x="${ox+mm(3075)}" y="${oy+mm(560)}" width="${mm(560)}" height="${mm(925)}" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
-          <text x="${ox+mm(1970)}" y="${oy+mm(290)}" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">Armário Norte (2213×560)</text>
-          <text x="${ox+mm(3355)}" y="${oy+mm(1020)}" font-size="10" text-anchor="middle" font-weight="700" fill="#1e293b">Sapateira 925</text>
+        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 2 — Armário Norte (espelho da Divisória)', '2780 × 560 × 2800 mm (x=855..3635, z=0..560)', 'Vai até a parede Leste. Idêntico à face do closet da divisória: cabideiro 905 | colmeia 535 | cabideiro duplo 1265. Corredor livre 925 mm.', 'armario-norte', this)">
+          <rect x="${ox+mm(870)}" y="${oy}" width="${mm(2765)}" height="${mm(560)}" fill="#f8fafc" stroke="#64748b" stroke-width="2" />
+          <rect x="${ox+mm(855)}" y="${oy}" width="${mm(15)}" height="${mm(560)}" fill="#9c7a5b" />
+          <text x="${ox+mm(2250)}" y="${oy+mm(290)}" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">Armário Norte (2765×560) — espelho</text>
         </g>
         <g class="clickable-piece" onclick="inspectPlantaZona('Zona 1 — Divisória Cabeceira × Closet', '2780 × 560 × 2800 mm (x=855..3635, z=1485..2045)', 'Passagem Oeste: 855 mm. Miolo: 527 mm closet + 18 mm fundo estrutural + 15 mm Nodo.', 'cabeceira', this)">
           <rect x="${ox+mm(855)}" y="${oy+mm(1485)}" width="${mm(2780)}" height="${mm(560)}" fill="#9c7a5b" stroke="#5c4028" stroke-width="2" />
@@ -1011,7 +1006,7 @@
       const titles = {
         'cabeceira': 'Zona 1A — Cabeceira (Face Cama — MDF Nodo)',
         'closet-divisoria': 'Zona 1B — Divisória (Face Closet — MDF Branco Mat)',
-        'armario-norte': 'Zona 2 — Armário Norte (2213 mm) + Sapateira Leste',
+        'armario-norte': 'Zona 2 — Armário Norte (espelho da Divisória, até a parede Leste)',
         'parede-tv': 'Zona 3 — Parede Sul (Painel TV 2710 mm + Prateleiras Pretas)'
       };
       document.getElementById('elev-title').textContent = titles[elevId];
@@ -1058,26 +1053,31 @@
         const w = mm(2765);
         content += pieceRect('Z1B-0', ox, oy, w, mm(2800), '#e2e8f0', '', '');
         content += pieceRect('Z1B-5', ox, oy, w, mm(20), '#cbd5e1', 'Tampo + Régua Teto (20 mm)', '');
-        content += pieceRect('Z1B-3', ox, oy+mm(535), w, mm(20), '#f1f5f9', 'Bases Maleiro (920 / 550 / 1295)', '');
-        [0, 920, 1470, 2745].forEach(pos => {
+        content += pieceRect('Z1B-3', ox, oy+mm(575), w, mm(15), '#f1f5f9', 'Bases Maleiro (920 / 550 / 1295)', '');
+        [0, 920, 1470, 2750].forEach(pos => {
           content += pieceRect('Z1B-1', ox+mm(pos), oy+mm(20), mm(20), mm(2720), '#f8fafc', '', '');
         });
         for (let i = 1; i <= 5; i++) {
-          content += pieceRect('Z1B-4', ox+mm(940), oy+mm(555 + i*350), mm(530), mm(20), '#f1f5f9', 'Prat.', '');
+          content += pieceRect('Z1B-4', ox+mm(935), oy+mm(2725 - i*350), mm(535), mm(15), '#f1f5f9', 'Prat.', '');
         }
         content += pieceRect('Z1B-6', ox, oy+mm(2740), w, mm(60), '#cbd5e1', 'Rodapé Recuado 60 mm', '');
       } else if (elevId === 'armario-norte') {
-        content += pieceRect('Z2-7', ox, oy, mm(2788), mm(2800), '#e2e8f0', '', '');
-        content += pieceRect('Z2-1', ox, oy, mm(45), mm(2800), '#9c7a5b', '', '');
-        content += pieceRect('Z2-4', ox+mm(45), oy, mm(2743), mm(20), '#cbd5e1', 'Tampo Superior Norte + Sapateira', '');
-        [45, 945, 1465, 2228].forEach(pos => {
-          content += pieceRect('Z2-2', ox+mm(pos), oy+mm(20), mm(20), mm(2720), '#f8fafc', '', '');
+        const w = mm(2765);
+        content += pieceRect('Z2-7', ox, oy, w, mm(2800), '#e2e8f0', '', '');
+        content += pieceRect('Z2-4', ox, oy, w, mm(20), '#cbd5e1', 'Tampo + Régua Teto (20 mm)', '');
+        content += pieceRect('Z2-3', ox, oy+mm(575), w, mm(15), '#f1f5f9', 'Bases Maleiro (905 / 535 / 1265)', '');
+        [0, 920, 1470, 2750].forEach(pos => {
+          content += pieceRect('Z2-2', ox+mm(pos), oy+mm(20), mm(15), mm(2720), '#f8fafc', '', '');
         });
-        content += pieceRect('Z2-3', ox+mm(65), oy+mm(540), mm(2163), mm(20), '#f1f5f9', 'Bases & Prateleiras Norte (N1/N2/N3)', '');
-        content += pieceRect('Z2-5', ox+mm(2228), oy+mm(20), mm(560), mm(2720), '#f8fafc', '', '');
-        for (let i = 1; i <= 10; i++) {
-          content += pieceRect('Z2-6', ox+mm(2248), oy+mm(650 + i*185), mm(520), mm(18), '#f1f5f9', i===5?'10 Prateleiras Sapateira':'', '');
+        for (let i = 1; i <= 5; i++) {
+          content += pieceRect('Z2-3', ox+mm(935), oy+mm(2725 - i*350), mm(535), mm(15), '#f1f5f9', 'Prat.', '');
         }
+        content += pieceRect('Z2-5', ox, oy+mm(2740), w, mm(60), '#cbd5e1', 'Rodapé Recuado 60 mm', '');
+        content += `<line x1="${ox+mm(25)}" y1="${oy+mm(750)}" x2="${ox+mm(910)}" y2="${oy+mm(750)}" stroke="#475569" stroke-width="4" pointer-events="none"/>`;
+        content += `<line x1="${ox+mm(1495)}" y1="${oy+mm(750)}" x2="${ox+mm(2740)}" y2="${oy+mm(750)}" stroke="#475569" stroke-width="4" pointer-events="none"/>`;
+        content += `<line x1="${ox+mm(1495)}" y1="${oy+mm(1720)}" x2="${ox+mm(2740)}" y2="${oy+mm(1720)}" stroke="#475569" stroke-width="4" pointer-events="none"/>`;
+        content += `<text x="${ox+mm(465)}" y="${oy+mm(730)}" font-size="10" text-anchor="middle" fill="#334155" pointer-events="none">Cabideiro</text>`;
+        content += `<text x="${ox+mm(2117)}" y="${oy+mm(730)}" font-size="10" text-anchor="middle" fill="#334155" pointer-events="none">Cabideiro Duplo</text>`;
       } else if (elevId === 'parede-tv') {
         content += pieceRect('Z3-4', ox, oy, mm(2710), mm(535), '#9c7a5b', 'Painel TV Superior (900 + 910 + 900)', '535 mm altura');
         content += pieceRect('Z3-1', ox, oy+mm(535), mm(900), mm(2265), '#9c7a5b', 'Painel Esq', '900×2265');

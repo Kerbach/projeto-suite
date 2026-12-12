@@ -46,25 +46,9 @@ Legenda de Fita de Borda: **1C** = 1 comprimento | **2C** = 2 comprimentos | **1
 | 5 | Prateleiras Colmeia Central | `~530` | `520` | `15 mm` | `Branco Mat` | `1C` | Vão central da divisória |
 | 2 | Rodapé / Base Recuada | `~1380` | `50` | `18 mm` | `Branco Tx` | `1C` | Nivelamento e apoio no piso |
 
-### 2.2. Zona 2 — Armário Parede Norte + Torre Sapateira Leste
+### 2.2. Zona 2 — Armário Parede Norte (espelho da Divisória)
 
-*Armário Norte: `2788 mm` (L) × `560 mm` (P) × `2800 mm` (A)*  
-*Sapateira Leste: `560 mm` (L) × `~870–900 mm` (P) × `2800 mm` (A)*
-
-| Qtd | Peça | Largura (mm) | Altura / Comp. (mm) | Esp. | Material | Fita de Borda | Observação |
-| :---: | :--- | :---: | :---: | :---: | :--- | :---: | :--- |
-| 1 | Topo Lateral Oeste Inferior (junto à porta) | `556` | `2265` | `15 mm` | `Nodo` | `4L` | Face visível ao entrar pela porta NW |
-| 1 | Topo Lateral Oeste Superior (junto à porta) | `565` | `535` | `15 mm` | `Nodo` | `4L` | Emenda a `2265 mm` |
-| 4 | Divisória Vertical Armário Norte (Inf.) | `545` | `2150` | `15 mm` | `Branco Mat` | `1C` | Forma os 3 vãos da parede Norte |
-| 4 | Divisória Vertical Armário Norte (Sup.) | `545` | `535` | `15 mm` | `Branco Mat` | `1C` | Maleiro parede Norte |
-| 1 | Tampo Superior Armário Norte (Oeste) | `560` | `1800` | `15 mm` | `Branco Mat` | `1C` | Fechamento superior |
-| 1 | Tampo Superior Armário Norte (Leste) | `560` | `988` | `15 mm` | `Branco Mat` | `1C` | Fechamento canto NE |
-| 6 | Prateleiras Internas Armário Norte | `~550–900` | `545` | `15 mm` | `Branco Mat` | `1C` | Bases + prateleiras baixas dos 3 vãos |
-| 2 | Lateral Vertical Torre Sapateira Leste | `545` | `2265` | `15 mm` | `Branco Mat` | `1C` | Canto NE (entre armário Norte e janela) |
-| 2 | Lateral Superior Torre Sapateira Leste | `545` | `535` | `15 mm` | `Branco Mat` | `1C` | Continuação até o teto |
-| 10 | Prateleiras Rasas Sapateira | `~850` | `520` | `15 mm` | `Branco Mat` | `1C` | Espaçamento ~`165 mm` entre prateleiras |
-| 3 | Fundos Armário Norte + Sapateira | `~920` | `2750` | `6 mm` | `Branco Tx` | — | Encaixado/parafusado contra alvenaria |
-| 2 | Rodapé / Base Recuada | `~1400` | `50` | `18 mm` | `Branco Tx` | `1C` | Nivelamento |
+> Atualizado em 2026-12-12: armário vai até a parede Leste; Torre Sapateira removida. **Lista de peças atualizada e oficial: [`plano-de-corte-marceneiro.csv`](../plano-de-corte-marceneiro.csv)** (linhas `Zona 2`). Mesmas peças e vãos da face do closet da divisória (`905 / 535 / 1265 mm`, profundidade interna `527 mm`).
 
 ### 2.3. Zona 3 — Parede Sul (Painel de TV + Prateleiras Pretas)
 

@@ -10,25 +10,23 @@ Zona 1 - Divisoria;Miolo Estrutural;Fundo Estrutural Central (Inf.);3;922;2265;1
 Zona 1 - Divisoria;Miolo Estrutural;Fundo Estrutural Superior (Maleiro);3;922;535;18;MDF Branco Tx;Nenhuma;Continuacao do fundo estrutural ate 2800 mm.
 Zona 1 - Divisoria;Closet Face Norte;Divisoria Vertical Interna Inf.;4;527;2150;15;MDF Branco Mat;1C;z=1485..2012. Divide vaos: 920 / 550 / 1295 mm.
 Zona 1 - Divisoria;Closet Face Norte;Divisoria Vertical Interna Sup.;4;527;515;15;MDF Branco Mat;1C;Divisorias do maleiro (2210..2725 mm).
-Zona 1 - Divisoria;Closet Face Norte;Prateleira Base / Maleiro Oeste;1;890;527;15;MDF Branco Mat;1C;Vao Oeste (cabideiro).
-Zona 1 - Divisoria;Closet Face Norte;Prateleira Base / Maleiro Centro;1;520;527;15;MDF Branco Mat;1C;Vao Central (colmeia).
+Zona 1 - Divisoria;Closet Face Norte;Prateleira Base / Maleiro Oeste;1;905;527;15;MDF Branco Mat;1C;Vao Oeste (cabideiro).
+Zona 1 - Divisoria;Closet Face Norte;Prateleira Base / Maleiro Centro;1;535;527;15;MDF Branco Mat;1C;Vao Central (colmeia).
 Zona 1 - Divisoria;Closet Face Norte;Prateleira Base / Maleiro Leste;1;1265;527;15;MDF Branco Mat;1C;Vao Leste (cabideiro duplo).
-Zona 1 - Divisoria;Closet Face Norte;Prateleiras Colmeia Central;5;520;527;15;MDF Branco Mat;1C;5 prateleiras internas no vao central.
+Zona 1 - Divisoria;Closet Face Norte;Prateleiras Colmeia Central;5;535;527;15;MDF Branco Mat;1C;5 prateleiras internas no vao central.
 Zona 1 - Divisoria;Closet Face Norte;Tampo Superior / Regua Teto;2;1382;545;15;MDF Branco Mat;1C;Fechamento superior + regua ajuste 20 mm.
 Zona 1 - Divisoria;Base;Rodape / Base Recuada;2;1382;60;18;MDF Branco Tx;1C;Nivelamento e apoio no piso (0..60 mm).
-Zona 2 - Armario Norte;Topo Corredor Oeste;Topo Lateral Oeste Inferior;1;560;2265;15;MDF Nodo;4L;x=847..862, z=0..560. Face visivel porta NW.
+Zona 2 - Armario Norte;Topo Corredor Oeste;Topo Lateral Oeste Inferior;1;560;2265;15;MDF Nodo;4L;x=855..870, z=0..560. Alinhado ao topo Nodo da divisoria.
 Zona 2 - Armario Norte;Topo Corredor Oeste;Topo Lateral Oeste Superior;1;560;535;15;MDF Nodo;4L;Emenda a 2265 mm do piso.
-Zona 2 - Armario Norte;Caixaria Norte;Laterais Modulos N1/N2/N3 (Inf.);6;545;2150;15;MDF Branco Mat;1C;Modulos: N1=900, N2=520, N3=793 mm (x=862..3075).
-Zona 2 - Armario Norte;Caixaria Norte;Laterais Modulos N1/N2/N3 (Sup.);6;545;515;15;MDF Branco Mat;1C;Maleiros superiores dos modulos N1, N2, N3.
-Zona 2 - Armario Norte;Caixaria Norte;Prateleiras Modulo N1 (900 mm);2;870;545;15;MDF Branco Mat;1C;Base inferior + base maleiro N1.
-Zona 2 - Armario Norte;Caixaria Norte;Prateleiras Modulo N2 (520 mm);4;490;545;15;MDF Branco Mat;1C;Base + 2 prateleiras baixas + base maleiro N2.
-Zona 2 - Armario Norte;Caixaria Norte;Prateleiras Modulo N3 Canto (793 mm);3;763;545;15;MDF Branco Mat;1C;Base + prateleira canto + base maleiro N3.
-Zona 2 - Armario Norte;Caixaria Norte;Tampo Superior Norte;2;1106;560;15;MDF Branco Mat;1C;Fecha x=862..3075 no teto.
-Zona 2 - Sapateira Leste;Torre Sapateira;Laterais Sapateira Leste (Inf.);2;560;2150;15;MDF Branco Mat;1C;x=3075..3635, z=560..1485 (925 mm livres sem colisao).
-Zona 2 - Sapateira Leste;Torre Sapateira;Laterais Sapateira Leste (Sup.);2;560;515;15;MDF Branco Mat;1C;Maleiro da torre sapateira.
-Zona 2 - Sapateira Leste;Torre Sapateira;Prateleiras Rasas Sapateira;10;895;540;15;MDF Branco Mat;1C;Espacamento ~165 mm entre prateleiras (vao 895 mm).
-Zona 2 - Fundos;Fundos Alvenaria;Fundos Armario Norte + Sapateira;4;920;2750;6;MDF Branco Tx;Nenhuma;MDF 6 mm encaixado contra alvenaria.
-Zona 2 - Base;Base;Rodape / Base Recuada Norte+Leste;3;1045;60;18;MDF Branco Tx;1C;Nivelamento dos modulos N1, N2, N3 e Sapateira.
+Zona 2 - Armario Norte;Caixaria Norte (espelho);Divisoria Vertical Inf.;4;527;2150;15;MDF Branco Mat;1C;x=870/1790/2340/3620, z=33..560. Identica a divisoria.
+Zona 2 - Armario Norte;Caixaria Norte (espelho);Divisoria Vertical Sup.;4;527;555;15;MDF Branco Mat;1C;Maleiro (2225..2780 mm).
+Zona 2 - Armario Norte;Caixaria Norte (espelho);Base / Base Maleiro Oeste (cabideiro);2;905;527;15;MDF Branco Mat;1C;Vao oeste: cabideiro simples.
+Zona 2 - Armario Norte;Caixaria Norte (espelho);Base / Base Maleiro Centro (colmeia);2;535;527;15;MDF Branco Mat;1C;Vao central.
+Zona 2 - Armario Norte;Caixaria Norte (espelho);Base / Base Maleiro Leste (cabideiro duplo);2;1265;527;15;MDF Branco Mat;1C;Vao leste: cabideiro duplo ate a parede Leste.
+Zona 2 - Armario Norte;Caixaria Norte (espelho);Prateleiras Colmeia Central;5;535;527;15;MDF Branco Mat;1C;5 prateleiras no vao central (igual a divisoria).
+Zona 2 - Armario Norte;Caixaria Norte (espelho);Tampo Superior / Regua Teto;2;1382;527;15;MDF Branco Mat;1C;x=870..3635 + regua 20 mm.
+Zona 2 - Armario Norte;Base;Rodape / Base Recuada;2;1382;60;18;MDF Branco Tx;1C;Nivelamento 0..60 mm.
+Zona 2 - Fundos;Fundo;Fundo 6 mm contra alvenaria;2;1382;2720;6;MDF Branco Tx;Nenhuma;z=27..33, folga 27 mm p/ prumo e eletroduto.
 Zona 3 - Parede TV;Painel Sul;Painel TV Inferior (Esq/Dir);2;900;2265;15;MDF Nodo;4L;x=925..1825 e x=2735..3635.
 Zona 3 - Parede TV;Painel Sul;Painel TV Inferior (Centro);1;910;2265;15;MDF Nodo;4L;x=1825..2735. Soma exata = 2710 mm.
 Zona 3 - Parede TV;Painel Sul;Painel TV Superior (Esq/Dir);2;900;535;15;MDF Nodo;4L;Emenda a 2265 mm.

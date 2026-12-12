@@ -63,9 +63,9 @@
 
 ### 4.1. Auditoria Milimétrica Sem Sobreposições (Eixos X, Y, Z)
 
-- **Eixo X (Parede Norte `3635 mm` — Oeste → Leste):** `847 mm` (Porta NW) + `15 mm` (Topo `Nodo`) + `900 mm` (Módulo N1) + `520 mm` (Módulo N2) + `793 mm` (Módulo N3 Canto) + `560 mm` (Prof. Sapateira Leste) = **`3635 mm` exatos** (zero sobreposição no canto NE).
+- **Eixo X (Armário Norte, espelho da Divisória):** `855 mm` (passagem/porta NW) + `15 mm` (topo `Nodo`) + `905 + 15 + 535 + 15 + 1265 + 15 + 15 mm` (vãos e divisórias) = **`3635 mm` exatos**, indo até a parede Leste.
 - **Eixo X (Divisória Cabeceira `3635 mm`):** `855 mm` (Passagem livre alinhada à porta NW) + `15 mm` (Topo `Nodo` Oeste) + `920 + 925 + 920 mm` (`2765 mm` painéis `Nodo`) = **`3635 mm` exatos**.
-- **Eixo Z (Closet `1485 mm` — Norte → Divisória):** `560 mm` (Prof. Armário Norte) + `925 mm` (Corredor livre do closet / Largura da Sapateira Leste entre Armário Norte e Divisória) = **`1485 mm` exatos**.
+- **Eixo Z (Closet `1485 mm` — Norte → Divisória):** `560 mm` (Prof. Armário Norte = `27` folga + `6` fundo + `527` interior) + `925 mm` (Corredor livre do closet / Largura da Sapateira Leste entre Armário Norte e Divisória) = **`1485 mm` exatos**.
 - **Eixo Z (Profundidade da Divisória `560 mm`):** `527 mm` (Caixaria Closet Face Norte) + `18 mm` (Fundo Estrutural Central) + `15 mm` (Painel Cabeceira `Nodo`) = **`560 mm` exatos**.
 - **Eixo Z (Quarto até Parede TV `4986 mm`):** `1485 + 560` (Divisória até `2045 mm`) + `2108 mm` (Cama Queen até `4153 mm`) + `800 mm` (Circulação livre aos pés da cama) + `33 mm` (`18 mm` sarrafo + `15 mm` painel TV) = **`4986 mm` exatos**.
 - **Eixo X (Parede Sul TV `2710 mm`):** `900 + 910 + 900 mm` = **`2710 mm` exatos**. Prateleiras curtas (`600 mm`) afastadas `120 mm` da parede Leste (folga livre para cortina/persiana).
@@ -90,19 +90,12 @@
     2. **Vão Central:** Colmeia/torre com **5 prateleiras** internas + base (`~520–550 mm` largura).
     3. **Vão Oeste (junto ao corredor):** Cabideiro + prateleira de base.
 
-### Zona 2 — Armário Parede Norte + Torre Sapateira Leste (Closet)
+### Zona 2 — Armário Parede Norte (ESPELHO da face do closet da Divisória)
 
-- **Corredor interno do closet:** `920 mm` livres (`1485 mm` entre divisória e parede Norte menos `565 mm` de profundidade do armário Norte).
-- **Armário Parede Norte (`~2788 mm` L × `560 mm` P × `2800 mm` A):**
-  - Começa imediatamente após o batente da porta Noroeste (`847 mm`).
-  - Fechamento lateral esquerdo (voltado para a porta/corredor) em `Nodo`: `556 × 2265 mm` (inferior) + `565 × 535 mm` (superior).
-  - Caixaria interna em `Branco Tx/Mat` `15 mm`, dividida em **3 vãos** com base recuada (`50 mm`) e maleiro superior:
-    1. **Vão Nordeste (canto):** Prateleira inferior + vão alto + maleiro.
-    2. **Vão Central estreito:** 2 prateleiras inferiores + vão aberto superior/cabideiro.
-    3. **Vão Noroeste (junto à porta):** Plataforma/prateleira inferior elevada + vão de cabideiro longo.
-- **Torre Sapateira Parede Leste (canto Nordeste, entre armário Norte e janela):**
-  - Altura até o teto (`2800 mm`), largura `~560 mm` (alinhada ao armário Norte) × profundidade `~870–900 mm` (respeitando folga até a janela Leste).
-  - Contém **9 a 10 prateleiras rasas para sapatos** (espaçamento livre de `~165 mm` cada) + prateleira superior.
+- **Decisão (2026-12-12):** O canto Nordeste vai **até o fundo (parede Leste)** como cabideiro, idêntico ao outro lado. A antiga Torre Sapateira foi **removida**; calçados vão na colmeia central (5 prateleiras) de ambos os lados.
+- **Dimensões:** `2780 × 560 × 2800 mm` (`x=855..3635`, `z=0..560`). Corredor livre do closet: `925 mm`.
+- **Construção (igual à divisória):** topo lateral `Nodo` Oeste (`x=855..870`), rodapé `60 mm`, `4` divisórias verticais (`x=870/1790/2340/3620`), interior `527 mm` de profundidade (`z=33..560`), fundo `6 mm` em `z=27..33` (folga de `27 mm` para prumo/eletroduto), tampo + régua de teto `20 mm`.
+- **Vãos (espelho):** Oeste `905 mm` cabideiro simples (haste `y=2050`) | Centro `535 mm` colmeia 5 prateleiras | Leste `1265 mm` cabideiro duplo (hastes `y=2050` e `y=1080`), maleiro em `y=2210`.
 
 ### Zona 3 — Parede Sul (TV, Prateleiras e Janela)
 
