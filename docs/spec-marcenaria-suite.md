@@ -1,69 +1,130 @@
 # Spec: Projeto Executivo de Marcenaria — Suíte Casal
 
-**Branch:** `feat/projeto-marcenaria-suite`
-**Status:** Pausado — Agente de navegador atingiu limite de cota (`RESOURCE_EXHAUSTED 429`, reset em ~4h30m)
-**Última atualização:** 2026-12-11
+**Branch:** `feat/projeto-marcenaria-suite`  
+**Status:** Dados extraídos do Mooble — Projeto executivo de marcenaria consolidado  
+**Última atualização:** 2026-12-12
 
 ---
 
 ## 1. Padrão de Trabalho e Continuidade
 
-- **Uma branch por entrega:** Toda evolução ou entrega deste projeto deve ser feita em uma branch dedicada a partir de `main`.
-- **Documentação viva:** Esta spec registra decisões, medidas confirmadas, lista de peças, pendências e os próximos passos para que o trabalho possa ser retomado a qualquer momento sem perda de contexto.
+- **Uma branch por entrega:** Toda evolução ou entrega deste projeto é feita em uma branch dedicada a partir de `main`.
+- **Documentação viva:** Esta spec registra as medidas reais extraídas do Mooble, a reconciliação com a planta manuscrita, as decisões construtivas de marcenaria e os próximos passos.
+- **Documento complementar para o marceneiro:** [`plano-de-corte-e-materiais.md`](./plano-de-corte-e-materiais.md).
 
 ---
 
 ## 2. Fontes de Dados do Projeto
 
-1. **Projeto Mooble:** `https://planner.mooble.com/br/projeto/suite-casal_frZ5LftF/editar/cozinha/cozinhas-moduladas`
-   - Status: Extração interrompida por erro de cota no modelo do agente de navegador (`flash` — `RESOURCE_EXHAUSTED 429`). Pode ser retomada após o reset da cota, com outro modelo autorizado pelo usuário, ou com prints/exportação manual do botão "2D" e "Orçamento".
+1. **Projeto Mooble:** `https://planner.mooble.com/br/projeto/suite-casal_frZ5LftF/editar/cozinha/cozinhas-moduladas` (`Suite Casal de Walter`)
+   - **Status:** Extração concluída (geometria 2D/3D, aberturas, módulos, acabamentos, referências e cotas em milímetros).
+   - *Nota:* O botão **Orçamento** do Mooble exige login (`mooble.com/br/Login`), portanto toda a lista de itens e medidas foi extraída diretamente da cena 2D/3D via painéis de *Info / Detalhes / Posição*.
 2. **Planta manuscrita de referência:** [`planta-quarto-closet.jpeg`](../planta-quarto-closet.jpeg)
-3. **Captura inicial da tela do Mooble:** fornecida pelo usuário no início da sessão.
 
 ---
 
-## 3. Medidas Preliminares (Planta Manuscrita de Referência)
+## 3. Geometria do Ambiente e Reconciliação de Medidas
 
-> ⚠️ Valores abaixo são da planta manuscrita [`planta-quarto-closet.jpeg`](../planta-quarto-closet.jpeg) e serão cruzados/validados com os dados exatos extraídos do Mooble.
+### 3.1. Dimensões Gerais e Aberturas (Dados do Mooble)
 
-- **Pé-direito (altura):** `2,80 m` (`2800 mm`)
-- **Paredes principais (sentido horário aproximado):**
-  - Parede superior (fundo do closet): `3,635 m` (`3635 mm`) — sendo `0,847 m` à esquerda + `2,788 m` ocupados pelo armário superior do closet (`0,55 m` de profundidade).
-  - Parede direita: `4,920 m` (`4920 mm`) — região do closet com `2,00 m` no trecho superior, vão/passagem entre armários de `0,90 m`, e janela na região do quarto.
-  - Parede inferior (pé da cama / TV): `2,71 m` (`2710 mm`), com chanfro/degrau de `0,22 m` no canto direito e recuo de `0,97 m` para o corredor esquerdo.
-  - Parede esquerda: `5,190 m` (`5190 mm`), com largura do corredor de entrada de `0,92 m`.
-- **Cama e circulação:**
-  - Colchão: `1,58 m × 1,98 m` (Queen)
-  - Estrutura da cama: `1,68 m × 2,108 m`
-  - Criados-mudos: `0,50 m` de largura cada
-  - Parede/móvel divisório da cabeceira: `0,55 m` de profundidade
-  - Distância da divisória da cabeceira até a parede inferior: `2,98 m`
-  - Circulação aos pés da cama: `0,90 m`
+- **Pé-direito:** `2810 mm` (`281,0 cm`) | Rodaforro: Desligado | Rodapé: Desligado
+- **Formato do ambiente:** Retângulo ortogonal em L (ângulos de 90°) com corredor de entrada no canto inferior esquerdo (Sudoeste).
+- **Paredes (espessura modelada: `150 mm`):**
+  - **Parede Norte (fundo do closet):** `3635 mm`
+  - **Parede Leste (parede da janela):** `4986 mm`
+  - **Parede Sul (parede da TV / pé da cama):** `2710 mm`
+  - **Parede do degrau do corredor (N–S):** `920 mm`
+  - **Parede Sudoeste (porta de entrada):** `920 mm`
+  - **Parede Oeste (corredor esquerdo):** `5960 mm` (externa)
+- **Aberturas:**
+  1. **Porta Noroeste (parede Norte, extremo esquerdo):** `847 × 2100 × 180 mm` (`Porta de Giro 50`).
+  2. **Porta Sudoeste (corredor de entrada):** `920 × 2100 × 190 mm` (`Porta de Giro 50`).
+  3. **Janela Leste (deslizante):** `2070 × 1680 × 100 mm` (`Janela Deslizante 13`), peitoril a `461 mm` do piso, verga a `669 mm` do teto (`461 + 1680 + 669 = 2810 mm`), afastada `220 mm` do canto da parede Sul (TV).
+
+### 3.2. Reconciliação Mooble × Planta Manuscrita
+
+| Item | Mooble | Planta Manuscrita | Ação para Obra / Marceneiro |
+| :--- | :---: | :---: | :--- |
+| Pé-direito | `2810 mm` | `2800 mm` | Projetar altura útil em `2800 mm` com régua/fechamento de teto de `20–30 mm` para ajuste em obra. |
+| Parede Norte | `3635 mm` | `3635 mm` | Coincidem exatamente (`847 mm` porta + `2788 mm` armário). |
+| Parede Leste | `4986 mm` | `4920 mm` | Diferença de `66 mm`: conferir trena/laser no trecho entre janela e closet antes do corte final. |
+| Parede Sul (TV) | `2710 mm` | `2710 mm` | Coincidem exatamente (`3` painéis de ~`900 mm`). |
+| Janela Leste | `2070 mm` | `2070 mm` | Coincidem exatamente; afastamento de `220 mm` da parede Sul também coincide. |
+| Passagem Oeste (cabeceira) | `855 mm` | `~900 mm` | Manter corredor livre mínimo de `850–900 mm`. |
+| Circulação pé da cama | `634 mm` (colcha `2200`) | `900 mm` (cama `2108`) | Como não há rack no chão, circulação real fica entre `650–850 mm` conforme modelo da cama. |
 
 ---
 
-## 4. Zonas de Marcenaria Identificadas (Visualização Inicial)
+## 4. Projeto Executivo de Marcenaria por Zona
 
-1. **Zona 1 — Closet (atrás da cabeceira):**
-   - Armário parede superior (fundo), armário na face traseira da divisória da cabeceira, nichos/cabideiros/gaveteiros internos e fechamento superior até o teto.
-2. **Zona 2 — Painel Divisório / Cabeceira (face voltada para a cama):**
-   - Painel piso-teto estruturando a divisão quarto × closet, com maleiro/armários superiores, arandelas, quadros e criados-mudos laterais.
-3. **Zona 3 — Área da Janela / Pé da Cama / TV:**
-   - Painel divisor/TV no pé da cama e prateleiras/módulos próximos à janela.
+> **Diretriz construtiva principal:** No Mooble o projeto foi montado com painéis soltos `MDP BP 15mm` (`Luciane ACE 730` nas cores `Nodo` e `Branco Mat`). Para execução real em marcenaria, **os painéis viram caixaria estrutural em MDF** com bases recuadas/niveladores, fundos estruturais, fita de borda em todas as faces aparentes e **emenda planejada a `2265 mm` de altura** (pois a chapa padrão de MDF mede `2750 × 1840 mm` e o pé-direito é `2800–2810 mm`).
+
+### Zona 1 — Divisória Cabeceira × Closet (Móvel Autoportante Piso–Teto)
+
+- **Dimensões totais:** `~2760–2780 mm` (L) × `~555–565 mm` (P) × `2800 mm` (A).
+- **Posição:** Encostada na parede Leste, afastada `1485 mm` da parede Norte e `2954 mm` da parede Sul; deixa passagem livre de `~855 mm` no corredor Oeste.
+- **Estruturação real (Marcenaria):**
+  - **Base/Rodapé:** `50 mm` de altura em MDF `18 mm` (ou pés niveladores ocultos com rodapé frontal removível) para nivelamento no piso e proteção contra umidade.
+  - **Fundo estrutural central:** MDF `15 mm` ou `18 mm` (não usar `6 mm` solto, pois a peça é autoportante e recebe parafusos da cabeceira, TV/arandelas e cargas dos cabideiros). Prever **câmara técnica de `20–25 mm`** ou eletrodutos embutidos entre o fundo do closet e o painel da cabeceira para fiação das **2 arandelas** e **tomada/interruptores**.
+  - **Fixação:** Ancorada na parede Leste (cantoneiras/buchas) e no teto (régua de fechamento superior fixada na laje/forro estrutural).
+- **Face Sul (voltada para a Cama — acabamento `Nodo`):**
+  - Painéis inferiores (`0` a `2265 mm`): modulação em `3` panos verticais (`~920 + 900 + 940 mm` × `2265 mm` × `15/18 mm`).
+  - Painéis superiores / maleiro aparente (`2265` a `2800 mm`): `3` panos (`~920 + 900 + 940 mm` × `535 mm`).
+  - Fechamento lateral Oeste (topo voltado ao corredor): `556 × 2265 mm` (inferior) + `544 × 535 mm` (superior) em `Nodo`.
+  - **Mobiliário solto associado:** Cabeceira estofada Queen (`1600 × 1250 × 120 mm`), cama Queen (`1680 × 2108 mm` / colcha `1900 × 2200 mm`), 2× criados-mudos (`450 × 620 × 400 mm`), 2× quadros (`605 × 600 mm`) e 2× arandelas.
+- **Face Norte (voltada para o Closet — acabamento `Branco Tx/Mat`):**
+  - Profundidade útil interna do nicho: `~520 mm` (descontando painel `Nodo` + fundo estrutural).
+  - Dividida em **3 vãos** com divisórias verticais de `15/18 mm` (`2150 mm` até base do maleiro) + maleiro superior contíguo (`~535 mm` altura):
+    1. **Vão Leste:** Cabideiro duplo (superior + inferior) + prateleira de base (`~770–900 mm` largura).
+    2. **Vão Central:** Colmeia/torre com **5 prateleiras** internas + base (`~520–550 mm` largura).
+    3. **Vão Oeste (junto ao corredor):** Cabideiro + prateleira de base.
+
+### Zona 2 — Armário Parede Norte + Torre Sapateira Leste (Closet)
+
+- **Corredor interno do closet:** `920 mm` livres (`1485 mm` entre divisória e parede Norte menos `565 mm` de profundidade do armário Norte).
+- **Armário Parede Norte (`~2788 mm` L × `560 mm` P × `2800 mm` A):**
+  - Começa imediatamente após o batente da porta Noroeste (`847 mm`).
+  - Fechamento lateral esquerdo (voltado para a porta/corredor) em `Nodo`: `556 × 2265 mm` (inferior) + `565 × 535 mm` (superior).
+  - Caixaria interna em `Branco Tx/Mat` `15 mm`, dividida em **3 vãos** com base recuada (`50 mm`) e maleiro superior:
+    1. **Vão Nordeste (canto):** Prateleira inferior + vão alto + maleiro.
+    2. **Vão Central estreito:** 2 prateleiras inferiores + vão aberto superior/cabideiro.
+    3. **Vão Noroeste (junto à porta):** Plataforma/prateleira inferior elevada + vão de cabideiro longo.
+- **Torre Sapateira Parede Leste (canto Nordeste, entre armário Norte e janela):**
+  - Altura até o teto (`2800 mm`), largura `~560 mm` (alinhada ao armário Norte) × profundidade `~870–900 mm` (respeitando folga até a janela Leste).
+  - Contém **9 a 10 prateleiras rasas para sapatos** (espaçamento livre de `~165 mm` cada) + prateleira superior.
+
+### Zona 3 — Parede Sul (TV, Prateleiras e Janela)
+
+- **Painel de TV (`2710 mm` L × `2800 mm` A — acabamento `Nodo`):**
+  - Montado sobre **sarrafeamento de MDF `15/18 mm`** afastado da alvenaria (`15–20 mm`) para passagem oculta de cabos da TV.
+  - Dividido em `3` faixas verticais de `~900 mm` cada: inferiores (`2265 mm` altura) + superiores (`535 mm` altura).
+  - **Reforço estrutural:** Chapa/sarrafo duplo atrás da área da TV (`950 × 570 mm`) para fixação segura do suporte articulado ou fixo.
+- **Prateleiras Pretas (`MDF Preto Tx 15 mm` ou `25 mm` engrossado — recomendo `18–25 mm` na longa):**
+  - `1×` Prateleira superior longa acima da TV e das prateleiras laterais: `1728 × 150 mm` (espessura `15` ou `25 mm`).
+  - `3×` Prateleiras curtas empilhadas à esquerda (próximo à janela): `600 × 150 mm` cada.
+  - *Fixação:* Suportes invisíveis (pino metálico embutido no painel) ou cantoneiras ocultas parafusadas pelo verso do painel antes da fixação na parede.
 
 ---
 
-## 5. Checklist de Etapas para Conclusão
+## 5. Pontos de Elétrica e Iluminação a Prever Antes da Montagem
+
+1. **Closet (teto):** `2×` perfis/barras lineares LED (`~1936 mm`) + `6×` spots embutidos (2 fileiras de 3).
+2. **Cabeceira (parede divisória):** `2×` pontos de arandela acima dos criados-mudos + `1` ou `2` conjuntos de tomada/interruptor lateral.
+3. **Parede Sul (TV):** Tomada alta + conduíte para HDMI/antena/rede atrás da `TV 40"`.
+
+---
+
+## 6. Checklist de Etapas para Conclusão
 
 - [x] Inicializar repositório Git, configurar branch `feat/projeto-marcenaria-suite` e registrar planta base.
-- [ ] Extrair dados completos do Mooble (JSON/cena, planta 2D, Orçamento e vistas 3D).
-- [ ] Consolidar planta baixa técnica cotada com medidas exatas (mm) e conferir divergências entre Mooble e planta manuscrita.
-- [ ] Detalhar cada módulo de marcenaria (dimensões externas, caixaria, espessuras de MDF 15/18/25mm, fundos, frentes, ferragens, corrediças, dobradiças, cabideiros, fita de borda).
-- [ ] Gerar plano de corte / lista de materiais e ferragens para orçamento com marceneiro.
-- [ ] Revisar especificações de elétrica/iluminação embutida (arandelas, pontos de tomada, TV) e folgas de instalação.
+- [x] Extrair dados completos do Mooble (planta 2D, dimensões, aberturas, módulos e vistas 3D).
+- [x] Consolidar medidas reais na spec e reconciliar com planta manuscrita.
+- [x] Definir engenharia de marcenaria por zona (caixaria, bases, fundos estruturais e emendas de chapa).
+- [ ] Gerar plano de corte e lista de materiais/ferragens em [`plano-de-corte-e-materiais.md`](./plano-de-corte-e-materiais.md).
+- [ ] Conferência final em obra com trena laser (parede Leste `4920 × 4986 mm` e pé-direito `2800 × 2810 mm`) antes do corte.
 
 ---
 
-## 6. Próximo Passo para Retomada
+## 7. Próximo Passo para Retomada
 
-Aguardar a finalização da extração do agente no Mooble e incorporar os dados exatos (paredes, aberturas, módulos e acabamentos) na Seção 3 e Seção 4 desta spec.
+Validar as medidas conferidas em obra (especialmente parede Leste e pé-direito exato) e enviar [`spec-marcenaria-suite.md`](./spec-marcenaria-suite.md) + [`plano-de-corte-e-materiais.md`](./plano-de-corte-e-materiais.md) para orçamento com marceneiros.
