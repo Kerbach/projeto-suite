@@ -92,7 +92,7 @@
 
 ### Zona 2 — Armário Parede Norte (ESPELHO da face do closet da Divisória)
 
-- **Decisão (2026-12-12):** O canto Nordeste vai **até o fundo (parede Leste)** como cabideiro, idêntico ao outro lado. A antiga Torre Sapateira foi **removida**; calçados vão na colmeia central (5 prateleiras) de ambos os lados.
+- **Decisão (2026-12-12):** O armário Norte vai **até o fundo (parede Leste)** como cabideiro, idêntico ao outro lado. A **Torre Sapateira do fundo foi MANTIDA** (`x=3075..3635`, `z=560..1485`, `560 × 925 × 2800 mm`, 10 prateleiras ~165 mm, abre para o corredor). Ela fica entre o armário Norte (`z≤560`) e a divisória (`z≥1485`), sem sobreposição; os cabideiros dos dois lados passam por trás/ao lado dela em `z` diferentes.
 - **Dimensões:** `2780 × 560 × 2800 mm` (`x=855..3635`, `z=0..560`). Corredor livre do closet: `925 mm`.
 - **Construção (igual à divisória):** topo lateral `Nodo` Oeste (`x=855..870`), rodapé `60 mm`, `4` divisórias verticais (`x=870/1790/2340/3620`), interior `527 mm` de profundidade (`z=33..560`), fundo `6 mm` em `z=27..33` (folga de `27 mm` para prumo/eletroduto), tampo + régua de teto `20 mm`.
 - **Vãos (espelho):** Oeste `905 mm` cabideiro simples (haste `y=2050`) | Centro `535 mm` colmeia 5 prateleiras | Leste `1265 mm` cabideiro duplo (hastes `y=2050` e `y=1080`), maleiro em `y=2210`.

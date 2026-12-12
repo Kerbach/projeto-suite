@@ -27,6 +27,12 @@ Zona 2 - Armario Norte;Caixaria Norte (espelho);Prateleiras Colmeia Central;5;53
 Zona 2 - Armario Norte;Caixaria Norte (espelho);Tampo Superior / Regua Teto;2;1382;527;15;MDF Branco Mat;1C;x=870..3635 + regua 20 mm.
 Zona 2 - Armario Norte;Base;Rodape / Base Recuada;2;1382;60;18;MDF Branco Tx;1C;Nivelamento 0..60 mm.
 Zona 2 - Fundos;Fundo;Fundo 6 mm contra alvenaria;2;1382;2720;6;MDF Branco Tx;Nenhuma;z=27..33, folga 27 mm p/ prumo e eletroduto.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Laterais Sapateira Inf.;2;560;2150;15;MDF Branco Mat;1C;x=3075..3635, z=560..575 e 1470..1485. Fim do corredor, sem sobrepor armario Norte/divisoria.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Laterais Sapateira Sup.;2;560;555;15;MDF Branco Mat;1C;Maleiro 2225..2780 mm.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Prateleiras Sapateira + Base Maleiro;11;895;545;15;MDF Branco Mat;1C;10 prateleiras (~165 mm) + base maleiro y=2210. Abre para o corredor.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Tampo + Regua Teto;1;560;925;15;MDF Branco Mat;1C;y=2780 + regua 20 mm.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Rodape Sapateira;1;895;60;18;MDF Branco Tx;1C;Base recuada 0..60 mm.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Fundo 6 mm Sapateira;1;895;2720;6;MDF Branco Tx;Nenhuma;x=3629..3635 contra parede Leste.
 Zona 3 - Parede TV;Painel Sul;Painel TV Inferior (Esq/Dir);2;900;2265;15;MDF Nodo;4L;x=925..1825 e x=2735..3635.
 Zona 3 - Parede TV;Painel Sul;Painel TV Inferior (Centro);1;910;2265;15;MDF Nodo;4L;x=1825..2735. Soma exata = 2710 mm.
 Zona 3 - Parede TV;Painel Sul;Painel TV Superior (Esq/Dir);2;900;535;15;MDF Nodo;4L;Emenda a 2265 mm.
