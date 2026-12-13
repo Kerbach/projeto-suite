@@ -256,6 +256,10 @@ function renderEstimativa() {
       </div>
     </div>
     <div class="top-actions">
+      <select class="btn" aria-label="Versão do projeto" onchange="if(this.value)location.href=this.value" style="background:var(--ink);color:#f4f5f2">
+        <option value="projeto-marcenaria-suite.html">Versão: V2 (Mais recente — Luminotécnica + Curvas)</option>
+        <option value="projeto-marcenaria-suite-v1.html" selected>Versão: V1 (Original — Base Mooble)</option>
+      </select>
       <button class="btn" type="button" onclick="window.print()">Imprimir / salvar PDF</button>
       <button class="btn solid" type="button" onclick="exportCSV()">Baixar lista de corte (CSV)</button>
     </div>
