@@ -1,0 +1,42 @@
+﻿Zona;Modulo;Peca;Qtd;Largura_mm;Altura_Comp_mm;Espessura_mm;Material;Fita_Borda;Observacao
+Zona 1 - Divisoria;Cabeceira Face Sul;Painel Cabeceira Inferior (Esq);1;920;2265;15;Duratex Itapua (Essencial Wood);4L;x=870..1790. Prever furo arandela esquerda.
+Zona 1 - Divisoria;Cabeceira Face Sul;Painel Cabeceira Inferior (Centro);1;925;2265;15;Duratex Itapua (Essencial Wood);4L;x=1790..2715. Centralizado atras da cama.
+Zona 1 - Divisoria;Cabeceira Face Sul;Painel Cabeceira Inferior (Dir);1;920;2265;15;Duratex Itapua (Essencial Wood);4L;x=2715..3635. Prever furo arandela direita.
+Zona 1 - Divisoria;Cabeceira Face Sul;Painel Maleiro Superior (Esq/Dir);2;920;535;15;Duratex Itapua (Essencial Wood);4L;Emenda a 2265 mm do piso.
+Zona 1 - Divisoria;Cabeceira Face Sul;Painel Maleiro Superior (Centro);1;925;535;15;Duratex Itapua (Essencial Wood);4L;Emenda a 2265 mm do piso.
+Zona 1 - Divisoria;Topo Corredor Oeste;Topo Lateral Oeste Inferior;1;560;2265;15;Duratex Itapua (Essencial Wood);4L;x=855..870, z=1485..2045. Face visivel corredor.
+Zona 1 - Divisoria;Topo Corredor Oeste;Topo Lateral Oeste Superior;1;560;535;15;Duratex Itapua (Essencial Wood);4L;Continuacao superior do topo Oeste.
+Zona 1 - Divisoria;Miolo Estrutural;Fundo Estrutural Central (Inf.);3;922;2265;18;Duratex Branco Artico Tx;Nenhuma;z=2012..2030. Rigidez autoportante + fixacao.
+Zona 1 - Divisoria;Miolo Estrutural;Fundo Estrutural Superior (Maleiro);3;922;535;18;Duratex Branco Artico Tx;Nenhuma;Continuacao do fundo estrutural ate 2800 mm.
+Zona 1 - Divisoria;Closet Face Norte;Divisoria Vertical Interna Inf.;4;554;2150;15;Duratex Branco Artico Tx;1C;z=1485..2012. Divide vaos: 920 / 550 / 1295 mm.
+Zona 1 - Divisoria;Closet Face Norte;Divisoria Vertical Interna Sup.;4;527;515;15;Duratex Branco Artico Tx;1C;Divisorias do maleiro (2210..2725 mm).
+Zona 1 - Divisoria;Closet Face Norte;Prateleira Base / Maleiro Oeste;1;905;554;15;Duratex Branco Artico Tx;1C;Vao Oeste (cabideiro).
+Zona 1 - Divisoria;Closet Face Norte;Prateleira Base / Maleiro Centro;1;535;554;15;Duratex Branco Artico Tx;1C;Vao Central (colmeia).
+Zona 1 - Divisoria;Closet Face Norte;Prateleira Base / Maleiro Leste;1;1265;554;15;Duratex Branco Artico Tx;1C;Vao Leste (cabideiro duplo).
+Zona 1 - Divisoria;Closet Face Norte;Prateleiras Colmeia Central;5;535;527;15;Duratex Branco Artico Tx;1C;5 prateleiras internas no vao central.
+Zona 1 - Divisoria;Closet Face Norte;Tampo Superior / Regua Teto;2;1382;545;15;Duratex Branco Artico Tx;1C;Fechamento superior + regua ajuste 20 mm.
+Zona 1 - Divisoria;Base;Rodape / Base Recuada;2;1382;60;18;Duratex Branco Artico Tx;1C;Nivelamento e apoio no piso (0..60 mm).
+Zona 2 - Armario Norte;Topo Corredor Oeste;Topo Lateral Oeste Inferior;1;560;2265;15;Duratex Itapua (Essencial Wood);4L;x=855..870, z=0..560. Alinhado ao topo Itapua da divisoria.
+Zona 2 - Armario Norte;Topo Corredor Oeste;Topo Lateral Oeste Superior;1;560;535;15;Duratex Itapua (Essencial Wood);4L;Emenda a 2265 mm do piso.
+Zona 2 - Armario Norte;Caixaria Norte (espelho);Divisoria Vertical Inf.;4;554;2150;15;Duratex Branco Artico Tx;1C;x=870/1790/2340/3620, z=6..560 (encostado na parede Norte). Identica a divisoria.
+Zona 2 - Armario Norte;Caixaria Norte (espelho);Divisoria Vertical Sup.;4;554;555;15;Duratex Branco Artico Tx;1C;Maleiro (2225..2780 mm).
+Zona 2 - Armario Norte;Caixaria Norte (espelho);Base / Base Maleiro Oeste (cabideiro);2;905;554;15;Duratex Branco Artico Tx;1C;Vao oeste: cabideiro simples.
+Zona 2 - Armario Norte;Caixaria Norte (espelho);Base / Base Maleiro Centro (colmeia);2;535;554;15;Duratex Branco Artico Tx;1C;Vao central.
+Zona 2 - Armario Norte;Caixaria Norte (espelho);Base / Base Maleiro Leste (cabideiro duplo);2;1265;554;15;Duratex Branco Artico Tx;1C;Vao leste: cabideiro duplo ate a parede Leste.
+Zona 2 - Armario Norte;Caixaria Norte (espelho);Prateleiras Colmeia Central;5;535;527;15;Duratex Branco Artico Tx;1C;5 prateleiras no vao central (igual a divisoria).
+Zona 2 - Armario Norte;Caixaria Norte (espelho);Tampo Superior / Regua Teto;2;1382;527;15;Duratex Branco Artico Tx;1C;x=870..3635 + regua 20 mm.
+Zona 2 - Armario Norte;Base;Rodape / Base Recuada;2;1382;60;18;Duratex Branco Artico Tx;1C;Nivelamento 0..60 mm.
+Zona 2 - Fundos;Fundo;Fundo 6 mm contra alvenaria;2;1382;2720;6;Duratex Branco Artico Tx;Nenhuma;z=0..6, encostado diretamente na parede Norte.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Laterais Sapateira Inf.;2;560;2150;15;Duratex Branco Artico Tx;1C;x=3075..3635, z=560..575 e 1470..1485. Fim do corredor, sem sobrepor armario Norte/divisoria.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Laterais Sapateira Sup.;2;560;555;15;Duratex Branco Artico Tx;1C;Maleiro 2225..2780 mm.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Base + 10 Prateleiras Sapateira + Maleiro;12;895;554;15;Duratex Branco Artico Tx;1C;Base inferior y=60 (apoiada no rodape) + 10 prateleiras + maleiro y=2210. Abre para o corredor.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Tampo + Regua Teto;1;560;925;15;Duratex Branco Artico Tx;1C;y=2780 + regua 20 mm.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Rodape Sapateira;1;895;60;18;Duratex Branco Artico Tx;1C;Base recuada 0..60 mm.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Fundo 6 mm Sapateira;1;895;2720;6;Duratex Branco Artico Tx;Nenhuma;x=3629..3635 contra parede Leste.
+Zona 3 - Parede TV;Painel Sul;Painel TV Inferior (Esq/Dir);2;900;2265;15;Duratex Itapua (Essencial Wood);4L;x=925..1825 e x=2735..3635.
+Zona 3 - Parede TV;Painel Sul;Painel TV Inferior (Centro);1;910;2265;15;Duratex Itapua (Essencial Wood);4L;x=1825..2735. Soma exata = 2710 mm.
+Zona 3 - Parede TV;Painel Sul;Painel TV Superior (Esq/Dir);2;900;535;15;Duratex Itapua (Essencial Wood);4L;Emenda a 2265 mm.
+Zona 3 - Parede TV;Painel Sul;Painel TV Superior (Centro);1;910;535;15;Duratex Itapua (Essencial Wood);4L;Emenda a 2265 mm. Soma exata = 2710 mm.
+Zona 3 - Parede TV;Estrutura;Sarrafos de Afastamento (Mao-amiga);6;80;2650;18;Duratex Branco Artico Tx;Nenhuma;Afastamento 18 mm para cabos da TV.
+Zona 3 - Parede TV;Prateleiras;Prateleira Superior Longa;1;1728;150;25;Duratex Preto Tx;4L;x=1787..3515. Engrossada 25 mm com pinos invisiveis.
+Zona 3 - Parede TV;Prateleiras;Prateleiras Curtas (Lado Janela);3;600;150;25;Duratex Preto Tx;4L;x=2915..3515 (120 mm de folga da janela/cortina).

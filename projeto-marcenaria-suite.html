@@ -149,11 +149,14 @@ td.note{color:var(--ink-2);font-size:12px;min-width:220px}
 function renderEstimativa() {
   const sheetArea = 2.75 * 1.84;
   const catalog = [
-    { mat: 'Duratex Itapuã', e: 15, unit: 510, faixa: 'R$ 494 – R$ 533', uso: 'Painéis cabeceira, parede TV e topos visíveis', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Itapua+15mm' },
-    { mat: 'Duratex Branco Ártico Tx', e: 15, unit: 285, faixa: 'R$ 250 – R$ 320', uso: 'Caixaria interna do closet, divisórias, prateleiras e sapateira', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+15mm' },
+    { mat: 'Duratex Itapuã', e: 15, unit: 510, faixa: 'R$ 494 – R$ 533', uso: 'Painel superior cabeceira, ripado, maleiros e topos', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Itapua+15mm' },
+    { mat: 'Duratex Itapuã', e: 18, unit: 590, faixa: 'R$ 560 – R$ 630', uso: 'Cápsula curva central da TV (usinagem CNC R=220 mm)', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Itapua+18mm' },
+    { mat: 'Duratex Itapuã', e: 25, unit: 790, faixa: 'R$ 740 – R$ 860', uso: 'Tampos curvos do rack slim TV e dos 2 criados-mudos', loja: 'Gasômetro Madeiras', url: 'https://www.madeirasgasometro.com.br/busca?q=Duratex+Itapua+25mm' },
+    { mat: 'Duratex Grafite Tx', e: 15, unit: 340, faixa: 'R$ 310 – R$ 390', uso: 'Painel inferior cabeceira, criados-mudos, fundo/ripado TV e rack', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Grafite+15mm' },
+    { mat: 'Duratex Branco Ártico Tx', e: 15, unit: 285, faixa: 'R$ 250 – R$ 320', uso: 'Caixaria interna do closet, gaveteiros, prateleiras e sapateira', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+15mm' },
     { mat: 'Duratex Branco Ártico Tx', e: 18, unit: 350, faixa: 'R$ 290 – R$ 490', uso: 'Miolo estrutural da divisória, rodapés e sarrafos da TV', loja: 'Gasômetro Madeiras', url: 'https://www.madeirasgasometro.com.br/busca?q=Duratex+Branco+Artico+18mm' },
     { mat: 'Duratex Branco Ártico Tx', e: 6, unit: 225, faixa: 'R$ 200 – R$ 250', uso: 'Fundos 6 mm encaixados contra alvenaria', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+6mm' },
-    { mat: 'Duratex Preto Tx', e: 25, unit: 850, faixa: 'R$ 750 – R$ 1.000 (ou ~R$ 350 retalho/18mm)', uso: '4 prateleiras da parede da TV (apenas 0,53 m²)', loja: 'Gasômetro Madeiras', url: 'https://www.madeirasgasometro.com.br/busca?q=Duratex+Preto+25mm' }
+    { mat: 'Duratex Preto Tx', e: 25, unit: 850, faixa: 'R$ 750 – R$ 1.000 (ou ~R$ 350 retalho/meia chapa)', uso: '3 prateleiras curvas da parede da TV c/ canaleta LED', loja: 'Gasômetro Madeiras', url: 'https://www.madeirasgasometro.com.br/busca?q=Duratex+Preto+25mm' }
   ];
   let totalChapas = 0, totalMat = 0;
   const rows = catalog.map(c => {
@@ -170,20 +173,20 @@ function renderEstimativa() {
       <td><a class="store-link" href="${c.url}" target="_blank" rel="noopener">Ver na ${c.loja} ↗</a></td>
     </tr>`;
   }).join('');
-  const ferragens = 1300;
-  const totalInsumos = totalMat + ferragens;
-  const corteTerceirizado = 2200;
-  const marcenariaMin = Math.round(totalInsumos * 2.0 / 100) * 100;
-  const marcenariaMax = Math.round(totalInsumos * 2.6 / 100) * 100;
+  const ferragens = 3600;
+  const iluminacaoStella = 3400;
+  const totalInsumos = totalMat + ferragens + iluminacaoStella;
+  const marcenariaMin = Math.round(totalInsumos * 1.85 / 100) * 100;
+  const marcenariaMax = Math.round(totalInsumos * 2.35 / 100) * 100;
   $('#est-body').innerHTML = `
     <div class="est-note">
-      <b>Estimativa de referência (dez/2026):</b> Cálculo baseado na área líquida das peças (com 80% de aproveitamento por chapa Duratex <code>2750×1840 mm</code>) e preços médios à vista em distribuidoras oficiais. Valores reais variam conforme região, frete, plano de corte otimizado e mão de obra.
+      <b>Estimativa V2 (dez/2026):</b> Inclui chapas Duratex MaDeFibra BP, <b>projeto luminotécnico completo padrão Stella</b> (perfis, fitas 24V 2700K/3000K, fontes e arandelas) e <b>ferragens premium Blum/Hettich</b> (12 pares de corrediças ocultas/telescópicas com amortecedor + dobradiças Blumotion).
     </div>
     <div class="est-cards">
-      <div class="est-card"><small>Chapas Duratex (${totalChapas} un.)</small><b>R$ ${totalMat.toLocaleString('pt-BR')}</b><span>Itapuã + Branco Ártico + Preto 25 mm</span></div>
-      <div class="est-card"><small>Ferragens + Fita PVC (~120 m)</small><b>~R$ ${ferragens.toLocaleString('pt-BR')}</b><span>Cabideiros, minifix, pés, pinos invisíveis</span></div>
-      <div class="est-card"><small>Só Material (Chapas + Ferragens)</small><b>R$ ${totalInsumos.toLocaleString('pt-BR')}</b><span>+ ~R$ ${corteTerceirizado.toLocaleString('pt-BR')} se terceirizar corte/borda</span></div>
-      <div class="est-card hl"><small>Marcenaria Completa (estimativa)</small><b>R$ ${(marcenariaMin/1000).toFixed(1)}k – ${(marcenariaMax/1000).toFixed(1)}k</b><span>Projeto, corte, ferragens, frete e montagem</span></div>
+      <div class="est-card"><small>Chapas Duratex (${totalChapas} un.)</small><b>R$ ${totalMat.toLocaleString('pt-BR')}</b><span>Itapuã + Grafite Tx + Branco + Preto 25 mm</span></div>
+      <div class="est-card"><small>Ferragens Blum / Hettich</small><b>~R$ ${ferragens.toLocaleString('pt-BR')}</b><span>12x corrediças c/ amortecedor + dobradiças + Aventos</span></div>
+      <div class="est-card"><small>Luminotécnica Stella (24V)</small><b>~R$ ${iluminacaoStella.toLocaleString('pt-BR')}</b><span>~27 m LED + 26 m perfis + 6 spots + 2 arandelas + fontes</span></div>
+      <div class="est-card hl"><small>Projeto Completo (estimativa)</small><b>R$ ${(marcenariaMin/1000).toFixed(1)}k – ${(marcenariaMax/1000).toFixed(1)}k</b><span>Marcenaria CNC curva + instalação + elétrica LED</span></div>
     </div>
     <div class="tablewrap" style="border:1px solid var(--line);background:#fff">
       <table>
@@ -193,18 +196,17 @@ function renderEstimativa() {
     </div>
     <div class="est-grid2">
       <div class="est-box">
-        <h4>Distribuidores confiáveis (Brasil)</h4>
+        <h4>Luminotécnica Stella (Especificação)</h4>
         <ul>
-          <li><a class="store-link" href="https://www.leomadeiras.com.br" target="_blank" rel="noopener">Leo Madeiras ↗</a> — maior rede nacional; vende chapa inteira, meia chapa (Itapuã) e faz plano de corte + fita de borda.</li>
-          <li><a class="store-link" href="https://www.madeirasgasometro.com.br" target="_blank" rel="noopener">Gasômetro Madeiras ↗</a> — forte em Duratex MaDeFibra BP (15/18/25 mm), ferragens e corte sob medida.</li>
-          <li><a class="store-link" href="https://www.gmad.com.br" target="_blank" rel="noopener">Rede GMAD ↗</a> — lojas regionais para retirada local e entrega rápida para marceneiros.</li>
+          <li><b>Cabeceira + TV (2700K aconchego):</b> Sanca horizontal <code>2,8 m</code> + Backlight cápsula TV <code>6,5 m</code> + LED sob rack e criados + <code>2</code> arandelas articuladas pretas.</li>
+          <li><b>Closet + Corredor (3000K IRC 90):</b> Perfis embutidos sob maleiros e cabideiros, perfis <code>45°</code> na sapateira, <code>6</code> mini spots + perfil linear L no teto com sensor de presença.</li>
         </ul>
       </div>
       <div class="est-box">
-        <h4>Dicas para economizar no orçamento</h4>
+        <h4>Ferragens e Metais de Primeira Linha</h4>
         <ul>
-          <li><b>Prateleiras Pretas (0,53 m²):</b> Em vez de comprar 1 chapa inteira de 25 mm (~R$ 850), pergunte se o marceneiro tem retalho de Preto 18/25 mm ou use meia chapa (~R$ 350).</li>
-          <li><b>Central de Corte (Cortecloud):</b> Comprar as chapas já cortadas e fitadas na Leo Madeiras/GMAD reduz muito o custo se você contratar montador autônomo.</li>
+          <li><b>Corrediças com Amortecedor:</b> <b>Blum Tandem Plus Blumotion</b> (ou Hettich Quadro V6) extração total — 4 gavetas criados + 2 gavetões rack + 6 gavetas closet.</li>
+          <li><b>Dobradiças e Articulador:</b> <b>Blum Clip Top Blumotion 110°</b> + <b>Aventos HK-S</b> no basculante do rack e portas técnicas das fontes LED.</li>
         </ul>
       </div>
     </div>`;
@@ -251,11 +253,12 @@ function renderEstimativa() {
   <header class="top">
     <div class="mark">
       <div>
-        <h1>Suíte Casal</h1>
-        <p>projeto de marcenaria · chapas Duratex MaDeFibra BP · medidas em mm</p>
+        <h1>Suíte Casal <span style="font-size:16px;color:var(--pencil)">V2</span></h1>
+        <p>marcenaria + luminotécnica Stella · painel TV curvo · cabeceira bicolor · ferragens Blum/Hettich</p>
       </div>
     </div>
     <div class="top-actions">
+      <a class="btn" href="projeto-marcenaria-suite-v1.html" style="text-decoration:none;display:inline-flex;align-items:center">Ver Versão Original (V1)</a>
       <button class="btn" type="button" onclick="window.print()">Imprimir / salvar PDF</button>
       <button class="btn solid" type="button" onclick="exportCSV()">Baixar lista de corte (CSV)</button>
     </div>
@@ -266,8 +269,10 @@ function renderEstimativa() {
     <div id="zone-list"></div>
     <div class="legend" aria-hidden="true">
       <span><i class="sw" style="background:#c8ae8d"></i>Duratex Itapuã (madeira clara)</span>
+      <span><i class="sw" style="background:#3b424c"></i>Duratex Grafite Tx (bicolor/ripado)</span>
       <span><i class="sw" style="background:#f6f7f4"></i>Duratex Branco Ártico Tx</span>
-      <span><i class="sw" style="background:#27272a"></i>Duratex Preto Tx (25 mm)</span>
+      <span><i class="sw" style="background:#27272a"></i>Duratex Preto Tx (25 mm curvo)</span>
+      <span><i class="sw" style="background:#fde047"></i>Perfis LED Stella (2700K / 3000K)</span>
     </div>
   </nav>
 
@@ -316,7 +321,7 @@ function renderEstimativa() {
             <input id="f-q" type="search" placeholder="Buscar peça (ex.: prateleira, topo, fundo)" aria-label="Buscar peça">
             <select id="f-mat" aria-label="Filtrar por material">
               <option value="">Todos os materiais</option>
-              <option>Duratex Itapuã</option><option>Duratex Branco Ártico Tx</option><option>Duratex Preto Tx</option>
+              <option>Duratex Itapuã</option><option>Duratex Grafite Tx</option><option>Duratex Branco Ártico Tx</option><option>Duratex Preto Tx</option>
             </select>
           </div>
           <div class="tablewrap">
@@ -345,47 +350,54 @@ function renderEstimativa() {
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
     const PIECES = [
-      // Zona 1A - Cabeceira Face Cama
-      { id: 'Z1A-1', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior (Esq)', qtd: 1, l: 920, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=870..1790. Respeitar veio vertical. Prever furo arandela esquerda.' },
-      { id: 'Z1A-2', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior (Centro)', qtd: 1, l: 925, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1790..2715. Centralizado atrás da cama.' },
-      { id: 'Z1A-3', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior (Dir)', qtd: 1, l: 920, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=2715..3635. Prever furo arandela direita.' },
-      { id: 'Z1A-4', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Maleiro Cabeceira (Esq)', qtd: 1, l: 920, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'Emenda planejada a 2265 mm do piso.' },
-      { id: 'Z1A-5', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Maleiro Cabeceira (Centro)', qtd: 1, l: 925, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'Emenda planejada a 2265 mm do piso.' },
-      { id: 'Z1A-6', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Maleiro Cabeceira (Dir)', qtd: 1, l: 920, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'Emenda planejada a 2265 mm do piso.' },
-      { id: 'Z1A-7', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Inferior', qtd: 1, l: 560, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#bfa380', fita: '4L', obs: 'x=855..870, z=1485..2045. Face visível do corredor.' },
-      { id: 'Z1A-8', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Superior', qtd: 1, l: 560, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#bfa380', fita: '4L', obs: 'Continuação superior do topo Oeste.' },
+      // Zona 1A - Cabeceira Face Cama (V2 Bicolor + Ripado + Sanca LED Stella + Criados Curvos)
+      { id: 'Z1A-9', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul (Inf.)', peca: 'Painel Grafite Inferior (Esq)', qtd: 1, l: 920, a: 1245, e: 15, mat: 'Duratex Grafite Tx', cor: '#3b424c', fita: '4L', obs: 'x=870..1790, y=0..1245. Furo arandela esquerda e tomada.' },
+      { id: 'Z1A-10', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul (Inf.)', peca: 'Painel Grafite Inferior (Centro)', qtd: 1, l: 925, a: 1245, e: 15, mat: 'Duratex Grafite Tx', cor: '#3b424c', fita: '4L', obs: 'x=1790..2715, y=0..1245. Recebe cabeceira estofada c/ alças.' },
+      { id: 'Z1A-11', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul (Inf.)', peca: 'Painel Grafite Inferior (Dir)', qtd: 1, l: 560, a: 1245, e: 15, mat: 'Duratex Grafite Tx', cor: '#3b424c', fita: '4L', obs: 'x=2715..3275, y=0..1245. Furo arandela direita e tomada.' },
+      { id: 'Z1A-11R', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul (Inf.)', peca: 'Ripado Vertical Inferior Dir. (8 ripas)', qtd: 1, l: 360, a: 1245, e: 15, mat: 'Duratex Grafite Tx', cor: '#3b424c', fita: '4L', obs: 'x=3275..3635, y=0..1245. Fundo + 8 ripas 30x15 mm.' },
+      { id: 'Z1A-1', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul (Sup.)', peca: 'Painel Itapuã Superior (Esq)', qtd: 1, l: 920, a: 1000, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=870..1790, y=1265..2265. Sanca LED Stella 2700K na base.' },
+      { id: 'Z1A-2', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul (Sup.)', peca: 'Painel Itapuã Superior (Centro)', qtd: 1, l: 925, a: 1000, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1790..2715, y=1265..2265. Veio vertical.' },
+      { id: 'Z1A-3', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul (Sup.)', peca: 'Painel Itapuã Superior (Dir)', qtd: 1, l: 560, a: 1000, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=2715..3275, y=1265..2265. Veio vertical.' },
+      { id: 'Z1A-3R', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul (Sup.)', peca: 'Ripado Vertical Superior Dir. (8 ripas)', qtd: 1, l: 360, a: 1000, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=3275..3635, y=1265..2265. Continua ripado até o maleiro.' },
+      { id: 'Z1A-4', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul (Maleiro)', peca: 'Maleiro Itapuã (Esq / Centro / Dir + Ripado)', qtd: 3, l: 920, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'y=2265..2800. Emenda a 2265 mm + ripado nos 360 mm finais.' },
+      { id: 'Z1A-7', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Inferior (Grafite)', qtd: 1, l: 560, a: 1245, e: 15, mat: 'Duratex Grafite Tx', cor: '#3b424c', fita: '4L', obs: 'x=855..870, y=0..1245. Acompanha divisão bicolor.' },
+      { id: 'Z1A-8', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Superior (Itapuã 1020+535)', qtd: 2, l: 560, a: 1020, e: 15, mat: 'Duratex Itapuã', cor: '#bfa380', fita: '4L', obs: 'x=855..870, y=1245..2800 (emenda 2265 mm).' },
+      { id: 'Z1A-12', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Criados-Mudos Flutuantes', peca: 'Criados-Mudos Curvos (2x unid. c/ 2 gavetas)', qtd: 2, l: 480, a: 480, e: 15, mat: 'Duratex Grafite Tx', cor: '#3b424c', fita: '4L', obs: 'Cantos R=45 mm, corrediças Blum Tandem c/ amortecedor + LED Stella inferior.' },
+      { id: 'Z1A-13', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Criados-Mudos Flutuantes', peca: 'Tampos Curvos Criados-Mudos (R=45 mm)', qtd: 2, l: 480, a: 400, e: 25, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'Tampo 25 mm com cantos frontais arredondados.' },
 
       // Zona 1B - Divisória Face Closet
-      { id: 'Z1B-0', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Miolo Estrutural', peca: 'Fundo Estrutural Central (3x Inf + 3x Sup)', qtd: 6, l: 922, a: 2265, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'z=2012..2030. Dá rigidez autoportante + fixação das arandelas.' },
-      { id: 'Z1B-1', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Divisórias Verticais Closet (4x Inf + 4x Sup)', qtd: 8, l: 527, a: 2150, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f8fafc', fita: '1C', obs: 'z=1485..2012. Divide os 3 vãos: 920 / 550 / 1295 mm.' },
-      { id: 'Z1B-3', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Bases / Maleiros (920 / 550 / 1295)', qtd: 6, l: 920, a: 527, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: 'Bases inferiores (y=60) + bases do maleiro (y=2210).' },
-      { id: 'Z1B-4', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Prateleiras Colmeia Central (5x)', qtd: 5, l: 520, a: 527, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: '5 prateleiras internas no vão central (550 mm).' },
-      { id: 'Z1B-5', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Tampo Superior + Régua Teto (2x)', qtd: 2, l: 1382, a: 545, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#cbd5e1', fita: '1C', obs: 'Fecha o topo em y=2780 mm + régua de ajuste de 20 mm.' },
+      { id: 'Z1B-0', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Miolo Estrutural', peca: 'Fundo Estrutural Central (3x Inf + 3x Sup)', qtd: 6, l: 922, a: 2265, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'z=2012..2030. Câmara técnica p/ arandelas, sanca LED e tomadas.' },
+      { id: 'Z1B-1', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Divisórias Verticais Closet (4x Inf + 4x Sup)', qtd: 8, l: 527, a: 2150, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f8fafc', fita: '1C', obs: 'z=1485..2012. Divide os 3 vãos: 905 / 535 / 1265 mm.' },
+      { id: 'Z1B-3', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Bases / Maleiros (905 / 535 / 1265)', qtd: 6, l: 905, a: 527, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: 'Canaleta 12x8 mm recuada 35 mm para Perfil LED Stella 3000K.' },
+      { id: 'Z1B-4', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Prateleiras (3x) + Gaveteiro Blum (3x gav.)', qtd: 6, l: 535, a: 500, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: '3 gavetas inferiores c/ corrediças telescópicas amortecidas + 3 prateleiras.' },
+      { id: 'Z1B-5', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Tampo Superior + Régua Teto (2x)', qtd: 2, l: 1382, a: 545, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#cbd5e1', fita: '1C', obs: 'y=2780 mm + régua ajuste 20 mm. Acesso técnico fontes LED.' },
       { id: 'Z1B-6', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Base', peca: 'Rodapé / Base Recuada (2x)', qtd: 2, l: 1382, a: 60, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: '1C', obs: 'Nivelamento e apoio no piso (0..60 mm).' },
 
       // Zona 2 - Armário Parede Norte (ESPELHO da face do closet da divisória)
-      { id: 'Z2-1', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste (Inf. 2265 + Sup. 535)', qtd: 2, l: 560, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=855..870, z=0..560. Alinhado ao topo Itapuã da divisória (mesmo x).' },
-      { id: 'Z2-2', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Divisórias Verticais Norte (4x Inf 2150 + 4x Sup 555)', qtd: 8, l: 527, a: 2150, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f8fafc', fita: '1C', obs: 'x=870, 1790, 2340, 3620; z=33..560. Idênticas às da divisória (vãos 905 / 535 / 1265).' },
-      { id: 'Z2-3', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Bases, Maleiros e Prateleiras (905 / 535 / 1265)', qtd: 11, l: 905, a: 527, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: '3 bases (y=60) + 3 bases maleiro (y=2210) + 5 prateleiras colmeia de 535 mm no vão central. Vãos de cabideiro: oeste 905 (simples) e leste 1265 (duplo).' },
-      { id: 'Z2-4', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Tampo Superior + Régua Teto (2x)', qtd: 2, l: 1382, a: 527, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#cbd5e1', fita: '1C', obs: 'x=870..3635 até a parede Leste. Régua de ajuste 20 mm.' },
-      { id: 'Z2-5', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Base', peca: 'Rodapé / Base Recuada (2x)', qtd: 2, l: 1382, a: 60, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: '1C', obs: 'Nivelamento (0..60 mm), igual à divisória.' },
-      { id: 'Z2-7', elev: 'armario-norte', zona: 'Zona 2 - Fundos', modulo: 'Fundo', peca: 'Fundo 6 mm contra alvenaria (2x)', qtd: 2, l: 1382, a: 2720, e: 6, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'z=0..6, encostado diretamente na parede Norte.' },
+      { id: 'Z2-1', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste (Inf. 2265 + Sup. 535)', qtd: 2, l: 560, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=855..870, z=0..560. Alinhado ao topo da divisória.' },
+      { id: 'Z2-2', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Divisórias Verticais Norte (4x Inf + 4x Sup)', qtd: 8, l: 554, a: 2150, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f8fafc', fita: '1C', obs: 'z=6..560. Espelho da divisória (vãos 905 / 535 / 1265).' },
+      { id: 'Z2-3', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Bases / Maleiros (905 / 535 / 1265)', qtd: 6, l: 905, a: 554, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: 'Canaleta 12x8 mm para Perfil LED Stella 3000K.' },
+      { id: 'Z2-3G', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Prateleiras (3x) + Gaveteiro Blum (3x gav.)', qtd: 6, l: 535, a: 500, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: '3 gavetas c/ corrediças telescópicas amortecidas + 3 prateleiras.' },
+      { id: 'Z2-4', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Tampo Superior + Régua Teto (2x)', qtd: 2, l: 1382, a: 527, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#cbd5e1', fita: '1C', obs: 'x=870..3635 + régua de ajuste 20 mm.' },
+      { id: 'Z2-5', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Base', peca: 'Rodapé / Base Recuada (2x)', qtd: 2, l: 1382, a: 60, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: '1C', obs: 'Nivelamento (0..60 mm).' },
+      { id: 'Z2-7', elev: 'armario-norte', zona: 'Zona 2 - Fundos', modulo: 'Fundo', peca: 'Fundo 6 mm contra alvenaria (2x)', qtd: 2, l: 1382, a: 2720, e: 6, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'z=0..6, encostado na parede Norte.' },
 
-      // Zona 2 - Torre Sapateira (móvel do fundo, mantido) x=3075..3635, z=560..1485
-      { id: 'Z2-8', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Laterais Sapateira (2x Inf 2150 + 2x Sup 555)', qtd: 4, l: 560, a: 2150, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f8fafc', fita: '1C', obs: 'z=560..575 e z=1470..1485. Fica no fim do corredor, ao lado do armário Norte e da divisória, sem encostar nos vãos deles.' },
-      { id: 'Z2-9', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Base + Prateleiras Sapateira (10x + base + maleiro)', qtd: 11, l: 895, a: 545, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: 'Base inferior em y=60 (apoiada no rodapé) + 10 prateleiras (y=225..1845) + maleiro y=2210. Abre para o corredor.' },
+      // Zona 2 - Torre Sapateira
+      { id: 'Z2-8', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Laterais Sapateira (2x Inf + 2x Sup)', qtd: 4, l: 560, a: 2150, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f8fafc', fita: '1C', obs: 'Canaleta vertical 45° nas laterais para Perfil LED Stella 3000K.' },
+      { id: 'Z2-9', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Base + 10 Prateleiras + Maleiro', qtd: 12, l: 895, a: 554, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: 'Base y=60 + 10 prateleiras + maleiro y=2210.' },
       { id: 'Z2-10', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Tampo + Régua Teto Sapateira', qtd: 1, l: 560, a: 925, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#cbd5e1', fita: '1C', obs: 'x=3075..3635, y=2780 + régua 20 mm.' },
-      { id: 'Z2-11', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Rodapé Sapateira', qtd: 1, l: 895, a: 60, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: '1C', obs: 'Base recuada 0..60 mm, igual aos demais módulos.' },
+      { id: 'Z2-11', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Rodapé Sapateira', qtd: 1, l: 895, a: 60, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: '1C', obs: 'Base recuada 0..60 mm.' },
       { id: 'Z2-12', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Fundo 6 mm Sapateira', qtd: 1, l: 895, a: 2720, e: 6, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'x=3629..3635 contra a parede Leste.' },
 
-      // Zona 3 - Parede Sul (TV + Prateleiras)
-      { id: 'Z3-1', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Inferior (Esq)', qtd: 1, l: 900, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=925..1825.' },
-      { id: 'Z3-2', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Inferior (Centro)', qtd: 1, l: 910, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1825..2735. Soma total = 2710 mm.' },
-      { id: 'Z3-3', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Inferior (Dir)', qtd: 1, l: 900, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=2735..3635 (junto à janela). Recebe as 3 prateleiras.' },
-      { id: 'Z3-4', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Superior (2x 900 + 1x 910)', qtd: 3, l: 900, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'Emenda a 2265 mm fechando 2710 mm.' },
-      { id: 'Z3-5', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Prateleiras', peca: 'Prateleira Superior Longa', qtd: 1, l: 1728, a: 150, e: 25, mat: 'Duratex Preto Tx', cor: '#27272a', fita: '4L', obs: 'x=1787..3515. Chapa nativa 25 mm Duratex com pinos invisíveis.' },
-      { id: 'Z3-6', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Prateleiras', peca: 'Prateleiras Curtas Lado Janela (3x)', qtd: 3, l: 600, a: 150, e: 25, mat: 'Duratex Preto Tx', cor: '#27272a', fita: '4L', obs: 'x=2915..3515 (120 mm de folga da janela/cortina).' },
-      { id: 'Z3-7', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Estrutura', peca: 'Sarrafos de Afastamento (6x)', qtd: 6, l: 80, a: 2650, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: 'Nenhuma', obs: 'Afastamento de 18 mm para passagem oculta de cabos da TV.' }
+      // Zona 3 - Parede Sul (TV Curva + Ripado + Rack Slim Curvo + LED Stella)
+      { id: 'Z3-1', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Fundo Arquitetônico', peca: 'Painéis Fundo Grafite (3x Inf + 3x Sup)', qtd: 6, l: 900, a: 2265, e: 15, mat: 'Duratex Grafite Tx', cor: '#3b424c', fita: '4L', obs: 'x=925..3635 (900+910+900 mm). Emenda a 2265 mm.' },
+      { id: 'Z3-2', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Fundo Arquitetônico', peca: 'Ripados Laterais Esq (360) e Dir (480)', qtd: 2, l: 480, a: 2800, e: 15, mat: 'Duratex Grafite Tx', cor: '#3b424c', fita: '4L', obs: 'Ripas verticais 30x15 mm nas extremidades (folga 120 mm janela).' },
+      { id: 'Z3-3', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Cápsula Curva Central', peca: 'Painel Orgânico Curvo (R=220 mm CNC)', qtd: 1, l: 1740, a: 1940, e: 18, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1350..3090, y=580..2520. Avanço 20 mm + Backlight LED Stella 2700K 360°.' },
+      { id: 'Z3-4', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Rack Suspenso Slim', peca: 'Tampo e Base Curvos (R=110 mm)', qtd: 2, l: 2100, a: 280, e: 25, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1220..3320, y=220..540. Profundidade slim 280 mm + LED inferior.' },
+      { id: 'Z3-4C', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Rack Suspenso Slim', peca: 'Corpo, 2 Gavetões + 1 Basculante', qtd: 1, l: 2050, a: 270, e: 15, mat: 'Duratex Grafite Tx', cor: '#3b424c', fita: '4L', obs: 'Blum Tandem (gavetas) + Blum Clip Top Blumotion + Aventos HK-S (basculante).' },
+      { id: 'Z3-5', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Prateleiras Curvas', peca: 'Prateleira Superior Longa Curva (R=90 mm)', qtd: 1, l: 1620, a: 180, e: 25, mat: 'Duratex Preto Tx', cor: '#27272a', fita: '4L', obs: 'x=1650..3270, y=2120. Canaleta inferior p/ Perfil LED Stella 2700K.' },
+      { id: 'Z3-6', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Prateleiras Curvas', peca: 'Prateleiras Curtas Curvas Lado Janela (2x, R=60 mm)', qtd: 2, l: 520, a: 160, e: 25, mat: 'Duratex Preto Tx', cor: '#27272a', fita: '4L', obs: 'x=2990..3510 (125 mm folga cortina). Perfil LED Stella 2700K embutido.' },
+      { id: 'Z3-7', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Estrutura', peca: 'Sarrafos de Afastamento + Suporte Cápsula (8x)', qtd: 8, l: 80, a: 2650, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: 'Nenhuma', obs: 'Afastamento 18 mm p/ cabos HDMI/rede e fontes 24V Stella.' }
     ];
 
 
@@ -394,19 +406,19 @@ const $ = (q, r = document) => r.querySelector(q);
 const $$ = (q, r = document) => [...r.querySelectorAll(q)];
 
 const ZONES = [
-  { id: 'all', nome: 'Todas as zonas', sub: 'Projeto completo', cam: 'overview' },
-  { id: 'cabeceira', nome: 'Cabeceira', sub: 'Divisória, face da cama (Itapuã)', cam: 'cabeceira' },
-  { id: 'closet-divisoria', nome: 'Closet — divisória', sub: 'Face voltada ao corredor', cam: 'divisoria' },
-  { id: 'armario-norte', nome: 'Closet — parede Norte', sub: 'Espelho da divisória', cam: 'norte' },
-  { id: 'sapateira', nome: 'Torre sapateira', sub: 'Fundo do corredor', cam: 'sapateira' },
-  { id: 'parede-tv', nome: 'Parede da TV', sub: 'Painel Itapuã + prateleiras', cam: 'tv' }
+  { id: 'all', nome: 'Todas as zonas', sub: 'Projeto V2 completo + LEDs', cam: 'overview' },
+  { id: 'cabeceira', nome: 'Cabeceira (V2)', sub: 'Bicolor, ripado, LED Stella e criados', cam: 'cabeceira' },
+  { id: 'closet-divisoria', nome: 'Closet — divisória', sub: 'Gaveteiro Blum + LED 3000K', cam: 'divisoria' },
+  { id: 'armario-norte', nome: 'Closet — parede Norte', sub: 'Espelho + gaveteiro Blum + LED', cam: 'norte' },
+  { id: 'sapateira', nome: 'Torre sapateira', sub: 'Fundo do corredor + LED 45°', cam: 'sapateira' },
+  { id: 'parede-tv', nome: 'Parede da TV (V2)', sub: 'Cápsula curva, rack slim e LEDs', cam: 'tv' }
 ];
 const ELEV_TITLES = {
-  'cabeceira': 'Cabeceira — face da cama (Duratex Itapuã)',
-  'closet-divisoria': 'Divisória — face do closet (Duratex Branco Ártico)',
-  'armario-norte': 'Armário Norte — espelho da divisória',
-  'sapateira': 'Torre sapateira — vista do corredor (925 mm)',
-  'parede-tv': 'Parede Sul — painel da TV e prateleiras pretas'
+  'cabeceira': 'Cabeceira V2 — Bicolor Grafite/Itapuã + Ripado + Sanca LED Stella',
+  'closet-divisoria': 'Divisória — face do closet (Gaveteiro Blum + LED 3000K)',
+  'armario-norte': 'Armário Norte — espelho da divisória (Gaveteiro Blum + LED)',
+  'sapateira': 'Torre sapateira — vista do corredor (LED vertical 45°)',
+  'parede-tv': 'Parede Sul V2 — Cápsula Curva + Rack Slim + Backlight LED Stella'
 };
 const CAMS = {
   overview:  { p: [-2.9, 4.9, 7.2], t: [1.85, 0.9, 2.6] },
@@ -555,21 +567,24 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
           <text x="${ox+mm(3355)}" y="${oy+mm(1030)}" font-size="10" text-anchor="middle" font-weight="700" fill="#1e293b">Sapateira</text>
           <text x="${ox+mm(2250)}" y="${oy+mm(290)}" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">Armário Norte (2765×560) — espelho</text>
         </g>
-        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 1 — Divisória Cabeceira × Closet', '2780 × 560 × 2800 mm (x=855..3635, z=1485..2045)', 'Passagem Oeste: 855 mm. Miolo: 527 mm closet + 18 mm fundo estrutural + 15 mm Itapuã.', 'cabeceira', this)">
-          <rect x="${ox+mm(855)}" y="${oy+mm(1485)}" width="${mm(2780)}" height="${mm(560)}" fill="#c8ae8d" stroke="#5c4028" stroke-width="2" />
-          <rect x="${ox+mm(855)}" y="${oy+mm(1485)}" width="${mm(2780)}" height="${mm(527)}" fill="#f8fafc" opacity="0.88" />
-          <text x="${ox+mm(2245)}" y="${oy+mm(1790)}" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">Divisória (2780×560)</text>
+        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 1 — Divisória Cabeceira × Closet (V2)', '2780 × 560 × 2800 mm (x=855..3635, z=1485..2045)', 'Cabeceira bicolor Grafite/Itapuã c/ ripado Leste, sanca LED Stella 2700K, 2 criados-mudos curvos flutuantes (Blum Tandem) + gaveteiro interno no closet.', 'cabeceira', this)">
+          <rect x="${ox+mm(855)}" y="${oy+mm(1485)}" width="${mm(2780)}" height="${mm(560)}" fill="#3b424c" stroke="#1e293b" stroke-width="2" />
+          <rect x="${ox+mm(855)}" y="${oy+mm(1485)}" width="${mm(2780)}" height="${mm(527)}" fill="#f8fafc" opacity="0.9" />
+          <rect x="${ox+mm(3275)}" y="${oy+mm(2025)}" width="${mm(360)}" height="${mm(20)}" fill="#c8ae8d" />
+          <text x="${ox+mm(2245)}" y="${oy+mm(1790)}" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">Divisória V2 (2780×560)</text>
         </g>
-        <g opacity="0.85">
-          <rect x="${ox+mm(845)}" y="${oy+mm(2045)}" width="${mm(450)}" height="${mm(400)}" fill="#e2e8f0" stroke="#64748b" />
-          <rect x="${ox+mm(3085)}" y="${oy+mm(2045)}" width="${mm(450)}" height="${mm(400)}" fill="#e2e8f0" stroke="#64748b" />
+        <g opacity="0.9">
+          <rect x="${ox+mm(890)}" y="${oy+mm(2045)}" width="${mm(480)}" height="${mm(400)}" rx="8" fill="#3b424c" stroke="#1e293b" />
+          <rect x="${ox+mm(3010)}" y="${oy+mm(2045)}" width="${mm(480)}" height="${mm(400)}" rx="8" fill="#3b424c" stroke="#1e293b" />
+          <rect x="${ox+mm(1390)}" y="${oy+mm(2045)}" width="${mm(1600)}" height="${mm(110)}" rx="4" fill="#b87333" opacity="0.85" />
           <rect x="${ox+mm(1350)}" y="${oy+mm(2045)}" width="${mm(1680)}" height="${mm(2108)}" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="2" />
           <text x="${ox+mm(2190)}" y="${oy+mm(3100)}" font-size="13" text-anchor="middle" font-weight="700" fill="#475569">Cama Queen (1680×2108)</text>
         </g>
-        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 3 — Parede Sul (TV + Prateleiras)', '2710 × 2800 mm (900 + 910 + 900 mm)', 'Sarrafo 18 mm + Painel 15 mm. Circulação aos pés da cama = 800 mm livres.', 'parede-tv', this)">
-          <rect x="${ox+mm(925)}" y="${oy+mm(4953)}" width="${mm(2710)}" height="${mm(33)}" fill="#c8ae8d" stroke="#5c4028" stroke-width="2" />
-          <rect x="${ox+mm(1787)}" y="${oy+mm(4803)}" width="${mm(1728)}" height="${mm(150)}" fill="#27272a" />
-          <text x="${ox+mm(2650)}" y="${oy+mm(4885)}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">Painel TV + Prateleiras (2710 mm)</text>
+        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 3 — Parede Sul V2 (TV Curva + Rack Slim)', '2710 × 2800 mm · Rack Slim 280 mm (R=110 mm)', 'Fundo Grafite + ripados laterais + cápsula Itapuã curva c/ backlight LED Stella 2700K + rack slim curvo (circulação 520 mm ao pé da cama, folga 125 mm cortina).', 'parede-tv', this)">
+          <rect x="${ox+mm(925)}" y="${oy+mm(4953)}" width="${mm(2710)}" height="${mm(33)}" fill="#3b424c" stroke="#1e293b" stroke-width="2" />
+          <rect x="${ox+mm(1350)}" y="${oy+mm(4915)}" width="${mm(1740)}" height="${mm(23)}" rx="4" fill="#c8ae8d" stroke="#fde047" stroke-width="1.5" />
+          <rect x="${ox+mm(1220)}" y="${oy+mm(4673)}" width="${mm(2100)}" height="${mm(280)}" rx="14" fill="#c8ae8d" stroke="#1e293b" stroke-width="1.8" />
+          <text x="${ox+mm(2270)}" y="${oy+mm(4820)}" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="700">Rack Slim Curvo 280 mm + Cápsula LED</text>
         </g>
         <g stroke="#1f3df0" stroke-width="1.2" fill="#1f3df0" font-size="11" font-weight="700">
           <line x1="${ox}" y1="${oy-36}" x2="${ox+mm(3635)}" y2="${oy-36}" />
@@ -582,11 +597,11 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
       `;
     }
 
-    function pieceRect(id, x, y, w, h, fill, label, sublabel) {
-      const textFill = (fill === '#27272a' || fill === '#c8ae8d' || fill === '#bfa380') ? '#ffffff' : '#1e293b';
+    function pieceRect(id, x, y, w, h, fill, label, sublabel, rx = 0) {
+      const textFill = (fill === '#27272a' || fill === '#3b424c' || fill === '#c8ae8d' || fill === '#bfa380') ? '#ffffff' : '#1e293b';
       return `
         <g class="clickable-piece" onclick="clickPiece('${id}', this)">
-          <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="#475569" stroke-width="1.4" />
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="#475569" stroke-width="1.4" />
           ${label && h >= 14 ? `<text x="${x+w/2}" y="${y+h/2 - (sublabel?6:0)}" font-size="11" font-weight="700" text-anchor="middle" fill="${textFill}">${label}</text>` : ''}
           ${sublabel && h >= 14 ? `<text x="${x+w/2}" y="${y+h/2 + 10}" font-size="10" text-anchor="middle" fill="${textFill}" opacity="0.9">${sublabel}</text>` : ''}
         </g>
@@ -600,27 +615,59 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
       let content = '';
 
       if (elevId === 'cabeceira') {
+        // Topo Oeste bicolor
         content += pieceRect('Z1A-8', ox, oy, mm(560), mm(535), '#bfa380', 'Topo Sup.', '560×535');
-        content += pieceRect('Z1A-7', ox, oy+mm(535), mm(560), mm(2265), '#bfa380', 'Topo Inf.', '560×2265');
+        content += pieceRect('Z1A-8', ox, oy+mm(535), mm(560), mm(1020), '#bfa380', 'Topo Sup.', '560×1020');
+        content += pieceRect('Z1A-7', ox, oy+mm(1555), mm(560), mm(1245), '#3b424c', 'Topo Inf.', '560×1245');
         const px = ox + mm(750);
+        // Maleiro + Superior Itapua (y=1265..2800)
         content += pieceRect('Z1A-4', px, oy, mm(920), mm(535), '#c8ae8d', 'Maleiro Esq', '920×535');
-        content += pieceRect('Z1A-5', px+mm(920), oy, mm(925), mm(535), '#c8ae8d', 'Maleiro Centro', '925×535');
-        content += pieceRect('Z1A-6', px+mm(1845), oy, mm(920), mm(535), '#c8ae8d', 'Maleiro Dir', '920×535');
-        content += pieceRect('Z1A-1', px, oy+mm(535), mm(920), mm(2265), '#c8ae8d', 'Painel Esq', '920×2265');
-        content += pieceRect('Z1A-2', px+mm(920), oy+mm(535), mm(925), mm(2265), '#c8ae8d', 'Painel Centro', '925×2265');
-        content += pieceRect('Z1A-3', px+mm(1845), oy+mm(535), mm(920), mm(2265), '#c8ae8d', 'Painel Dir', '920×2265');
-        content += `<rect x="${px+mm(582)}" y="${oy+mm(2800-1250)}" width="${mm(1600)}" height="${mm(1250)}" rx="6" fill="#d6d3d1" opacity="0.6" stroke="#57534e" pointer-events="none"/>`;
-        content += `<text x="${px+mm(1382)}" y="${oy+mm(2800-600)}" font-size="11" font-weight="700" text-anchor="middle" fill="#44403c" pointer-events="none">Cabeceira Estofada (1600×1250)</text>`;
+        content += pieceRect('Z1A-4', px+mm(920), oy, mm(925), mm(535), '#c8ae8d', 'Maleiro Centro', '925×535');
+        content += pieceRect('Z1A-4', px+mm(1845), oy, mm(920), mm(535), '#c8ae8d', 'Maleiro Dir', '920×535');
+        content += pieceRect('Z1A-1', px, oy+mm(535), mm(920), mm(1000), '#c8ae8d', 'Itapuã Esq', '920×1000');
+        content += pieceRect('Z1A-2', px+mm(920), oy+mm(535), mm(925), mm(1000), '#c8ae8d', 'Itapuã Centro', '925×1000');
+        content += pieceRect('Z1A-3', px+mm(1845), oy+mm(535), mm(560), mm(1000), '#c8ae8d', 'Itapuã Dir', '560×1000');
+        content += pieceRect('Z1A-3R', px+mm(2405), oy+mm(535), mm(360), mm(1000), '#c8ae8d', 'Ripado', '360×1000');
+        // Friso LED Stella 2700K (y=1245..1265)
+        content += `<rect x="${px}" y="${oy+mm(1535)}" width="${mm(2765)}" height="${mm(20)}" fill="#fde047" stroke="#ca8a04" stroke-width="0.8" pointer-events="none"/>`;
+        // Inferior Grafite Tx (y=0..1245)
+        content += pieceRect('Z1A-9', px, oy+mm(1555), mm(920), mm(1245), '#3b424c', 'Grafite Esq', '920×1245');
+        content += pieceRect('Z1A-10', px+mm(920), oy+mm(1555), mm(925), mm(1245), '#3b424c', 'Grafite Centro', '925×1245');
+        content += pieceRect('Z1A-11', px+mm(1845), oy+mm(1555), mm(560), mm(1245), '#3b424c', 'Grafite Dir', '560×1245');
+        content += pieceRect('Z1A-11R', px+mm(2405), oy+mm(1555), mm(360), mm(1245), '#3b424c', 'Ripado Inf', '360×1245');
+        for (let r = 0; r < 8; r++) {
+          const rx = px + mm(2415 + r * 44);
+          content += `<line x1="${rx}" y1="${oy}" x2="${rx}" y2="${oy+mm(2800)}" stroke="#1e293b" stroke-width="1" opacity="0.45" pointer-events="none"/>`;
+        }
+        // Quadro decorativo
+        content += `<rect x="${px+mm(410)}" y="${oy+mm(450)}" width="${mm(605)}" height="${mm(600)}" fill="#f8fafc" stroke="#1e293b" stroke-width="2" pointer-events="none"/>`;
+        // Cabeceira estofada c/ alcas + 2 criados flutuantes curvos + LED inferior
+        content += `<rect x="${px+mm(520)}" y="${oy+mm(2800-1245)}" width="${mm(1600)}" height="${mm(695)}" rx="6" fill="#b87333" opacity="0.92" stroke="#78350f" pointer-events="none"/>`;
+        content += `<rect x="${px+mm(750)}" y="${oy+mm(2800-1265)}" width="${mm(45)}" height="${mm(180)}" rx="2" fill="#78350f" pointer-events="none"/>`;
+        content += `<rect x="${px+mm(1845)}" y="${oy+mm(2800-1265)}" width="${mm(45)}" height="${mm(180)}" rx="2" fill="#78350f" pointer-events="none"/>`;
+        content += `<text x="${px+mm(1320)}" y="${oy+mm(2800-900)}" font-size="11" font-weight="700" text-anchor="middle" fill="#fff" pointer-events="none">Cabeceira Estofada c/ Alças (1600×695)</text>`;
+        content += pieceRect('Z1A-12', px+mm(20), oy+mm(2800-640), mm(480), mm(480), '#3b424c', 'Criado Esq', 'Blum + LED', 7);
+        content += pieceRect('Z1A-12', px+mm(2140), oy+mm(2800-640), mm(480), mm(480), '#3b424c', 'Criado Dir', 'Blum + LED', 7);
+        content += `<rect x="${px+mm(40)}" y="${oy+mm(2800-160)}" width="${mm(440)}" height="${mm(14)}" fill="#fde047" pointer-events="none"/>`;
+        content += `<rect x="${px+mm(2160)}" y="${oy+mm(2800-160)}" width="${mm(440)}" height="${mm(14)}" fill="#fde047" pointer-events="none"/>`;
+        // 2 Arandelas
+        [px+mm(260), px+mm(2380)].forEach(ax => {
+          content += `<circle cx="${ax}" cy="${oy+mm(2800-1020)}" r="7" fill="#0f172a" stroke="#fde047" stroke-width="1.8" pointer-events="none"/>`;
+        });
       } else if (elevId === 'closet-divisoria') {
         const w = mm(2765);
         content += pieceRect('Z1B-0', ox, oy, w, mm(2800), '#e2e8f0', '', '');
         content += pieceRect('Z1B-5', ox, oy, w, mm(20), '#cbd5e1', 'Tampo + Régua Teto (20 mm)', '');
-        content += pieceRect('Z1B-3', ox, oy+mm(575), w, mm(15), '#f1f5f9', 'Bases Maleiro (920 / 550 / 1295)', '');
+        content += pieceRect('Z1B-3', ox, oy+mm(575), w, mm(15), '#f1f5f9', 'Bases Maleiro (905 / 535 / 1265)', '');
+        content += `<line x1="${ox+mm(20)}" y1="${oy+mm(595)}" x2="${ox+mm(2745)}" y2="${oy+mm(595)}" stroke="#facc15" stroke-width="3" pointer-events="none"/>`;
         [0, 920, 1470, 2750].forEach(pos => {
           content += pieceRect('Z1B-1', ox+mm(pos), oy+mm(20), mm(20), mm(2720), '#f8fafc', '', '');
         });
-        for (let i = 1; i <= 5; i++) {
-          content += pieceRect('Z1B-4', ox+mm(935), oy+mm(2725 - i*350), mm(535), mm(15), '#f1f5f9', 'Prat.', '');
+        for (let i = 1; i <= 3; i++) {
+          content += pieceRect('Z1B-4', ox+mm(935), oy+mm(2800 - 780 - i*370), mm(535), mm(15), '#f1f5f9', 'Prat.', '');
+        }
+        for (let g = 0; g < 3; g++) {
+          content += pieceRect('Z1B-4', ox+mm(940), oy+mm(2800 - 740 + g*215), mm(525), mm(200), '#e2e8f0', g===1?'Gaveteiro Blum':'', '');
         }
         content += pieceRect('Z1B-6', ox, oy+mm(2740), w, mm(60), '#cbd5e1', 'Rodapé Recuado 60 mm', '');
       } else if (elevId === 'armario-norte') {
@@ -628,40 +675,60 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
         content += pieceRect('Z2-7', ox, oy, w, mm(2800), '#e2e8f0', '', '');
         content += pieceRect('Z2-4', ox, oy, w, mm(20), '#cbd5e1', 'Tampo + Régua Teto (20 mm)', '');
         content += pieceRect('Z2-3', ox, oy+mm(575), w, mm(15), '#f1f5f9', 'Bases Maleiro (905 / 535 / 1265)', '');
+        content += `<line x1="${ox+mm(20)}" y1="${oy+mm(595)}" x2="${ox+mm(2745)}" y2="${oy+mm(595)}" stroke="#facc15" stroke-width="3" pointer-events="none"/>`;
         [0, 920, 1470, 2750].forEach(pos => {
           content += pieceRect('Z2-2', ox+mm(pos), oy+mm(20), mm(15), mm(2720), '#f8fafc', '', '');
         });
-        for (let i = 1; i <= 5; i++) {
-          content += pieceRect('Z2-3', ox+mm(935), oy+mm(2725 - i*350), mm(535), mm(15), '#f1f5f9', 'Prat.', '');
+        for (let i = 1; i <= 3; i++) {
+          content += pieceRect('Z2-3G', ox+mm(935), oy+mm(2800 - 780 - i*370), mm(535), mm(15), '#f1f5f9', 'Prat.', '');
+        }
+        for (let g = 0; g < 3; g++) {
+          content += pieceRect('Z2-3G', ox+mm(940), oy+mm(2800 - 740 + g*215), mm(525), mm(200), '#e2e8f0', g===1?'Gaveteiro Blum':'', '');
         }
         content += pieceRect('Z2-5', ox, oy+mm(2740), w, mm(60), '#cbd5e1', 'Rodapé Recuado 60 mm', '');
         content += `<line x1="${ox+mm(25)}" y1="${oy+mm(750)}" x2="${ox+mm(910)}" y2="${oy+mm(750)}" stroke="#475569" stroke-width="4" pointer-events="none"/>`;
         content += `<line x1="${ox+mm(1495)}" y1="${oy+mm(750)}" x2="${ox+mm(2740)}" y2="${oy+mm(750)}" stroke="#475569" stroke-width="4" pointer-events="none"/>`;
         content += `<line x1="${ox+mm(1495)}" y1="${oy+mm(1720)}" x2="${ox+mm(2740)}" y2="${oy+mm(1720)}" stroke="#475569" stroke-width="4" pointer-events="none"/>`;
         content += `<text x="${ox+mm(465)}" y="${oy+mm(730)}" font-size="10" text-anchor="middle" fill="#334155" pointer-events="none">Cabideiro</text>`;
-        content += `<text x="${ox+mm(2117)}" y="${oy+mm(730)}" font-size="10" text-anchor="middle" fill="#334155" pointer-events="none">Cabideiro Duplo</text>`;
+        content += `<text x="${ox+mm(2117)}" y="${oy+mm(730)}" font-size="10" text-anchor="middle" fill="#334155" pointer-events="none">Cabideiro Duplo + LED</text>`;
       } else if (elevId === 'sapateira') {
         const w = mm(925);
         content += pieceRect('Z2-12', ox, oy, w, mm(2800), '#e2e8f0', '', '');
         content += pieceRect('Z2-10', ox, oy, w, mm(20), '#cbd5e1', 'Tampo + Régua', '');
         content += pieceRect('Z2-8', ox, oy+mm(20), mm(15), mm(2720), '#f8fafc', '', '');
         content += pieceRect('Z2-8', ox+mm(910), oy+mm(20), mm(15), mm(2720), '#f8fafc', '', '');
+        content += `<line x1="${ox+mm(22)}" y1="${oy+mm(600)}" x2="${ox+mm(22)}" y2="${oy+mm(2730)}" stroke="#facc15" stroke-width="3" pointer-events="none"/>`;
+        content += `<line x1="${ox+mm(903)}" y1="${oy+mm(600)}" x2="${ox+mm(903)}" y2="${oy+mm(2730)}" stroke="#facc15" stroke-width="3" pointer-events="none"/>`;
         content += pieceRect('Z2-9', ox+mm(15), oy+mm(2800-2210-15), mm(895), mm(15), '#f1f5f9', 'Base maleiro', '');
         for (let i = 0; i < 10; i++) {
           content += pieceRect('Z2-9', ox+mm(15), oy+mm(2800-(140+i*180)-15), mm(895), mm(15), '#f1f5f9', i===4?'10 Prateleiras (~165 mm)':'', '');
         }
         content += pieceRect('Z2-11', ox, oy+mm(2740), w, mm(60), '#cbd5e1', 'Rodapé 60', '');
       } else if (elevId === 'parede-tv') {
-        content += pieceRect('Z3-4', ox, oy, mm(2710), mm(535), '#c8ae8d', 'Painel TV Superior (900 + 910 + 900)', '535 mm altura');
-        content += pieceRect('Z3-1', ox, oy+mm(535), mm(900), mm(2265), '#c8ae8d', 'Painel Esq', '900×2265');
-        content += pieceRect('Z3-2', ox+mm(900), oy+mm(535), mm(910), mm(2265), '#c8ae8d', 'Painel Centro', '910×2265');
-        content += pieceRect('Z3-3', ox+mm(1810), oy+mm(535), mm(900), mm(2265), '#c8ae8d', 'Painel Dir', '900×2265');
-        content += pieceRect('Z3-5', ox+mm(862), oy+mm(840), mm(1728), mm(30), '#27272a', 'Prateleira Longa 1728×150×25', '');
-        content += pieceRect('Z3-6', ox+mm(1990), oy+mm(1120), mm(600), mm(30), '#27272a', '600×150', '');
-        content += pieceRect('Z3-6', ox+mm(1990), oy+mm(1390), mm(600), mm(30), '#27272a', '600×150', '');
-        content += pieceRect('Z3-6', ox+mm(1990), oy+mm(1660), mm(600), mm(30), '#27272a', '600×150', '');
-        content += `<rect x="${ox+mm(825)}" y="${oy+mm(1060)}" width="${mm(950)}" height="${mm(570)}" rx="4" fill="#0f172a" stroke="#334155" stroke-width="3" pointer-events="none"/>`;
-        content += `<text x="${ox+mm(1300)}" y="${oy+mm(1350)}" font-size="12" font-weight="700" text-anchor="middle" fill="#e2e8f0" pointer-events="none">TV 40" (950×570)</text>`;
+        // Fundo Grafite + Ripados Laterais
+        content += pieceRect('Z3-1', ox, oy, mm(2710), mm(2800), '#3b424c', '', '');
+        content += pieceRect('Z3-2', ox, oy, mm(360), mm(2800), '#3b424c', 'Ripado Esq', '');
+        content += pieceRect('Z3-2', ox+mm(2230), oy, mm(480), mm(2800), '#3b424c', 'Ripado Dir', '');
+        for (let r = 0; r < 8; r++) {
+          content += `<line x1="${ox+mm(15+r*44)}" y1="${oy}" x2="${ox+mm(15+r*44)}" y2="${oy+mm(2800)}" stroke="#1e293b" stroke-width="1" opacity="0.6" pointer-events="none"/>`;
+          content += `<line x1="${ox+mm(2240+r*44)}" y1="${oy}" x2="${ox+mm(2240+r*44)}" y2="${oy+mm(2800)}" stroke="#1e293b" stroke-width="1" opacity="0.6" pointer-events="none"/>`;
+        }
+        // Halo Backlight LED Stella 2700K
+        content += `<rect x="${ox+mm(418)}" y="${oy+mm(273)}" width="${mm(1754)}" height="${mm(1954)}" rx="35" fill="none" stroke="#fde047" stroke-width="5" opacity="0.95" pointer-events="none"/>`;
+        // Capsula Curva Central Itapua (1740x1940, R=220 mm)
+        content += pieceRect('Z3-3', ox+mm(425), oy+mm(280), mm(1740), mm(1940), '#c8ae8d', 'Cápsula Curva Itapuã (R=220)', 'Backlight LED Stella 360°', 33);
+        // Prateleiras Curvas Pretas 25 mm + LED inferior
+        content += pieceRect('Z3-5', ox+mm(725), oy+mm(655), mm(1620), mm(25), '#27272a', 'Prat. Curva 1620×180×25 + LED', '', 4);
+        content += `<line x1="${ox+mm(740)}" y1="${oy+mm(683)}" x2="${ox+mm(2320)}" y2="${oy+mm(683)}" stroke="#fde047" stroke-width="2.5" pointer-events="none"/>`;
+        content += pieceRect('Z3-6', ox+mm(2065), oy+mm(1115), mm(520), mm(25), '#27272a', '520×160 Curva', '', 4);
+        content += pieceRect('Z3-6', ox+mm(2065), oy+mm(1415), mm(520), mm(25), '#27272a', '520×160 Curva', '', 4);
+        // TV
+        content += `<rect x="${ox+mm(820)}" y="${oy+mm(1035)}" width="${mm(950)}" height="${mm(570)}" rx="4" fill="#0f172a" stroke="#334155" stroke-width="3" pointer-events="none"/>`;
+        content += `<text x="${ox+mm(1295)}" y="${oy+mm(1325)}" font-size="12" font-weight="700" text-anchor="middle" fill="#e2e8f0" pointer-events="none">TV 40"–55"</text>`;
+        // Rack Suspenso Slim Curvo (2100x320, R=110) + LED inferior
+        content += pieceRect('Z3-4', ox+mm(295), oy+mm(2260), mm(2100), mm(320), '#c8ae8d', '', '', 16);
+        content += pieceRect('Z3-4C', ox+mm(320), oy+mm(2285), mm(2050), mm(270), '#3b424c', 'Rack Slim Curvo 2100×280 (2 Gav. Blum + 1 Basc.)', 'LED Stella Inferior', 10);
+        content += `<line x1="${ox+mm(330)}" y1="${oy+mm(2584)}" x2="${ox+mm(2360)}" y2="${oy+mm(2584)}" stroke="#fde047" stroke-width="3.5" pointer-events="none"/>`;
       }
 
       content += `
@@ -716,11 +783,14 @@ function exportCSV() {
 function renderEstimativa() {
   const sheetArea = 2.75 * 1.84;
   const catalog = [
-    { mat: 'Duratex Itapuã', e: 15, unit: 510, faixa: 'R$ 494 – R$ 533', uso: 'Painéis cabeceira, parede TV e topos visíveis', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Itapua+15mm' },
-    { mat: 'Duratex Branco Ártico Tx', e: 15, unit: 285, faixa: 'R$ 250 – R$ 320', uso: 'Caixaria interna do closet, divisórias, prateleiras e sapateira', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+15mm' },
+    { mat: 'Duratex Itapuã', e: 15, unit: 510, faixa: 'R$ 494 – R$ 533', uso: 'Painel superior cabeceira, ripado, maleiros e topos', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Itapua+15mm' },
+    { mat: 'Duratex Itapuã', e: 18, unit: 590, faixa: 'R$ 560 – R$ 630', uso: 'Cápsula curva central da TV (usinagem CNC R=220 mm)', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Itapua+18mm' },
+    { mat: 'Duratex Itapuã', e: 25, unit: 790, faixa: 'R$ 740 – R$ 860', uso: 'Tampos curvos do rack slim TV e dos 2 criados-mudos', loja: 'Gasômetro Madeiras', url: 'https://www.madeirasgasometro.com.br/busca?q=Duratex+Itapua+25mm' },
+    { mat: 'Duratex Grafite Tx', e: 15, unit: 340, faixa: 'R$ 310 – R$ 390', uso: 'Painel inferior cabeceira, criados-mudos, fundo/ripado TV e rack', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Grafite+15mm' },
+    { mat: 'Duratex Branco Ártico Tx', e: 15, unit: 285, faixa: 'R$ 250 – R$ 320', uso: 'Caixaria interna do closet, gaveteiros, prateleiras e sapateira', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+15mm' },
     { mat: 'Duratex Branco Ártico Tx', e: 18, unit: 350, faixa: 'R$ 290 – R$ 490', uso: 'Miolo estrutural da divisória, rodapés e sarrafos da TV', loja: 'Gasômetro Madeiras', url: 'https://www.madeirasgasometro.com.br/busca?q=Duratex+Branco+Artico+18mm' },
     { mat: 'Duratex Branco Ártico Tx', e: 6, unit: 225, faixa: 'R$ 200 – R$ 250', uso: 'Fundos 6 mm encaixados contra alvenaria', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+6mm' },
-    { mat: 'Duratex Preto Tx', e: 25, unit: 850, faixa: 'R$ 750 – R$ 1.000 (ou ~R$ 350 retalho/18mm)', uso: '4 prateleiras da parede da TV (apenas 0,53 m²)', loja: 'Gasômetro Madeiras', url: 'https://www.madeirasgasometro.com.br/busca?q=Duratex+Preto+25mm' }
+    { mat: 'Duratex Preto Tx', e: 25, unit: 850, faixa: 'R$ 750 – R$ 1.000 (ou ~R$ 350 retalho/meia chapa)', uso: '3 prateleiras curvas da parede da TV c/ canaleta LED', loja: 'Gasômetro Madeiras', url: 'https://www.madeirasgasometro.com.br/busca?q=Duratex+Preto+25mm' }
   ];
   let totalChapas = 0, totalMat = 0;
   const rows = catalog.map(c => {
@@ -737,20 +807,20 @@ function renderEstimativa() {
       <td><a class="store-link" href="${c.url}" target="_blank" rel="noopener">Ver na ${c.loja} ↗</a></td>
     </tr>`;
   }).join('');
-  const ferragens = 1300;
-  const totalInsumos = totalMat + ferragens;
-  const corteTerceirizado = 2200;
-  const marcenariaMin = Math.round(totalInsumos * 2.0 / 100) * 100;
-  const marcenariaMax = Math.round(totalInsumos * 2.6 / 100) * 100;
+  const ferragens = 3600;
+  const iluminacaoStella = 3400;
+  const totalInsumos = totalMat + ferragens + iluminacaoStella;
+  const marcenariaMin = Math.round(totalInsumos * 1.85 / 100) * 100;
+  const marcenariaMax = Math.round(totalInsumos * 2.35 / 100) * 100;
   $('#est-body').innerHTML = `
     <div class="est-note">
-      <b>Estimativa de referência (dez/2026):</b> Cálculo baseado na área líquida das peças (com 80% de aproveitamento por chapa Duratex <code>2750×1840 mm</code>) e preços médios à vista em distribuidoras oficiais. Valores reais variam conforme região, frete, plano de corte otimizado e mão de obra.
+      <b>Estimativa V2 (dez/2026):</b> Inclui chapas Duratex MaDeFibra BP, <b>projeto luminotécnico completo padrão Stella</b> (perfis, fitas 24V 2700K/3000K, fontes e arandelas) e <b>ferragens premium Blum/Hettich</b> (12 pares de corrediças ocultas/telescópicas com amortecedor + dobradiças Blumotion).
     </div>
     <div class="est-cards">
-      <div class="est-card"><small>Chapas Duratex (${totalChapas} un.)</small><b>R$ ${totalMat.toLocaleString('pt-BR')}</b><span>Itapuã + Branco Ártico + Preto 25 mm</span></div>
-      <div class="est-card"><small>Ferragens + Fita PVC (~120 m)</small><b>~R$ ${ferragens.toLocaleString('pt-BR')}</b><span>Cabideiros, minifix, pés, pinos invisíveis</span></div>
-      <div class="est-card"><small>Só Material (Chapas + Ferragens)</small><b>R$ ${totalInsumos.toLocaleString('pt-BR')}</b><span>+ ~R$ ${corteTerceirizado.toLocaleString('pt-BR')} se terceirizar corte/borda</span></div>
-      <div class="est-card hl"><small>Marcenaria Completa (estimativa)</small><b>R$ ${(marcenariaMin/1000).toFixed(1)}k – ${(marcenariaMax/1000).toFixed(1)}k</b><span>Projeto, corte, ferragens, frete e montagem</span></div>
+      <div class="est-card"><small>Chapas Duratex (${totalChapas} un.)</small><b>R$ ${totalMat.toLocaleString('pt-BR')}</b><span>Itapuã + Grafite Tx + Branco + Preto 25 mm</span></div>
+      <div class="est-card"><small>Ferragens Blum / Hettich</small><b>~R$ ${ferragens.toLocaleString('pt-BR')}</b><span>12x corrediças c/ amortecedor + dobradiças + Aventos</span></div>
+      <div class="est-card"><small>Luminotécnica Stella (24V)</small><b>~R$ ${iluminacaoStella.toLocaleString('pt-BR')}</b><span>~27 m LED + 26 m perfis + 6 spots + 2 arandelas + fontes</span></div>
+      <div class="est-card hl"><small>Projeto Completo (estimativa)</small><b>R$ ${(marcenariaMin/1000).toFixed(1)}k – ${(marcenariaMax/1000).toFixed(1)}k</b><span>Marcenaria CNC curva + instalação + elétrica LED</span></div>
     </div>
     <div class="tablewrap" style="border:1px solid var(--line);background:#fff">
       <table>
@@ -760,18 +830,17 @@ function renderEstimativa() {
     </div>
     <div class="est-grid2">
       <div class="est-box">
-        <h4>Distribuidores confiáveis (Brasil)</h4>
+        <h4>Luminotécnica Stella (Especificação)</h4>
         <ul>
-          <li><a class="store-link" href="https://www.leomadeiras.com.br" target="_blank" rel="noopener">Leo Madeiras ↗</a> — maior rede nacional; vende chapa inteira, meia chapa (Itapuã) e faz plano de corte + fita de borda.</li>
-          <li><a class="store-link" href="https://www.madeirasgasometro.com.br" target="_blank" rel="noopener">Gasômetro Madeiras ↗</a> — forte em Duratex MaDeFibra BP (15/18/25 mm), ferragens e corte sob medida.</li>
-          <li><a class="store-link" href="https://www.gmad.com.br" target="_blank" rel="noopener">Rede GMAD ↗</a> — lojas regionais para retirada local e entrega rápida para marceneiros.</li>
+          <li><b>Cabeceira + TV (2700K aconchego):</b> Sanca horizontal <code>2,8 m</code> + Backlight cápsula TV <code>6,5 m</code> + LED sob rack e criados + <code>2</code> arandelas articuladas pretas.</li>
+          <li><b>Closet + Corredor (3000K IRC 90):</b> Perfis embutidos sob maleiros e cabideiros, perfis <code>45°</code> na sapateira, <code>6</code> mini spots + perfil linear L no teto com sensor de presença.</li>
         </ul>
       </div>
       <div class="est-box">
-        <h4>Dicas para economizar no orçamento</h4>
+        <h4>Ferragens e Metais de Primeira Linha</h4>
         <ul>
-          <li><b>Prateleiras Pretas (0,53 m²):</b> Em vez de comprar 1 chapa inteira de 25 mm (~R$ 850), pergunte se o marceneiro tem retalho de Preto 18/25 mm ou use meia chapa (~R$ 350).</li>
-          <li><b>Central de Corte (Cortecloud):</b> Comprar as chapas já cortadas e fitadas na Leo Madeiras/GMAD reduz muito o custo se você contratar montador autônomo.</li>
+          <li><b>Corrediças com Amortecedor:</b> <b>Blum Tandem Plus Blumotion</b> (ou Hettich Quadro V6) extração total — 4 gavetas criados + 2 gavetões rack + 6 gavetas closet.</li>
+          <li><b>Dobradiças e Articulador:</b> <b>Blum Clip Top Blumotion 110°</b> + <b>Aventos HK-S</b> no basculante do rack e portas técnicas das fontes LED.</li>
         </ul>
       </div>
     </div>`;
@@ -895,6 +964,8 @@ function init3D() {
       const matBranco = texMat(brancoMapTex, 0.42);
       const matBrancoTx = texMat(brancoTxMapTex, 0.55);
       const matPreto = texMat(pretoMapTex, 0.38);
+      const matGrafite = new THREE.MeshStandardMaterial({ color: 0x3b424c, roughness: 0.45, metalness: 0.05 });
+      const matCouro = new THREE.MeshStandardMaterial({ color: 0xb87333, roughness: 0.65 });
       const matMetal = new THREE.MeshStandardMaterial({ color: 0xb8c0c8, metalness: 0.45, roughness: 0.32 });
       const matGlass = new THREE.MeshStandardMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.45, roughness: 0.1 });
 
@@ -948,17 +1019,49 @@ function init3D() {
         clickableMeshes.push(mesh);
       }
 
-      // === ZONA 1: DIVISÓRIA CABECEIRA x CLOSET (x=855..3635, z=1485..2045) ===
-      // Topo Oeste Nodo
-      addBoard('Z1A-7', 855, 0, 1485, 15, 2265, 560, matNodo);
+      // Helper para chapas com cantos arredondados (CNC / curvas modernas)
+      function addRoundedBoard(pieceId, x0, y0, z0, dx, dy, dz, r, axis, material) {
+        const w = axis === 'z' ? M(dx) : M(dx), h = axis === 'z' ? M(dy) : M(dz), d = axis === 'z' ? M(dz) : M(dy);
+        const rr = Math.min(M(r), w * 0.48, h * 0.48);
+        const s = new THREE.Shape();
+        s.moveTo(rr, 0); s.lineTo(w - rr, 0); s.quadraticCurveTo(w, 0, w, rr);
+        s.lineTo(w, h - rr); s.quadraticCurveTo(w, h, w - rr, h);
+        s.lineTo(rr, h); s.quadraticCurveTo(0, h, 0, h - rr);
+        s.lineTo(0, rr); s.quadraticCurveTo(0, 0, rr, 0);
+        const geo = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false, curveSegments: 18 });
+        if (axis === 'y') { geo.rotateX(Math.PI / 2); geo.translate(0, d, 0); }
+        const mesh = new THREE.Mesh(geo, material.clone());
+        mesh.position.set(M(x0), M(y0), M(z0));
+        mesh.castShadow = true; mesh.receiveShadow = true;
+        mesh.userData.pieceId = pieceId;
+        scene3D.add(mesh);
+        const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 22), new THREE.LineBasicMaterial({ color: 0x1b1f23, transparent: true, opacity: 0.55 }));
+        mesh.add(edges); mesh.userData.edges = edges;
+        clickableMeshes.push(mesh);
+      }
+
+      // === ZONA 1: DIVISÓRIA CABECEIRA x CLOSET V2 (x=855..3635, z=1485..2045) ===
+      // Topo Oeste bicolor (Grafite inf + Itapua sup)
+      addBoard('Z1A-7', 855, 0, 1485, 15, 1245, 560, matGrafite);
+      addBoard('Z1A-8', 855, 1245, 1485, 15, 1020, 560, matNodo);
       addBoard('Z1A-8', 855, 2265, 1485, 15, 535, 560, matNodo);
-      // 3 Painéis Cabeceira Sul (z=2030..2045)
-      addBoard('Z1A-1', 870, 0, 2030, 920, 2265, 15, matNodo);
-      addBoard('Z1A-2', 1790, 0, 2030, 925, 2265, 15, matNodo);
-      addBoard('Z1A-3', 2715, 0, 2030, 920, 2265, 15, matNodo);
+      // Face Sul Inferior Grafite (y=0..1245)
+      addBoard('Z1A-9', 870, 0, 2030, 920, 1245, 15, matGrafite);
+      addBoard('Z1A-10', 1790, 0, 2030, 925, 1245, 15, matGrafite);
+      addBoard('Z1A-11', 2715, 0, 2030, 560, 1245, 15, matGrafite);
+      addBoard('Z1A-11R', 3275, 0, 2030, 360, 1245, 15, matGrafite);
+      // Face Sul Superior Itapuã (y=1265..2800) + Ripado vertical nos últimos 360 mm
+      addBoard('Z1A-1', 870, 1265, 2030, 920, 1000, 15, matNodo);
+      addBoard('Z1A-2', 1790, 1265, 2030, 925, 1000, 15, matNodo);
+      addBoard('Z1A-3', 2715, 1265, 2030, 560, 1000, 15, matNodo);
+      addBoard('Z1A-3R', 3275, 1265, 2030, 360, 1000, 15, matNodo);
       addBoard('Z1A-4', 870, 2265, 2030, 920, 535, 15, matNodo);
-      addBoard('Z1A-5', 1790, 2265, 2030, 925, 535, 15, matNodo);
-      addBoard('Z1A-6', 2715, 2265, 2030, 920, 535, 15, matNodo);
+      addBoard('Z1A-4', 1790, 2265, 2030, 925, 535, 15, matNodo);
+      addBoard('Z1A-4', 2715, 2265, 2030, 920, 535, 15, matNodo);
+      for (let r = 0; r < 8; r++) {
+        addBoard('Z1A-11R', 3280 + r * 44, 0, 2045, 28, 1245, 15, matGrafite);
+        addBoard('Z1A-3R', 3280 + r * 44, 1265, 2045, 28, 1535, 15, matNodo);
+      }
       // Fundo Estrutural 18mm (z=2012..2030)
       addBoard('Z1B-0', 870, 0, 2012, 2765, 2800, 18, matBrancoTx);
       // Rodapé 60mm
@@ -974,10 +1077,9 @@ function init3D() {
       addBoard('Z1B-3', 1805, 2210, 1485, 535, 15, 527, matBranco);
       addBoard('Z1B-3', 2355, 60, 1485, 1265, 15, 527, matBranco);
       addBoard('Z1B-3', 2355, 2210, 1485, 1265, 15, 527, matBranco);
-      // 5 Prateleiras Colmeia Central
-      for (let i = 1; i <= 5; i++) {
-        addBoard('Z1B-4', 1805, 60 + i*350, 1485, 535, 15, 527, matBranco);
-      }
+      // Vão Central: 3 gavetas Blum + 3 prateleiras acima
+      for (let g = 0; g < 3; g++) addBoard('Z1B-4', 1815, 85 + g * 220, 1500, 515, 200, 500, matBrancoTx);
+      for (let i = 1; i <= 3; i++) addBoard('Z1B-4', 1805, 780 + i * 360, 1485, 535, 15, 527, matBranco);
       // Tampo Teto
       addBoard('Z1B-5', 870, 2780, 1485, 2765, 20, 527, matBrancoTx);
       // Cabideiros (decorativo)
@@ -989,7 +1091,6 @@ function init3D() {
       });
 
       // === ZONA 2: ARMÁRIO NORTE — ESPELHO DA DIVISÓRIA (x=855..3635, z=0..560) ===
-      // Encostado 100% na parede Norte: z=0..6 fundo 6 mm | z=6..560 caixaria 554 mm
       addBoard('Z2-1', 855, 0, 0, 15, 2265, 560, matNodo);
       addBoard('Z2-1', 855, 2265, 0, 15, 535, 560, matNodo);
       addBoard('Z2-7', 870, 0, 0, 2765, 2780, 6, matBrancoTx);
@@ -1001,22 +1102,18 @@ function init3D() {
         addBoard('Z2-3', v[0], 60, 6, v[1], 15, 554, matBranco);
         addBoard('Z2-3', v[0], 2210, 6, v[1], 15, 554, matBranco);
       });
-      for (let i = 1; i <= 5; i++) {
-        addBoard('Z2-3', 1805, 60 + i*350, 6, 535, 15, 554, matBranco);
-      }
+      for (let g = 0; g < 3; g++) addBoard('Z2-3G', 1815, 85 + g * 220, 40, 515, 200, 500, matBrancoTx);
+      for (let i = 1; i <= 3; i++) addBoard('Z2-3G', 1805, 780 + i * 360, 6, 535, 15, 554, matBranco);
       addBoard('Z2-4', 870, 2780, 0, 2765, 20, 560, matBrancoTx);
-      // === TORRE SAPATEIRA (móvel do fundo, MANTIDO): x=3075..3635, z=560..1485, encostada na parede Leste ===
+      // === TORRE SAPATEIRA (x=3075..3635, z=560..1485) ===
       addBoard('Z2-8', 3075, 0, 560, 560, 2780, 15, matBranco);
       addBoard('Z2-8', 3075, 0, 1470, 560, 2780, 15, matBranco);
       addBoard('Z2-11', 3105, 0, 575, 524, 60, 895, matBrancoTx);
       addBoard('Z2-9', 3075, 60, 575, 554, 15, 895, matBranco);
-      for (let i = 0; i < 10; i++) {
-        addBoard('Z2-9', 3075, 225 + i*180, 575, 554, 15, 895, matBranco);
-      }
+      for (let i = 0; i < 10; i++) addBoard('Z2-9', 3075, 225 + i*180, 575, 554, 15, 895, matBranco);
       addBoard('Z2-9', 3075, 2210, 575, 554, 15, 895, matBranco);
       addBoard('Z2-12', 3629, 0, 575, 6, 2780, 895, matBrancoTx);
       addBoard('Z2-10', 3075, 2780, 560, 560, 20, 925, matBrancoTx);
-      // Cabideiros espelhados (z=296 = centro do interior; divisória usa z=1748)
       [ {x1:895,x2:1780,y:2050}, {x1:2365,x2:3610,y:2050}, {x1:2365,x2:3610,y:1080} ].forEach(r => {
         const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, M(r.x2-r.x1), 12), matMetal);
         rod.rotation.z = Math.PI/2;
@@ -1024,44 +1121,58 @@ function init3D() {
         scene3D.add(rod);
       });
 
-      // === ZONA 3: PAREDE SUL / TV (x=925..3635, z=4953..4986) ===
-      addBoard('Z3-1', 925, 0, 4953, 900, 2265, 15, matNodo);
-      addBoard('Z3-2', 1825, 0, 4953, 910, 2265, 15, matNodo);
-      addBoard('Z3-3', 2735, 0, 4953, 900, 2265, 15, matNodo);
-      addBoard('Z3-4', 925, 2265, 4953, 900, 535, 15, matNodo);
-      addBoard('Z3-4', 1825, 2265, 4953, 910, 535, 15, matNodo);
-      addBoard('Z3-4', 2735, 2265, 4953, 900, 535, 15, matNodo);
-      // Sarrafos 18mm
+      // === ZONA 3: PAREDE SUL / TV V2 (Cápsula Curva + Ripado + Rack Slim Curvo) ===
+      addBoard('Z3-1', 925, 0, 4953, 900, 2265, 15, matGrafite);
+      addBoard('Z3-1', 1825, 0, 4953, 910, 2265, 15, matGrafite);
+      addBoard('Z3-1', 2735, 0, 4953, 900, 2265, 15, matGrafite);
+      addBoard('Z3-1', 925, 2265, 4953, 2710, 535, 15, matGrafite);
       addBoard('Z3-7', 960, 60, 4968, 2640, 2680, 18, matBrancoTx);
-      // Prateleiras Pretas
-      addBoard('Z3-5', 1787, 1960, 4803, 1728, 25, 150, matPreto);
-      addBoard('Z3-6', 2915, 1680, 4803, 600, 25, 150, matPreto);
-      addBoard('Z3-6', 2915, 1410, 4803, 600, 25, 150, matPreto);
-      addBoard('Z3-6', 2915, 1140, 4803, 600, 25, 150, matPreto);
-      // TV 40"
+      // Ripados verticais laterais (Esq x=925..1285, Dir x=3155..3635)
+      for (let r = 0; r < 8; r++) addBoard('Z3-2', 935 + r * 44, 0, 4938, 28, 2800, 15, matGrafite);
+      for (let r = 0; r < 10; r++) addBoard('Z3-2', 3165 + r * 45, 0, 4938, 28, 2800, 15, matGrafite);
+      // Cápsula Curva Central Itapuã (x=1350..3090, y=580..2520, z=4915..4933, R=220)
+      addRoundedBoard('Z3-3', 1350, 580, 4915, 1740, 1940, 18, 220, 'z', matNodo);
+      // Prateleiras Curvas Pretas 25 mm
+      addRoundedBoard('Z3-5', 1650, 2120, 4735, 1620, 25, 180, 90, 'y', matPreto);
+      addRoundedBoard('Z3-6', 2990, 1660, 4755, 520, 25, 160, 60, 'y', matPreto);
+      addRoundedBoard('Z3-6', 2990, 1360, 4755, 520, 25, 160, 60, 'y', matPreto);
+      // Rack Suspenso Slim Curvo (x=1220..3320, y=220..540, z=4673..4953)
+      addRoundedBoard('Z3-4', 1220, 515, 4673, 2100, 25, 280, 110, 'y', matNodo);
+      addRoundedBoard('Z3-4', 1220, 220, 4673, 2100, 25, 280, 110, 'y', matNodo);
+      addRoundedBoard('Z3-4C', 1245, 245, 4688, 2050, 270, 265, 95, 'y', matGrafite);
+      // TV 40"-55" dentro da cápsula
       const tvMesh = new THREE.Mesh(new THREE.BoxGeometry(M(950), M(570), M(32)), new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.2 }));
-      tvMesh.position.set(M(2225), M(1450), M(4935));
+      tvMesh.position.set(M(2220), M(1480), M(4898));
       scene3D.add(tvMesh);
 
-      // === CAMA + CRIADOS-MUDOS (Grupo toggleable) ===
+      // === CAMA + CABECEIRA ESTOFADA C/ ALÇAS + CRIADOS-MUDOS CURVOS ===
       bedGroup = new THREE.Group();
       const matBed = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.85 });
-      const matHead = new THREE.MeshStandardMaterial({ color: 0xa89f91, roughness: 0.8 });
-      const headb = new THREE.Mesh(new THREE.BoxGeometry(M(1600), M(1250), M(120)), matHead);
-      headb.position.set(M(2190), M(1250/2), M(2045 + 60));
+      const headb = new THREE.Mesh(new THREE.BoxGeometry(M(1600), M(695), M(110)), matCouro);
+      headb.position.set(M(2190), M(550 + 695/2), M(2045 + 55));
       bedGroup.add(headb);
+      [1650, 2730].forEach(sx => {
+        const strap = new THREE.Mesh(new THREE.BoxGeometry(M(45), M(190), M(22)), matCouro);
+        strap.position.set(M(sx), M(1245 - 60), M(2045 + 112));
+        bedGroup.add(strap);
+      });
+      // Quadro decorativo acima da cabeceira
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(M(605), M(600), M(22)), matPreto);
+      frame.position.set(M(1580), M(2050), M(2056));
+      bedGroup.add(frame);
+      const art = new THREE.Mesh(new THREE.BoxGeometry(M(555), M(550), M(24)), matBed);
+      art.position.set(M(1580), M(2050), M(2057));
+      bedGroup.add(art);
       const mattress = new THREE.Mesh(new THREE.BoxGeometry(M(1680), M(550), M(2108)), matBed);
       mattress.position.set(M(2190), M(275), M(2045 + 2108/2));
       bedGroup.add(mattress);
-      // Criados-mudos
-      const cm1 = new THREE.Mesh(new THREE.BoxGeometry(M(450), M(620), M(400)), matBranco);
-      cm1.position.set(M(1070), M(310), M(2045 + 200));
-      bedGroup.add(cm1);
-      const cm2 = new THREE.Mesh(new THREE.BoxGeometry(M(450), M(620), M(400)), matBranco);
-      cm2.position.set(M(3310), M(310), M(2045 + 200));
-      bedGroup.add(cm2);
       bedGroup.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
       scene3D.add(bedGroup);
+      // 2x Criados-Mudos Flutuantes Curvos (clicáveis!)
+      [890, 3010].forEach(cx => {
+        addRoundedBoard('Z1A-12', cx, 160, 2045, 480, 455, 400, 45, 'y', matGrafite);
+        addRoundedBoard('Z1A-13', cx, 615, 2045, 480, 25, 400, 45, 'y', matNodo);
+      });
 
 
 
@@ -1075,18 +1186,50 @@ function init3D() {
   moonL = new THREE.DirectionalLight(0x7f9cff, 0); moonL.position.set(-4, 8, 3); scene3D.add(moonL);
   winLight = new THREE.PointLight(0xdbeaff, 0, 6, 2); winLight.position.set(3.2, 1.4, 3.7); scene3D.add(winLight);
 
-  // luminárias do projeto: 6 spots no corredor do closet + 2 arandelas na cabeceira
+  // luminárias Stella do projeto: spots + perfil linear L + LED cabeceira + backlight TV + LEDs internos closet
   fixtures = new THREE.Group();
   const glowMat = new THREE.MeshBasicMaterial({ color: 0xfff4d6 });
-  const glowWarm = new THREE.MeshBasicMaterial({ color: 0xffc278 });
+  const glowWarm = new THREE.MeshBasicMaterial({ color: 0xffd28a });
+  function addLedBar(x, y, z, dx, dy, dz, mat = glowWarm) {
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(M(dx), M(dy), M(dz)), mat);
+    bar.position.set(M(x), M(y), M(z));
+    fixtures.add(bar);
+  }
+  // 1. Closet: 6 spots + perfil linear L no teto + perfis internos sob maleiros e sapateira
   [[1.5, 0.78], [2.3, 0.78], [3.0, 0.78], [1.5, 1.26], [2.3, 1.26], [3.0, 1.26]].forEach(([x, z]) => {
     const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.012, 20), glowMat); disc.position.set(x, 2.79, z); fixtures.add(disc);
-    const pl = new THREE.PointLight(0xfff0d2, 1.5, 4.2, 2); pl.position.set(x, 2.68, z); fixtures.add(pl); interiorLights.push(pl);
+    const pl = new THREE.PointLight(0xfff0d2, 1.35, 4.2, 2); pl.position.set(x, 2.68, z); fixtures.add(pl); interiorLights.push(pl);
   });
-  [1.19, 3.29].forEach(x => {
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), glowWarm); bulb.position.set(x, 1.35, 2.08); fixtures.add(bulb);
-    const pl = new THREE.PointLight(0xffb866, 1.6, 4, 2); pl.position.set(x, 1.35, 2.15); fixtures.add(pl); interiorLights.push(pl);
+  addLedBar(420, 2795, 2200, 35, 12, 2400, glowMat); // Perfil linear teto corredor Oeste
+  addLedBar(1680, 2795, 1020, 2520, 12, 35, glowMat); // Perfil linear teto entrando no closet
+  addLedBar(2250, 2204, 520, 2700, 10, 14, glowMat); // LED sob maleiro Norte
+  addLedBar(2250, 2204, 1525, 2700, 10, 14, glowMat); // LED sob maleiro Divisória
+  addLedBar(2985, 1074, 520, 1240, 10, 14, glowMat); // LED cabideiro duplo Norte
+  addLedBar(2985, 1074, 1525, 1240, 10, 14, glowMat); // LED cabideiro duplo Divisória
+  addLedBar(3095, 1150, 585, 14, 2100, 14, glowMat); // Sapateira LED vertical 45° Esq
+  addLedBar(3095, 1150, 1460, 14, 2100, 14, glowMat); // Sapateira LED vertical 45° Dir
+
+  // 2. Cabeceira: sanca horizontal 2700K + 2 arandelas + LED sob os 2 criados curvos
+  addLedBar(2252, 1255, 2040, 2760, 16, 16, glowWarm);
+  [1.35, 2.25, 3.15].forEach(lx => {
+    const pl = new THREE.PointLight(0xffb866, 0.9, 2.6, 2); pl.position.set(lx, 1.35, 2.12); fixtures.add(pl); interiorLights.push(pl);
   });
+  [1130, 3250].forEach(ax => {
+    addLedBar(ax, 156, 2245, 400, 10, 320, glowWarm); // LED sob criado-mudo
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.042, 16, 12), glowWarm); bulb.position.set(M(ax), 1.02, 2.09); fixtures.add(bulb);
+    const pl = new THREE.PointLight(0xffb866, 1.3, 3.6, 2); pl.position.set(M(ax), 1.02, 2.18); fixtures.add(pl); interiorLights.push(pl);
+  });
+
+  // 3. Parede TV: Backlight 360° da cápsula curva + LED sob o rack slim + LED sob prateleiras
+  addLedBar(2220, 2505, 4942, 1420, 14, 14, glowWarm); // Backlight topo cápsula
+  addLedBar(2220, 595, 4942, 1420, 14, 14, glowWarm);  // Backlight base cápsula
+  addLedBar(1362, 1550, 4942, 14, 1560, 14, glowWarm); // Backlight esq cápsula
+  addLedBar(3078, 1550, 4942, 14, 1560, 14, glowWarm); // Backlight dir cápsula
+  addLedBar(2270, 215, 4800, 1880, 10, 14, glowWarm);  // LED sob rack slim
+  addLedBar(2460, 2115, 4820, 1460, 10, 12, glowWarm); // LED sob prateleira longa
+  addLedBar(3250, 1655, 4830, 440, 10, 12, glowWarm);  // LED sob prateleira curta 1
+  addLedBar(3250, 1355, 4830, 440, 10, 12, glowWarm);  // LED sob prateleira curta 2
+  const tvHalo = new THREE.PointLight(0xffb866, 1.4, 3.8, 2); tvHalo.position.set(2.22, 1.5, 4.78); fixtures.add(tvHalo); interiorLights.push(tvHalo);
   scene3D.add(fixtures);
   // cores sólidas (sem textura) estavam em sRGB: converter para linear por causa da saída sRGB
   const seen = new Set();

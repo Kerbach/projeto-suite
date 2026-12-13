@@ -1,78 +1,46 @@
-# Plano de Corte, Lista de Materiais e Ferragens — Suíte Casal
+# Plano de Corte, Materiais, Luminotécnica e Ferragens — Suíte Casal (V2)
 
-**Referência:** [`spec-marcenaria-suite.md`](./spec-marcenaria-suite.md)  
-**Dimensão padrão de chapa considerada:** `2750 × 1840 mm` (MDF)  
-**Pé-direito de projeto:** `2800 mm` (emenda planejada na linha do maleiro a `2265 mm` do piso, com régua de ajuste superior de `20–30 mm` para absorver `2810 mm` ou desnível de laje).
-
-> **Atenção Marceneiro:** Conferir com trena laser em obra o pé-direito exato e o comprimento da Parede Leste (`4920 mm` manuscrito vs. `4986 mm` Mooble) antes de fechar o plano de corte final.
+**Referência:** [`spec-marcenaria-suite.md`](./spec-marcenaria-suite.md) | **Planilha CSV:** [`plano-de-corte-marceneiro.csv`](../plano-de-corte-marceneiro.csv)  
+**Dimensão padrão de chapa:** `2750 × 1840 mm` (**Duratex MaDeFibra BP**) | **Pé-direito:** `2800 mm` (emenda a `2265 mm`)
 
 ---
 
-## 1. Resumo Estimado de Chapas e Acabamentos
+## 1. Resumo de Chapas Duratex MaDeFibra BP (V2)
 
-| Material / Acabamento | Espessura | Uso Principal | Qtd Estimada (Chapas `2750×1840`) |
+| Material / Acabamento | Espessura | Uso Principal | Qtd Estimada |
 | :--- | :---: | :--- | :---: |
-| **Duratex Itapuã (Linha Essencial Wood)** — madeira clara uniforme | `15 mm` | Painéis da cabeceira, painel da TV e fechamentos laterais aparentes | `5 a 6 chapas` |
-| **Duratex Branco Ártico Tx** | `15 mm` | Caixaria interna do closet (laterais, prateleiras, divisórias, maleiros, sapateira) e sarrafos | `7 a 8 chapas` |
-| **Duratex Branco Ártico Tx (Estrutural)** | `18 mm` | Fundo estrutural da divisória autoportante (entre cabeceira e closet) e bases | `2 chapas` |
-| **Duratex Branco Ártico** | `6 mm` | Fundo dos módulos encostados em alvenaria (Armário Norte e Sapateira Leste) | `2 chapas` |
-| **Duratex Preto Tx (25 mm nativo)** | `25 mm` (espessura de fábrica Duratex) | `4` prateleiras da parede da TV | `1 chapa` (ou sobra/recorte) |
+| **Duratex Itapuã** (*Essencial Wood*) | `15 mm` | Painéis superiores da cabeceira + ripado direito + maleiros + topos superiores | `4 chapas` |
+| **Duratex Itapuã** (*Essencial Wood*) | `18 mm` | **Cápsula curva central da TV** (`1740×1940 mm`, CNC `R = 220 mm`) | `1 chapa` |
+| **Duratex Itapuã** (*Essencial Wood*) | `25 mm` | Tampos curvos do **rack TV** (`2100×280 mm`) e dos **2 criados-mudos** | `1 chapa` |
+| **Duratex Grafite Tx** | `15 mm` | Painel inferior da cabeceira + ripado inf. + criados-mudos + fundo/ripado TV + frentes rack | `4 a 5 chapas` |
+| **Duratex Branco Ártico Tx** | `15 mm` | Caixaria interna do closet (divisórias, prateleiras, gaveteiros, sapateira) | `8 chapas` |
+| **Duratex Branco Ártico Tx** | `18 mm` | Miolo estrutural divisória, rodapés e sarrafos parede TV | `3 chapas` |
+| **Duratex Branco Ártico Tx** | `6 mm` | Fundos contra alvenaria (Armário Norte e Sapateira) | `2 chapas` |
+| **Duratex Preto Tx** | `25 mm` | `3` prateleiras curvas da parede da TV (com canaleta para perfil LED) | `1 chapa` (ou meia chapa) |
 
 ---
 
-## 2. Lista de Peças para Corte (por Zona)
+## 2. Projeto Luminotécnico — Lista de Materiais (Padrão Stella Iluminação)
 
-Legenda de Fita de Borda: **1C** = 1 comprimento | **2C** = 2 comprimentos | **1L** = 1 largura | **2L** = 2 larguras | **4L** = 4 lados.
-
-### 2.1. Zona 1 — Divisória Cabeceira × Closet (Autoportante)
-
-*Largura total: `~2760–2780 mm` | Altura total: `2800 mm` | Profundidade total: `555–565 mm`*
-
-| Qtd | Peça | Largura (mm) | Altura / Comp. (mm) | Esp. | Material | Fita de Borda | Observação |
-| :---: | :--- | :---: | :---: | :---: | :--- | :---: | :--- |
-| 2 | Painel Cabeceira Inferior (Esq/Dir) | `920` | `2265` | `15 mm` | `Nodo` | `4L` | Respeitar veio vertical |
-| 1 | Painel Cabeceira Inferior (Centro) | `900` | `2265` | `15 mm` | `Nodo` | `4L` | Alinhado aos demais |
-| 2 | Painel Cabeceira Superior (Maleiro) | `920` | `535` | `15 mm` | `Nodo` | `4L` | Emenda a `2265 mm` |
-| 1 | Painel Cabeceira Superior (Centro) | `900` | `535` | `15 mm` | `Nodo` | `4L` | Emenda a `2265 mm` |
-| 1 | Topo Lateral Oeste Inferior (Corredor) | `556` | `2265` | `15 mm` | `Nodo` | `4L` | Face visível do corredor |
-| 1 | Topo Lateral Oeste Superior (Corredor) | `544` | `535` | `15 mm` | `Nodo` | `4L` | Face visível do corredor |
-| 3 | Fundo Estrutural Central (entre zonas) | `920` | `2265` | `18 mm` | `Branco Tx` | — | Estrutura autoportante + fixação arandelas |
-| 3 | Fundo Estrutural Superior (Maleiro) | `920` | `535` | `18 mm` | `Branco Tx` | — | Continuação do fundo estrutural |
-| 4 | Divisória Vertical Interna Closet (Inf.) | `520` | `2150` | `15 mm` | `Branco Mat` | `1C` | Forma os 3 vãos do closet |
-| 4 | Divisória Vertical Interna Closet (Sup.) | `520` | `535` | `15 mm` | `Branco Mat` | `1C` | Divisórias do maleiro |
-| 1 | Tampo Superior (Fechamento Teto) | `545` | `1800` | `15 mm` | `Branco Mat` | `1C` | Trecho Oeste |
-| 1 | Tampo Superior (Fechamento Teto) | `545` | `980` | `15 mm` | `Branco Mat` | `1C` | Trecho Leste |
-| 3 | Prateleira Base dos Vãos / Base Maleiro | `~900` | `520` | `15 mm` | `Branco Mat` | `1C` | Ajustar à largura exata dos 3 vãos |
-| 5 | Prateleiras Colmeia Central | `~530` | `520` | `15 mm` | `Branco Mat` | `1C` | Vão central da divisória |
-| 2 | Rodapé / Base Recuada | `~1380` | `50` | `18 mm` | `Branco Tx` | `1C` | Nivelamento e apoio no piso |
-
-### 2.2. Zona 2 — Armário Parede Norte (espelho da Divisória)
-
-> Atualizado em 2026-12-12: armário vai até a parede Leste; Torre Sapateira removida. **Lista de peças atualizada e oficial: [`plano-de-corte-marceneiro.csv`](../plano-de-corte-marceneiro.csv)** (linhas `Zona 2`). Mesmas peças e vãos da face do closet da divisória (`905 / 535 / 1265 mm`, profundidade interna `527 mm`).
-
-### 2.3. Zona 3 — Parede Sul (Painel de TV + Prateleiras Pretas)
-
-*Largura total: `2710 mm` | Altura total: `2800 mm`*
-
-| Qtd | Peça | Largura (mm) | Altura / Comp. (mm) | Esp. | Material | Fita de Borda | Observação |
-| :---: | :--- | :---: | :---: | :---: | :--- | :---: | :--- |
-| 3 | Painel TV Inferior | `900` | `2265` | `15 mm` | `Nodo` | `4L` | Veio vertical (`2700 mm` total + `10 mm` folga) |
-| 2 | Painel TV Superior | `900` | `535` | `15 mm` | `Nodo` | `4L` | Alinhado com painéis inferiores |
-| 1 | Painel TV Superior (Canto) | `910` | `535` | `15 mm` | `Nodo` | `4L` | Fecha até `2710 mm` |
-| 6 | Sarrafos de Afastamento (Mão-amiga) | `80` | `2650` | `15/18 mm` | `Branco Tx` | — | Afastamento `15–20 mm` para cabos da TV |
-| 1 | Prateleira Superior Longa | `1728` | `150` | `15/25 mm` | `Preto Tx` | `4L` | Recomenda-se `25 mm` para evitar empeno |
-| 3 | Prateleiras Curtas (Lado Janela) | `600` | `150` | `15/25 mm` | `Preto Tx` | `4L` | Empilhadas à esquerda da TV |
+| Item | Especificação Técnica (Stella) | Qtd / Metragem | Onde Instalar |
+| :--- | :--- | :---: | :--- |
+| **Fita LED Profissional 24V (Quarto)** | Stella `2700K`, `IRC ≥ 90`, `14W/m` (sanca) e `4,8W–10W/m` (backlight/rack/prateleiras) | `~14 m` | Sanca cabeceira (`2,8 m`), backlight cápsula TV (`6,5 m`), sob rack (`2,1 m`), sob criados (`1,0 m`), prateleiras (`2,5 m`) |
+| **Fita LED Profissional 24V (Closet)** | Stella `3000K`, `IRC ≥ 90`, `10W/m` | `~13 m` | Sob maleiros (`2× 2,7 m`), cabideiros duplos (`2× 1,3 m`), sapateira vertical (`2× 2,2 m`) + perfil linear teto |
+| **Perfil Alumínio Embutir `17×8` / `12×8 mm`** | Com difusor leitoso (anodizado preto nos móveis escuros / branco no closet) | `~22 m` | Usinado em canaleta nas prateleiras, maleiros, sanca da cabeceira e base dos móveis |
+| **Perfil `45°` Interno** | Para iluminação interna lateral sem ofuscamento | `~4,5 m` | Laterais internas da Torre Sapateira |
+| **Perfil Linear de Embutir no Forro** | Stella Linear em L (`3000K`) | `~4,2 m` | Teto do corredor Oeste dobrando para o closet |
+| **Mini Spots Embutidos No-Frame** | Stella Mini Spot `3000K` | `6 un.` | Teto do closet (2 fileiras de 3) |
+| **Arandelas Articuladas de Leitura** | Arandela focal preta `2700K` | `2 un.` | Painel Grafite da cabeceira (`y = 1020 mm`) |
+| **Fontes Driver 24V Bivolt + Sensores** | Fontes Stella compactas (`60W–100W`) + `2` sensores de presença closet | `3 fontes + 2 sens.` | Ocultas no maleiro (porta de acesso técnico) e atrás da cápsula da TV |
 
 ---
 
-## 3. Lista de Ferragens e Acessórios
+## 3. Lista de Ferragens e Metais Premium (Blum / Hettich)
 
-| Item | Quantidade Estimada | Aplicação |
-| :--- | :---: | :--- |
-| **Tubo cabideiro oval cromado/preto + suportes** | `4 a 5 barras` (~`800–950 mm` cada) | Vãos da divisória (duplo Leste + simples Oeste) e vãos do Armário Norte |
-| **Pés niveladores ou sapatas reguláveis** | `24 a 30 un.` | Nivelamento da base da divisória e do armário Norte |
-| **Dispositivos de montagem (Minifix / Cavilha / Parafusos)** | `1 kit completo` | Montagem limpa da caixaria aparente do closet sem parafusos visíveis |
-| **Cantoneiras metálicas reforçadas + buchas `8 mm`** | `16 a 20 un.` | Ancoragem da divisória na parede Leste e teto, e fixação de tampos |
-| **Suportes invisíveis (pino metálico `Ø10–12 mm`)** | `10 a 12 un.` | Fixação oculta das `4` prateleiras pretas no painel da TV |
-| **Fita de borda PVC `0,45 mm` / `1 mm` (`Nodo`, `Branco`, `Preto`)** | `~120 m` total | Acabamento de todas as bordas aparentes e cortes |
-| **Passa-cabos embutido / Perfil U alumínio** | Conforme elétrica | Passagem oculta dos cabos atrás da TV e das arandelas |
+| Ferragem | Marca / Linha | Qtd | Aplicação |
+| :--- | :--- | :---: | :--- |
+| **Corrediças Ocultas c/ Amortecedor** | **Blum Tandem Plus Blumotion** (ou *Hettich Quadro V6 Silent System*) `400–450 mm` | `12 pares` | `4` gavetas criados-mudos + `2` gavetões rack TV + `6` gavetas internas do closet |
+| **Dobradiças c/ Amortecedor** | **Blum Clip Top Blumotion 110°** (ou *Hettich Sensys*) | `8 un.` | Porta basculante rack TV + portas técnicas de acesso às fontes LED |
+| **Articulador Suave** | **Blum Aventos HK-S** | `1 par` | Porta basculante central do rack da TV |
+| **Tubos Cabideiro + Suportes** | Tubo oblongo alumínio preto fosco + suportes reforçados | `5 barras` | Closet (divisória + armário Norte) |
+| **Minifix + Cavilhas + Pés + Pinos** | Kit montagem limpa + pés niveladores pesados + pinos invisíveis `Ø12 mm` | `1 kit` | Toda a marcenaria |

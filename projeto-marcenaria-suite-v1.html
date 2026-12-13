@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suíte Casal — projeto de marcenaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e2e5e0; --panel:#f6f7f4; --paper:#fbfbf9; --ink:#14171a; --ink-2:#50585e; --line:#c3c9c3;
+  --cobalt:#1f3df0; --pencil:#ffd400; --nodo:#c8ae8d;
+  --f-display:'Big Shoulders Display','Arial Narrow','Roboto Condensed',Impact,sans-serif;
+  --f-body:'Instrument Sans','Segoe UI',system-ui,sans-serif;
+  --f-mono:'DM Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+
+.app{height:100dvh;display:grid;grid-template-columns:248px minmax(0,1fr) 352px;grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-areas:"top top top" "rail stage label" "strip strip strip"}
+
+/* ---------- topo ---------- */
+.top{grid-area:top;background:var(--ink);color:#f4f5f2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:14px;min-width:0}
+.mark::before{content:"";width:6px;height:34px;background:var(--pencil);transform:skewX(-14deg);flex:none}
+.mark h1{margin:0;font-family:var(--f-display);font-weight:800;font-size:30px;letter-spacing:.05em;line-height:1;text-transform:uppercase}
+.mark p{margin:3px 0 0;font:400 12px/1.3 var(--f-mono);color:#a9b1b6}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid #4a535a;background:transparent;color:inherit;padding:8px 14px;border-radius:3px;cursor:pointer;font-weight:600;font-size:13px;transition:background .15s,border-color .15s}
+.btn:hover{background:#262c31;border-color:#7b868e}
+.btn.solid{background:var(--pencil);border-color:var(--pencil);color:var(--ink)}
+.btn.solid:hover{background:#ffe24a;border-color:#ffe24a}
+
+/* ---------- lista de zonas ---------- */
+.rail{grid-area:rail;overflow:auto;padding:16px 12px 16px 20px;scrollbar-width:thin}
+#zone-list{display:contents}.rail h2{margin:0 0 8px;font:500 11px/1 var(--f-mono);letter-spacing:.14em;color:var(--ink-2);text-transform:uppercase}
+.zone{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;text-align:left;padding:11px 12px 11px 14px;margin:0 0 -1px;border:1px solid var(--line);border-left:5px solid transparent;background:transparent;cursor:pointer;position:relative}
+.zone:hover{background:var(--panel)}
+.zone b{font-weight:650;font-size:14px}
+.zone small{grid-column:1;color:var(--ink-2);font-size:12px;line-height:1.3}
+.zone .n{grid-row:1;grid-column:2;font:500 12px var(--f-mono);align-self:start;color:var(--ink-2)}
+.zone[aria-pressed="true"]{background:var(--ink);color:#f4f5f2;border-color:var(--ink);border-left-color:var(--pencil);z-index:1}
+.zone[aria-pressed="true"] small,.zone[aria-pressed="true"] .n{color:#b8c0c5}
+.legend{margin-top:18px;display:grid;gap:7px;font-size:12px;color:var(--ink-2)}
+.legend span{display:flex;align-items:center;gap:8px}
+.sw{width:14px;height:14px;border:1px solid rgba(0,0,0,.35);display:inline-block;flex:none}
+
+/* ---------- palco ---------- */
+.stage{grid-area:stage;display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--panel);border:1px solid var(--line);border-width:0 1px}
+.stage-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 14px;border-bottom:1px solid var(--line);background:var(--paper)}
+.seg{display:flex;gap:2px;flex-wrap:wrap}
+.seg button{background:none;border:0;padding:14px 12px 11px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink-2);border-bottom:3px solid transparent}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--pencil);box-shadow:inset 0 -1px 0 var(--ink)}
+.tools{display:flex;gap:6px;flex-wrap:wrap;padding:6px 0}
+.sep{width:1px;background:var(--line);margin:2px 4px}
+.hour{display:flex;align-items:center;gap:8px;font:500 12px var(--f-mono);padding:0 4px}
+.hour input{width:120px;accent-color:var(--ink)}
+.hour output{min-width:42px;text-align:right}
+#viewport-3d.night{background-color:#1b2233;background-image:linear-gradient(#273049 1px,transparent 1px),linear-gradient(90deg,#273049 1px,transparent 1px)}
+.chip{border:1px solid var(--line);background:var(--panel);padding:5px 10px;border-radius:2px;font:500 12px var(--f-mono);cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.views{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:none}
+.view.is-on{display:flex;flex-direction:column}
+#viewport-3d{position:absolute;inset:0;overflow:hidden;background-color:#eceee9;
+  background-image:linear-gradient(#d4d9d3 1px,transparent 1px),linear-gradient(90deg,#d4d9d3 1px,transparent 1px);background-size:32px 32px}
+#viewport-3d canvas{display:block;width:100%;height:100%;position:relative;z-index:1}
+.hint{position:absolute;left:12px;bottom:12px;z-index:2;margin:0;padding:6px 10px;background:var(--ink);color:#e9ecea;font:400 11.5px/1.3 var(--f-mono);max-width:calc(100% - 24px);pointer-events:none}
+.offline{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--ink-2)}
+.drawing{flex:1;min-height:0;padding:14px;display:flex;flex-direction:column;gap:10px;background-color:var(--paper);
+  background-image:radial-gradient(#cfd4ce 1px,transparent 1px);background-size:20px 20px}
+.drawing h3{margin:0;font:600 13px var(--f-body)}
+.drawing h3 span{font:400 12px var(--f-mono);color:var(--ink-2);margin-left:8px}
+svg.cad{flex:1;min-height:0;width:100%;height:100%;display:block}
+.clickable-piece{cursor:pointer}
+.clickable-piece:hover{opacity:.88;stroke:var(--cobalt)!important;stroke-width:2.5px!important}
+.clickable-piece.selected{stroke:var(--cobalt)!important;stroke-width:3.5px!important}
+
+/* lista de corte */
+.cut{display:flex;flex-direction:column;min-height:0;flex:1}
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--paper)}
+.filters input,.filters select{padding:8px 10px;border:1px solid var(--line);background:#fff;border-radius:2px;min-width:0}
+.filters input{flex:1 1 140px}.filters select{flex:0 1 190px;max-width:100%}
+.tablewrap{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+table{border-collapse:collapse;width:100%;min-width:780px;font-size:13px}
+thead th{position:sticky;top:0;background:var(--ink);color:#e9ecea;text-align:left;font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:9px 12px;white-space:nowrap}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#fff}
+tbody tr[aria-selected="true"]{background:#fff6b8;box-shadow:inset 4px 0 0 var(--ink)}
+td.med{font:500 13px var(--f-mono);white-space:nowrap}
+td.zn{color:var(--ink-2);font-size:12px}
+td.note{color:var(--ink-2);font-size:12px;min-width:220px}
+.badge{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.empty-row td{padding:28px;text-align:center;color:var(--ink-2)}
+
+/* estimativa */
+.est-wrap{flex:1;min-height:0;overflow:auto;padding:16px;display:grid;gap:16px;align-content:start;background:var(--paper)}
+.est-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.est-card{border:1px solid var(--line);background:var(--panel);padding:12px 14px;border-left:4px solid var(--ink)}
+.est-card.hl{border-left-color:var(--pencil);background:#fffdf0}
+.est-card small{display:block;font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+.est-card b{display:block;font-family:var(--f-display);font-size:32px;line-height:1.05;margin-top:4px}
+.est-card span{display:block;font-size:12px;color:var(--ink-2);margin-top:2px}
+.est-note{padding:10px 12px;background:#fff6b8;border-left:4px solid var(--ink);font-size:12.5px}
+.store-link{color:var(--cobalt);font-weight:600;text-decoration:none}
+.store-link:hover{text-decoration:underline}
+.est-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.est-box{border:1px solid var(--line);background:var(--panel);padding:12px 14px}
+.est-box h4{margin:0 0 8px;font:600 13px var(--f-body);text-transform:uppercase;letter-spacing:.04em}
+.est-box ul{margin:0;padding-left:18px;font-size:12.5px;display:grid;gap:5px}
+
+/* ---------- etiqueta ---------- */
+.label{grid-area:label;overflow:auto;padding:16px 20px 16px 16px;scrollbar-width:thin}
+.label>h2{margin:0 0 8px;font:500 11px/1 var(--f-mono);letter-spacing:.14em;color:var(--ink-2);text-transform:uppercase}
+.tag{background:var(--paper);border:2px solid var(--ink);animation:tagin .22s ease-out}
+@keyframes tagin{from{transform:translateY(6px);opacity:.4}to{transform:none;opacity:1}}
+.tag-head{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#e9ecea;padding:6px 12px;font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
+.tag-head b{background:var(--pencil);color:var(--ink);padding:1px 8px;font-weight:500}
+.tag-body{padding:14px 14px 16px}
+.tag h3{margin:0;font-size:17px;line-height:1.25;font-weight:650}
+.tag .where{margin:3px 0 0;color:var(--ink-2);font-size:12.5px}
+.dim{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:14px 0 4px;font-family:var(--f-display);font-weight:800;line-height:.95}
+.dim .num{font-size:58px;letter-spacing:.01em}
+.dim .x{font-size:30px;color:var(--ink-2);font-weight:600}
+.dim .u{font:500 12px var(--f-mono);color:var(--ink-2);margin-left:2px}
+.mat{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-size:13.5px}
+.edge{display:flex;gap:14px;align-items:center;margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--ink-2)}
+.edge svg{flex:none;width:132px;height:96px;overflow:visible}
+.edge p{margin:0;font-size:12.5px;line-height:1.35}
+.edge p b{display:block;font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt);margin-bottom:3px}
+.tag-note{margin:14px 0 0;padding:10px 12px;background:var(--panel);border-left:4px solid var(--pencil);font-size:13px}
+.tag-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn.line{border-color:var(--ink);color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.zone-info .dim .num{font-size:26px;font-family:var(--f-mono);font-weight:500}
+.empty{border:2px dashed var(--ink-2);padding:22px 18px;color:var(--ink-2);font-size:14px}
+.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+
+function renderEstimativa() {
+  const sheetArea = 2.75 * 1.84;
+  const catalog = [
+    { mat: 'Duratex Itapuã', e: 15, unit: 510, faixa: 'R$ 494 – R$ 533', uso: 'Painéis cabeceira, parede TV e topos visíveis', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Itapua+15mm' },
+    { mat: 'Duratex Branco Ártico Tx', e: 15, unit: 285, faixa: 'R$ 250 – R$ 320', uso: 'Caixaria interna do closet, divisórias, prateleiras e sapateira', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+15mm' },
+    { mat: 'Duratex Branco Ártico Tx', e: 18, unit: 350, faixa: 'R$ 290 – R$ 490', uso: 'Miolo estrutural da divisória, rodapés e sarrafos da TV', loja: 'Gasômetro Madeiras', url: 'https://www.madeirasgasometro.com.br/busca?q=Duratex+Branco+Artico+18mm' },
+    { mat: 'Duratex Branco Ártico Tx', e: 6, unit: 225, faixa: 'R$ 200 – R$ 250', uso: 'Fundos 6 mm encaixados contra alvenaria', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+6mm' },
+    { mat: 'Duratex Preto Tx', e: 25, unit: 850, faixa: 'R$ 750 – R$ 1.000 (ou ~R$ 350 retalho/18mm)', uso: '4 prateleiras da parede da TV (apenas 0,53 m²)', loja: 'Gasômetro Madeiras', url: 'https://www.madeirasgasometro.com.br/busca?q=Duratex+Preto+25mm' }
+  ];
+  let totalChapas = 0, totalMat = 0;
+  const rows = catalog.map(c => {
+    const area = PIECES.filter(p => p.mat === c.mat && p.e === c.e).reduce((a, p) => a + p.qtd * p.l * p.a, 0) / 1e6;
+    const qtd = Math.max(1, Math.ceil(area / (sheetArea * 0.8)));
+    const sub = qtd * c.unit;
+    totalChapas += qtd; totalMat += sub;
+    return `<tr>
+      <td><b>${c.mat} (${c.e} mm)</b><div class="zn">${c.uso}</div></td>
+      <td class="med">${area.toFixed(2)} m²</td>
+      <td class="med">${qtd} ch.</td>
+      <td class="med">R$ ${c.unit.toLocaleString('pt-BR')}</td>
+      <td class="med"><b>R$ ${sub.toLocaleString('pt-BR')}</b><div class="zn">${c.faixa}</div></td>
+      <td><a class="store-link" href="${c.url}" target="_blank" rel="noopener">Ver na ${c.loja} ↗</a></td>
+    </tr>`;
+  }).join('');
+  const ferragens = 1300;
+  const totalInsumos = totalMat + ferragens;
+  const corteTerceirizado = 2200;
+  const marcenariaMin = Math.round(totalInsumos * 2.0 / 100) * 100;
+  const marcenariaMax = Math.round(totalInsumos * 2.6 / 100) * 100;
+  $('#est-body').innerHTML = `
+    <div class="est-note">
+      <b>Estimativa de referência (dez/2026):</b> Cálculo baseado na área líquida das peças (com 80% de aproveitamento por chapa Duratex <code>2750×1840 mm</code>) e preços médios à vista em distribuidoras oficiais. Valores reais variam conforme região, frete, plano de corte otimizado e mão de obra.
+    </div>
+    <div class="est-cards">
+      <div class="est-card"><small>Chapas Duratex (${totalChapas} un.)</small><b>R$ ${totalMat.toLocaleString('pt-BR')}</b><span>Itapuã + Branco Ártico + Preto 25 mm</span></div>
+      <div class="est-card"><small>Ferragens + Fita PVC (~120 m)</small><b>~R$ ${ferragens.toLocaleString('pt-BR')}</b><span>Cabideiros, minifix, pés, pinos invisíveis</span></div>
+      <div class="est-card"><small>Só Material (Chapas + Ferragens)</small><b>R$ ${totalInsumos.toLocaleString('pt-BR')}</b><span>+ ~R$ ${corteTerceirizado.toLocaleString('pt-BR')} se terceirizar corte/borda</span></div>
+      <div class="est-card hl"><small>Marcenaria Completa (estimativa)</small><b>R$ ${(marcenariaMin/1000).toFixed(1)}k – ${(marcenariaMax/1000).toFixed(1)}k</b><span>Projeto, corte, ferragens, frete e montagem</span></div>
+    </div>
+    <div class="tablewrap" style="border:1px solid var(--line);background:#fff">
+      <table>
+        <thead><tr><th>Chapa Duratex MaDeFibra BP</th><th>Área líquida</th><th>Qtd est.</th><th>Preço ref.</th><th>Subtotal</th><th>Onde comprar (referência)</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <div class="est-grid2">
+      <div class="est-box">
+        <h4>Distribuidores confiáveis (Brasil)</h4>
+        <ul>
+          <li><a class="store-link" href="https://www.leomadeiras.com.br" target="_blank" rel="noopener">Leo Madeiras ↗</a> — maior rede nacional; vende chapa inteira, meia chapa (Itapuã) e faz plano de corte + fita de borda.</li>
+          <li><a class="store-link" href="https://www.madeirasgasometro.com.br" target="_blank" rel="noopener">Gasômetro Madeiras ↗</a> — forte em Duratex MaDeFibra BP (15/18/25 mm), ferragens e corte sob medida.</li>
+          <li><a class="store-link" href="https://www.gmad.com.br" target="_blank" rel="noopener">Rede GMAD ↗</a> — lojas regionais para retirada local e entrega rápida para marceneiros.</li>
+        </ul>
+      </div>
+      <div class="est-box">
+        <h4>Dicas para economizar no orçamento</h4>
+        <ul>
+          <li><b>Prateleiras Pretas (0,53 m²):</b> Em vez de comprar 1 chapa inteira de 25 mm (~R$ 850), pergunte se o marceneiro tem retalho de Preto 18/25 mm ou use meia chapa (~R$ 350).</li>
+          <li><b>Central de Corte (Cortecloud):</b> Comprar as chapas já cortadas e fitadas na Leo Madeiras/GMAD reduz muito o custo se você contratar montador autônomo.</li>
+        </ul>
+      </div>
+    </div>`;
+}
+
+/* ---------- rodapé ---------- */
+.strip{grid-area:strip;background:#d3d8d2;border-top:1px solid var(--line);padding:8px 20px;display:flex;flex-wrap:wrap;gap:4px 22px;font:400 12px/1.4 var(--f-mono);color:var(--ink)}
+.strip b{font-weight:500;color:var(--ink-2)}
+.strip .warn{background:var(--pencil);padding:0 8px}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1100px){
+  .app{height:auto;min-height:100dvh;grid-template-columns:minmax(0,1fr);grid-template-rows:none;
+    grid-template-areas:"top" "rail" "stage" "label" "strip"}
+  .rail{display:flex;gap:6px;overflow-x:auto;padding:12px 14px}
+  .rail h2,.legend{display:none}
+  .zone{flex:0 0 auto;width:auto;min-width:168px;margin:0;border-left-width:1px}
+  .zone[aria-pressed="true"]{border-left-width:5px}
+  .stage{height:min(76dvh,720px);min-height:420px;border-width:1px 0}
+  .label{padding:16px 14px}
+  .dim .num{font-size:48px}
+}
+@media (max-width:700px){table{min-width:0}.badge{white-space:normal;align-items:flex-start}thead th:nth-child(n+4),tbody td:nth-child(n+4){display:none}}
+@media (max-width:560px){
+  .mark h1{font-size:24px}.mark p{display:none}
+  .stage{height:70dvh}
+  .seg button{padding:12px 9px 9px;font-size:13px}
+  .edge{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  body{background:#fff}.app{display:block;height:auto}
+  .top-actions,.rail,.label,.stage-bar,.hint,.filters,.view:not(#view-corte){display:none!important}
+  .top{background:#fff;color:#000;padding:0 0 8px}.mark p{color:#444}
+  .stage{border:0;height:auto;display:block}.views{position:static}
+  #view-corte{position:static;display:block!important}.tablewrap{overflow:visible}
+  table{min-width:0;font-size:10.5px}thead th{position:static;background:#ddd;color:#000}
+  .strip{background:none;border:0;padding:8px 0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="mark">
+      <div>
+        <h1>Suíte Casal</h1>
+        <p>projeto de marcenaria · chapas Duratex MaDeFibra BP · medidas em mm</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn" type="button" onclick="window.print()">Imprimir / salvar PDF</button>
+      <button class="btn solid" type="button" onclick="exportCSV()">Baixar lista de corte (CSV)</button>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Zonas do projeto">
+    <h2>Zonas</h2>
+    <div id="zone-list"></div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="sw" style="background:#c8ae8d"></i>Duratex Itapuã (madeira clara)</span>
+      <span><i class="sw" style="background:#f6f7f4"></i>Duratex Branco Ártico Tx</span>
+      <span><i class="sw" style="background:#27272a"></i>Duratex Preto Tx (25 mm)</span>
+    </div>
+  </nav>
+
+  <section class="stage" aria-label="Visualização">
+    <div class="stage-bar">
+      <div class="seg" role="tablist" aria-label="Tipo de vista">
+        <button role="tab" data-view="3d" aria-selected="true">Modelo 3D</button>
+        <button role="tab" data-view="planta" aria-selected="false">Planta</button>
+        <button role="tab" data-view="elev" aria-selected="false">Elevação</button>
+        <button role="tab" data-view="corte" aria-selected="false">Lista de corte</button>
+        <button role="tab" data-view="estimativa" aria-selected="false">Estimativa de preço</button>
+      </div>
+      <div class="tools" id="tools-3d">
+        <button class="chip" type="button" data-cam="overview">Visão geral</button>
+        <button class="chip" type="button" id="t-walls" aria-pressed="true">Paredes transparentes</button>
+        <button class="chip" type="button" id="t-bed" aria-pressed="true">Cama</button>
+        <span class="sep" aria-hidden="true"></span>
+        <label class="hour">Luz do dia <input id="t-hour" type="range" min="5" max="21" step="0.25" value="15"><output id="t-hour-o">15:00</output></label>
+        <button class="chip" type="button" data-hour="8.5">Manhã</button>
+        <button class="chip" type="button" data-hour="12">Meio-dia</button>
+        <button class="chip" type="button" data-hour="17.5">Fim de tarde</button>
+        <button class="chip" type="button" data-hour="20.5">Noite</button>
+        <button class="chip" type="button" id="t-lights" aria-pressed="true">Luz interna</button>
+      </div>
+    </div>
+    <div class="views">
+      <div class="view is-on" id="view-3d">
+        <div id="viewport-3d"></div>
+        <p class="hint">arrastar: girar · roda: zoom · botão direito: mover · clique numa chapa: ver etiqueta</p>
+      </div>
+      <div class="view" id="view-planta">
+        <div class="drawing">
+          <h3>Planta baixa <span>clique numa zona para ver detalhes</span></h3>
+          <svg id="svg-planta" class="cad" viewBox="0 0 760 980" role="img" aria-label="Planta baixa cotada"></svg>
+        </div>
+      </div>
+      <div class="view" id="view-elev">
+        <div class="drawing">
+          <h3 id="elev-title">Elevação</h3>
+          <svg id="svg-elevacao" class="cad" viewBox="0 0 820 560" role="img" aria-label="Elevação técnica"></svg>
+        </div>
+      </div>
+      <div class="view" id="view-corte">
+        <div class="cut">
+          <div class="filters">
+            <input id="f-q" type="search" placeholder="Buscar peça (ex.: prateleira, topo, fundo)" aria-label="Buscar peça">
+            <select id="f-mat" aria-label="Filtrar por material">
+              <option value="">Todos os materiais</option>
+              <option>Duratex Itapuã</option><option>Duratex Branco Ártico Tx</option><option>Duratex Preto Tx</option>
+            </select>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Peça</th><th>Qtd</th><th>Largura × comp. (mm)</th><th>Esp.</th><th>Material</th><th>Fita</th><th>Nota para o marceneiro</th></tr></thead>
+              <tbody id="cut-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="view" id="view-estimativa">
+        <div class="est-wrap" id="est-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="label" aria-live="polite">
+    <h2>Etiqueta da peça</h2>
+    <div id="label-body"></div>
+  </aside>
+
+  <footer class="strip" id="strip"></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+    const PIECES = [
+      // Zona 1A - Cabeceira Face Cama
+      { id: 'Z1A-1', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior (Esq)', qtd: 1, l: 920, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=870..1790. Respeitar veio vertical. Prever furo arandela esquerda.' },
+      { id: 'Z1A-2', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior (Centro)', qtd: 1, l: 925, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1790..2715. Centralizado atrás da cama.' },
+      { id: 'Z1A-3', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior (Dir)', qtd: 1, l: 920, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=2715..3635. Prever furo arandela direita.' },
+      { id: 'Z1A-4', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Maleiro Cabeceira (Esq)', qtd: 1, l: 920, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'Emenda planejada a 2265 mm do piso.' },
+      { id: 'Z1A-5', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Maleiro Cabeceira (Centro)', qtd: 1, l: 925, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'Emenda planejada a 2265 mm do piso.' },
+      { id: 'Z1A-6', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Maleiro Cabeceira (Dir)', qtd: 1, l: 920, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'Emenda planejada a 2265 mm do piso.' },
+      { id: 'Z1A-7', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Inferior', qtd: 1, l: 560, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#bfa380', fita: '4L', obs: 'x=855..870, z=1485..2045. Face visível do corredor.' },
+      { id: 'Z1A-8', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Superior', qtd: 1, l: 560, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#bfa380', fita: '4L', obs: 'Continuação superior do topo Oeste.' },
+
+      // Zona 1B - Divisória Face Closet
+      { id: 'Z1B-0', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Miolo Estrutural', peca: 'Fundo Estrutural Central (3x Inf + 3x Sup)', qtd: 6, l: 922, a: 2265, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'z=2012..2030. Dá rigidez autoportante + fixação das arandelas.' },
+      { id: 'Z1B-1', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Divisórias Verticais Closet (4x Inf + 4x Sup)', qtd: 8, l: 527, a: 2150, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f8fafc', fita: '1C', obs: 'z=1485..2012. Divide os 3 vãos: 920 / 550 / 1295 mm.' },
+      { id: 'Z1B-3', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Bases / Maleiros (920 / 550 / 1295)', qtd: 6, l: 920, a: 527, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: 'Bases inferiores (y=60) + bases do maleiro (y=2210).' },
+      { id: 'Z1B-4', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Prateleiras Colmeia Central (5x)', qtd: 5, l: 520, a: 527, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: '5 prateleiras internas no vão central (550 mm).' },
+      { id: 'Z1B-5', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Tampo Superior + Régua Teto (2x)', qtd: 2, l: 1382, a: 545, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#cbd5e1', fita: '1C', obs: 'Fecha o topo em y=2780 mm + régua de ajuste de 20 mm.' },
+      { id: 'Z1B-6', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Base', peca: 'Rodapé / Base Recuada (2x)', qtd: 2, l: 1382, a: 60, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: '1C', obs: 'Nivelamento e apoio no piso (0..60 mm).' },
+
+      // Zona 2 - Armário Parede Norte (ESPELHO da face do closet da divisória)
+      { id: 'Z2-1', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste (Inf. 2265 + Sup. 535)', qtd: 2, l: 560, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=855..870, z=0..560. Alinhado ao topo Itapuã da divisória (mesmo x).' },
+      { id: 'Z2-2', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Divisórias Verticais Norte (4x Inf 2150 + 4x Sup 555)', qtd: 8, l: 527, a: 2150, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f8fafc', fita: '1C', obs: 'x=870, 1790, 2340, 3620; z=33..560. Idênticas às da divisória (vãos 905 / 535 / 1265).' },
+      { id: 'Z2-3', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Bases, Maleiros e Prateleiras (905 / 535 / 1265)', qtd: 11, l: 905, a: 527, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: '3 bases (y=60) + 3 bases maleiro (y=2210) + 5 prateleiras colmeia de 535 mm no vão central. Vãos de cabideiro: oeste 905 (simples) e leste 1265 (duplo).' },
+      { id: 'Z2-4', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Caixaria Norte', peca: 'Tampo Superior + Régua Teto (2x)', qtd: 2, l: 1382, a: 527, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#cbd5e1', fita: '1C', obs: 'x=870..3635 até a parede Leste. Régua de ajuste 20 mm.' },
+      { id: 'Z2-5', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Base', peca: 'Rodapé / Base Recuada (2x)', qtd: 2, l: 1382, a: 60, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: '1C', obs: 'Nivelamento (0..60 mm), igual à divisória.' },
+      { id: 'Z2-7', elev: 'armario-norte', zona: 'Zona 2 - Fundos', modulo: 'Fundo', peca: 'Fundo 6 mm contra alvenaria (2x)', qtd: 2, l: 1382, a: 2720, e: 6, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'z=0..6, encostado diretamente na parede Norte.' },
+
+      // Zona 2 - Torre Sapateira (móvel do fundo, mantido) x=3075..3635, z=560..1485
+      { id: 'Z2-8', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Laterais Sapateira (2x Inf 2150 + 2x Sup 555)', qtd: 4, l: 560, a: 2150, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f8fafc', fita: '1C', obs: 'z=560..575 e z=1470..1485. Fica no fim do corredor, ao lado do armário Norte e da divisória, sem encostar nos vãos deles.' },
+      { id: 'Z2-9', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Base + Prateleiras Sapateira (10x + base + maleiro)', qtd: 11, l: 895, a: 545, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: 'Base inferior em y=60 (apoiada no rodapé) + 10 prateleiras (y=225..1845) + maleiro y=2210. Abre para o corredor.' },
+      { id: 'Z2-10', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Tampo + Régua Teto Sapateira', qtd: 1, l: 560, a: 925, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#cbd5e1', fita: '1C', obs: 'x=3075..3635, y=2780 + régua 20 mm.' },
+      { id: 'Z2-11', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Rodapé Sapateira', qtd: 1, l: 895, a: 60, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: '1C', obs: 'Base recuada 0..60 mm, igual aos demais módulos.' },
+      { id: 'Z2-12', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Fundo 6 mm Sapateira', qtd: 1, l: 895, a: 2720, e: 6, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'x=3629..3635 contra a parede Leste.' },
+
+      // Zona 3 - Parede Sul (TV + Prateleiras)
+      { id: 'Z3-1', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Inferior (Esq)', qtd: 1, l: 900, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=925..1825.' },
+      { id: 'Z3-2', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Inferior (Centro)', qtd: 1, l: 910, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1825..2735. Soma total = 2710 mm.' },
+      { id: 'Z3-3', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Inferior (Dir)', qtd: 1, l: 900, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=2735..3635 (junto à janela). Recebe as 3 prateleiras.' },
+      { id: 'Z3-4', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Sul', peca: 'Painel TV Superior (2x 900 + 1x 910)', qtd: 3, l: 900, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'Emenda a 2265 mm fechando 2710 mm.' },
+      { id: 'Z3-5', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Prateleiras', peca: 'Prateleira Superior Longa', qtd: 1, l: 1728, a: 150, e: 25, mat: 'Duratex Preto Tx', cor: '#27272a', fita: '4L', obs: 'x=1787..3515. Chapa nativa 25 mm Duratex com pinos invisíveis.' },
+      { id: 'Z3-6', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Prateleiras', peca: 'Prateleiras Curtas Lado Janela (3x)', qtd: 3, l: 600, a: 150, e: 25, mat: 'Duratex Preto Tx', cor: '#27272a', fita: '4L', obs: 'x=2915..3515 (120 mm de folga da janela/cortina).' },
+      { id: 'Z3-7', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Estrutura', peca: 'Sarrafos de Afastamento (6x)', qtd: 6, l: 80, a: 2650, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: 'Nenhuma', obs: 'Afastamento de 18 mm para passagem oculta de cabos da TV.' }
+    ];
+
+
+const BYID = Object.fromEntries(PIECES.map(p => [p.id, p]));
+const $ = (q, r = document) => r.querySelector(q);
+const $$ = (q, r = document) => [...r.querySelectorAll(q)];
+
+const ZONES = [
+  { id: 'all', nome: 'Todas as zonas', sub: 'Projeto completo', cam: 'overview' },
+  { id: 'cabeceira', nome: 'Cabeceira', sub: 'Divisória, face da cama (Itapuã)', cam: 'cabeceira' },
+  { id: 'closet-divisoria', nome: 'Closet — divisória', sub: 'Face voltada ao corredor', cam: 'divisoria' },
+  { id: 'armario-norte', nome: 'Closet — parede Norte', sub: 'Espelho da divisória', cam: 'norte' },
+  { id: 'sapateira', nome: 'Torre sapateira', sub: 'Fundo do corredor', cam: 'sapateira' },
+  { id: 'parede-tv', nome: 'Parede da TV', sub: 'Painel Itapuã + prateleiras', cam: 'tv' }
+];
+const ELEV_TITLES = {
+  'cabeceira': 'Cabeceira — face da cama (Duratex Itapuã)',
+  'closet-divisoria': 'Divisória — face do closet (Duratex Branco Ártico)',
+  'armario-norte': 'Armário Norte — espelho da divisória',
+  'sapateira': 'Torre sapateira — vista do corredor (925 mm)',
+  'parede-tv': 'Parede Sul — painel da TV e prateleiras pretas'
+};
+const CAMS = {
+  overview:  { p: [-2.9, 4.9, 7.2], t: [1.85, 0.9, 2.6] },
+  cabeceira: { p: [1.9, 1.8, 4.5], t: [2.2, 1.3, 2.0] },
+  divisoria: { p: [0.3, 1.9, 0.95], t: [2.6, 1.2, 1.5] },
+  norte:     { p: [0.3, 1.9, 1.05], t: [2.6, 1.2, 0.4] },
+  sapateira: { p: [1.6, 1.7, 1.0], t: [3.4, 1.2, 1.0] },
+  tv:        { p: [1.5, 1.7, 2.6], t: [2.3, 1.4, 4.9] }
+};
+const state = { view: '3d', zone: 'all', sel: null };
+
+/* ---------- zonas ---------- */
+function buildRail() {
+  $('#zone-list').innerHTML = ZONES.map(z => {
+    const n = PIECES.filter(p => z.id === 'all' || p.elev === z.id).reduce((a, p) => a + p.qtd, 0);
+    return `<button class="zone" type="button" data-zone="${z.id}" aria-pressed="${z.id === state.zone}">
+      <b>${z.nome}</b><span class="n">${n} pç</span><small>${z.sub}</small></button>`;
+  }).join('');
+  $$('.zone').forEach(b => b.addEventListener('click', () => setZone(b.dataset.zone)));
+}
+function setZone(id) {
+  state.zone = id;
+  $$('.zone').forEach(b => b.setAttribute('aria-pressed', b.dataset.zone === id));
+  applyZone3D();
+  const z = ZONES.find(x => x.id === id);
+  if (state.view === '3d') setCamPreset(z.cam);
+  if (state.view === 'elev') drawElev();
+  if (state.view === 'corte') renderCutTable();
+}
+function setView(v) {
+  state.view = v;
+  $$('.seg button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
+  $$('.view').forEach(el => el.classList.toggle('is-on', el.id === 'view-' + v));
+  $('#tools-3d').hidden = v !== '3d';
+  if (v === 'planta') fitSvg($('#svg-planta'));
+  if (v === 'elev') drawElev();
+  if (v === 'corte') renderCutTable();
+  if (v === 'estimativa') renderEstimativa();
+  if (v === '3d') { const z = ZONES.find(x => x.id === state.zone); setCamPreset(z.cam); }
+}
+
+/* ---------- etiqueta ---------- */
+function edgeSVG(p) {
+  const f = p.fita;
+  const longH = p.l >= p.a;
+  const ratio = Math.min(Math.max(p.l / p.a, 0.18), 5.5);
+  let w = 120, h = 80;
+  if (ratio >= 1.5) { h = Math.max(14, 120 / ratio); } else { w = Math.max(14, 80 * ratio); }
+  w = Math.min(w, 120); h = Math.min(h, 84);
+  const x0 = (132 - w) / 2, y0 = (96 - h) / 2;
+  const on = { t: false, b: false, l: false, r: false };
+  const longs = longH ? ['t', 'b'] : ['l', 'r'];
+  const shorts = longH ? ['l', 'r'] : ['t', 'b'];
+  if (f === '4L') Object.keys(on).forEach(k => on[k] = true);
+  else if (f === '1C') on[longs[0]] = true;
+  else if (f === '2C') longs.forEach(k => on[k] = true);
+  else if (f === '1L') on[shorts[0]] = true;
+  else if (f === '2L') shorts.forEach(k => on[k] = true);
+  const line = (k, x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on[k] ? '#1f3df0' : '#8a9298'}" stroke-width="${on[k] ? 5 : 1.5}" ${on[k] ? '' : 'stroke-dasharray="3 3"'} stroke-linecap="square"/>`;
+  const txt = { '4L': 'Fita nas 4 bordas', '2C': 'Fita nas 2 bordas maiores', '1C': 'Fita em 1 borda maior', '2L': 'Fita nas 2 bordas menores', '1L': 'Fita em 1 borda menor', 'Nenhuma': 'Sem fita de borda (face oculta)' }[f] || f;
+  return `<div class="edge">
+    <svg viewBox="0 0 132 96" aria-hidden="true">
+      <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="${p.cor}" stroke="none"/>
+      ${line('t', x0, y0, x0 + w, y0)}${line('b', x0, y0 + h, x0 + w, y0 + h)}${line('l', x0, y0, x0, y0 + h)}${line('r', x0 + w, y0, x0 + w, y0 + h)}
+    </svg>
+    <p><b>Fita de borda · ${f}</b>${txt}.<br>Linha azul = borda com fita.</p></div>`;
+}
+function renderLabel(p) {
+  $('#label-body').innerHTML = `
+  <article class="tag">
+    <div class="tag-head"><span>${p.id}</span><b>× ${p.qtd}</b></div>
+    <div class="tag-body">
+      <h3>${p.peca}</h3>
+      <p class="where">${p.zona}${p.modulo ? ' · ' + p.modulo : ''}</p>
+      <div class="dim"><span class="num">${p.l}</span><span class="x">×</span><span class="num">${p.a}</span><span class="u">mm</span></div>
+      <p class="mat"><i class="sw" style="background:${p.cor}"></i>${p.mat} · espessura <b>${p.e} mm</b></p>
+      ${edgeSVG(p)}
+      <p class="tag-note">${p.obs}</p>
+      <div class="tag-actions">
+        <button class="btn line" type="button" id="b-copy">Copiar medidas</button>
+        <button class="btn line" type="button" id="b-show">Ver no 3D</button>
+      </div>
+    </div>
+  </article>`;
+  $('#b-copy').onclick = e => {
+    const t = `${p.peca}: ${p.l} x ${p.a} x ${p.e} mm, ${p.qtd} un., ${p.mat}, fita ${p.fita}`;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => e.target.textContent = 'Copiado', () => e.target.textContent = 'Copie manualmente');
+    setTimeout(() => e.target.textContent = 'Copiar medidas', 1600);
+  };
+  $('#b-show').onclick = () => { setView('3d'); if (p.elev) { state.zone = p.elev; $$('.zone').forEach(b => b.setAttribute('aria-pressed', b.dataset.zone === p.elev)); applyZone3D(); setCamPreset(ZONES.find(z => z.id === p.elev).cam); } };
+}
+function renderEmptyLabel() {
+  $('#label-body').innerHTML = `<div class="empty"><b>Nenhuma peça selecionada</b>Clique numa chapa no modelo 3D, na elevação ou numa linha da lista de corte. A etiqueta mostra a medida exata, o material e em quais bordas vai fita.</div>`;
+}
+function selectPiece(id, from) {
+  const p = BYID[id]; if (!p) return;
+  state.sel = id;
+  renderLabel(p);
+  highlight3D(id);
+  $$('#cut-body tr').forEach(tr => tr.setAttribute('aria-selected', tr.dataset.id === id));
+  if (from === 'table' && matchMedia('(max-width:1100px)').matches) $('.label').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function clickPiece(id, el) {
+  $$('#svg-elevacao .clickable-piece').forEach(n => n.classList.remove('selected'));
+  el.classList.add('selected');
+  selectPiece(id, 'svg');
+}
+function inspectPlantaZona(titulo, dim, desc, elevId, el) {
+  $$('#svg-planta .clickable-piece').forEach(n => n.classList.remove('selected'));
+  el.classList.add('selected');
+  $('#label-body').innerHTML = `
+  <article class="tag zone-info">
+    <div class="tag-head"><span>Zona</span><b>planta</b></div>
+    <div class="tag-body">
+      <h3>${titulo}</h3>
+      <div class="dim"><span class="num">${dim}</span></div>
+      <p class="tag-note">${desc}</p>
+      <div class="tag-actions">
+        <button class="btn line" type="button" id="z-elev">Ver elevação</button>
+        <button class="btn line" type="button" id="z-3d">Ver no 3D</button>
+      </div>
+    </div>
+  </article>`;
+  $('#z-elev').onclick = () => { setZone(elevId); setView('elev'); };
+  $('#z-3d').onclick = () => { setView('3d'); setZone(elevId); };
+}
+
+/* ---------- planta e elevação ---------- */
+    function renderPlanta() {
+      const svg = document.getElementById('svg-planta');
+      const ox = 130, oy = 80, s = 0.135;
+      const mm = v => v * s;
+      svg.innerHTML = `
+        <polygon points="${ox},${oy} ${ox+mm(3635)},${oy} ${ox+mm(3635)},${oy+mm(4986)} ${ox+mm(925)},${oy+mm(4986)} ${ox+mm(925)},${oy+mm(5906)} ${ox},${oy+mm(5906)}" fill="#f5efe6" />
+        <path d="M ${ox},${oy} H ${ox+mm(3635)} V ${oy+mm(4986)} H ${ox+mm(925)} V ${oy+mm(5906)} H ${ox} Z" fill="none" stroke="#334155" stroke-width="14" />
+        <rect x="${ox+mm(10)}" y="${oy-7}" width="${mm(837)}" height="14" fill="#fff" stroke="#1f3df0" stroke-width="2" />
+        <text x="${ox+mm(420)}" y="${oy-14}" font-size="11" text-anchor="middle" fill="#1f3df0" font-weight="700">Porta NW 847 mm</text>
+        <rect x="${ox+mm(10)}" y="${oy+mm(5906)-7}" width="${mm(905)}" height="14" fill="#fff" stroke="#1f3df0" stroke-width="2" />
+        <text x="${ox+mm(460)}" y="${oy+mm(5906)+24}" font-size="11" text-anchor="middle" fill="#1f3df0" font-weight="700">Porta Entrada 920 mm</text>
+        <rect x="${ox+mm(3635)-7}" y="${oy+mm(2696)}" width="14" height="${mm(2070)}" fill="#bae6fd" stroke="#0284c7" stroke-width="2" />
+        <text x="${ox+mm(3635)+18}" y="${oy+mm(3731)}" font-size="11" fill="#0284c7" font-weight="700" transform="rotate(90, ${ox+mm(3635)+18}, ${oy+mm(3731)})" text-anchor="middle">Janela 2070×1680 (Peitoril 461)</text>
+        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 2 — Armário Norte (espelho) + Torre Sapateira do fundo', 'Norte: 2780 × 560 (x=855..3635, z=0..560) | Sapateira: 560 × 925 (x=3075..3635, z=560..1485)', 'Armário vai até a parede Leste; a Sapateira permanece no fim do corredor, sem sobrepor. Idêntico à face do closet da divisória: cabideiro 905 | colmeia 535 | cabideiro duplo 1265. Corredor livre 925 mm.', 'armario-norte', this)">
+          <rect x="${ox+mm(870)}" y="${oy}" width="${mm(2765)}" height="${mm(560)}" fill="#f8fafc" stroke="#64748b" stroke-width="2" />
+          <rect x="${ox+mm(855)}" y="${oy}" width="${mm(15)}" height="${mm(560)}" fill="#c8ae8d" />
+          <rect x="${ox+mm(3075)}" y="${oy+mm(560)}" width="${mm(560)}" height="${mm(925)}" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
+          <text x="${ox+mm(3355)}" y="${oy+mm(1030)}" font-size="10" text-anchor="middle" font-weight="700" fill="#1e293b">Sapateira</text>
+          <text x="${ox+mm(2250)}" y="${oy+mm(290)}" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">Armário Norte (2765×560) — espelho</text>
+        </g>
+        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 1 — Divisória Cabeceira × Closet', '2780 × 560 × 2800 mm (x=855..3635, z=1485..2045)', 'Passagem Oeste: 855 mm. Miolo: 527 mm closet + 18 mm fundo estrutural + 15 mm Itapuã.', 'cabeceira', this)">
+          <rect x="${ox+mm(855)}" y="${oy+mm(1485)}" width="${mm(2780)}" height="${mm(560)}" fill="#c8ae8d" stroke="#5c4028" stroke-width="2" />
+          <rect x="${ox+mm(855)}" y="${oy+mm(1485)}" width="${mm(2780)}" height="${mm(527)}" fill="#f8fafc" opacity="0.88" />
+          <text x="${ox+mm(2245)}" y="${oy+mm(1790)}" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">Divisória (2780×560)</text>
+        </g>
+        <g opacity="0.85">
+          <rect x="${ox+mm(845)}" y="${oy+mm(2045)}" width="${mm(450)}" height="${mm(400)}" fill="#e2e8f0" stroke="#64748b" />
+          <rect x="${ox+mm(3085)}" y="${oy+mm(2045)}" width="${mm(450)}" height="${mm(400)}" fill="#e2e8f0" stroke="#64748b" />
+          <rect x="${ox+mm(1350)}" y="${oy+mm(2045)}" width="${mm(1680)}" height="${mm(2108)}" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="2" />
+          <text x="${ox+mm(2190)}" y="${oy+mm(3100)}" font-size="13" text-anchor="middle" font-weight="700" fill="#475569">Cama Queen (1680×2108)</text>
+        </g>
+        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 3 — Parede Sul (TV + Prateleiras)', '2710 × 2800 mm (900 + 910 + 900 mm)', 'Sarrafo 18 mm + Painel 15 mm. Circulação aos pés da cama = 800 mm livres.', 'parede-tv', this)">
+          <rect x="${ox+mm(925)}" y="${oy+mm(4953)}" width="${mm(2710)}" height="${mm(33)}" fill="#c8ae8d" stroke="#5c4028" stroke-width="2" />
+          <rect x="${ox+mm(1787)}" y="${oy+mm(4803)}" width="${mm(1728)}" height="${mm(150)}" fill="#27272a" />
+          <text x="${ox+mm(2650)}" y="${oy+mm(4885)}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">Painel TV + Prateleiras (2710 mm)</text>
+        </g>
+        <g stroke="#1f3df0" stroke-width="1.2" fill="#1f3df0" font-size="11" font-weight="700">
+          <line x1="${ox}" y1="${oy-36}" x2="${ox+mm(3635)}" y2="${oy-36}" />
+          <text x="${ox+mm(1817)}" y="${oy-42}" text-anchor="middle" stroke="none">3635 mm (Parede Norte)</text>
+          <line x1="${ox+mm(925)}" y1="${oy+mm(4986)+30}" x2="${ox+mm(3635)}" y2="${oy+mm(4986)+30}" />
+          <text x="${ox+mm(2280)}" y="${oy+mm(4986)+46}" text-anchor="middle" stroke="none">2710 mm (Parede TV)</text>
+          <text x="${ox+mm(427)}" y="${oy+mm(1755)}" text-anchor="middle" stroke="none">855 mm</text>
+          <text x="${ox+mm(1900)}" y="${oy+mm(1030)}" stroke="none">925 mm (Closet)</text>
+        </g>
+      `;
+    }
+
+    function pieceRect(id, x, y, w, h, fill, label, sublabel) {
+      const textFill = (fill === '#27272a' || fill === '#c8ae8d' || fill === '#bfa380') ? '#ffffff' : '#1e293b';
+      return `
+        <g class="clickable-piece" onclick="clickPiece('${id}', this)">
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="#475569" stroke-width="1.4" />
+          ${label && h >= 14 ? `<text x="${x+w/2}" y="${y+h/2 - (sublabel?6:0)}" font-size="11" font-weight="700" text-anchor="middle" fill="${textFill}">${label}</text>` : ''}
+          ${sublabel && h >= 14 ? `<text x="${x+w/2}" y="${y+h/2 + 10}" font-size="10" text-anchor="middle" fill="${textFill}" opacity="0.9">${sublabel}</text>` : ''}
+        </g>
+      `;
+    }
+
+    function renderElevation(elevId) {
+      const svg = document.getElementById('svg-elevacao');
+      const s = 0.15, ox = 90, oy = 55;
+      const mm = v => v * s;
+      let content = '';
+
+      if (elevId === 'cabeceira') {
+        content += pieceRect('Z1A-8', ox, oy, mm(560), mm(535), '#bfa380', 'Topo Sup.', '560×535');
+        content += pieceRect('Z1A-7', ox, oy+mm(535), mm(560), mm(2265), '#bfa380', 'Topo Inf.', '560×2265');
+        const px = ox + mm(750);
+        content += pieceRect('Z1A-4', px, oy, mm(920), mm(535), '#c8ae8d', 'Maleiro Esq', '920×535');
+        content += pieceRect('Z1A-5', px+mm(920), oy, mm(925), mm(535), '#c8ae8d', 'Maleiro Centro', '925×535');
+        content += pieceRect('Z1A-6', px+mm(1845), oy, mm(920), mm(535), '#c8ae8d', 'Maleiro Dir', '920×535');
+        content += pieceRect('Z1A-1', px, oy+mm(535), mm(920), mm(2265), '#c8ae8d', 'Painel Esq', '920×2265');
+        content += pieceRect('Z1A-2', px+mm(920), oy+mm(535), mm(925), mm(2265), '#c8ae8d', 'Painel Centro', '925×2265');
+        content += pieceRect('Z1A-3', px+mm(1845), oy+mm(535), mm(920), mm(2265), '#c8ae8d', 'Painel Dir', '920×2265');
+        content += `<rect x="${px+mm(582)}" y="${oy+mm(2800-1250)}" width="${mm(1600)}" height="${mm(1250)}" rx="6" fill="#d6d3d1" opacity="0.6" stroke="#57534e" pointer-events="none"/>`;
+        content += `<text x="${px+mm(1382)}" y="${oy+mm(2800-600)}" font-size="11" font-weight="700" text-anchor="middle" fill="#44403c" pointer-events="none">Cabeceira Estofada (1600×1250)</text>`;
+      } else if (elevId === 'closet-divisoria') {
+        const w = mm(2765);
+        content += pieceRect('Z1B-0', ox, oy, w, mm(2800), '#e2e8f0', '', '');
+        content += pieceRect('Z1B-5', ox, oy, w, mm(20), '#cbd5e1', 'Tampo + Régua Teto (20 mm)', '');
+        content += pieceRect('Z1B-3', ox, oy+mm(575), w, mm(15), '#f1f5f9', 'Bases Maleiro (920 / 550 / 1295)', '');
+        [0, 920, 1470, 2750].forEach(pos => {
+          content += pieceRect('Z1B-1', ox+mm(pos), oy+mm(20), mm(20), mm(2720), '#f8fafc', '', '');
+        });
+        for (let i = 1; i <= 5; i++) {
+          content += pieceRect('Z1B-4', ox+mm(935), oy+mm(2725 - i*350), mm(535), mm(15), '#f1f5f9', 'Prat.', '');
+        }
+        content += pieceRect('Z1B-6', ox, oy+mm(2740), w, mm(60), '#cbd5e1', 'Rodapé Recuado 60 mm', '');
+      } else if (elevId === 'armario-norte') {
+        const w = mm(2765);
+        content += pieceRect('Z2-7', ox, oy, w, mm(2800), '#e2e8f0', '', '');
+        content += pieceRect('Z2-4', ox, oy, w, mm(20), '#cbd5e1', 'Tampo + Régua Teto (20 mm)', '');
+        content += pieceRect('Z2-3', ox, oy+mm(575), w, mm(15), '#f1f5f9', 'Bases Maleiro (905 / 535 / 1265)', '');
+        [0, 920, 1470, 2750].forEach(pos => {
+          content += pieceRect('Z2-2', ox+mm(pos), oy+mm(20), mm(15), mm(2720), '#f8fafc', '', '');
+        });
+        for (let i = 1; i <= 5; i++) {
+          content += pieceRect('Z2-3', ox+mm(935), oy+mm(2725 - i*350), mm(535), mm(15), '#f1f5f9', 'Prat.', '');
+        }
+        content += pieceRect('Z2-5', ox, oy+mm(2740), w, mm(60), '#cbd5e1', 'Rodapé Recuado 60 mm', '');
+        content += `<line x1="${ox+mm(25)}" y1="${oy+mm(750)}" x2="${ox+mm(910)}" y2="${oy+mm(750)}" stroke="#475569" stroke-width="4" pointer-events="none"/>`;
+        content += `<line x1="${ox+mm(1495)}" y1="${oy+mm(750)}" x2="${ox+mm(2740)}" y2="${oy+mm(750)}" stroke="#475569" stroke-width="4" pointer-events="none"/>`;
+        content += `<line x1="${ox+mm(1495)}" y1="${oy+mm(1720)}" x2="${ox+mm(2740)}" y2="${oy+mm(1720)}" stroke="#475569" stroke-width="4" pointer-events="none"/>`;
+        content += `<text x="${ox+mm(465)}" y="${oy+mm(730)}" font-size="10" text-anchor="middle" fill="#334155" pointer-events="none">Cabideiro</text>`;
+        content += `<text x="${ox+mm(2117)}" y="${oy+mm(730)}" font-size="10" text-anchor="middle" fill="#334155" pointer-events="none">Cabideiro Duplo</text>`;
+      } else if (elevId === 'sapateira') {
+        const w = mm(925);
+        content += pieceRect('Z2-12', ox, oy, w, mm(2800), '#e2e8f0', '', '');
+        content += pieceRect('Z2-10', ox, oy, w, mm(20), '#cbd5e1', 'Tampo + Régua', '');
+        content += pieceRect('Z2-8', ox, oy+mm(20), mm(15), mm(2720), '#f8fafc', '', '');
+        content += pieceRect('Z2-8', ox+mm(910), oy+mm(20), mm(15), mm(2720), '#f8fafc', '', '');
+        content += pieceRect('Z2-9', ox+mm(15), oy+mm(2800-2210-15), mm(895), mm(15), '#f1f5f9', 'Base maleiro', '');
+        for (let i = 0; i < 10; i++) {
+          content += pieceRect('Z2-9', ox+mm(15), oy+mm(2800-(140+i*180)-15), mm(895), mm(15), '#f1f5f9', i===4?'10 Prateleiras (~165 mm)':'', '');
+        }
+        content += pieceRect('Z2-11', ox, oy+mm(2740), w, mm(60), '#cbd5e1', 'Rodapé 60', '');
+      } else if (elevId === 'parede-tv') {
+        content += pieceRect('Z3-4', ox, oy, mm(2710), mm(535), '#c8ae8d', 'Painel TV Superior (900 + 910 + 900)', '535 mm altura');
+        content += pieceRect('Z3-1', ox, oy+mm(535), mm(900), mm(2265), '#c8ae8d', 'Painel Esq', '900×2265');
+        content += pieceRect('Z3-2', ox+mm(900), oy+mm(535), mm(910), mm(2265), '#c8ae8d', 'Painel Centro', '910×2265');
+        content += pieceRect('Z3-3', ox+mm(1810), oy+mm(535), mm(900), mm(2265), '#c8ae8d', 'Painel Dir', '900×2265');
+        content += pieceRect('Z3-5', ox+mm(862), oy+mm(840), mm(1728), mm(30), '#27272a', 'Prateleira Longa 1728×150×25', '');
+        content += pieceRect('Z3-6', ox+mm(1990), oy+mm(1120), mm(600), mm(30), '#27272a', '600×150', '');
+        content += pieceRect('Z3-6', ox+mm(1990), oy+mm(1390), mm(600), mm(30), '#27272a', '600×150', '');
+        content += pieceRect('Z3-6', ox+mm(1990), oy+mm(1660), mm(600), mm(30), '#27272a', '600×150', '');
+        content += `<rect x="${ox+mm(825)}" y="${oy+mm(1060)}" width="${mm(950)}" height="${mm(570)}" rx="4" fill="#0f172a" stroke="#334155" stroke-width="3" pointer-events="none"/>`;
+        content += `<text x="${ox+mm(1300)}" y="${oy+mm(1350)}" font-size="12" font-weight="700" text-anchor="middle" fill="#e2e8f0" pointer-events="none">TV 40" (950×570)</text>`;
+      }
+
+      content += `
+        <line x1="${ox-32}" y1="${oy}" x2="${ox-32}" y2="${oy+mm(2800)}" stroke="#1f3df0" stroke-width="1.5"/>
+        <text x="${ox-44}" y="${oy+mm(267)}" font-size="10" font-weight="700" fill="#1f3df0" text-anchor="end">535</text>
+        <text x="${ox-44}" y="${oy+mm(1660)}" font-size="10" font-weight="700" fill="#1f3df0" text-anchor="end">2265</text>
+        <text x="${ox-44}" y="${oy+mm(2800)}" font-size="10" font-weight="700" fill="#1f3df0" text-anchor="end">0 mm</text>
+      `;
+      svg.innerHTML = content;
+    }
+
+function drawElev() {
+  const id = state.zone === 'all' ? 'cabeceira' : state.zone;
+  $('#elev-title').innerHTML = ELEV_TITLES[id] + (state.zone === 'all' ? '<span>escolha outra zona na lista à esquerda</span>' : '');
+  renderElevation(id);
+  fitSvg($('#svg-elevacao'));
+}
+function fitSvg(svg) {
+  const b = svg.getBBox();
+  if (b.width > 0) svg.setAttribute('viewBox', [b.x - 28, b.y - 20, b.width + 56, b.height + 40].join(' '));
+}
+
+/* ---------- lista de corte ---------- */
+function renderCutTable() {
+  const q = $('#f-q').value.trim().toLowerCase(), m = $('#f-mat').value;
+  const rows = PIECES.filter(p => (state.zone === 'all' || p.elev === state.zone) &&
+    (!q || (p.peca + ' ' + p.zona + ' ' + (p.modulo || '')).toLowerCase().includes(q)) && (!m || p.mat === m));
+  $('#cut-body').innerHTML = rows.length ? rows.map(p => `
+    <tr data-id="${p.id}" tabindex="0" aria-selected="${p.id === state.sel}">
+      <td><span class="badge"><i class="sw" style="background:${p.cor}"></i><b>${p.peca}</b></span><div class="zn">${p.zona}</div></td>
+      <td class="med">${p.qtd}</td>
+      <td class="med">${p.l} × ${p.a}</td>
+      <td class="med">${p.e}</td>
+      <td>${p.mat}</td>
+      <td class="med">${p.fita}</td>
+      <td class="note">${p.obs}</td></tr>`).join('')
+    : '<tr class="empty-row"><td colspan="7">Nenhuma peça com esse filtro. Limpe a busca ou escolha “Todas as zonas”.</td></tr>';
+  $$('#cut-body tr[data-id]').forEach(tr => {
+    tr.addEventListener('click', () => selectPiece(tr.dataset.id, 'table'));
+    tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectPiece(tr.dataset.id, 'table'); } });
+  });
+}
+function exportCSV() {
+  const head = 'Zona;Modulo;Peca;Qtd;Largura_mm;Altura_Comp_mm;Espessura_mm;Material;Fita_Borda;Observacao';
+  const lines = PIECES.map(p => [p.zona, p.modulo || '', p.peca, p.qtd, p.l, p.a, p.e, p.mat, p.fita, p.obs].join(';'));
+  const blob = new Blob(['\uFEFF' + [head, ...lines].join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'plano-de-corte-suite-casal.csv'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 500);
+}
+
+function renderEstimativa() {
+  const sheetArea = 2.75 * 1.84;
+  const catalog = [
+    { mat: 'Duratex Itapuã', e: 15, unit: 510, faixa: 'R$ 494 – R$ 533', uso: 'Painéis cabeceira, parede TV e topos visíveis', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Itapua+15mm' },
+    { mat: 'Duratex Branco Ártico Tx', e: 15, unit: 285, faixa: 'R$ 250 – R$ 320', uso: 'Caixaria interna do closet, divisórias, prateleiras e sapateira', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+15mm' },
+    { mat: 'Duratex Branco Ártico Tx', e: 18, unit: 350, faixa: 'R$ 290 – R$ 490', uso: 'Miolo estrutural da divisória, rodapés e sarrafos da TV', loja: 'Gasômetro Madeiras', url: 'https://www.madeirasgasometro.com.br/busca?q=Duratex+Branco+Artico+18mm' },
+    { mat: 'Duratex Branco Ártico Tx', e: 6, unit: 225, faixa: 'R$ 200 – R$ 250', uso: 'Fundos 6 mm encaixados contra alvenaria', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+6mm' },
+    { mat: 'Duratex Preto Tx', e: 25, unit: 850, faixa: 'R$ 750 – R$ 1.000 (ou ~R$ 350 retalho/18mm)', uso: '4 prateleiras da parede da TV (apenas 0,53 m²)', loja: 'Gasômetro Madeiras', url: 'https://www.madeirasgasometro.com.br/busca?q=Duratex+Preto+25mm' }
+  ];
+  let totalChapas = 0, totalMat = 0;
+  const rows = catalog.map(c => {
+    const area = PIECES.filter(p => p.mat === c.mat && p.e === c.e).reduce((a, p) => a + p.qtd * p.l * p.a, 0) / 1e6;
+    const qtd = Math.max(1, Math.ceil(area / (sheetArea * 0.8)));
+    const sub = qtd * c.unit;
+    totalChapas += qtd; totalMat += sub;
+    return `<tr>
+      <td><b>${c.mat} (${c.e} mm)</b><div class="zn">${c.uso}</div></td>
+      <td class="med">${area.toFixed(2)} m²</td>
+      <td class="med">${qtd} ch.</td>
+      <td class="med">R$ ${c.unit.toLocaleString('pt-BR')}</td>
+      <td class="med"><b>R$ ${sub.toLocaleString('pt-BR')}</b><div class="zn">${c.faixa}</div></td>
+      <td><a class="store-link" href="${c.url}" target="_blank" rel="noopener">Ver na ${c.loja} ↗</a></td>
+    </tr>`;
+  }).join('');
+  const ferragens = 1300;
+  const totalInsumos = totalMat + ferragens;
+  const corteTerceirizado = 2200;
+  const marcenariaMin = Math.round(totalInsumos * 2.0 / 100) * 100;
+  const marcenariaMax = Math.round(totalInsumos * 2.6 / 100) * 100;
+  $('#est-body').innerHTML = `
+    <div class="est-note">
+      <b>Estimativa de referência (dez/2026):</b> Cálculo baseado na área líquida das peças (com 80% de aproveitamento por chapa Duratex <code>2750×1840 mm</code>) e preços médios à vista em distribuidoras oficiais. Valores reais variam conforme região, frete, plano de corte otimizado e mão de obra.
+    </div>
+    <div class="est-cards">
+      <div class="est-card"><small>Chapas Duratex (${totalChapas} un.)</small><b>R$ ${totalMat.toLocaleString('pt-BR')}</b><span>Itapuã + Branco Ártico + Preto 25 mm</span></div>
+      <div class="est-card"><small>Ferragens + Fita PVC (~120 m)</small><b>~R$ ${ferragens.toLocaleString('pt-BR')}</b><span>Cabideiros, minifix, pés, pinos invisíveis</span></div>
+      <div class="est-card"><small>Só Material (Chapas + Ferragens)</small><b>R$ ${totalInsumos.toLocaleString('pt-BR')}</b><span>+ ~R$ ${corteTerceirizado.toLocaleString('pt-BR')} se terceirizar corte/borda</span></div>
+      <div class="est-card hl"><small>Marcenaria Completa (estimativa)</small><b>R$ ${(marcenariaMin/1000).toFixed(1)}k – ${(marcenariaMax/1000).toFixed(1)}k</b><span>Projeto, corte, ferragens, frete e montagem</span></div>
+    </div>
+    <div class="tablewrap" style="border:1px solid var(--line);background:#fff">
+      <table>
+        <thead><tr><th>Chapa Duratex MaDeFibra BP</th><th>Área líquida</th><th>Qtd est.</th><th>Preço ref.</th><th>Subtotal</th><th>Onde comprar (referência)</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <div class="est-grid2">
+      <div class="est-box">
+        <h4>Distribuidores confiáveis (Brasil)</h4>
+        <ul>
+          <li><a class="store-link" href="https://www.leomadeiras.com.br" target="_blank" rel="noopener">Leo Madeiras ↗</a> — maior rede nacional; vende chapa inteira, meia chapa (Itapuã) e faz plano de corte + fita de borda.</li>
+          <li><a class="store-link" href="https://www.madeirasgasometro.com.br" target="_blank" rel="noopener">Gasômetro Madeiras ↗</a> — forte em Duratex MaDeFibra BP (15/18/25 mm), ferragens e corte sob medida.</li>
+          <li><a class="store-link" href="https://www.gmad.com.br" target="_blank" rel="noopener">Rede GMAD ↗</a> — lojas regionais para retirada local e entrega rápida para marceneiros.</li>
+        </ul>
+      </div>
+      <div class="est-box">
+        <h4>Dicas para economizar no orçamento</h4>
+        <ul>
+          <li><b>Prateleiras Pretas (0,53 m²):</b> Em vez de comprar 1 chapa inteira de 25 mm (~R$ 850), pergunte se o marceneiro tem retalho de Preto 18/25 mm ou use meia chapa (~R$ 350).</li>
+          <li><b>Central de Corte (Cortecloud):</b> Comprar as chapas já cortadas e fitadas na Leo Madeiras/GMAD reduz muito o custo se você contratar montador autônomo.</li>
+        </ul>
+      </div>
+    </div>`;
+}
+
+/* ---------- rodapé ---------- */
+function buildStrip() {
+  const n = PIECES.reduce((a, p) => a + p.qtd, 0);
+  const area = PIECES.reduce((a, p) => a + p.qtd * p.l * p.a, 0) / 1e6;
+  const sheets = Math.ceil(area / (2.75 * 1.84) / 0.8);
+  $('#strip').innerHTML = `
+    <span><b>pé-direito</b> 2800 + régua 20</span>
+    <span><b>ambiente</b> 3635 × 4986</span>
+    <span><b>corredor do closet</b> 925</span>
+    <span><b>passagem oeste</b> 855</span>
+    <span><b>peças</b> ${n}</span>
+    <span><b>chapas 2750×1840 (estimativa)</b> ~${sheets}</span>
+    <span class="warn">conferir em obra: parede Leste 4986 (Mooble) × 4920 (planta à mão); pé-direito 2810 × 2800</span>`;
+}
+
+/* ---------- 3D ---------- */
+let sun, hemi, moonL, winLight, fixtures, interiorLights = [];
+let scene3D, camera3D, renderer3D, controls3D, bedGroup = null, wallMeshes = [], clickableMeshes = [];
+function init3D() {
+  const host = $('#viewport-3d');
+  if (typeof THREE === 'undefined' || !THREE.OrbitControls) {
+    host.innerHTML = '<div class="offline"><p><b>O modelo 3D precisa de internet</b> para carregar a biblioteca gráfica.<br>Planta, elevação e lista de corte funcionam offline.</p></div>';
+    return;
+  }
+  try {
+    renderer3D = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  } catch (e) {
+    host.innerHTML = '<div class="offline"><p><b>Este navegador não conseguiu iniciar o 3D (WebGL).</b><br>Use as outras vistas ou abra o arquivo no Chrome ou Edge.</p></div>';
+    return;
+  }
+  scene3D = new THREE.Scene();
+  camera3D = new THREE.PerspectiveCamera(42, 1, 0.1, 60);
+  renderer3D.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer3D.shadowMap.enabled = true;
+  renderer3D.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer3D.outputEncoding = THREE.sRGBEncoding;
+  renderer3D.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer3D.toneMappingExposure = 1.15;
+  host.appendChild(renderer3D.domElement);
+  controls3D = new THREE.OrbitControls(camera3D, renderer3D.domElement);
+  controls3D.enableDamping = true; controls3D.dampingFactor = 0.07;
+
+      const M = v => v / 1000; // mm -> meters
+      // ---- texturas procedurais (sem arquivos externos) ----
+      const lcg = seed => { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
+      const canvasTex = (w, h, draw, srgb = true) => {
+        const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+        const tx = new THREE.CanvasTexture(c);
+        tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
+        tx.anisotropy = renderer3D.capabilities.getMaxAnisotropy();
+        if (srgb) tx.encoding = THREE.sRGBEncoding;
+        return tx;
+      };
+      const woodTex = canvasTex(512, 512, (ctx, w, h) => {
+        // Duratex Itapuã: madeira clara, tom neutro/amendoado suave, alta uniformidade e poucos veios
+        ctx.fillStyle = '#cbb395'; ctx.fillRect(0, 0, w, h);
+        const r = lcg(17);
+        for (let i = 0; i < 36; i++) { // variação sutil de lâmina uniforme
+          const x = r() * w, bw = 35 + r() * 90;
+          ctx.fillStyle = r() < .5 ? `rgba(165,135,102,${.025 + r() * .035})` : `rgba(232,216,194,${.025 + r() * .04})`;
+          for (const dx of [-w, 0, w]) ctx.fillRect(x + dx, 0, bw, h);
+        }
+        for (let i = 0; i < 240; i++) { // poros finos e retos, baixa ondulação
+          const x = r() * w, lw = .35 + r() * .7, amp = .3 + r() * 1.1, ph = r() * 6.28;
+          ctx.strokeStyle = r() < .55 ? `rgba(142,112,80,${.03 + r() * .05})` : `rgba(235,222,202,${.025 + r() * .04})`;
+          ctx.lineWidth = lw;
+          for (const dx of [-w, 0, w]) {
+            ctx.beginPath();
+            for (let y = 0; y <= h; y += 16) { const xx = x + dx + Math.sin(y / h * 6.283 + ph) * amp; y ? ctx.lineTo(xx, y) : ctx.moveTo(xx, y); }
+            ctx.stroke();
+          }
+        }
+        for (let i = 0; i < 450; i++) { ctx.fillStyle = `rgba(120,92,64,${r() * .06})`; ctx.fillRect(r() * w, r() * h, 1, 2 + r() * 5); }
+      });
+      const melaminaTex = (base, grain, seed) => canvasTex(256, 256, (ctx, w, h) => {
+        ctx.fillStyle = base; ctx.fillRect(0, 0, w, h);
+        const r = lcg(seed);
+        for (let i = 0; i < 2600; i++) { ctx.fillStyle = `rgba(${grain},${r() * .07})`; ctx.fillRect(r() * w, r() * h, 1 + r() * 2, 1); }
+      });
+      const brancoMapTex = melaminaTex('#f3f4f1', '90,95,100', 11);
+      const brancoTxMapTex = melaminaTex('#e4e7e5', '70,78,84', 23);
+      const pretoMapTex = melaminaTex('#222226', '255,255,255', 31);
+      const carvalhoTex = canvasTex(512, 512, (ctx, w, h) => { // piso: tábuas ao longo da profundidade
+        const r = lcg(99), n = 6, pw = w / n;
+        for (let i = 0; i < n; i++) {
+          const tone = 168 + Math.floor(r() * 26);
+          ctx.fillStyle = `rgb(${tone + 22},${tone},${tone - 38})`; ctx.fillRect(i * pw, 0, pw, h);
+          for (let g = 0; g < 40; g++) {
+            ctx.strokeStyle = r() < .5 ? `rgba(90,62,34,${.05 + r() * .1})` : `rgba(235,205,160,${.05 + r() * .1})`;
+            ctx.lineWidth = .6 + r() * 1.4;
+            const gx = i * pw + 4 + r() * (pw - 8), amp = 1 + r() * 3, ph = r() * 6.28;
+            ctx.beginPath();
+            for (let y = 0; y <= h; y += 8) { const xx = gx + Math.sin(y / h * 6.283 + ph) * amp; y ? ctx.lineTo(xx, y) : ctx.moveTo(xx, y); }
+            ctx.stroke();
+          }
+          const cut = r() * h; // emenda da tábua
+          ctx.fillStyle = 'rgba(40,26,14,.55)'; ctx.fillRect(i * pw, cut, pw, 1.5);
+          ctx.fillStyle = 'rgba(40,26,14,.6)'; ctx.fillRect(i * pw, 0, 1.5, h);
+        }
+      });
+      // UV em escala real (1 repetição = 1 m), para o veio não esticar em peças de tamanhos diferentes
+      function scaleUV(geo, dx, dy, dz) {
+        const uv = geo.attributes.uv, dims = [[dz, dy], [dz, dy], [dx, dz], [dx, dz], [dx, dy], [dx, dy]];
+        for (let f = 0; f < 6; f++) for (let k = 0; k < 4; k++) {
+          const i = f * 4 + k; uv.setXY(i, uv.getX(i) * dims[f][0] / 1000, uv.getY(i) * dims[f][1] / 1000);
+        }
+        uv.needsUpdate = true;
+      }
+      function boxUV(dx, dy, dz) { const g = new THREE.BoxGeometry(M(dx), M(dy), M(dz)); scaleUV(g, dx, dy, dz); return g; }
+      const texMat = (map, rough, bump) => new THREE.MeshStandardMaterial({ color: 0xffffff, map, roughness: rough, bumpMap: bump || null, bumpScale: bump ? 0.08 : 0 });
+
+      // Materials
+      const matFloor = new THREE.MeshStandardMaterial({ color: 0xffffff, map: carvalhoTex, roughness: 0.5, bumpMap: carvalhoTex, bumpScale: 0.2 });
+      const matWall = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.85, transparent: true, opacity: 0.32 });
+      const matNodo = texMat(woodTex, 0.48, woodTex);
+      const matBranco = texMat(brancoMapTex, 0.42);
+      const matBrancoTx = texMat(brancoTxMapTex, 0.55);
+      const matPreto = texMat(pretoMapTex, 0.38);
+      const matMetal = new THREE.MeshStandardMaterial({ color: 0xb8c0c8, metalness: 0.45, roughness: 0.32 });
+      const matGlass = new THREE.MeshStandardMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.45, roughness: 0.1 });
+
+      // Floor (L-shape)
+      const floorMain = new THREE.Mesh(boxUV(3635, 40, 4986), matFloor);
+      floorMain.position.set(M(3635/2), -0.02, M(4986/2));
+      floorMain.receiveShadow = true;
+      scene3D.add(floorMain);
+
+      const floorCorridor = new THREE.Mesh(boxUV(925, 40, 920), matFloor);
+      floorCorridor.position.set(M(925/2), -0.02, M(4986 + 920/2));
+      floorCorridor.receiveShadow = true;
+      scene3D.add(floorCorridor);
+
+      // Helper for walls
+      function addWall(x1, z1, x2, z2, hWall = 2810) {
+        const len = Math.hypot(x2 - x1, z2 - z1);
+        const geo = new THREE.BoxGeometry(M(len), M(hWall), M(150));
+        const mesh = new THREE.Mesh(geo, matWall);
+        mesh.position.set(M((x1+x2)/2), M(hWall/2), M((z1+z2)/2));
+        mesh.rotation.y = -Math.atan2(z2 - z1, x2 - x1);
+        scene3D.add(mesh);
+        wallMeshes.push(mesh);
+      }
+
+      // Perimeter walls
+      addWall(847, -75, 3635, -75); // North (after NW door)
+      addWall(3635+75, 0, 3635+75, 4986); // East
+      addWall(925, 4986+75, 3635, 4986+75); // South TV
+      addWall(925+75, 4986, 925+75, 5906); // Corridor step
+      addWall(-75, 0, -75, 5906); // West
+
+      // Sliding Window East (x=3635, z=2696..4766, y=461..2141)
+      const winMesh = new THREE.Mesh(new THREE.BoxGeometry(M(80), M(1680), M(2070)), matGlass);
+      winMesh.position.set(M(3635), M(461 + 1680/2), M(2696 + 2070/2));
+      scene3D.add(winMesh);
+
+      // Helper to add clickable board (x0, y0, z0 = min corner in mm; dx, dy, dz = dimensions in mm)
+      function addBoard(pieceId, x0, y0, z0, dx, dy, dz, material) {
+        const geo = new THREE.BoxGeometry(M(dx), M(dy), M(dz));
+        scaleUV(geo, dx, dy, dz);
+        const mesh = new THREE.Mesh(geo, material.clone());
+        mesh.position.set(M(x0 + dx/2), M(y0 + dy/2), M(z0 + dz/2));
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        mesh.userData.pieceId = pieceId;
+        scene3D.add(mesh);
+        const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x1b1f23, transparent: true, opacity: 0.55 }));
+        mesh.add(edges);
+        mesh.userData.edges = edges;
+        clickableMeshes.push(mesh);
+      }
+
+      // === ZONA 1: DIVISÓRIA CABECEIRA x CLOSET (x=855..3635, z=1485..2045) ===
+      // Topo Oeste Nodo
+      addBoard('Z1A-7', 855, 0, 1485, 15, 2265, 560, matNodo);
+      addBoard('Z1A-8', 855, 2265, 1485, 15, 535, 560, matNodo);
+      // 3 Painéis Cabeceira Sul (z=2030..2045)
+      addBoard('Z1A-1', 870, 0, 2030, 920, 2265, 15, matNodo);
+      addBoard('Z1A-2', 1790, 0, 2030, 925, 2265, 15, matNodo);
+      addBoard('Z1A-3', 2715, 0, 2030, 920, 2265, 15, matNodo);
+      addBoard('Z1A-4', 870, 2265, 2030, 920, 535, 15, matNodo);
+      addBoard('Z1A-5', 1790, 2265, 2030, 925, 535, 15, matNodo);
+      addBoard('Z1A-6', 2715, 2265, 2030, 920, 535, 15, matNodo);
+      // Fundo Estrutural 18mm (z=2012..2030)
+      addBoard('Z1B-0', 870, 0, 2012, 2765, 2800, 18, matBrancoTx);
+      // Rodapé 60mm
+      addBoard('Z1B-6', 870, 0, 1515, 2765, 60, 497, matBrancoTx);
+      // 4 Divisórias Verticais Closet (z=1485..2012)
+      [870, 1790, 2340, 3620].forEach(xPos => {
+        addBoard('Z1B-1', xPos, 60, 1485, 15, 2720, 527, matBranco);
+      });
+      // Bases e Maleiros
+      addBoard('Z1B-3', 885, 60, 1485, 905, 15, 527, matBranco);
+      addBoard('Z1B-3', 885, 2210, 1485, 905, 15, 527, matBranco);
+      addBoard('Z1B-3', 1805, 60, 1485, 535, 15, 527, matBranco);
+      addBoard('Z1B-3', 1805, 2210, 1485, 535, 15, 527, matBranco);
+      addBoard('Z1B-3', 2355, 60, 1485, 1265, 15, 527, matBranco);
+      addBoard('Z1B-3', 2355, 2210, 1485, 1265, 15, 527, matBranco);
+      // 5 Prateleiras Colmeia Central
+      for (let i = 1; i <= 5; i++) {
+        addBoard('Z1B-4', 1805, 60 + i*350, 1485, 535, 15, 527, matBranco);
+      }
+      // Tampo Teto
+      addBoard('Z1B-5', 870, 2780, 1485, 2765, 20, 527, matBrancoTx);
+      // Cabideiros (decorativo)
+      [ {x1:895,x2:1780,y:2050}, {x1:2365,x2:3610,y:2050}, {x1:2365,x2:3610,y:1080} ].forEach(r => {
+        const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, M(r.x2-r.x1), 12), matMetal);
+        rod.rotation.z = Math.PI/2;
+        rod.position.set(M((r.x1+r.x2)/2), M(r.y), M(1750));
+        scene3D.add(rod);
+      });
+
+      // === ZONA 2: ARMÁRIO NORTE — ESPELHO DA DIVISÓRIA (x=855..3635, z=0..560) ===
+      // Encostado 100% na parede Norte: z=0..6 fundo 6 mm | z=6..560 caixaria 554 mm
+      addBoard('Z2-1', 855, 0, 0, 15, 2265, 560, matNodo);
+      addBoard('Z2-1', 855, 2265, 0, 15, 535, 560, matNodo);
+      addBoard('Z2-7', 870, 0, 0, 2765, 2780, 6, matBrancoTx);
+      addBoard('Z2-5', 870, 0, 6, 2765, 60, 524, matBrancoTx);
+      [870, 1790, 2340, 3620].forEach(xPos => {
+        addBoard('Z2-2', xPos, 60, 6, 15, 2720, 554, matBranco);
+      });
+      [[885, 905], [1805, 535], [2355, 1265]].forEach(v => {
+        addBoard('Z2-3', v[0], 60, 6, v[1], 15, 554, matBranco);
+        addBoard('Z2-3', v[0], 2210, 6, v[1], 15, 554, matBranco);
+      });
+      for (let i = 1; i <= 5; i++) {
+        addBoard('Z2-3', 1805, 60 + i*350, 6, 535, 15, 554, matBranco);
+      }
+      addBoard('Z2-4', 870, 2780, 0, 2765, 20, 560, matBrancoTx);
+      // === TORRE SAPATEIRA (móvel do fundo, MANTIDO): x=3075..3635, z=560..1485, encostada na parede Leste ===
+      addBoard('Z2-8', 3075, 0, 560, 560, 2780, 15, matBranco);
+      addBoard('Z2-8', 3075, 0, 1470, 560, 2780, 15, matBranco);
+      addBoard('Z2-11', 3105, 0, 575, 524, 60, 895, matBrancoTx);
+      addBoard('Z2-9', 3075, 60, 575, 554, 15, 895, matBranco);
+      for (let i = 0; i < 10; i++) {
+        addBoard('Z2-9', 3075, 225 + i*180, 575, 554, 15, 895, matBranco);
+      }
+      addBoard('Z2-9', 3075, 2210, 575, 554, 15, 895, matBranco);
+      addBoard('Z2-12', 3629, 0, 575, 6, 2780, 895, matBrancoTx);
+      addBoard('Z2-10', 3075, 2780, 560, 560, 20, 925, matBrancoTx);
+      // Cabideiros espelhados (z=296 = centro do interior; divisória usa z=1748)
+      [ {x1:895,x2:1780,y:2050}, {x1:2365,x2:3610,y:2050}, {x1:2365,x2:3610,y:1080} ].forEach(r => {
+        const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, M(r.x2-r.x1), 12), matMetal);
+        rod.rotation.z = Math.PI/2;
+        rod.position.set(M((r.x1+r.x2)/2), M(r.y), M(296));
+        scene3D.add(rod);
+      });
+
+      // === ZONA 3: PAREDE SUL / TV (x=925..3635, z=4953..4986) ===
+      addBoard('Z3-1', 925, 0, 4953, 900, 2265, 15, matNodo);
+      addBoard('Z3-2', 1825, 0, 4953, 910, 2265, 15, matNodo);
+      addBoard('Z3-3', 2735, 0, 4953, 900, 2265, 15, matNodo);
+      addBoard('Z3-4', 925, 2265, 4953, 900, 535, 15, matNodo);
+      addBoard('Z3-4', 1825, 2265, 4953, 910, 535, 15, matNodo);
+      addBoard('Z3-4', 2735, 2265, 4953, 900, 535, 15, matNodo);
+      // Sarrafos 18mm
+      addBoard('Z3-7', 960, 60, 4968, 2640, 2680, 18, matBrancoTx);
+      // Prateleiras Pretas
+      addBoard('Z3-5', 1787, 1960, 4803, 1728, 25, 150, matPreto);
+      addBoard('Z3-6', 2915, 1680, 4803, 600, 25, 150, matPreto);
+      addBoard('Z3-6', 2915, 1410, 4803, 600, 25, 150, matPreto);
+      addBoard('Z3-6', 2915, 1140, 4803, 600, 25, 150, matPreto);
+      // TV 40"
+      const tvMesh = new THREE.Mesh(new THREE.BoxGeometry(M(950), M(570), M(32)), new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.2 }));
+      tvMesh.position.set(M(2225), M(1450), M(4935));
+      scene3D.add(tvMesh);
+
+      // === CAMA + CRIADOS-MUDOS (Grupo toggleable) ===
+      bedGroup = new THREE.Group();
+      const matBed = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.85 });
+      const matHead = new THREE.MeshStandardMaterial({ color: 0xa89f91, roughness: 0.8 });
+      const headb = new THREE.Mesh(new THREE.BoxGeometry(M(1600), M(1250), M(120)), matHead);
+      headb.position.set(M(2190), M(1250/2), M(2045 + 60));
+      bedGroup.add(headb);
+      const mattress = new THREE.Mesh(new THREE.BoxGeometry(M(1680), M(550), M(2108)), matBed);
+      mattress.position.set(M(2190), M(275), M(2045 + 2108/2));
+      bedGroup.add(mattress);
+      // Criados-mudos
+      const cm1 = new THREE.Mesh(new THREE.BoxGeometry(M(450), M(620), M(400)), matBranco);
+      cm1.position.set(M(1070), M(310), M(2045 + 200));
+      bedGroup.add(cm1);
+      const cm2 = new THREE.Mesh(new THREE.BoxGeometry(M(450), M(620), M(400)), matBranco);
+      cm2.position.set(M(3310), M(310), M(2045 + 200));
+      bedGroup.add(cm2);
+      bedGroup.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      scene3D.add(bedGroup);
+
+
+
+  // ---- iluminação dinâmica ----
+  hemi = new THREE.HemisphereLight(0xcfe3ff, 0xb8a58a, 0.6); scene3D.add(hemi);
+  sun = new THREE.DirectionalLight(0xfff1dc, 1.0);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 0.5, far: 30 });
+  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+  sun.target.position.set(1.85, 0.5, 2.5); scene3D.add(sun, sun.target);
+  moonL = new THREE.DirectionalLight(0x7f9cff, 0); moonL.position.set(-4, 8, 3); scene3D.add(moonL);
+  winLight = new THREE.PointLight(0xdbeaff, 0, 6, 2); winLight.position.set(3.2, 1.4, 3.7); scene3D.add(winLight);
+
+  // luminárias do projeto: 6 spots no corredor do closet + 2 arandelas na cabeceira
+  fixtures = new THREE.Group();
+  const glowMat = new THREE.MeshBasicMaterial({ color: 0xfff4d6 });
+  const glowWarm = new THREE.MeshBasicMaterial({ color: 0xffc278 });
+  [[1.5, 0.78], [2.3, 0.78], [3.0, 0.78], [1.5, 1.26], [2.3, 1.26], [3.0, 1.26]].forEach(([x, z]) => {
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.012, 20), glowMat); disc.position.set(x, 2.79, z); fixtures.add(disc);
+    const pl = new THREE.PointLight(0xfff0d2, 1.5, 4.2, 2); pl.position.set(x, 2.68, z); fixtures.add(pl); interiorLights.push(pl);
+  });
+  [1.19, 3.29].forEach(x => {
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), glowWarm); bulb.position.set(x, 1.35, 2.08); fixtures.add(bulb);
+    const pl = new THREE.PointLight(0xffb866, 1.6, 4, 2); pl.position.set(x, 1.35, 2.15); fixtures.add(pl); interiorLights.push(pl);
+  });
+  scene3D.add(fixtures);
+  // cores sólidas (sem textura) estavam em sRGB: converter para linear por causa da saída sRGB
+  const seen = new Set();
+  scene3D.traverse(o => { const m = o.material; if (m && !seen.has(m) && !m.map && m.color) { seen.add(m); m.color.convertSRGBToLinear(); } });
+  setTime(+$('#t-hour').value);
+  const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+  let down = { x: 0, y: 0 };
+  const el = renderer3D.domElement;
+  el.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+  el.addEventListener('pointerup', e => {
+    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) return;
+    const hit = pick(e);
+    if (hit) selectPiece(hit.object.userData.pieceId, '3d');
+  });
+  el.addEventListener('pointermove', e => { if (e.buttons) return; el.style.cursor = pick(e) ? 'pointer' : 'grab'; });
+  function pick(e) {
+    const r = el.getBoundingClientRect();
+    mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    mouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+    ray.setFromCamera(mouse, camera3D);
+    return ray.intersectObjects(clickableMeshes.filter(m => m.material.opacity > 0.5))[0];
+  }
+  new ResizeObserver(() => {
+    const w = host.clientWidth, h = host.clientHeight;
+    if (!w || !h) return;
+    camera3D.aspect = w / h; camera3D.updateProjectionMatrix(); renderer3D.setSize(w, h, false);
+  }).observe(host);
+  (function loop() {
+    requestAnimationFrame(loop);
+    if (state.view !== '3d') return;
+    controls3D.update(); renderer3D.render(scene3D, camera3D);
+  })();
+  setCamPreset('overview');
+}
+function fmtHour(h) { const hh = Math.floor(h), mm = Math.round((h - hh) * 60); return String(hh).padStart(2, '0') + ':' + String(mm % 60).padStart(2, '0'); }
+function setTime(h) {
+  $('#t-hour-o').textContent = fmtHour(h);
+  if (!sun) return;
+  const a = Math.PI * (h - 6) / 12, elev = Math.sin(a), day = Math.max(0, elev);
+  const k = Math.min(1, Math.max(0, elev / 0.55));
+  sun.position.set(1.85 + Math.cos(a) * 9, Math.max(elev, 0.04) * 9 + 0.4, 2.5 + Math.cos(a * 0.5) * 3);
+  sun.color.setRGB(1, 0.58 + 0.4 * k, 0.32 + 0.6 * k);
+  sun.intensity = day > 0 ? 0.25 + 1.15 * Math.pow(k, 0.7) : 0;
+  const mix = (c1, c2, t) => new THREE.Color(c1).lerp(new THREE.Color(c2), t);
+  hemi.color.copy(mix(0x3b4c80, 0xd2e4ff, Math.min(1, day * 1.4)));
+  hemi.groundColor.copy(mix(0x2a2622, 0xb9a98c, Math.min(1, day * 1.4)));
+  hemi.intensity = 0.5 + 0.25 * Math.min(1, day * 1.3);
+  moonL.intensity = 0.9 * (1 - Math.min(1, day * 3));
+  winLight.intensity = 1.1 * Math.min(1, day * 1.5);
+  $('#viewport-3d').classList.toggle('night', elev < 0.04);
+}
+function setInterior(on) {
+  if (fixtures) fixtures.visible = on;
+  interiorLights.forEach(l => l.visible = on);
+}
+function setCamPreset(name) {
+  if (!camera3D) return;
+  const c = CAMS[name] || CAMS.overview;
+  camera3D.position.set(...c.p); controls3D.target.set(...c.t); controls3D.update();
+}
+function applyZone3D() {
+  clickableMeshes.forEach(m => {
+    const p = BYID[m.userData.pieceId];
+    const on = state.zone === 'all' || (p && p.elev === state.zone);
+    m.material.transparent = !on; m.material.opacity = on ? 1 : 0.1; m.material.depthWrite = on;
+    if (m.userData.edges) m.userData.edges.material.opacity = on ? 0.55 : 0.08;
+  });
+}
+function highlight3D(id) {
+  clickableMeshes.forEach(m => m.material.emissive.setHex(m.userData.pieceId === id ? 0x7a6400 : 0x000000));
+}
+
+/* ---------- init ---------- */
+$$('.seg button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+$('[data-cam]').addEventListener('click', () => { state.zone = 'all'; $$('.zone').forEach(b => b.setAttribute('aria-pressed', b.dataset.zone === 'all')); applyZone3D(); setCamPreset('overview'); });
+$('#t-walls').addEventListener('click', e => {
+  const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+  e.currentTarget.setAttribute('aria-pressed', on);
+  wallMeshes.forEach(w => w.material.opacity = on ? 0.3 : 0.92);
+});
+$('#t-bed').addEventListener('click', e => {
+  const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+  e.currentTarget.setAttribute('aria-pressed', on);
+  if (bedGroup) bedGroup.visible = on;
+});
+$('#t-hour').addEventListener('input', e => setTime(+e.target.value));
+$$('[data-hour]').forEach(b => b.addEventListener('click', () => { $('#t-hour').value = b.dataset.hour; setTime(+b.dataset.hour); }));
+$('#t-lights').addEventListener('click', e => {
+  const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+  e.currentTarget.setAttribute('aria-pressed', on); setInterior(on);
+});
+$('#f-q').addEventListener('input', renderCutTable);
+$('#f-mat').addEventListener('change', renderCutTable);
+buildRail(); buildStrip(); renderEmptyLabel(); renderPlanta(); init3D();
+// atalho: arquivo.html#vista/zona/idPeca  (ex.: #elev/sapateira/Z2-9; 4º item opcional = hora, ex.: #3d/all//20.5)
+const [hv, hz, hs, hh] = location.hash.slice(1).split('/');
+if (hh) { $('#t-hour').value = hh; setTime(+hh); }
+if (hz && ZONES.some(z => z.id === hz)) setZone(hz);
+if (['3d','planta','elev','corte','estimativa'].includes(hv)) setView(hv);
+if (hs && BYID[hs]) selectPiece(hs, 'hash');
+</script>
+</body>
+</html>
