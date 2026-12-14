@@ -76,6 +76,10 @@ button,input,select{font:inherit;color:inherit}
   background-image:linear-gradient(#d4d9d3 1px,transparent 1px),linear-gradient(90deg,#d4d9d3 1px,transparent 1px);background-size:32px 32px}
 #viewport-3d canvas{display:block;width:100%;height:100%;position:relative;z-index:1}
 .hint{position:absolute;left:12px;bottom:12px;z-index:2;margin:0;padding:6px 10px;background:var(--ink);color:#e9ecea;font:400 11.5px/1.3 var(--f-mono);max-width:calc(100% - 24px);pointer-events:none}
+#trena-hud{position:absolute;top:12px;left:12px;z-index:3;display:none;align-items:center;gap:8px;flex-wrap:wrap;font:600 12px/1.3 var(--f-mono);color:#fff;background:rgba(20,23,26,.92);border:1.5px solid var(--pencil);padding:7px 11px;border-radius:4px;pointer-events:none}
+#trena-hud.is-on{display:flex}
+#trena-hud b{color:var(--pencil)}
+#trena-hud .ax{padding:2px 6px;border-radius:3px;background:#1f3df0;color:#fff;font-size:11px}
 .offline{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--ink-2)}
 .drawing{flex:1;min-height:0;padding:14px;display:flex;flex-direction:column;gap:10px;background-color:var(--paper);
   background-image:radial-gradient(#cfd4ce 1px,transparent 1px);background-size:20px 20px}
@@ -289,6 +293,8 @@ function renderEstimativa() {
         <button class="chip" type="button" id="t-walls" aria-pressed="true">Paredes transparentes</button>
         <button class="chip" type="button" id="t-bed" aria-pressed="true">Cama</button>
         <button class="chip" type="button" id="t-dims" aria-pressed="true">Medidas 3D</button>
+        <button class="chip" type="button" id="t-trena" aria-pressed="false" title="Atalho: tecla M">Trena (M)</button>
+        <button class="chip" type="button" id="t-trena-clr" style="display:none">Limpar trena</button>
         <span class="sep" aria-hidden="true"></span>
         <label class="hour">Luz do dia <input id="t-hour" type="range" min="5" max="21" step="0.25" value="21"><output id="t-hour-o">21:00</output></label>
         <button class="chip" type="button" data-hour="8.5">Manhã</button>
@@ -304,7 +310,8 @@ function renderEstimativa() {
     <div class="views">
       <div class="view is-on" id="view-3d">
         <div id="viewport-3d"></div>
-        <p class="hint">arrastar: girar · roda: zoom · botão direito: mover · clique numa chapa: ver etiqueta</p>
+        <div id="trena-hud" aria-live="polite"></div>
+        <p class="hint">arrastar: girar · roda: zoom · Ctrl+scroll / botão direito: mover · WASD/setas: navegar · M: trena · clique: etiqueta</p>
       </div>
       <div class="view" id="view-planta">
         <div class="drawing">
@@ -569,18 +576,18 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
           <text x="${ox+mm(2245)}" y="${oy+mm(1790)}" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">Divisória V4 (2780×560)</text>
         </g>
         <g opacity="0.95">
-          <rect x="${ox+mm(890)}" y="${oy+mm(2045)}" width="${mm(480)}" height="${mm(400)}" fill="#f6f7f4" stroke="#d4af37" stroke-width="2" />
-          <rect x="${ox+mm(3010)}" y="${oy+mm(2045)}" width="${mm(480)}" height="${mm(400)}" fill="#f6f7f4" stroke="#d4af37" stroke-width="2" />
-          <rect x="${ox+mm(1390)}" y="${oy+mm(2045)}" width="${mm(1600)}" height="${mm(100)}" fill="#d6cbbd" stroke="#94a3b8" />
-          <rect x="${ox+mm(1350)}" y="${oy+mm(2045)}" width="${mm(1680)}" height="${mm(2108)}" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="2" />
-          <text x="${ox+mm(2190)}" y="${oy+mm(3100)}" font-size="13" text-anchor="middle" font-weight="700" fill="#475569">Cama Queen (1680×2108)</text>
-          <text x="${ox+mm(1130)}" y="${oy+mm(2260)}" font-size="9" text-anchor="middle" font-weight="700" fill="#854d0e">480×400</text>
-          <text x="${ox+mm(3250)}" y="${oy+mm(2260)}" font-size="9" text-anchor="middle" font-weight="700" fill="#854d0e">480×400</text>
+          <rect x="${ox+mm(895)}" y="${oy+mm(2045)}" width="${mm(480)}" height="${mm(400)}" fill="#f6f7f4" stroke="#d4af37" stroke-width="2" />
+          <rect x="${ox+mm(3130)}" y="${oy+mm(2045)}" width="${mm(480)}" height="${mm(400)}" fill="#f6f7f4" stroke="#d4af37" stroke-width="2" />
+          <rect x="${ox+mm(1452)}" y="${oy+mm(2045)}" width="${mm(1600)}" height="${mm(100)}" fill="#d6cbbd" stroke="#94a3b8" />
+          <rect x="${ox+mm(1412)}" y="${oy+mm(2045)}" width="${mm(1680)}" height="${mm(2108)}" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="2" />
+          <text x="${ox+mm(2252)}" y="${oy+mm(3100)}" font-size="13" text-anchor="middle" font-weight="700" fill="#475569">Cama Queen (1680×2108)</text>
+          <text x="${ox+mm(1135)}" y="${oy+mm(2260)}" font-size="9" text-anchor="middle" font-weight="700" fill="#854d0e">480×400</text>
+          <text x="${ox+mm(3370)}" y="${oy+mm(2260)}" font-size="9" text-anchor="middle" font-weight="700" fill="#854d0e">480×400</text>
         </g>
-        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 3 — Parede Sul V4 (Arco Orgânico LED — Sem Rack)', '2710 × 2800 mm · Circulação livre ~800 mm', 'Moldura em L Duratex Itapuã (faixa esq. 600 mm c/ frisos + arco R=380 mm + LED Stella 2700K) envolvendo painel Branco Ártico liso até o piso. Sem rack para manter 800 mm de circulação aos pés da cama; 125 mm de folga para cortina.', 'parede-tv', this)">
-          <rect x="${ox+mm(925)}" y="${oy+mm(4933)}" width="${mm(600)}" height="${mm(53)}" fill="#c8ae8d" stroke="#1e293b" stroke-width="1.5" />
-          <rect x="${ox+mm(1525)}" y="${oy+mm(4950)}" width="${mm(1985)}" height="${mm(36)}" fill="#f8fafc" stroke="#fde047" stroke-width="2" />
-          <text x="${ox+mm(2280)}" y="${oy+mm(4915)}" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="700">Painel TV V4 c/ Arco LED (Sem Rack · Circulação ~800 mm)</text>
+        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 3 — Parede Sul V4 (Painel Branco Avançado c/ Arco LED — Sem Rack)', '2710 × 2800 mm · Circulação livre ~800 mm', 'Fundo Duratex Itapuã (x=925..3510) + Painel Branco Ártico avançado na frente com canto curvo R=380 mm e LED Stella 2700K oculto atrás da borda iluminando a madeira. Sem rack (800 mm livres); 125 mm folga cortina.', 'parede-tv', this)">
+          <rect x="${ox+mm(925)}" y="${oy+mm(4953)}" width="${mm(2585)}" height="${mm(18)}" fill="#c8ae8d" stroke="#1e293b" stroke-width="1.5" />
+          <rect x="${ox+mm(1525)}" y="${oy+mm(4930)}" width="${mm(1985)}" height="${mm(20)}" fill="#f8fafc" stroke="#fde047" stroke-width="2" />
+          <text x="${ox+mm(2280)}" y="${oy+mm(4915)}" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="700">Painel TV V4 c/ Arco LED (Branco Avançado · Sem Rack)</text>
         </g>
         <g stroke="#1f3df0" stroke-width="1.2" fill="#1f3df0" font-size="11" font-weight="700">
           <line x1="${ox}" y1="${oy-36}" x2="${ox+mm(3635)}" y2="${oy-36}" />
@@ -1097,52 +1104,52 @@ function init3D() {
         scene3D.add(rod);
       });
 
-      // === ZONA 3: PAREDE SUL / TV V4 (Moldura L Orgânica Itapuã R=380 c/ LED + Painel Claro até o Piso, SEM Rack) ===
+      // === ZONA 3: PAREDE SUL / TV V4 (Fundo Itapuã Recuado + Painel Branco Ártico Avançado c/ Arco R=380 e LED por trás) ===
       addBoard('Z3-7', 960, 60, 4968, 2520, 2680, 18, matBrancoTx);
-      // Painel Interno Liso Branco Ártico até o piso (x=1525..3510, y=0..2480, folga 125 mm cortina Leste)
-      addBoard('Z3-3', 1525, 0, 4950, 992, 2480, 18, matBranco);
-      addBoard('Z3-3', 2517, 0, 4950, 993, 2480, 18, matBranco);
-      // Moldura L Orgânica Itapuã (orgânica com canto curvo R=380 mm, avançada 17 mm para canal LED)
-      addBoard('Z3-1', 925, 0, 4933, 600, 2265, 15, matNodo);
-      addBoard('Z3-1', 925, 2265, 4933, 600, 535, 15, matNodo);
+      // Fundo Duratex Itapuã recuado (x=925..3510, y=0..2800, z=4953..4968, folga 125 mm cortina Leste)
+      addBoard('Z3-1', 925, 0, 4953, 600, 2265, 15, matNodo);
+      addBoard('Z3-1', 925, 2265, 4953, 600, 535, 15, matNodo);
+      addBoard('Z3-2', 1525, 0, 4953, 1985, 2265, 15, matNodo);
+      addBoard('Z3-2', 1525, 2265, 4953, 1985, 535, 15, matNodo);
       // 3 frisos verticais sutis na faixa esquerda (sem ripado)
       [995, 1065, 1135].forEach(fx => {
         const friso = new THREE.Mesh(new THREE.BoxGeometry(M(4), M(2800), M(3)), matPreto);
-        friso.position.set(M(fx), M(1400), M(4932));
+        friso.position.set(M(fx), M(1400), M(4952));
         scene3D.add(friso);
       });
-      addBoard('Z3-2', 1525, 2480, 4933, 1985, 320, 15, matNodo);
-      // Peça de transição curva orgânica CNC (spandrel R=380 mm em x=1525..1905, y=2100..2480)
+      // Painel Branco Ártico AVANÇADO na frente (z=4930..4948, x=1525..3510, y=0..2480, canto sup. esq. arredondado R=380 mm)
       {
-        const rr = M(380);
-        const arcShape = new THREE.Shape();
-        arcShape.moveTo(0, 0);
-        arcShape.lineTo(0, rr);
-        arcShape.lineTo(rr, rr);
-        arcShape.absarc(rr, 0, rr, Math.PI / 2, Math.PI, false);
-        const arcGeo = new THREE.ExtrudeGeometry(arcShape, { depth: M(15), bevelEnabled: false, curveSegments: 24 });
-        const arcMesh = new THREE.Mesh(arcGeo, matNodo.clone());
-        arcMesh.position.set(M(1525), M(2100), M(4933));
-        arcMesh.castShadow = true; arcMesh.receiveShadow = true;
-        arcMesh.userData.pieceId = 'Z3-2';
-        scene3D.add(arcMesh);
-        const arcEdges = new THREE.LineSegments(new THREE.EdgesGeometry(arcGeo, 22), new THREE.LineBasicMaterial({ color: 0x1b1f23, transparent: true, opacity: 0.55 }));
-        arcMesh.add(arcEdges); arcMesh.userData.edges = arcEdges;
-        clickableMeshes.push(arcMesh);
+        const pw = M(1985), ph = M(2480), rr = M(380);
+        const wShape = new THREE.Shape();
+        wShape.moveTo(0, 0);
+        wShape.lineTo(pw, 0);
+        wShape.lineTo(pw, ph);
+        wShape.lineTo(rr, ph);
+        wShape.absarc(rr, ph - rr, rr, Math.PI / 2, Math.PI, false);
+        wShape.lineTo(0, 0);
+        const wGeo = new THREE.ExtrudeGeometry(wShape, { depth: M(18), bevelEnabled: false, curveSegments: 24 });
+        const wMesh = new THREE.Mesh(wGeo, matBranco.clone());
+        wMesh.position.set(M(1525), 0, M(4930));
+        wMesh.castShadow = true; wMesh.receiveShadow = true;
+        wMesh.userData.pieceId = 'Z3-3';
+        scene3D.add(wMesh);
+        const wEdges = new THREE.LineSegments(new THREE.EdgesGeometry(wGeo, 22), new THREE.LineBasicMaterial({ color: 0x1b1f23, transparent: true, opacity: 0.55 }));
+        wMesh.add(wEdges); wMesh.userData.edges = wEdges;
+        clickableMeshes.push(wMesh);
       }
-      // TV 40"-55" centralizada no painel claro (SEM rack abaixo!)
+      // TV 40"-55" centralizada na frente do painel branco avançado (SEM rack abaixo!)
       const tvMesh = new THREE.Mesh(new THREE.BoxGeometry(M(1080), M(620), M(32)), new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.18, metalness: 0.1 }));
-      tvMesh.position.set(M(2515), M(1380), M(4928));
+      tvMesh.position.set(M(2515), M(1380), M(4910));
       scene3D.add(tvMesh);
 
-      // === CAMA + CABECEIRA ESTOFADA + 2 QUADROS + 2 MESAS DE CABECEIRA OFF-WHITE / BASE & PUXADORES DOURADOS ===
+      // === CAMA + CABECEIRA ESTOFADA + 2 QUADROS + 2 MESAS DE CABECEIRA OFF-WHITE (SEM SOBREPOSIÇÃO!) ===
       bedGroup = new THREE.Group();
       const matBed = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.88 });
       const matLinen = new THREE.MeshStandardMaterial({ color: 0xe5ddd0, roughness: 0.92 });
       const headb = new THREE.Mesh(new THREE.BoxGeometry(M(1600), M(650), M(100)), matLinen);
-      headb.position.set(M(2190), M(550 + 650/2), M(2060 + 50));
+      headb.position.set(M(2252), M(550 + 650/2), M(2060 + 50));
       bedGroup.add(headb);
-      [1780, 2560].forEach(qx => {
+      [1842, 2662].forEach(qx => {
         const frame = new THREE.Mesh(new THREE.BoxGeometry(M(580), M(680), M(22)), matNodo);
         frame.position.set(M(qx), M(1960), M(2056));
         bedGroup.add(frame);
@@ -1151,12 +1158,12 @@ function init3D() {
         bedGroup.add(art);
       });
       const mattress = new THREE.Mesh(new THREE.BoxGeometry(M(1680), M(550), M(2108)), matBed);
-      mattress.position.set(M(2190), M(275), M(2060 + 2108/2));
+      mattress.position.set(M(2252), M(275), M(2060 + 2108/2));
       bedGroup.add(mattress);
       bedGroup.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
       scene3D.add(bedGroup);
-      // 2x Mesas de Cabeceira Off-White 2 Gavetas + Base Metálica Dourada + Puxadores Concha Dourados
-      [890, 3010].forEach(cx => {
+      // 2x Mesas de Cabeceira Off-White 2 Gavetas + Base Metálica Dourada + Puxadores Concha Dourados (folga ~37 mm da cama)
+      [895, 3130].forEach(cx => {
         // Base metalon dourada (y=0..160)
         addBoard('Z1A-13', cx, 0, 2060, 20, 160, 20, matGold);
         addBoard('Z1A-13', cx + 460, 0, 2060, 20, 160, 20, matGold);
@@ -1168,7 +1175,6 @@ function init3D() {
         addBoard('Z1A-13', cx + 464, 0, 2060, 16, 16, 400, matGold);
         // Corpo Off-White 2 Gavetas (y=160..560)
         addBoard('Z1A-12', cx, 160, 2060, 480, 400, 400, matBranco);
-        // Friso divisório das 2 gavetas + 2 puxadores concha dourados na frente (z=2460)
         const seam = new THREE.Mesh(new THREE.BoxGeometry(M(476), M(3), M(4)), matGrafite);
         seam.position.set(M(cx + 240), M(360), M(2460));
         scene3D.add(seam);
@@ -1180,6 +1186,27 @@ function init3D() {
           scene3D.add(pull);
         });
       });
+
+      // === TOMADAS E TECLAS (INTERRUPTORES) NOS LOCAIS APROPRIADOS ===
+      function addOutlet(x, y, z, rotY = 0, slots = 2) {
+        const g = new THREE.Group();
+        const plate = new THREE.Mesh(new THREE.BoxGeometry(M(74), M(118), M(8)), matBranco);
+        g.add(plate);
+        for (let i = 0; i < slots; i++) {
+          const mod = new THREE.Mesh(new THREE.BoxGeometry(M(36), M(26), M(10)), matGrafite);
+          mod.position.set(0, M((i - (slots - 1) / 2) * 34), M(2));
+          g.add(mod);
+        }
+        g.position.set(M(x), M(y), M(z));
+        g.rotation.y = rotY;
+        scene3D.add(g);
+      }
+      addOutlet(1135, 720, 2049, 0, 3);  // Cabeceira Esq: 1 tecla paralela + 2 tomadas acima da mesa (y=560)
+      addOutlet(3370, 720, 2049, 0, 3);  // Cabeceira Dir: 1 tecla paralela + 2 tomadas acima da mesa
+      addOutlet(2515, 1320, 4929, 0, 3); // Atrás da TV: força + HDMI/rede
+      addOutlet(2515, 380, 4929, 0, 2);  // Tomada baixa parede TV
+      addOutlet(925, 1100, 4720, -Math.PI / 2, 2); // Entrada do quarto: interruptor geral/cenas
+      addOutlet(852, 1150, 1420, -Math.PI / 2, 1); // Entrada do closet: interruptor spots/fitas
 
 
 
@@ -1216,8 +1243,8 @@ function init3D() {
   addLedBar(3095, 1150, 585, 14, 2100, 14, glowMat); // Sapateira LED vertical 45° Esq
   addLedBar(3095, 1150, 1460, 14, 2100, 14, glowMat); // Sapateira LED vertical 45° Dir
 
-  // 2. Cabeceira V4: 2 arandelas de leitura sobre as mesas de cabeceira (sem sanca/ripado)
-  [1130, 3250].forEach(ax => {
+  // 2. Cabeceira V4: 2 arandelas de leitura sobre as mesas de cabeceira
+  [1135, 3370].forEach(ax => {
     const base = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.02, 16), matGold);
     base.rotation.x = Math.PI / 2; base.position.set(M(ax), 1.48, 2.055); fixtures.add(base);
     const globe = new THREE.Mesh(new THREE.SphereGeometry(0.055, 16, 16), glowWarm);
@@ -1225,20 +1252,20 @@ function init3D() {
     const pl = new THREE.PointLight(0xffb866, 1.15, 3.2, 2); pl.position.set(M(ax), 1.42, 2.22); fixtures.add(pl); interiorLights.push(pl);
   });
 
-  // 3. Parede TV V4: Fita LED Stella 2700K contornando toda a borda interna curva do L (vertical + arco R=380 + topo)
-  addLedBar(1523, 1050, 4947, 14, 2100, 10, glowWarm); // Trecho vertical esquerdo
+  // 3. Parede TV V4: Fita LED Stella 2700K oculta ATRÁS da borda do painel branco avançado (z=4949), lavando a madeira Itapuã
+  addLedBar(1527, 1050, 4949, 12, 2100, 10, glowWarm); // Trecho vertical esquerdo
   for (let i = 0; i < 18; i++) {
     const a = Math.PI - (i + 0.5) / 18 * (Math.PI / 2);
-    const lx = 1905 + Math.cos(a) * 380;
-    const ly = 2100 + Math.sin(a) * 380;
-    const seg = new THREE.Mesh(new THREE.BoxGeometry(M(42), M(14), M(10)), glowWarm);
-    seg.position.set(M(lx), M(ly), M(4947));
+    const lx = 1905 + Math.cos(a) * 378;
+    const ly = 2100 + Math.sin(a) * 378;
+    const seg = new THREE.Mesh(new THREE.BoxGeometry(M(42), M(12), M(10)), glowWarm);
+    seg.position.set(M(lx), M(ly), M(4949));
     seg.rotation.z = a - Math.PI / 2;
     fixtures.add(seg);
   }
-  addLedBar(2707, 2482, 4947, 1605, 14, 10, glowWarm); // Trecho horizontal superior
-  const tvHalo = new THREE.PointLight(0xffb866, 1.45, 4.2, 2); tvHalo.position.set(2.25, 1.65, 4.65); fixtures.add(tvHalo); interiorLights.push(tvHalo);
-  const tvArcLight = new THREE.PointLight(0xffb866, 1.1, 3.2, 2); tvArcLight.position.set(1.75, 2.25, 4.72); fixtures.add(tvArcLight); interiorLights.push(tvArcLight);
+  addLedBar(2707, 2478, 4949, 1605, 12, 10, glowWarm); // Trecho horizontal superior (ilumina p/ cima na madeira!)
+  const tvHalo = new THREE.PointLight(0xffb866, 1.45, 4.2, 2); tvHalo.position.set(2.5, 2.58, 4.91); fixtures.add(tvHalo); interiorLights.push(tvHalo);
+  const tvArcLight = new THREE.PointLight(0xffb866, 1.25, 3.5, 2); tvArcLight.position.set(1.42, 1.85, 4.91); fixtures.add(tvArcLight); interiorLights.push(tvArcLight);
   scene3D.add(fixtures);
 
   // ---- Cotas 3D (Medidas visíveis direto na cena 3D) ----
@@ -1265,9 +1292,9 @@ function init3D() {
   }
   addDim3D(925, 2900, 4920, 3635, 2900, 4920, 'Parede TV: 2710 mm');
   addDim3D(870, 2900, 2045, 3635, 2900, 2045, 'Cabeceira: 2765 mm');
-  addDim3D(1350, 620, 4153, 3030, 620, 4153, 'Cama Queen: 1680×2108');
-  addDim3D(2190, 80, 4153, 2190, 80, 4950, 'Circulação: 800 mm');
-  addDim3D(890, 620, 2260, 1370, 620, 2260, 'Mesa: 480×560×400');
+  addDim3D(1412, 620, 4153, 3092, 620, 4153, 'Cama Queen: 1680×2108');
+  addDim3D(2252, 80, 4153, 2252, 80, 4930, 'Circulação: 780 mm');
+  addDim3D(895, 620, 2260, 1375, 620, 2260, 'Mesa: 480×560×400');
   addDim3D(0, 80, 2045, 855, 80, 2045, 'Corredor: 855 mm');
   addDim3D(1800, 80, 560, 1800, 80, 1485, 'Closet: 925 mm');
   addDim3D(3635, 0, 4920, 3635, 2800, 4920, 'Altura: 2800 mm');
@@ -1276,23 +1303,168 @@ function init3D() {
   const seen = new Set();
   scene3D.traverse(o => { const m = o.material; if (m && !seen.has(m) && !m.map && m.color) { seen.add(m); m.color.convertSRGBToLinear(); } });
   setTime(+$('#t-hour').value);
+  // ---- Trena 3D com Snap Inteligente X/Y/Z ----
+  const measureGroup = new THREE.Group();
+  scene3D.add(measureGroup);
+  const trenaState = { active: false, p1: null, lock: 'auto', preview: null, hud: $('#trena-hud') };
+  const snapTargets = () => [floorMain, floorCorridor, ...clickableMeshes.filter(m => m.material.opacity > 0.5), ...(bedGroup && bedGroup.visible ? bedGroup.children : [])];
+  function makeTrenaBadge(text, colorHex = '#1f3df0') {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 96;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = 'rgba(20,23,26,0.92)'; ctx.strokeStyle = colorHex; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.roundRect(8, 8, 496, 80, 16); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffd400'; ctx.font = 'bold 34px system-ui, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, 256, 49);
+    const tex = new THREE.CanvasTexture(c); tex.encoding = THREE.sRGBEncoding;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false }));
+    sp.scale.set(0.84, 0.158, 1); sp.renderOrder = 1000;
+    return sp;
+  }
+  function snapPoint(p1, rawP2) {
+    const dx = Math.abs(rawP2.x - p1.x), dy = Math.abs(rawP2.y - p1.y), dz = Math.abs(rawP2.z - p1.z);
+    let axis = trenaState.lock;
+    if (axis === 'auto') axis = (dx >= dy && dx >= dz) ? 'x' : (dy >= dx && dy >= dz ? 'y' : 'z');
+    const p2 = rawP2.clone();
+    if (axis === 'x') { p2.y = p1.y; p2.z = p1.z; }
+    else if (axis === 'y') { p2.x = p1.x; p2.z = p1.z; }
+    else if (axis === 'z') { p2.x = p1.x; p2.y = p1.y; }
+    return { p2, axis };
+  }
+  function buildMeasureVisual(p1, p2, axis, isPreview) {
+    const g = new THREE.Group();
+    const colors = { x: 0xef4444, y: 0x22c55e, z: 0x3b82f6, free: 0xffd400 };
+    const hexStr = { x: '#ef4444', y: '#22c55e', z: '#3b82f6', free: '#ffd400' }[axis] || '#ffd400';
+    const col = colors[axis] || 0xffd400;
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([p1, p2]), new THREE.LineBasicMaterial({ color: col, depthTest: !isPreview }));
+    g.add(line);
+    [p1, p2].forEach(pt => {
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 12), new THREE.MeshBasicMaterial({ color: col, depthTest: false }));
+      dot.position.copy(pt); dot.renderOrder = 999; g.add(dot);
+    });
+    const distMm = Math.round(p1.distanceTo(p2) * 1000);
+    const label = `${distMm} mm (${(distMm / 10).toFixed(1)} cm) · ${axis === 'free' ? 'Livre' : 'Eixo ' + axis.toUpperCase()}`;
+    const sp = makeTrenaBadge(label, hexStr);
+    sp.position.copy(p1).add(p2).multiplyScalar(0.5).add(new THREE.Vector3(0, 0.08, 0));
+    g.add(sp);
+    return { g, distMm };
+  }
+  function updateTrenaHud(msg) {
+    const modeLabel = trenaState.lock === 'auto' ? 'Auto (X/Y/Z)' : (trenaState.lock === 'free' ? 'Livre 3D' : `Travado Eixo ${trenaState.lock.toUpperCase()}`);
+    trenaState.hud.innerHTML = `<span><b>TRENA</b> · <span class="ax">${modeLabel}</span> · Teclas: X / Y / Z / L (livre) / Esc (limpar)</span><span>${msg}</span>`;
+  }
+  function clearTrena(keepActive = true) {
+    while (measureGroup.children.length) measureGroup.remove(measureGroup.children[0]);
+    trenaState.p1 = null; trenaState.preview = null;
+    if (!keepActive) { trenaState.active = false; $('#t-trena').setAttribute('aria-pressed', 'false'); trenaState.hud.classList.remove('is-on'); }
+    else updateTrenaHud('Clique no ponto inicial (A)');
+    $('#t-trena-clr').style.display = 'none';
+  }
+  function toggleTrena(force) {
+    trenaState.active = force !== undefined ? force : !trenaState.active;
+    $('#t-trena').setAttribute('aria-pressed', trenaState.active);
+    trenaState.hud.classList.toggle('is-on', trenaState.active);
+    trenaState.p1 = null;
+    if (trenaState.preview) { measureGroup.remove(trenaState.preview); trenaState.preview = null; }
+    if (trenaState.active) updateTrenaHud('Clique no ponto inicial (A)');
+  }
+  $('#t-trena').addEventListener('click', () => toggleTrena());
+  $('#t-trena-clr').addEventListener('click', () => clearTrena(true));
+
   const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
   let down = { x: 0, y: 0 };
   const el = renderer3D.domElement;
-  el.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
-  el.addEventListener('pointerup', e => {
-    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) return;
-    const hit = pick(e);
-    if (hit) selectPiece(hit.object.userData.pieceId, '3d');
-  });
-  el.addEventListener('pointermove', e => { if (e.buttons) return; el.style.cursor = pick(e) ? 'pointer' : 'grab'; });
-  function pick(e) {
+  function pickAny(e, targets) {
     const r = el.getBoundingClientRect();
     mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
     mouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
     ray.setFromCamera(mouse, camera3D);
-    return ray.intersectObjects(clickableMeshes.filter(m => m.material.opacity > 0.5))[0];
+    return ray.intersectObjects(targets, false)[0];
   }
+  el.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+  el.addEventListener('pointerup', e => {
+    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) return;
+    if (trenaState.active) {
+      const hit = pickAny(e, snapTargets());
+      if (!hit) return;
+      if (!trenaState.p1) {
+        trenaState.p1 = hit.point.clone();
+        const dot = new THREE.Mesh(new THREE.SphereGeometry(0.024, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffd400, depthTest: false }));
+        dot.position.copy(trenaState.p1); dot.renderOrder = 999; measureGroup.add(dot);
+        updateTrenaHud('Mova o mouse e clique no ponto final (B)');
+        $('#t-trena-clr').style.display = '';
+      } else {
+        const { p2, axis } = snapPoint(trenaState.p1, hit.point);
+        if (trenaState.preview) { measureGroup.remove(trenaState.preview); trenaState.preview = null; }
+        const { g, distMm } = buildMeasureVisual(trenaState.p1, p2, axis, false);
+        measureGroup.add(g);
+        trenaState.p1 = null;
+        updateTrenaHud(`Medido: <b>${distMm} mm</b> · Clique para nova medida`);
+        $('#t-trena-clr').style.display = '';
+      }
+      return;
+    }
+    const hit = pick(e);
+    if (hit) selectPiece(hit.object.userData.pieceId, '3d');
+  });
+  el.addEventListener('pointermove', e => {
+    if (e.buttons) return;
+    if (trenaState.active) {
+      el.style.cursor = 'crosshair';
+      if (trenaState.p1) {
+        const hit = pickAny(e, snapTargets());
+        if (hit) {
+          const { p2, axis } = snapPoint(trenaState.p1, hit.point);
+          if (trenaState.preview) measureGroup.remove(trenaState.preview);
+          const built = buildMeasureVisual(trenaState.p1, p2, axis, true);
+          trenaState.preview = built.g;
+          measureGroup.add(trenaState.preview);
+          updateTrenaHud(`Distância: <b>${built.distMm} mm</b> (${(built.distMm / 10).toFixed(1)} cm) · Clique p/ fixar`);
+        }
+      }
+      return;
+    }
+    el.style.cursor = pick(e) ? 'pointer' : 'grab';
+  });
+  function pick(e) {
+    return pickAny(e, clickableMeshes.filter(m => m.material.opacity > 0.5));
+  }
+
+  // ---- Ctrl + Scroll = Pan (igual botão do meio + arrastar) ----
+  el.addEventListener('wheel', e => {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const dist = camera3D.position.distanceTo(controls3D.target);
+    const factor = dist * 0.0014;
+    const fwd = new THREE.Vector3().subVectors(controls3D.target, camera3D.position).normalize();
+    const right = new THREE.Vector3().crossVectors(fwd, camera3D.up).normalize();
+    const up = new THREE.Vector3().crossVectors(right, fwd).normalize();
+    const pan = new THREE.Vector3()
+      .addScaledVector(right, e.deltaX * factor)
+      .addScaledVector(up, -e.deltaY * factor);
+    camera3D.position.add(pan);
+    controls3D.target.add(pan);
+    controls3D.update();
+  }, { passive: false, capture: true });
+
+  // ---- Navegação WASD / Setas + atalhos da Trena (M, X, Y, Z, L, Esc) ----
+  const keysDown = new Set();
+  window.addEventListener('keydown', e => {
+    if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'm') { toggleTrena(); return; }
+    if (trenaState.active) {
+      if (k === 'x' || k === 'y' || k === 'z') { trenaState.lock = k; updateTrenaHud('Eixo travado em ' + k.toUpperCase()); return; }
+      if (k === 'l') { trenaState.lock = 'free'; updateTrenaHud('Modo livre 3D'); return; }
+      if (k === 'a' && e.altKey) { trenaState.lock = 'auto'; return; }
+      if (e.key === 'Escape') { clearTrena(true); return; }
+    }
+    if (['w', 'a', 's', 'd', 'q', 'e', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
+      if (state.view === '3d') { e.preventDefault(); keysDown.add(k); }
+    }
+  });
+  window.addEventListener('keyup', e => keysDown.delete(e.key.toLowerCase()));
   new ResizeObserver(() => {
     const w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return;
@@ -1301,6 +1473,20 @@ function init3D() {
   (function loop() {
     requestAnimationFrame(loop);
     if (state.view !== '3d') return;
+    if (keysDown.size) {
+      const spd = 0.045;
+      const fwd = new THREE.Vector3().subVectors(controls3D.target, camera3D.position).setY(0).normalize();
+      const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
+      const move = new THREE.Vector3();
+      if (keysDown.has('w') || keysDown.has('arrowup')) move.addScaledVector(fwd, spd);
+      if (keysDown.has('s') || keysDown.has('arrowdown')) move.addScaledVector(fwd, -spd);
+      if (keysDown.has('d') || keysDown.has('arrowright')) move.addScaledVector(right, spd);
+      if (keysDown.has('a') || keysDown.has('arrowleft')) move.addScaledVector(right, -spd);
+      if (keysDown.has('e')) move.y += spd * 0.7;
+      if (keysDown.has('q')) move.y -= spd * 0.7;
+      camera3D.position.add(move);
+      controls3D.target.add(move);
+    }
     controls3D.update(); renderer3D.render(scene3D, camera3D);
   })();
   setCamPreset('overview');
