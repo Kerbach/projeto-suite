@@ -914,6 +914,20 @@ function init3D() {
   renderer3D.outputEncoding = THREE.sRGBEncoding;
   renderer3D.toneMapping = THREE.ACESFilmicToneMapping;
   renderer3D.toneMappingExposure = 1.15;
+  // ---- Environment Map Procedural PBR (reflexos reais em madeira, latão dourado e tela da TV) ----
+  {
+    const pmrem = new THREE.PMREMGenerator(renderer3D);
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0x2a2622);
+    const ceilling = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.MeshBasicMaterial({ color: 0xf7efe4, side: THREE.DoubleSide }));
+    ceilling.rotation.x = Math.PI / 2; ceilling.position.y = 4; envScene.add(ceilling);
+    const winPanel = new THREE.Mesh(new THREE.PlaneGeometry(4, 3), new THREE.MeshBasicMaterial({ color: 0xdbeafe, side: THREE.DoubleSide }));
+    winPanel.rotation.y = Math.PI / 2; winPanel.position.set(5, 1.5, 0); envScene.add(winPanel);
+    const warmBounce = new THREE.Mesh(new THREE.PlaneGeometry(6, 4), new THREE.MeshBasicMaterial({ color: 0xffd29d, side: THREE.DoubleSide }));
+    warmBounce.position.set(0, 1.5, -5); envScene.add(warmBounce);
+    scene3D.environment = pmrem.fromScene(envScene, 0.04).texture;
+    pmrem.dispose();
+  }
   host.appendChild(renderer3D.domElement);
   controls3D = new THREE.OrbitControls(camera3D, renderer3D.domElement);
   controls3D.enableDamping = true; controls3D.dampingFactor = 0.07;
@@ -1303,8 +1317,23 @@ function init3D() {
     fixtures.add(seg);
   }
   addLedBar(2707, 2478, 4949, 1605, 12, 10, glowWarm); // Trecho horizontal superior (ilumina p/ cima na madeira!)
-  const tvHalo = new THREE.PointLight(0xffb866, 1.45, 4.2, 2); tvHalo.position.set(2.5, 2.58, 4.91); fixtures.add(tvHalo); interiorLights.push(tvHalo);
-  const tvArcLight = new THREE.PointLight(0xffb866, 1.25, 3.5, 2); tvArcLight.position.set(1.42, 1.85, 4.91); fixtures.add(tvArcLight); interiorLights.push(tvArcLight);
+  // Múltiplos pontos de luz suaves ao longo do arco para lavar a madeira Itapuã com degradê realista
+  [[1.50, 0.75, 4.91], [1.50, 1.65, 4.91], [1.66, 2.28, 4.91], [2.25, 2.54, 4.91], [3.05, 2.54, 4.91]].forEach(([lx, ly, lz]) => {
+    const pl = new THREE.PointLight(0xffb866, 0.65, 2.4, 2);
+    pl.position.set(lx, ly, lz); fixtures.add(pl); interiorLights.push(pl);
+  });
+  // Halo suave aditivo atrás da borda do painel branco
+  const glowCanvas = document.createElement('canvas'); glowCanvas.width = 64; glowCanvas.height = 64;
+  const gctx = glowCanvas.getContext('2d');
+  const grad = gctx.createRadialGradient(32, 32, 2, 32, 32, 32);
+  grad.addColorStop(0, 'rgba(255,195,110,0.45)');
+  grad.addColorStop(1, 'rgba(255,195,110,0)');
+  gctx.fillStyle = grad; gctx.fillRect(0, 0, 64, 64);
+  const glowTex = new THREE.CanvasTexture(glowCanvas);
+  const haloMat = new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true });
+  [[1.52, 0.65], [1.52, 1.40], [1.55, 2.12], [1.72, 2.38], [2.15, 2.49], [2.75, 2.49], [3.30, 2.49]].forEach(([hx, hy]) => {
+    const hs = new THREE.Sprite(haloMat); hs.position.set(hx, hy, 4.948); hs.scale.set(0.65, 0.65, 1); fixtures.add(hs);
+  });
   scene3D.add(fixtures);
 
   // ---- Cotas 3D (Medidas visíveis direto na cena 3D) ----
