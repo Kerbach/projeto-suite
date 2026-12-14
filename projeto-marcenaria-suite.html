@@ -80,6 +80,12 @@ button,input,select{font:inherit;color:inherit}
 #trena-hud.is-on{display:flex}
 #trena-hud b{color:var(--pencil)}
 #trena-hud .ax{padding:2px 6px;border-radius:3px;background:#1f3df0;color:#fff;font-size:11px}
+#walk-hud{position:absolute;top:12px;right:12px;z-index:4;display:none;flex-direction:column;gap:6px;max-width:360px;font:500 11.5px/1.35 var(--f-mono);color:#fff;background:rgba(20,23,26,.94);border:1.5px solid #38bdf8;padding:9px 11px;border-radius:4px}
+#walk-hud.is-on{display:flex}
+#walk-hud .wh-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+#walk-hud button{border:1px solid #475569;background:#1e293b;color:#f8fafc;padding:4px 8px;border-radius:3px;font:600 11px/1.2 var(--f-mono);cursor:pointer}
+#walk-hud button:hover{border-color:#38bdf8;color:#38bdf8}
+#walk-hud button.active{background:#0284c7;border-color:#38bdf8;color:#fff}
 .offline{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--ink-2)}
 .drawing{flex:1;min-height:0;padding:14px;display:flex;flex-direction:column;gap:10px;background-color:var(--paper);
   background-image:radial-gradient(#cfd4ce 1px,transparent 1px);background-size:20px 20px}
@@ -290,6 +296,7 @@ function renderEstimativa() {
       </div>
       <div class="tools" id="tools-3d">
         <button class="chip" type="button" data-cam="overview">Visão geral</button>
+        <button class="chip" type="button" id="t-walk" aria-pressed="false" title="Atalho: tecla V — 2ª opção de câmera (altura 1,80m)">Caminhar 1,80m (V)</button>
         <button class="chip" type="button" id="t-walls" aria-pressed="true">Paredes transparentes</button>
         <button class="chip" type="button" id="t-bed" aria-pressed="true">Cama</button>
         <button class="chip" type="button" id="t-dims" aria-pressed="true">Medidas 3D</button>
@@ -312,7 +319,19 @@ function renderEstimativa() {
       <div class="view is-on" id="view-3d">
         <div id="viewport-3d"></div>
         <div id="trena-hud" aria-live="polite"></div>
-        <p class="hint">arrastar: girar · roda: zoom · Ctrl+scroll / botão direito: mover · WASD/setas: navegar · M: trena · clique: etiqueta</p>
+        <div id="walk-hud" aria-live="polite">
+          <div><b style="color:#38bdf8">MODO PESSOA (1,80 m · olhos 1,68 m)</b> — escolha onde iniciar:</div>
+          <div class="wh-row">
+            <button type="button" data-spawn="entrada">Entrada</button>
+            <button type="button" data-spawn="tv">Pé da cama (TV)</button>
+            <button type="button" data-spawn="cabeceira">Cabeceira</button>
+            <button type="button" data-spawn="closet">Closet</button>
+            <button type="button" data-spawn="floor">Clicar no piso</button>
+            <button type="button" id="w-exit" style="border-color:#ef4444;color:#fca5a5">Sair (Esc)</button>
+          </div>
+          <div id="walk-msg" style="color:#cbd5e1">Arraste o mouse para olhar em volta · WASD / Setas para caminhar</div>
+        </div>
+        <p class="hint">arrastar: girar · roda: zoom · Ctrl+scroll / botão direito: mover · WASD/setas: navegar · V: caminhar 1,80m · M: trena · clique: etiqueta</p>
       </div>
       <div class="view" id="view-planta">
         <div class="drawing">
@@ -1391,9 +1410,70 @@ function init3D() {
     ray.setFromCamera(mouse, camera3D);
     return ray.intersectObjects(targets, false)[0];
   }
-  el.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+  // ---- Modo Pessoa (1,80m — olhos a 1,68m) + escolha do ponto inicial ----
+  const walkState = { active: false, pickFloor: false, yaw: 0, pitch: 0, dragging: false, lastX: 0, lastY: 0 };
+  const WALK_SPAWNS = {
+    entrada:   { x: 0.46, z: 5.45, yaw: 0.0,  pitch: -0.04, label: 'Entrada do quarto' },
+    tv:        { x: 2.25, z: 4.30, yaw: Math.PI, pitch: -0.05, label: 'Pé da cama (olhando TV)' },
+    cabeceira: { x: 2.25, z: 3.40, yaw: 0.0,  pitch: -0.06, label: 'Quarto (olhando cabeceira)' },
+    closet:    { x: 1.95, z: 1.02, yaw: -Math.PI / 2, pitch: -0.05, label: 'Corredor do closet' }
+  };
+  function setWalkSpawn(key) {
+    $$('#walk-hud [data-spawn]').forEach(b => b.classList.toggle('active', b.dataset.spawn === key));
+    if (key === 'floor') {
+      walkState.pickFloor = true;
+      $('#walk-msg').textContent = 'Clique em qualquer ponto do piso para começar ali (altura 1,68 m).';
+      return;
+    }
+    walkState.pickFloor = false;
+    const s = WALK_SPAWNS[key] || WALK_SPAWNS.entrada;
+    camera3D.position.set(s.x, 1.68, s.z);
+    walkState.yaw = s.yaw; walkState.pitch = s.pitch;
+    camera3D.quaternion.setFromEuler(new THREE.Euler(walkState.pitch, walkState.yaw, 0, 'YXZ'));
+    $('#walk-msg').textContent = `Início: ${s.label} · Arraste p/ olhar em volta · WASD/Setas p/ caminhar`;
+  }
+  function toggleWalk(force) {
+    const on = force !== undefined ? force : !walkState.active;
+    walkState.active = on;
+    $('#t-walk').setAttribute('aria-pressed', on);
+    $('#walk-hud').classList.toggle('is-on', on);
+    controls3D.enabled = !on;
+    if (on) {
+      if (trenaState.active) toggleTrena(false);
+      setWalkSpawn('entrada');
+    } else {
+      walkState.pickFloor = false;
+      const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera3D.quaternion);
+      controls3D.target.copy(camera3D.position).addScaledVector(fwd, 2.2);
+      controls3D.update();
+    }
+  }
+  $('#t-walk').addEventListener('click', () => toggleWalk());
+  $('#w-exit').addEventListener('click', () => toggleWalk(false));
+  window._exitWalk = () => { if (walkState.active) toggleWalk(false); };
+  $$('#walk-hud [data-spawn]').forEach(b => b.addEventListener('click', () => setWalkSpawn(b.dataset.spawn)));
+
+  el.addEventListener('pointerdown', e => {
+    down = { x: e.clientX, y: e.clientY };
+    if (walkState.active && !walkState.pickFloor && e.button === 0) {
+      walkState.dragging = true; walkState.lastX = e.clientX; walkState.lastY = e.clientY;
+      el.style.cursor = 'grabbing';
+    }
+  });
+  window.addEventListener('pointerup', () => { walkState.dragging = false; });
   el.addEventListener('pointerup', e => {
     if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) return;
+    if (walkState.active && walkState.pickFloor) {
+      const hit = pickAny(e, [floorMain, floorCorridor]);
+      if (hit) {
+        camera3D.position.set(hit.point.x, 1.68, hit.point.z);
+        walkState.pickFloor = false;
+        $$('#walk-hud [data-spawn]').forEach(b => b.classList.remove('active'));
+        $('#walk-msg').textContent = 'Posicionado no piso · Arraste p/ olhar em volta · WASD/Setas p/ caminhar';
+      }
+      return;
+    }
+    if (walkState.active) return;
     if (trenaState.active) {
       const hit = pickAny(e, snapTargets());
       if (!hit) return;
@@ -1418,6 +1498,18 @@ function init3D() {
     if (hit) selectPiece(hit.object.userData.pieceId, '3d');
   });
   el.addEventListener('pointermove', e => {
+    if (walkState.active) {
+      if (walkState.dragging) {
+        const dx = e.clientX - walkState.lastX, dy = e.clientY - walkState.lastY;
+        walkState.lastX = e.clientX; walkState.lastY = e.clientY;
+        walkState.yaw -= dx * 0.0045;
+        walkState.pitch = Math.max(-1.35, Math.min(1.35, walkState.pitch - dy * 0.0045));
+        camera3D.quaternion.setFromEuler(new THREE.Euler(walkState.pitch, walkState.yaw, 0, 'YXZ'));
+      } else {
+        el.style.cursor = walkState.pickFloor ? 'crosshair' : 'grab';
+      }
+      return;
+    }
     if (e.buttons) return;
     if (trenaState.active) {
       el.style.cursor = 'crosshair';
@@ -1463,8 +1555,10 @@ function init3D() {
   window.addEventListener('keydown', e => {
     if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
     const k = e.key.toLowerCase();
+    if (k === 'v') { toggleWalk(); return; }
     if (k === 'm') { toggleTrena(); return; }
-    if (k === 'c') { recenterOrbit(); return; }
+    if (k === 'c' && !walkState.active) { recenterOrbit(); return; }
+    if (e.key === 'Escape' && walkState.active) { toggleWalk(false); return; }
     if (trenaState.active) {
       if (k === 'x' || k === 'y' || k === 'z') { trenaState.lock = k; updateTrenaHud('Eixo travado em ' + k.toUpperCase()); return; }
       if (k === 'l') { trenaState.lock = 'free'; updateTrenaHud('Modo livre 3D'); return; }
@@ -1481,24 +1575,43 @@ function init3D() {
     if (!w || !h) return;
     camera3D.aspect = w / h; camera3D.updateProjectionMatrix(); renderer3D.setSize(w, h, false);
   }).observe(host);
+  const walkVel = new THREE.Vector3();
+  let lastFrameT = performance.now();
   (function loop() {
     requestAnimationFrame(loop);
+    const now = performance.now(), dt = Math.min(0.05, (now - lastFrameT) / 1000);
+    lastFrameT = now;
     if (state.view !== '3d') return;
+    const maxSpd = walkState.active ? 2.1 : 2.8;
+    const targetVel = new THREE.Vector3();
     if (keysDown.size) {
-      const spd = 0.045;
-      const fwd = new THREE.Vector3().subVectors(controls3D.target, camera3D.position).setY(0).normalize();
+      const fwd = new THREE.Vector3();
+      if (walkState.active) {
+        fwd.set(0, 0, -1).applyQuaternion(camera3D.quaternion).setY(0).normalize();
+      } else {
+        fwd.subVectors(controls3D.target, camera3D.position).setY(0).normalize();
+      }
       const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
-      const move = new THREE.Vector3();
-      if (keysDown.has('w') || keysDown.has('arrowup')) move.addScaledVector(fwd, spd);
-      if (keysDown.has('s') || keysDown.has('arrowdown')) move.addScaledVector(fwd, -spd);
-      if (keysDown.has('d') || keysDown.has('arrowright')) move.addScaledVector(right, spd);
-      if (keysDown.has('a') || keysDown.has('arrowleft')) move.addScaledVector(right, -spd);
-      if (keysDown.has('e')) move.y += spd * 0.7;
-      if (keysDown.has('q')) move.y -= spd * 0.7;
-      camera3D.position.add(move);
-      controls3D.target.add(move);
+      if (keysDown.has('w') || keysDown.has('arrowup')) targetVel.add(fwd);
+      if (keysDown.has('s') || keysDown.has('arrowdown')) targetVel.sub(fwd);
+      if (keysDown.has('d') || keysDown.has('arrowright')) targetVel.add(right);
+      if (keysDown.has('a') || keysDown.has('arrowleft')) targetVel.sub(right);
+      if (!walkState.active) {
+        if (keysDown.has('e')) targetVel.y += 0.7;
+        if (keysDown.has('q')) targetVel.y -= 0.7;
+      }
+      if (targetVel.lengthSq() > 0) targetVel.normalize().multiplyScalar(maxSpd);
     }
-    controls3D.update(); renderer3D.render(scene3D, camera3D);
+    const smooth = 1 - Math.exp(-10 * dt);
+    walkVel.lerp(targetVel, smooth);
+    if (walkVel.lengthSq() > 1e-6) {
+      const step = walkVel.clone().multiplyScalar(dt);
+      camera3D.position.add(step);
+      if (walkState.active) camera3D.position.y = 1.68;
+      else controls3D.target.add(step);
+    }
+    if (!walkState.active) controls3D.update();
+    renderer3D.render(scene3D, camera3D);
   })();
   setCamPreset('overview');
 }
@@ -1525,6 +1638,7 @@ function setInterior(on) {
 }
 function setCamPreset(name) {
   if (!camera3D) return;
+  if (window._exitWalk) window._exitWalk();
   const c = CAMS[name] || CAMS.overview;
   camera3D.position.set(...c.p); controls3D.target.set(...c.t); controls3D.update();
 }
