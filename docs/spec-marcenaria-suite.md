@@ -12,10 +12,10 @@
 1. **Cabeceira Mantida Lisa (Sem Ripado) + Novas Mesas de Cabeceira:**
    - Painel da cabeceira revertido para o padrão liso contínuo **Duratex Itapuã (`15 mm`)** piso-teto (`2765 × 2800 mm`, emenda planejada a `2265 mm`), sem ripado e sem divisão meia-parede.
    - **2× Mesas de Cabeceira (`480 × 560 × 400 mm`):** Caixaria **Branco Ártico Tx / Off-White** com **2 gavetas** (corrediças ocultas Blum Tandem) + **4× puxadores concha dourados** + **base metálica tubular dourada/latão (`160 mm` A)** apoiada no piso.
-2. **Parede da TV Orgânica Curva em L com LED Indireto — SEM Rack:**
-   - Moldura em **L orgânico** em **Duratex Itapuã (`15 mm`)**: faixa vertical esquerda (`600 × 2800 mm`, lado corredor Oeste) com 3 frisos verticais sutis (sem ripado) + faixa superior (`1985 × 320 mm`) + **canto interno arredondado CNC (`R = 380 mm`)**.
-   - **Fita LED Stella `2700K`** embutida ao longo de toda a borda interna curva do L, lavando o **painel interno liso Branco Ártico Tx (`18 mm`)** que desce até o piso (`y = 0`).
-   - **Sem rack/hack** abaixo da TV para preservar os **`800 mm` livres de circulação** aos pés da cama, mantendo `125 mm` de folga para cortina na parede Leste.
+2. **Parede da TV até a Parede Leste (`2710 mm`) — Painel Branco Avançado c/ Arco LED (Sem Rack):**
+   - Fundo **Duratex Itapuã (`15 mm`)** recuado (`z = 4953..4968`) cobrindo toda a parede (`x = 925..3635`), com 3 frisos verticais sutis à esquerda (sem ripado).
+   - **Painel Branco Ártico Tx (`18 mm`)** avançado na frente (`z = 4930..4948`, `x = 1525..3635`) até a parede Leste, com canto superior esquerdo arredondado (`R = 380 mm`) e fita **LED Stella `2700K`** oculta atrás da borda iluminando a madeira Itapuã.
+   - **Sem rack/hack** abaixo da TV (`~780 mm` livres de circulação). Cortina dupla (**Blackout + Voal**) na janela Leste (`z = 2630..4830`) com abertura/fechamento interativo no 3D.
 3. **Cotas 3D Visíveis:** Botão **Medidas 3D** ativo por padrão no visualizador, exibindo todas as dimensões principais diretamente na cena 3D e nas elevações 2D.
 
 ---

@@ -27,6 +27,6 @@ Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Tampo + Regua Teto Sapateira;1;
 Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Rodape Sapateira;1;895;60;18;Duratex Branco Artico Tx;1C;Base recuada 0..60 mm.
 Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Fundo 6 mm Sapateira;1;895;2720;6;Duratex Branco Artico Tx;Nenhuma;x=3629..3635 contra a parede Leste.
 Zona 3 - Parede TV;Moldura L Organica;Faixa Vertical Esquerda Itapua c/ Frisos;1;600;2800;15;Duratex Itapua;4L;x=925..1525, y=0..2800 (emenda 2265 mm). 3 frisos verticais sutis (sem ripado).
-Zona 3 - Parede TV;Moldura L Organica;Faixa Superior + Arco Organico CNC (R=380);1;1985;700;15;Duratex Itapua;4L;x=1525..3510, y=2480..2800 + transicao curva R=380 mm. Canaleta LED Stella 2700K na borda interna.
-Zona 3 - Parede TV;Painel Interno TV;Painel Liso Branco Artico ate o Piso (2x);2;992;2480;18;Duratex Branco Artico Tx;4L;x=1525..3510, y=0..2480 (folga 125 mm cortina Leste). Recuado 17 mm sob o arco LED. Sem rack.
+Zona 3 - Parede TV;Moldura L Organica;Fundo Itapua + Faixa Sup. ate Parede Leste (2x);2;1055;2800;15;Duratex Itapua;4L;x=1525..3635 (encostado na parede Leste). Recebe luz do LED atras do painel branco.
+Zona 3 - Parede TV;Painel Interno TV;Painel Branco Artico Avancado c/ Arco R=380 (2x);2;1055;2480;18;Duratex Branco Artico Tx;4L;x=1525..3635, y=0..2480 ate a parede Leste. Avancado 23 mm na frente do Itapua c/ LED oculto atras.
 Zona 3 - Parede TV;Estrutura;Sarrafos de Afastamento + Acesso Fontes (8x);8;80;2650;18;Duratex Branco Artico Tx;Nenhuma;Afastamento 18 mm p/ cabos HDMI/rede e fonte 24V Stella.

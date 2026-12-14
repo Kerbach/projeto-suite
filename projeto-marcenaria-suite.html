@@ -311,6 +311,7 @@ function renderEstimativa() {
         <button class="chip" type="button" id="t-walk" aria-pressed="false" title="Atalho: tecla V — 2ª opção de câmera (altura 1,80m)">Caminhar 1,80m (V)</button>
         <button class="chip" type="button" id="t-walls" aria-pressed="true">Paredes transparentes</button>
         <button class="chip" type="button" id="t-bed" aria-pressed="true">Cama</button>
+        <button class="chip" type="button" id="t-curtain" aria-pressed="true">Cortina: Fechada</button>
         <button class="chip" type="button" id="t-dims" aria-pressed="true">Medidas 3D</button>
         <button class="chip" type="button" id="t-trena" aria-pressed="false" title="Atalho: tecla M">Trena (M)</button>
         <button class="chip" type="button" id="t-trena-clr" style="display:none">Limpar trena</button>
@@ -434,8 +435,8 @@ function renderEstimativa() {
 
       // Zona 3 - Parede Sul (V4 Orgânico Curvo em L com LED Indireto + Painel Branco Ártico até o piso, SEM rack)
       { id: 'Z3-1', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Faixa Vertical Esquerda Itapuã c/ Frisos', qtd: 1, l: 600, a: 2800, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=925..1525, y=0..2800 (emenda 2265 mm). 3 frisos verticais sutis (sem ripado).' },
-      { id: 'Z3-2', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Faixa Superior + Arco Orgânico CNC (R=380)', qtd: 1, l: 1985, a: 700, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1525..3510, y=2480..2800 + transição curva R=380 mm. Canaleta LED Stella 2700K na borda interna.' },
-      { id: 'Z3-3', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Interno TV', peca: 'Painel Liso Branco Ártico até o Piso (2x)', qtd: 2, l: 992, a: 2480, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#f6f7f4', fita: '4L', obs: 'x=1525..3510, y=0..2480 (folga 125 mm cortina Leste). Recuado 17 mm sob o arco LED. Sem rack.' },
+      { id: 'Z3-2', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Fundo Itapuã + Faixa Sup. até Parede Leste (2x)', qtd: 2, l: 1055, a: 2800, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1525..3635 (encostado na parede Leste). Recebe luz do LED atrás do painel branco.' },
+      { id: 'Z3-3', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Interno TV', peca: 'Painel Branco Ártico Avançado c/ Arco R=380 (2x)', qtd: 2, l: 1055, a: 2480, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#f6f7f4', fita: '4L', obs: 'x=1525..3635, y=0..2480 até a parede Leste. Avançado 23 mm na frente do Itapuã c/ LED oculto atrás.' },
       { id: 'Z3-7', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Estrutura', peca: 'Sarrafos de Afastamento + Acesso Fontes (8x)', qtd: 8, l: 80, a: 2650, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: 'Nenhuma', obs: 'Afastamento 18 mm p/ cabos HDMI/rede e fonte 24V Stella.' }
     ];
 
@@ -621,10 +622,10 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
           <text x="${ox+mm(1135)}" y="${oy+mm(2260)}" font-size="9" text-anchor="middle" font-weight="700" fill="#854d0e">480×400</text>
           <text x="${ox+mm(3370)}" y="${oy+mm(2260)}" font-size="9" text-anchor="middle" font-weight="700" fill="#854d0e">480×400</text>
         </g>
-        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 3 — Parede Sul V4 (Painel Branco Avançado c/ Arco LED — Sem Rack)', '2710 × 2800 mm · Circulação livre ~800 mm', 'Fundo Duratex Itapuã (x=925..3510) + Painel Branco Ártico avançado na frente com canto curvo R=380 mm e LED Stella 2700K oculto atrás da borda iluminando a madeira. Sem rack (800 mm livres); 125 mm folga cortina.', 'parede-tv', this)">
-          <rect x="${ox+mm(925)}" y="${oy+mm(4953)}" width="${mm(2585)}" height="${mm(18)}" fill="#c8ae8d" stroke="#1e293b" stroke-width="1.5" />
-          <rect x="${ox+mm(1525)}" y="${oy+mm(4930)}" width="${mm(1985)}" height="${mm(20)}" fill="#f8fafc" stroke="#fde047" stroke-width="2" />
-          <text x="${ox+mm(2280)}" y="${oy+mm(4915)}" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="700">Painel TV V4 c/ Arco LED (Branco Avançado · Sem Rack)</text>
+        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 3 — Parede Sul V4 (Painel Branco Avançado até Parede Leste · Sem Rack)', '2710 × 2800 mm · Circulação livre ~780 mm', 'Fundo Duratex Itapuã (x=925..3635) encostado na parede Leste + Painel Branco Ártico avançado na frente com canto curvo R=380 mm e LED Stella 2700K oculto atrás da borda. Sem rack.', 'parede-tv', this)">
+          <rect x="${ox+mm(925)}" y="${oy+mm(4953)}" width="${mm(2710)}" height="${mm(18)}" fill="#c8ae8d" stroke="#1e293b" stroke-width="1.5" />
+          <rect x="${ox+mm(1525)}" y="${oy+mm(4930)}" width="${mm(2110)}" height="${mm(20)}" fill="#f8fafc" stroke="#fde047" stroke-width="2" />
+          <text x="${ox+mm(2280)}" y="${oy+mm(4915)}" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="700">Painel TV V4 até Parede Leste (Branco Avançado · Sem Rack)</text>
         </g>
         <g stroke="#1f3df0" stroke-width="1.2" fill="#1f3df0" font-size="11" font-weight="700">
           <line x1="${ox}" y1="${oy-36}" x2="${ox+mm(3635)}" y2="${oy-36}" />
@@ -740,29 +741,25 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
         }
         content += pieceRect('Z2-11', ox, oy+mm(2740), w, mm(60), '#cbd5e1', 'Rodapé 60', '');
       } else if (elevId === 'parede-tv') {
-        // Painel interno Branco Artico (x=600..2585, y=0..2480) ate o piso, SEM rack
-        content += pieceRect('Z3-3', ox+mm(600), oy+mm(320), mm(992), mm(2480), '#f6f7f4', 'Painel Claro Esq', '992×2480');
-        content += pieceRect('Z3-3', ox+mm(1592), oy+mm(320), mm(993), mm(2480), '#f6f7f4', 'Painel Claro Dir', '993×2480');
-        // Moldura L Organica Itapua: Faixa vertical esquerda (600x2800) + Faixa superior (1985x320) + Arco CNC R=380
+        // Fundo Itapua (x=0..2710) ate a parede Leste + Painel Branco Artico avancado (x=600..2710)
         content += pieceRect('Z3-1', ox, oy, mm(600), mm(2800), '#c8ae8d', 'Faixa Vert. Itapuã', '600×2800');
         [70, 140, 210].forEach(fx => {
           content += `<line x1="${ox+mm(fx)}" y1="${oy}" x2="${ox+mm(fx)}" y2="${oy+mm(2800)}" stroke="#8c7150" stroke-width="1.3" opacity="0.55" pointer-events="none"/>`;
         });
-        content += pieceRect('Z3-2', ox+mm(600), oy, mm(1985), mm(320), '#c8ae8d', 'Faixa Sup. Itapuã + Arco R=380', '1985×320');
-        // Preenchimento do canto curvo CNC (spandrel R=380)
+        content += pieceRect('Z3-2', ox+mm(600), oy, mm(2110), mm(320), '#c8ae8d', 'Fundo Itapuã até Parede Leste', '2110×2800');
         const ax0 = ox+mm(600), ay0 = oy+mm(320), rr = mm(380);
         content += `<path d="M ${ax0} ${ay0} L ${ax0+rr} ${ay0} A ${rr} ${rr} 0 0 0 ${ax0} ${ay0+rr} Z" fill="#c8ae8d" stroke="#475569" stroke-width="1.2" onclick="clickPiece('Z3-2', this)" class="clickable-piece"/>`;
-        // Fita LED Stella 2700K contornando toda a borda interna curva do L
-        content += `<path d="M ${ax0} ${oy+mm(2800)} L ${ax0} ${ay0+rr} A ${rr} ${rr} 0 0 1 ${ax0+rr} ${ay0} L ${ox+mm(2585)} ${ay0}" fill="none" stroke="#fde047" stroke-width="5" pointer-events="none"/>`;
+        // Painel Branco Artico avancado (x=600..2710, y=0..2480)
+        content += pieceRect('Z3-3', ox+mm(600), oy+mm(320), mm(1055), mm(2480), '#f6f7f4', 'Painel Claro Esq', '1055×2480');
+        content += pieceRect('Z3-3', ox+mm(1655), oy+mm(320), mm(1055), mm(2480), '#f6f7f4', 'Painel Claro Dir', '1055×2480');
+        // Fita LED Stella 2700K oculta atras da borda do painel branco
+        content += `<path d="M ${ax0} ${oy+mm(2800)} L ${ax0} ${ay0+rr} A ${rr} ${rr} 0 0 1 ${ax0+rr} ${ay0} L ${ox+mm(2710)} ${ay0}" fill="none" stroke="#fde047" stroke-width="5" pointer-events="none"/>`;
         // TV centralizada no painel claro (sem rack abaixo!)
-        content += `<rect x="${ox+mm(1050)}" y="${oy+mm(1120)}" width="${mm(1080)}" height="${mm(620)}" rx="2" fill="#0f172a" stroke="#334155" stroke-width="3" pointer-events="none"/>`;
-        content += `<text x="${ox+mm(1590)}" y="${oy+mm(1435)}" font-size="12" font-weight="700" text-anchor="middle" fill="#e2e8f0" pointer-events="none">TV 40"–55" (Sem Rack)</text>`;
-        // Folga cortina 125 mm (Leste)
-        content += `<rect x="${ox+mm(2585)}" y="${oy}" width="${mm(125)}" height="${mm(2800)}" fill="none" stroke="#94a3b8" stroke-dasharray="6,4" pointer-events="none"/>`;
-        content += `<text x="${ox+mm(2648)}" y="${oy+mm(1400)}" font-size="9" fill="#64748b" text-anchor="middle" transform="rotate(90, ${ox+mm(2648)}, ${oy+mm(1400)})">Folga Cortina 125 mm</text>`;
+        content += `<rect x="${ox+mm(1115)}" y="${oy+mm(1120)}" width="${mm(1080)}" height="${mm(620)}" rx="2" fill="#0f172a" stroke="#334155" stroke-width="3" pointer-events="none"/>`;
+        content += `<text x="${ox+mm(1655)}" y="${oy+mm(1435)}" font-size="12" font-weight="700" text-anchor="middle" fill="#e2e8f0" pointer-events="none">TV 40"–55" (Sem Rack)</text>`;
         // Cotas horizontais parede TV
         content += `<line x1="${ox}" y1="${oy+mm(2800)+24}" x2="${ox+mm(2710)}" y2="${oy+mm(2800)+24}" stroke="#1f3df0" stroke-width="1.5"/>`;
-        content += `<text x="${ox+mm(1355)}" y="${oy+mm(2800)+40}" font-size="11" font-weight="700" fill="#1f3df0" text-anchor="middle">2710 mm (600 Itapuã + 1985 Branco Ártico + 125 folga)</text>`;
+        content += `<text x="${ox+mm(1355)}" y="${oy+mm(2800)+40}" font-size="11" font-weight="700" fill="#1f3df0" text-anchor="middle">2710 mm (600 Itapuã + 2110 Branco Ártico até a parede)</text>`;
       }
 
       content += `
@@ -1157,22 +1154,22 @@ function init3D() {
         scene3D.add(rod);
       });
 
-      // === ZONA 3: PAREDE SUL / TV V4 (Fundo Itapuã Recuado + Painel Branco Ártico Avançado c/ Arco R=380 e LED por trás) ===
-      addBoard('Z3-7', 960, 60, 4968, 2520, 2680, 18, matBrancoTx);
-      // Fundo Duratex Itapuã recuado (x=925..3510, y=0..2800, z=4953..4968, folga 125 mm cortina Leste)
+      // === ZONA 3: PAREDE SUL / TV V4 (Fundo Itapuã + Painel Branco Avançado até a Parede Leste x=3635) ===
+      addBoard('Z3-7', 960, 60, 4968, 2640, 2680, 18, matBrancoTx);
+      // Fundo Duratex Itapuã recuado (x=925..3635, y=0..2800, z=4953..4968)
       addBoard('Z3-1', 925, 0, 4953, 600, 2265, 15, matNodo);
       addBoard('Z3-1', 925, 2265, 4953, 600, 535, 15, matNodo);
-      addBoard('Z3-2', 1525, 0, 4953, 1985, 2265, 15, matNodo);
-      addBoard('Z3-2', 1525, 2265, 4953, 1985, 535, 15, matNodo);
+      addBoard('Z3-2', 1525, 0, 4953, 2110, 2265, 15, matNodo);
+      addBoard('Z3-2', 1525, 2265, 4953, 2110, 535, 15, matNodo);
       // 3 frisos verticais sutis na faixa esquerda (sem ripado)
       [995, 1065, 1135].forEach(fx => {
         const friso = new THREE.Mesh(new THREE.BoxGeometry(M(4), M(2800), M(3)), matPreto);
         friso.position.set(M(fx), M(1400), M(4952));
         scene3D.add(friso);
       });
-      // Painel Branco Ártico AVANÇADO na frente (z=4930..4948, x=1525..3510, y=0..2480, canto sup. esq. arredondado R=380 mm)
+      // Painel Branco Ártico AVANÇADO na frente até a parede Leste (z=4930..4948, x=1525..3635, y=0..2480)
       {
-        const pw = M(1985), ph = M(2480), rr = M(380);
+        const pw = M(2110), ph = M(2480), rr = M(380);
         const wShape = new THREE.Shape();
         wShape.moveTo(0, 0);
         wShape.lineTo(pw, 0);
@@ -1192,8 +1189,48 @@ function init3D() {
       }
       // TV 40"-55" centralizada na frente do painel branco avançado (SEM rack abaixo!)
       const tvMesh = new THREE.Mesh(new THREE.BoxGeometry(M(1080), M(620), M(32)), new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.18, metalness: 0.1 }));
-      tvMesh.position.set(M(2515), M(1380), M(4910));
+      tvMesh.position.set(M(2580), M(1380), M(4910));
       scene3D.add(tvMesh);
+
+      // === CORTINA DE TECIDO 2 CAMADAS (BLACKOUT + VOAL) NA JANELA LESTE (z=2630..4830) ===
+      const curtainGroup = new THREE.Group();
+      scene3D.add(curtainGroup);
+      // Trilho duplo no teto
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(M(90), M(18), M(2220)), matBrancoTx);
+      rail.position.set(M(3550), M(2790), M(3730));
+      curtainGroup.add(rail);
+      function makePleatedPanel(lenMm, heightMm, xPos, mat) {
+        const segs = 36, g = new THREE.PlaneGeometry(M(lenMm), M(heightMm), segs, 1);
+        const pos = g.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const u = (pos.getX(i) / M(lenMm) + 0.5) * Math.PI * 16;
+          pos.setZ(i, Math.sin(u) * 0.022);
+        }
+        g.computeVertexNormals();
+        g.rotateY(-Math.PI / 2);
+        const mesh = new THREE.Mesh(g, mat);
+        mesh.position.set(M(xPos), M(heightMm / 2 + 15), 0);
+        mesh.castShadow = true; mesh.receiveShadow = true;
+        return mesh;
+      }
+      const matBlackout = new THREE.MeshStandardMaterial({ color: 0xd8cfc2, roughness: 0.94, side: THREE.DoubleSide });
+      const matVoal = new THREE.MeshStandardMaterial({ color: 0xfafaf8, roughness: 0.85, transparent: true, opacity: 0.44, side: THREE.DoubleSide });
+      // Duas metades (Norte z=2630..3730 e Sul z=3730..4830) para abrir do centro para os lados
+      const cNorth = new THREE.Group(), cSouth = new THREE.Group();
+      cNorth.position.set(0, 0, M(2630));
+      cSouth.position.set(0, 0, M(4830));
+      const pN_bo = makePleatedPanel(1100, 2765, 3572, matBlackout); pN_bo.position.z = M(550);
+      const pN_vo = makePleatedPanel(1100, 2765, 3530, matVoal);     pN_vo.position.z = M(550);
+      const pS_bo = makePleatedPanel(1100, 2765, 3572, matBlackout); pS_bo.position.z = -M(550);
+      const pS_vo = makePleatedPanel(1100, 2765, 3530, matVoal);     pS_vo.position.z = -M(550);
+      cNorth.add(pN_bo, pN_vo); cSouth.add(pS_bo, pS_vo);
+      curtainGroup.add(cNorth, cSouth);
+      let curtainClosed = true, curtainScaleZ = 1.0;
+      $('#t-curtain').addEventListener('click', e => {
+        curtainClosed = !curtainClosed;
+        e.currentTarget.setAttribute('aria-pressed', curtainClosed);
+        e.currentTarget.textContent = curtainClosed ? 'Cortina: Fechada' : 'Cortina: Aberta';
+      });
 
       // === CAMA + CABECEIRA ESTOFADA + 2 QUADROS + 2 MESAS DE CABECEIRA OFF-WHITE (SEM SOBREPOSIÇÃO!) ===
       bedGroup = new THREE.Group();
@@ -1256,8 +1293,8 @@ function init3D() {
       }
       addOutlet(1135, 720, 2049, 0, 3);  // Cabeceira Esq: 1 tecla paralela + 2 tomadas acima da mesa (y=560)
       addOutlet(3370, 720, 2049, 0, 3);  // Cabeceira Dir: 1 tecla paralela + 2 tomadas acima da mesa
-      addOutlet(2515, 1320, 4929, 0, 3); // Atrás da TV: força + HDMI/rede
-      addOutlet(2515, 380, 4929, 0, 2);  // Tomada baixa parede TV
+      addOutlet(2580, 1320, 4929, 0, 3); // Atrás da TV: força + HDMI/rede
+      addOutlet(2580, 380, 4929, 0, 2);  // Tomada baixa parede TV
       addOutlet(924, 1100, 5250, -Math.PI / 2, 2); // Parede corredor entrada: interruptor geral/cenas (z=4986..5906)
       addOutlet(854, 1150, 1620, -Math.PI / 2, 1); // Topo Oeste da divisória (z=1485..2045): interruptor closet
 
@@ -1316,7 +1353,7 @@ function init3D() {
     seg.rotation.z = a - Math.PI / 2;
     fixtures.add(seg);
   }
-  addLedBar(2707, 2478, 4949, 1605, 12, 10, glowWarm); // Trecho horizontal superior (ilumina p/ cima na madeira!)
+  addLedBar(2770, 2478, 4949, 1730, 12, 10, glowWarm); // Trecho horizontal superior até parede Leste (ilumina p/ cima na madeira!)
   // Múltiplos pontos de luz suaves ao longo do arco para lavar a madeira Itapuã com degradê realista
   [[1.50, 0.75, 4.91], [1.50, 1.65, 4.91], [1.66, 2.28, 4.91], [2.25, 2.54, 4.91], [3.05, 2.54, 4.91]].forEach(([lx, ly, lz]) => {
     const pl = new THREE.PointLight(0xffb866, 0.65, 2.4, 2);
@@ -1671,6 +1708,12 @@ function init3D() {
       camera3D.position.add(step);
       if (walkState.active) camera3D.position.y = 1.68;
       else controls3D.target.add(step);
+    }
+    const targetCurtain = curtainClosed ? 1.0 : 0.22;
+    if (Math.abs(curtainScaleZ - targetCurtain) > 0.002) {
+      curtainScaleZ += (targetCurtain - curtainScaleZ) * (1 - Math.exp(-8 * dt));
+      cNorth.scale.z = curtainScaleZ;
+      cSouth.scale.z = curtainScaleZ;
     }
     if (!walkState.active) controls3D.update();
     renderer3D.render(scene3D, camera3D);
