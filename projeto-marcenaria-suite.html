@@ -224,6 +224,18 @@ function renderEstimativa() {
 .strip b{font-weight:500;color:var(--ink-2)}
 .strip .warn{background:var(--pencil);padding:0 8px}
 
+/* ---------- tela cheia + barra flutuante ocultável ---------- */
+.stage.is-fs{position:fixed;inset:0;z-index:9999;width:100vw;height:100dvh;border:0;background:var(--paper)}
+.stage.is-fs .views{height:100%}
+.stage.is-fs .stage-bar{position:absolute;top:12px;left:12px;z-index:5;max-width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 64px);overflow-y:auto;background:rgba(246,247,244,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.stage.is-fs .seg{flex-wrap:wrap;padding:0 10px}
+.stage.is-fs .tools{padding:8px 10px}
+.stage.is-fs.hide-bar .stage-bar,.stage.is-fs.hide-bar .hint{display:none!important}
+#fs-corner{position:absolute;bottom:12px;right:12px;z-index:6;display:none;gap:6px}
+.stage.is-fs #fs-corner{display:flex}
+#fs-corner button{border:1px solid var(--line);background:rgba(20,23,26,.86);color:#fff;padding:6px 10px;border-radius:4px;font:600 11.5px/1.2 var(--f-mono);cursor:pointer}
+#fs-corner button:hover{border-color:var(--pencil);color:var(--pencil)}
+
 /* ---------- responsivo ---------- */
 @media (max-width:1100px){
   .app{height:auto;min-height:100dvh;grid-template-columns:minmax(0,1fr);grid-template-rows:none;
@@ -313,6 +325,7 @@ function renderEstimativa() {
         <span class="sep" aria-hidden="true"></span>
         <button class="chip" type="button" id="t-photo" aria-pressed="false">Modo Foto</button>
         <button class="chip" type="button" id="t-snap" style="background:var(--pencil);border-color:var(--pencil);color:var(--ink);font-weight:700">Exportar Foto 2K</button>
+        <button class="chip" type="button" id="t-fs" aria-pressed="false" title="Atalho: tecla F">Tela cheia (F)</button>
       </div>
     </div>
     <div class="views">
@@ -365,6 +378,10 @@ function renderEstimativa() {
       <div class="view" id="view-estimativa">
         <div class="est-wrap" id="est-body"></div>
       </div>
+    </div>
+    <div id="fs-corner">
+      <button type="button" id="fs-hidebar" title="Atalho: tecla H">Ocultar opções (H)</button>
+      <button type="button" id="fs-exit" title="Atalho: tecla F">Sair tela cheia (F)</button>
     </div>
   </section>
 
@@ -1570,6 +1587,8 @@ function init3D() {
     if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
     const k = e.key.toLowerCase();
     if (k === 'v') { toggleWalk(); return; }
+    if (k === 'f') { toggleFullscreen(); return; }
+    if (k === 'h' && $('.stage').classList.contains('is-fs')) { toggleHideBar(); return; }
     if (k === 'm') { toggleTrena(); return; }
     if (k === 'c' && !walkState.active) { recenterOrbit(); return; }
     if (e.key === 'Escape' && walkState.active) { toggleWalk(false); return; }
@@ -1715,6 +1734,37 @@ $('#t-snap').addEventListener('click', () => {
 });
 $('#f-q').addEventListener('input', renderCutTable);
 $('#f-mat').addEventListener('change', renderCutTable);
+
+function toggleFullscreen() {
+  const st = $('.stage');
+  const entering = !st.classList.contains('is-fs');
+  if (entering) {
+    st.classList.add('is-fs');
+    $('#t-fs').setAttribute('aria-pressed', 'true');
+    if (st.requestFullscreen) st.requestFullscreen().catch(() => {});
+  } else {
+    st.classList.remove('is-fs', 'hide-bar');
+    $('#t-fs').setAttribute('aria-pressed', 'false');
+    $('#fs-hidebar').textContent = 'Ocultar opções (H)';
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  }
+}
+function toggleHideBar() {
+  const st = $('.stage');
+  const hidden = st.classList.toggle('hide-bar');
+  $('#fs-hidebar').textContent = hidden ? 'Mostrar opções (H)' : 'Ocultar opções (H)';
+}
+$('#t-fs').addEventListener('click', toggleFullscreen);
+$('#fs-exit').addEventListener('click', toggleFullscreen);
+$('#fs-hidebar').addEventListener('click', toggleHideBar);
+document.addEventListener('fullscreenchange', () => {
+  const st = $('.stage');
+  if (!document.fullscreenElement && st.classList.contains('is-fs')) {
+    st.classList.remove('is-fs', 'hide-bar');
+    $('#t-fs').setAttribute('aria-pressed', 'false');
+    $('#fs-hidebar').textContent = 'Ocultar opções (H)';
+  }
+});
 buildRail(); buildStrip(); renderEmptyLabel(); renderPlanta(); init3D();
 // atalho: arquivo.html#vista/zona/idPeca  (ex.: #elev/sapateira/Z2-9; 4º item opcional = hora, ex.: #3d/all//20.5)
 const [hv, hz, hs, hh] = location.hash.slice(1).split('/');
