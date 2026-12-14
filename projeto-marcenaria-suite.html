@@ -295,6 +295,7 @@ function renderEstimativa() {
         <button class="chip" type="button" id="t-dims" aria-pressed="true">Medidas 3D</button>
         <button class="chip" type="button" id="t-trena" aria-pressed="false" title="Atalho: tecla M">Trena (M)</button>
         <button class="chip" type="button" id="t-trena-clr" style="display:none">Limpar trena</button>
+        <button class="chip" type="button" id="t-recenter" title="Atalho: tecla C — volta o giro da câmera para o centro da suíte">Centrar giro (C)</button>
         <span class="sep" aria-hidden="true"></span>
         <label class="hour">Luz do dia <input id="t-hour" type="range" min="5" max="21" step="0.25" value="21"><output id="t-hour-o">21:00</output></label>
         <button class="chip" type="button" data-hour="8.5">Manhã</button>
@@ -880,6 +881,8 @@ function init3D() {
   host.appendChild(renderer3D.domElement);
   controls3D = new THREE.OrbitControls(camera3D, renderer3D.domElement);
   controls3D.enableDamping = true; controls3D.dampingFactor = 0.07;
+  controls3D.screenSpacePanning = true;
+  controls3D.minDistance = 0.35; controls3D.maxDistance = 16;
 
       const M = v => v / 1000; // mm -> meters
       // ---- texturas procedurais (sem arquivos externos) ----
@@ -1370,6 +1373,13 @@ function init3D() {
   }
   $('#t-trena').addEventListener('click', () => toggleTrena());
   $('#t-trena-clr').addEventListener('click', () => clearTrena(true));
+  function recenterOrbit() {
+    const z = ZONES.find(z => z.id === state.zone);
+    const c = (z && CAMS[z.cam]) ? CAMS[z.cam].t : CAMS.overview.t;
+    controls3D.target.set(...c);
+    controls3D.update();
+  }
+  $('#t-recenter').addEventListener('click', recenterOrbit);
 
   const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
   let down = { x: 0, y: 0 };
@@ -1454,6 +1464,7 @@ function init3D() {
     if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
     const k = e.key.toLowerCase();
     if (k === 'm') { toggleTrena(); return; }
+    if (k === 'c') { recenterOrbit(); return; }
     if (trenaState.active) {
       if (k === 'x' || k === 'y' || k === 'z') { trenaState.lock = k; updateTrenaHud('Eixo travado em ' + k.toUpperCase()); return; }
       if (k === 'l') { trenaState.lock = 'free'; updateTrenaHud('Modo livre 3D'); return; }
