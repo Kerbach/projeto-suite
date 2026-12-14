@@ -1,15 +1,13 @@
 ﻿Zona;Modulo;Peca;Qtd;Largura_mm;Altura_Comp_mm;Espessura_mm;Material;Fita_Borda;Observacao
-Zona 1 - Divisoria;Cabeceira Face Sul (Inf.);Painel Base Ripado Itapua (Esq);1;920;1200;15;Duratex Itapua;4L;x=870..1790, y=0..1200. Fundo + 20 ripas verticais 30x15 mm.
-Zona 1 - Divisoria;Cabeceira Face Sul (Inf.);Painel Base Ripado Itapua (Centro);1;925;1200;15;Duratex Itapua;4L;x=1790..2715, y=0..1200. Ripado continuo atras da cabeceira estofada.
-Zona 1 - Divisoria;Cabeceira Face Sul (Inf.);Painel Base Ripado Itapua (Dir);1;920;1200;15;Duratex Itapua;4L;x=2715..3635, y=0..1200. Fundo + 20 ripas verticais 30x15 mm.
-Zona 1 - Divisoria;Cabeceira Face Sul (Sup.);Painel Liso Branco Artico (Esq);1;920;1045;15;Duratex Branco Artico Tx;4L;x=870..1790, y=1220..2265. Sanca LED Stella 2700K na base (y=1200).
-Zona 1 - Divisoria;Cabeceira Face Sul (Sup.);Painel Liso Branco Artico (Centro);1;925;1045;15;Duratex Branco Artico Tx;4L;x=1790..2715, y=1220..2265. Recebe 2 quadros minimalistas.
-Zona 1 - Divisoria;Cabeceira Face Sul (Sup.);Painel Liso Branco Artico (Dir);1;920;1045;15;Duratex Branco Artico Tx;4L;x=2715..3635, y=1220..2265. Acabamento fosco uniforme.
-Zona 1 - Divisoria;Cabeceira Face Sul (Maleiro);Painel Superior Branco Artico (3x);3;920;535;15;Duratex Branco Artico Tx;4L;y=2265..2800. Emenda planejada a 2265 mm.
-Zona 1 - Divisoria;Topo Corredor Oeste;Topo Lateral Oeste Inferior (Itapua);1;560;1200;15;Duratex Itapua;4L;x=855..870, y=0..1200. Alinhado ao ripado inferior.
-Zona 1 - Divisoria;Topo Corredor Oeste;Topo Lateral Oeste Superior (Itapua 1065+535);2;560;1065;15;Duratex Itapua;4L;x=855..870, y=1200..2800 (emenda 2265 mm).
-Zona 1 - Divisoria;Criados-Mudos Flutuantes;Criados-Mudos Retos (2x unid. 1 gaveta);2;480;235;15;Duratex Itapua;4L;Cantos 90 graus retos, corredicas Blum Tandem c/ amortecedor + LED Stella inferior.
-Zona 1 - Divisoria;Criados-Mudos Flutuantes;Tampos Retos Criados-Mudos (480x400);2;480;400;25;Duratex Itapua;4L;Tampo 25 mm reto (y=555..580), acabamento limpo sem curvas.
+Zona 1 - Divisoria;Cabeceira Face Sul;Painel Cabeceira Inferior Liso (Esq);1;920;2265;15;Duratex Itapua;4L;x=870..1790, y=0..2265. Chapa lisa sem ripado. Prever furo arandela esquerda.
+Zona 1 - Divisoria;Cabeceira Face Sul;Painel Cabeceira Inferior Liso (Centro);1;925;2265;15;Duratex Itapua;4L;x=1790..2715, y=0..2265. Chapa lisa continua atras da cama.
+Zona 1 - Divisoria;Cabeceira Face Sul;Painel Cabeceira Inferior Liso (Dir);1;920;2265;15;Duratex Itapua;4L;x=2715..3635, y=0..2265. Chapa lisa sem ripado. Prever furo arandela direita.
+Zona 1 - Divisoria;Cabeceira Face Sul (Maleiro);Painel Maleiro Cabeceira Itapua (Esq/Dir);2;920;535;15;Duratex Itapua;4L;y=2265..2800. Emenda planejada a 2265 mm.
+Zona 1 - Divisoria;Cabeceira Face Sul (Maleiro);Painel Maleiro Cabeceira Itapua (Centro);1;925;535;15;Duratex Itapua;4L;x=1790..2715, y=2265..2800. Emenda planejada a 2265 mm.
+Zona 1 - Divisoria;Topo Corredor Oeste;Topo Lateral Oeste Inferior (Itapua);1;560;2265;15;Duratex Itapua;4L;x=855..870, y=0..2265. Face visivel do corredor.
+Zona 1 - Divisoria;Topo Corredor Oeste;Topo Lateral Oeste Superior (Itapua);1;560;535;15;Duratex Itapua;4L;x=855..870, y=2265..2800. Continuacao superior do topo Oeste.
+Zona 1 - Divisoria;Mesas de Cabeceira;Mesas de Cabeceira 2 Gavetas Off-White (2x);2;480;400;15;Duratex Branco Artico Tx;4L;Caixaria 480x400x400 mm (y=160..560) com 2 gavetas Blum Tandem + 4 puxadores concha dourados.
+Zona 1 - Divisoria;Mesas de Cabeceira;Base Metalica Tubular Dourada (2x);2;480;400;20;Metalon Dourado / Latao;Nenhuma;Estrutura tubular 20x20 mm altura 160 mm (y=0..160) apoiada no piso.
 Zona 1 - Divisoria;Miolo Estrutural;Fundo Estrutural Central (3x Inf + 3x Sup);6;922;2265;18;Duratex Branco Artico Tx;Nenhuma;z=2012..2030. Camara tecnica p/ sanca LED e tomadas.
 Zona 1 - Divisoria;Closet Face Norte;Divisorias Verticais Closet (4x Inf + 4x Sup);8;527;2150;15;Duratex Branco Artico Tx;1C;z=1485..2012. Divide os 3 vaos: 905 / 535 / 1265 mm.
 Zona 1 - Divisoria;Closet Face Norte;Bases / Maleiros (905 / 535 / 1265);6;905;527;15;Duratex Branco Artico Tx;1C;Canaleta 12x8 mm recuada 35 mm para Perfil LED Stella 3000K.
@@ -28,10 +26,7 @@ Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Base + 10 Prateleiras + Maleiro
 Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Tampo + Regua Teto Sapateira;1;560;925;15;Duratex Branco Artico Tx;1C;x=3075..3635, y=2780 + regua 20 mm.
 Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Rodape Sapateira;1;895;60;18;Duratex Branco Artico Tx;1C;Base recuada 0..60 mm.
 Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Fundo 6 mm Sapateira;1;895;2720;6;Duratex Branco Artico Tx;Nenhuma;x=3629..3635 contra a parede Leste.
-Zona 3 - Parede TV;Ripado Esquerdo;Fundo + Ripado Vertical Itapua (10 ripas);2;450;2265;15;Duratex Itapua;4L;x=925..1375, y=0..2800 (emenda 2265 mm). 10 ripas 30x15 mm.
-Zona 3 - Parede TV;Painel TV Retangular;Painel Central Liso Branco Artico (2x);2;827;2265;18;Duratex Branco Artico Tx;4L;x=1375..3030, y=540..2800 (junta seca central). Moldura LED Stella 2700K 3 lados.
-Zona 3 - Parede TV;Torre Nichos Dir.;Laterais + Fundo Torre Nichos Itapua (260 mm P);4;480;2265;15;Duratex Itapua;4L;x=3030..3510 (folga 125 mm cortina Leste). Base fechada 0..540 + 4 nichos LED.
-Zona 3 - Parede TV;Rack Suspenso Reto;Tampo e Base Retos Itapua (R=0);2;2105;280;25;Duratex Itapua;4L;x=925..3030, y=220..540. Cantos 90 graus retos, profundidade 280 mm + LED inferior.
-Zona 3 - Parede TV;Rack Suspenso Reto;Corpo, 2 Gavetoes + 1 Basculante Itapua;1;2055;270;15;Duratex Itapua;4L;Blum Tandem (2 gavetoes) + Blum Clip Top Blumotion + Aventos HK-S (basculante).
-Zona 3 - Parede TV;Torre Nichos Dir.;Prateleiras Retas Nichos c/ Canaleta LED (5x);5;450;245;15;Duratex Itapua;4L;4 nichos iluminados (y=540..2520) c/ Perfil Micro LED Stella 2700K embutido.
-Zona 3 - Parede TV;Estrutura;Sarrafos de Afastamento + Acesso Fontes (8x);8;80;2650;18;Duratex Branco Artico Tx;Nenhuma;Afastamento 18 mm p/ cabos HDMI/rede e fontes 24V Stella.
+Zona 3 - Parede TV;Moldura L Organica;Faixa Vertical Esquerda Itapua c/ Frisos;1;600;2800;15;Duratex Itapua;4L;x=925..1525, y=0..2800 (emenda 2265 mm). 3 frisos verticais sutis (sem ripado).
+Zona 3 - Parede TV;Moldura L Organica;Faixa Superior + Arco Organico CNC (R=380);1;1985;700;15;Duratex Itapua;4L;x=1525..3510, y=2480..2800 + transicao curva R=380 mm. Canaleta LED Stella 2700K na borda interna.
+Zona 3 - Parede TV;Painel Interno TV;Painel Liso Branco Artico ate o Piso (2x);2;992;2480;18;Duratex Branco Artico Tx;4L;x=1525..3510, y=0..2480 (folga 125 mm cortina Leste). Recuado 17 mm sob o arco LED. Sem rack.
+Zona 3 - Parede TV;Estrutura;Sarrafos de Afastamento + Acesso Fontes (8x);8;80;2650;18;Duratex Branco Artico Tx;Nenhuma;Afastamento 18 mm p/ cabos HDMI/rede e fonte 24V Stella.

@@ -1,20 +1,22 @@
-# Spec: Projeto Executivo de Marcenaria & Luminotécnica — Suíte Casal (V3)
+# Spec: Projeto Executivo de Marcenaria & Luminotécnica — Suíte Casal (V4)
 
-**Branch:** `main` (evolução direta da V2)  
+**Branch:** `main` (evolução direta da V3 com feedback da Michele)  
 **Versão Anterior Preservada (V1):** [`projeto-marcenaria-suite-v1.html`](../projeto-marcenaria-suite-v1.html) | [`spec-marcenaria-suite-v1.md`](./spec-marcenaria-suite-v1.md) | [`plano-de-corte-marceneiro-v1.csv`](../plano-de-corte-marceneiro-v1.csv) | Branch git `backup/v1-original`  
-**Status:** V3 Consolidada — Linhas Retas Arquitetônicas (Parede TV c/ Nicho Iluminado + Cabeceira Ripada Meia-Parede) + Modo Foto PBR 2K  
-**Última atualização:** 2026-12-13
+**Status:** V4 Consolidada — Cabeceira Lisa Itapuã + Mesas Off-White/Dourado + Painel TV Orgânico em L c/ LED (Sem Rack) + Cotas 3D  
+**Última atualização:** 2026-12-14
 
 ---
 
-## 1. O que Evoluiu na V3 (Resumo Executivo)
+## 1. O que Evoluiu na V4 (Feedback Michele)
 
-1. **Parede da TV 100% Retilínea (Sem Curvas/Arredondamentos):** Eliminação da cápsula curva (`R = 220 mm`), do rack curvo (`R = 110 mm`) e das prateleiras arredondadas. Novo desenho arquitetônico de linhas retas em 3 módulos milimétricos: **Ripado Vertical Itapuã (`450 mm`)** à esquerda + **Painel Central Liso Branco Ártico Tx (`1655 mm`)** com **moldura luminosa LED Stella `2700K` em 3 lados (topo, esq. e dir.)** + **Torre de Nichos Iluminados Itapuã (`480 mm`)** à direita (mantendo `125 mm` de folga para a cortina), apoiados sobre **Rack Suspenso Reto Slim (`2105 × 320 × 280 mm`)** em Itapuã com LED inferior.
-2. **Nova Cabeceira Meia-Parede Ripada + Painel Claro:** Substituição da divisão bicolor Grafite/Itapuã por composição contínua inspirada em hotelaria contemporânea: **painel inferior contínuo (`y = 0..1200 mm`) em Ripado Vertical Duratex Itapuã** de ponta a ponta (`2765 mm`), **sanca LED horizontal contínua `2700K`** lavando o **painel superior liso em Branco Ártico Tx (`y = 1220..2800 mm`)**, **cabeceira estofada reta** em linho bege (sem alças), **2× criados-mudos flutuantes retos (`480 × 260 × 400 mm`)** em Itapuã com LED inferior e **2× pendentes cilíndricos** de leitura.
-3. **Avaliação & Implementação de Renderização Realista ("Modo Foto" + Exportação PNG 2K):**
-   - **No visualizador HTML:** Adicionado **Modo Foto (PBR)** (oculta arestas CAD `EdgesGeometry`, fecha paredes e ativa *glow* + preenchimento indireto) e botão **Exportar Foto (2K PNG)** (`2560 × 1440 px`) para baixar qualquer ângulo do modelo 3D milimétrico em arquivo de alta resolução.
-   - **Renders fotorrealistas de referência:** Gerados em [`renders/render-parede-tv-v3.jpg`](../renders/render-parede-tv-v3.jpg) e [`renders/render-cabeceira-v3.jpg`](../renders/render-cabeceira-v3.jpg) com iluminação global simulada para aprovação visual final (substituindo a necessidade de Blender/Cycles local).
-4. **Ferragens Premium Mantidas:** Especificação integral **Blum / Hettich** (*Tandem/Quadro* ocultas extração total com amortecedor, dobradiças *Clip Top Blumotion 110°* e articulador *Aventos HK-S*).
+1. **Cabeceira Mantida Lisa (Sem Ripado) + Novas Mesas de Cabeceira:**
+   - Painel da cabeceira revertido para o padrão liso contínuo **Duratex Itapuã (`15 mm`)** piso-teto (`2765 × 2800 mm`, emenda planejada a `2265 mm`), sem ripado e sem divisão meia-parede.
+   - **2× Mesas de Cabeceira (`480 × 560 × 400 mm`):** Caixaria **Branco Ártico Tx / Off-White** com **2 gavetas** (corrediças ocultas Blum Tandem) + **4× puxadores concha dourados** + **base metálica tubular dourada/latão (`160 mm` A)** apoiada no piso.
+2. **Parede da TV Orgânica Curva em L com LED Indireto — SEM Rack:**
+   - Moldura em **L orgânico** em **Duratex Itapuã (`15 mm`)**: faixa vertical esquerda (`600 × 2800 mm`, lado corredor Oeste) com 3 frisos verticais sutis (sem ripado) + faixa superior (`1985 × 320 mm`) + **canto interno arredondado CNC (`R = 380 mm`)**.
+   - **Fita LED Stella `2700K`** embutida ao longo de toda a borda interna curva do L, lavando o **painel interno liso Branco Ártico Tx (`18 mm`)** que desce até o piso (`y = 0`).
+   - **Sem rack/hack** abaixo da TV para preservar os **`800 mm` livres de circulação** aos pés da cama, mantendo `125 mm` de folga para cortina na parede Leste.
+3. **Cotas 3D Visíveis:** Botão **Medidas 3D** ativo por padrão no visualizador, exibindo todas as dimensões principais diretamente na cena 3D e nas elevações 2D.
 
 ---
 
