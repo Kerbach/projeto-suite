@@ -68,10 +68,10 @@
   - **Cabeceira Estofada Reta (`1600 × 650 × 100 mm`, `y = 550..1200 mm`):** Linho bege/fendi liso, cantos retos.
   - **2× Criados-Mudos Flutuantes Retos (`480 × 260 × 400 mm`, `y = 320..580 mm`):** Cantos `90°`, **1 gaveta ampla cada** em Itapuã com corrediças ocultas **Blum Tandem Blumotion** e LED inferior.
 - **Face Norte (Closet):**
-  - Vãos `1370 / 535 / 800 mm` em **Duratex Branco Ártico Tx (`15 mm`)** (espelhado no Armário Norte):
-    - **Vão Esquerdo (`1370 mm`):** cabideiro duplo.
-    - **Vão Central (`535 mm`):** `6` prateleiras em espaços iguais (`~286 mm` úteis) até o maleiro.
-    - **Vão Direito (`800 mm`):** `3` gavetas (`780 × 230 × 500 mm`) com corrediças telescópicas/ocultas com amortecedor + `4` prateleiras acima em espaços iguais (`~329 mm` úteis).
+  - Vãos `800 / 535 / 1370 mm` em **Duratex Branco Ártico Tx (`15 mm`)** (espelhado no Armário Norte):
+    - **Vão Esquerdo / Entrada (`800 mm`):** `3` gavetas (`780 × 230 × 500 mm`) com corrediças telescópicas/ocultas com amortecedor + `4` prateleiras acima em espaços iguais (`~329 mm` úteis).
+    - **Vão Central (`535 mm`):** base + `5` prateleiras formando `6` espaços iguais (`~337 mm` úteis) até o maleiro.
+    - **Vão Direito / Fundo (`1370 mm`):** cabideiro duplo.
 
 ### Zona 2 — Armário Norte + Torre Sapateira
 - Espelho exato da face closet da divisória (`x = 855..3635`, `z = 0..560`), também com **gaveteiro de 3 gavetas** no vão central e **perfis LED Stella** internos.
