@@ -739,7 +739,10 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
         content += pieceRect('Z1B-0', ox, oy, w, mm(2800), '#e2e8f0', '', '');
         content += pieceRect('Z1B-5', ox, oy, w, mm(20), '#cbd5e1', 'Tampo + Régua Teto (20 mm)', '');
         content += pieceRect('Z1B-3', ox, oy+mm(575), w, mm(15), '#f1f5f9', 'Bases Maleiro (800 / 535 / 1370)', '');
-        content += `<line x1="${ox+mm(20)}" y1="${oy+mm(595)}" x2="${ox+mm(2745)}" y2="${oy+mm(595)}" stroke="#facc15" stroke-width="3" pointer-events="none"/>`;
+        content += `<line x1="${ox+mm(1385)}" y1="${oy+mm(595)}" x2="${ox+mm(2745)}" y2="${oy+mm(595)}" stroke="#facc15" stroke-width="3" pointer-events="none"/>`;
+        content += `<line x1="${ox+mm(1385)}" y1="${oy+mm(26)}" x2="${ox+mm(2745)}" y2="${oy+mm(26)}" stroke="#facc15" stroke-width="3" pointer-events="none"/>`;
+        content += `<line x1="${ox+mm(22)}" y1="${oy+mm(25)}" x2="${ox+mm(22)}" y2="${oy+mm(2695)}" stroke="#facc15" stroke-width="3" pointer-events="none"/>`;
+        content += `<line x1="${ox+mm(837)}" y1="${oy+mm(25)}" x2="${ox+mm(837)}" y2="${oy+mm(2695)}" stroke="#facc15" stroke-width="3" pointer-events="none"/>`;
         [0, 815, 1365, 2750].forEach(pos => {
           content += pieceRect('Z1B-1', ox+mm(pos), oy+mm(20), mm(15), mm(2680), '#f8fafc', '', '');
         });
@@ -762,7 +765,10 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
         content += pieceRect('Z2-7', ox, oy, w, mm(2800), '#e2e8f0', '', '');
         content += pieceRect('Z2-4', ox, oy, w, mm(20), '#cbd5e1', 'Tampo + Régua Teto (20 mm)', '');
         content += pieceRect('Z2-3', ox, oy+mm(575), w, mm(15), '#f1f5f9', 'Bases Maleiro (800 / 535 / 1370)', '');
-        content += `<line x1="${ox+mm(20)}" y1="${oy+mm(595)}" x2="${ox+mm(2745)}" y2="${oy+mm(595)}" stroke="#facc15" stroke-width="3" pointer-events="none"/>`;
+        content += `<line x1="${ox+mm(1385)}" y1="${oy+mm(595)}" x2="${ox+mm(2745)}" y2="${oy+mm(595)}" stroke="#facc15" stroke-width="3" pointer-events="none"/>`;
+        content += `<line x1="${ox+mm(1385)}" y1="${oy+mm(26)}" x2="${ox+mm(2745)}" y2="${oy+mm(26)}" stroke="#facc15" stroke-width="3" pointer-events="none"/>`;
+        content += `<line x1="${ox+mm(22)}" y1="${oy+mm(25)}" x2="${ox+mm(22)}" y2="${oy+mm(2695)}" stroke="#facc15" stroke-width="3" pointer-events="none"/>`;
+        content += `<line x1="${ox+mm(837)}" y1="${oy+mm(25)}" x2="${ox+mm(837)}" y2="${oy+mm(2695)}" stroke="#facc15" stroke-width="3" pointer-events="none"/>`;
         [0, 815, 1365, 2750].forEach(pos => {
           content += pieceRect('Z2-2', ox+mm(pos), oy+mm(20), mm(15), mm(2680), '#f8fafc', '', '');
         });
@@ -1473,9 +1479,13 @@ function init3D() {
     bar.position.set(M(x), M(y), M(z));
     fixtures.add(bar);
   }
-  // 1. Closet: perfis LED internos sob maleiros (iluminação de teto existente no local removida do modelo)
-  addLedBar(2250, 2204, 520, 2700, 10, 14, glowMat); // LED sob maleiro Norte
-  addLedBar(2250, 2204, 1525, 2700, 10, 14, glowMat); // LED sob maleiro Divisória
+  // 1. Closet (espelhado nos 2 lados): verticais nos vãos 800 e 535 + horizontais sob tampo e sob maleiro do cabideiro (1370)
+  [520, 1525].forEach(lz => {
+    addLedBar(892, 1445, lz, 12, 2650, 12, glowMat);  // Vertical vão 800 (entrada)
+    addLedBar(1707, 1445, lz, 12, 2650, 12, glowMat); // Vertical vão 535 (meio)
+    addLedBar(2935, 2204, lz, 1350, 10, 14, glowMat); // Horizontal sob maleiro cabideiro (1370)
+    addLedBar(2935, 2774, lz, 1350, 10, 14, glowMat); // Horizontal sob tampo maleiro cabideiro (1370)
+  });
   const closetL = new THREE.PointLight(0xfff0d2, 0.85, 4.5, 1.6); closetL.position.set(M(2100), M(2450), M(1020)); fixtures.add(closetL); interiorLights.push(closetL);
 
   // 2. Cabeceira V4: 2 arandelas de leitura sobre as mesas de cabeceira
