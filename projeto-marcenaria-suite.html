@@ -793,6 +793,7 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
         const w = mm(925);
         content += pieceRect('Z2-12', ox, oy, w, mm(2800), '#e2e8f0', '', '');
         content += pieceRect('Z2-10', ox, oy, w, mm(20), '#cbd5e1', 'Tampo + Régua', '');
+        content += `<line x1="${ox+mm(20)}" y1="${oy+mm(24)}" x2="${ox+mm(905)}" y2="${oy+mm(24)}" stroke="#facc15" stroke-width="3" pointer-events="none"/>`;
         content += pieceRect('Z2-8', ox, oy+mm(20), mm(15), mm(2680), '#f8fafc', '', '');
         content += pieceRect('Z2-8', ox+mm(910), oy+mm(20), mm(15), mm(2680), '#f8fafc', '', '');
         content += pieceRect('Z2-9B', ox+mm(15), oy+mm(2800-2215-15), mm(895), mm(15), '#f1f5f9', 'Maleiro (550 mm)', '');
@@ -1472,20 +1473,21 @@ function init3D() {
   const glowWarm = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
   const ledTrimMat = new THREE.MeshBasicMaterial({ color: 0x334155 });
   function addLedBar(x, y, z, dx, dy, dz, mat = glowWarm) {
-    const housing = new THREE.Mesh(new THREE.BoxGeometry(M(dx + 4), M(dy + 3), M(dz + 4)), ledTrimMat);
-    housing.position.set(M(x), M(y + 1.5), M(z));
-    fixtures.add(housing);
+    const trim = new THREE.Mesh(new THREE.BoxGeometry(M(dx + (dx < 6 ? 0.5 : 3)), M(dy + (dy < 6 ? 0.5 : 3)), M(dz + (dz < 6 ? 0.5 : 3))), ledTrimMat);
+    trim.position.set(M(x), M(y), M(z));
+    fixtures.add(trim);
     const bar = new THREE.Mesh(new THREE.BoxGeometry(M(dx), M(dy), M(dz)), mat);
     bar.position.set(M(x), M(y), M(z));
     fixtures.add(bar);
   }
-  // 1. Closet (espelhado nos 2 lados): verticais nos vãos 800 e 535 + horizontais sob tampo e sob maleiro do cabideiro (1370)
+  // 1. Closet (espelhado nos 2 lados + maleiro sapateira): perfis LED embutidos rente ao MDF
   [520, 1525].forEach(lz => {
-    addLedBar(892, 1445, lz, 12, 2650, 12, glowMat);  // Vertical vão 800 (entrada)
-    addLedBar(1707, 1445, lz, 12, 2650, 12, glowMat); // Vertical vão 535 (meio)
-    addLedBar(2935, 2204, lz, 1350, 10, 14, glowMat); // Horizontal sob maleiro cabideiro (1370)
-    addLedBar(2935, 2774, lz, 1350, 10, 14, glowMat); // Horizontal sob tampo maleiro cabideiro (1370)
+    addLedBar(885.5, 1445, lz, 2, 2650, 12, glowMat);  // Embutido vertical rente vão 800
+    addLedBar(1700.5, 1445, lz, 2, 2650, 12, glowMat); // Embutido vertical rente vão 535
+    addLedBar(2935, 2209.5, lz, 1350, 2, 12, glowMat); // Embutido sob maleiro cabideiro (1370)
+    addLedBar(2935, 2779.5, lz, 1350, 2, 12, glowMat); // Embutido sob tampo maleiro cabideiro (1370)
   });
+  addLedBar(3275, 2779.5, 1022.5, 12, 2, 890, glowMat); // Embutido sob tampo maleiro da sapateira
   const closetL = new THREE.PointLight(0xfff0d2, 0.85, 4.5, 1.6); closetL.position.set(M(2100), M(2450), M(1020)); fixtures.add(closetL); interiorLights.push(closetL);
 
   // 2. Cabeceira V4: 2 arandelas de leitura sobre as mesas de cabeceira

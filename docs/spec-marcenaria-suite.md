@@ -52,7 +52,7 @@
 | **Cabeceira (Leitura)** | `2×` Pendentes cilíndricos delgados sobre criados | Pendente cilíndrico preto/latão c/ LED focal | `2700K` | Interruptores individuais esquerdo e direito |
 | **Parede TV (Moldura 3 Lados)** | Topo + laterais esq./dir. do painel liso (`1655 × 2265 mm`) | Perfil Embutir `17×8 mm` + Fita LED `24V 10W/m` | `2700K` | Cena *Cinema* (moldura arquitetônica limpa, zero reflexo na tela) |
 | **Parede TV (Rack + Nichos)** | Sob o rack reto (`y = 215 mm`) + topo dos 4 nichos | Perfil Micro `12×8 mm` + Fita `4,8W/m` | `2700K` | Destaque decorativo + efeito flutuante |
-| **Closet (Armários)** | Vertical nos vãos `800` e `535` (`y = 120..2770 mm`) + horizontal sob maleiro e sob tampo no vão `1370` (`2× 1350 mm`) | Perfil Embutir `12×8 mm` recuado `35 mm` da borda | `3000K` | Sensor de presença / porta (`IRC 90` p/ fidelidade de cor das roupas) |
+| **Closet (Armários + Maleiro Sapateira)** | Embutidos rente ao MDF: verticais nos vãos `800`/`535` + horizontais sob maleiro/tampo do vão `1370` + sob tampo do maleiro da sapateira | Perfil Embutir `12×8 mm` usinado rente ao MDF | `3000K` | Sensor de presença / porta (`IRC 90` p/ fidelidade de cor das roupas) |
 
 ---
 
