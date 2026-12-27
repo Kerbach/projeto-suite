@@ -1595,8 +1595,10 @@ function init3D() {
     const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([p1, p2]), new THREE.LineBasicMaterial({ color: col, depthTest: !isPreview }));
     g.add(line);
     [p1, p2].forEach(pt => {
-      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 12), new THREE.MeshBasicMaterial({ color: col, depthTest: false }));
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.006, 12, 12), new THREE.MeshBasicMaterial({ color: col, depthTest: false }));
       dot.position.copy(pt); dot.renderOrder = 999; g.add(dot);
+      const pin = new THREE.Mesh(new THREE.SphereGeometry(0.0025, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, depthTest: false }));
+      pin.position.copy(pt); pin.renderOrder = 1000; g.add(pin);
     });
     const distMm = Math.round(p1.distanceTo(p2) * 1000);
     const label = `${distMm} mm (${(distMm / 10).toFixed(1)} cm) · ${axis === 'free' ? 'Livre' : 'Eixo ' + axis.toUpperCase()}`;
@@ -1609,9 +1611,19 @@ function init3D() {
     const modeLabel = trenaState.lock === 'auto' ? 'Auto (X/Y/Z)' : (trenaState.lock === 'free' ? 'Livre 3D' : `Travado Eixo ${trenaState.lock.toUpperCase()}`);
     trenaState.hud.innerHTML = `<span><b>TRENA</b> · <span class="ax">${modeLabel}</span> · Teclas: X / Y / Z / L (livre) / Esc (limpar)</span><span>${msg}</span>`;
   }
+  const trenaHover = new THREE.Group();
+  {
+    const pin = new THREE.Mesh(new THREE.SphereGeometry(0.003, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffd400, depthTest: false }));
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.0015, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, depthTest: false }));
+    pin.renderOrder = 999; core.renderOrder = 1000;
+    trenaHover.add(pin, core);
+    trenaHover.visible = false;
+    scene3D.add(trenaHover);
+  }
   function clearTrena(keepActive = true) {
     while (measureGroup.children.length) measureGroup.remove(measureGroup.children[0]);
     trenaState.p1 = null; trenaState.preview = null;
+    trenaHover.visible = false;
     if (!keepActive) { trenaState.active = false; $('#t-trena').setAttribute('aria-pressed', 'false'); trenaState.hud.classList.remove('is-on'); }
     else updateTrenaHud('Clique no ponto inicial (A)');
     $('#t-trena-clr').style.display = 'none';
@@ -1719,8 +1731,11 @@ function init3D() {
       if (!hit) return;
       if (!trenaState.p1) {
         trenaState.p1 = hit.point.clone();
-        const dot = new THREE.Mesh(new THREE.SphereGeometry(0.024, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffd400, depthTest: false }));
+        trenaHover.visible = false;
+        const dot = new THREE.Mesh(new THREE.SphereGeometry(0.006, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffd400, depthTest: false }));
         dot.position.copy(trenaState.p1); dot.renderOrder = 999; measureGroup.add(dot);
+        const pin = new THREE.Mesh(new THREE.SphereGeometry(0.0025, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, depthTest: false }));
+        pin.position.copy(trenaState.p1); pin.renderOrder = 1000; measureGroup.add(pin);
         updateTrenaHud('Mova o mouse e clique no ponto final (B)');
         $('#t-trena-clr').style.display = '';
       } else {
@@ -1772,7 +1787,12 @@ function init3D() {
       const r = el.getBoundingClientRect();
       const mx = ((e.clientX - r.left) / r.width) * 2 - 1;
       const my = -((e.clientY - r.top) / r.height) * 2 + 1;
-      if (trenaState.p1) {
+      if (!trenaState.p1) {
+        const hit = pickAny(e, snapTargets());
+        if (hit) { trenaHover.position.copy(hit.point); trenaHover.visible = true; }
+        else trenaHover.visible = false;
+      } else {
+        trenaHover.visible = false;
         const hit = pickAny(e, snapTargets());
         if (hit) {
           const { p2, axis } = snapPoint(trenaState.p1, hit.point);
