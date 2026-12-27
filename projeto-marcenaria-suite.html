@@ -1221,7 +1221,7 @@ function init3D() {
       // Tampo Teto
       addBoard('Z1B-5', 870, 2780, 1485, 2765, 20, 527, matBrancoTx);
       // Cabideiros (decorativo no vão direito 1370 mm)
-      [ {x1:2260,x2:3610,y:2100}, {x1:2260,x2:3610,y:1140} ].forEach(r => {
+      [ {x1:2260,x2:3610,y:2125}, {x1:2260,x2:3610,y:1165} ].forEach(r => {
         const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, M(r.x2-r.x1), 12), matMetal);
         rod.rotation.z = Math.PI/2;
         rod.position.set(M((r.x1+r.x2)/2), M(r.y), M(1750));
@@ -1283,7 +1283,7 @@ function init3D() {
         e.currentTarget.textContent = on ? 'Ver Portas' : 'Portas Ocultas';
         doorsGroup.visible = on;
       });
-      [ {x1:2260,x2:3610,y:2100}, {x1:2260,x2:3610,y:1140} ].forEach(r => {
+      [ {x1:2260,x2:3610,y:2125}, {x1:2260,x2:3610,y:1165} ].forEach(r => {
         const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, M(r.x2-r.x1), 12), matMetal);
         rod.rotation.z = Math.PI/2;
         rod.position.set(M((r.x1+r.x2)/2), M(r.y), M(296));
