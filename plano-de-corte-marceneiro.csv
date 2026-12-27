@@ -24,13 +24,14 @@ Zona 2 - Armario Norte;Caixaria Norte;Prateleiras (3x) + Gaveteiro Blum (3x gav.
 Zona 2 - Armario Norte;Caixaria Norte;Tampo Superior + Regua Teto (2x);2;1382;527;15;Duratex Branco Artico Tx;1C;x=870..3635 + regua de ajuste 20 mm.
 Zona 2 - Armario Norte;Base;Rodape / Base Recuada (2x);2;1382;100;18;Duratex Branco Artico Tx;1C;Nivelamento (0..100 mm).
 Zona 2 - Fundos;Fundo;Fundo 6 mm contra alvenaria (2x);2;1382;2720;6;Duratex Branco Artico Tx;Nenhuma;z=0..6, encostado na parede Norte.
-Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Laterais Sapateira (2x Inf + 2x Sup);4;356;2150;15;Duratex Branco Artico Tx;1C;x=3279..3635, sem LED interno.
-Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Base + 10 Prateleiras + Maleiro;12;895;350;15;Duratex Branco Artico Tx;1C;Base y=100 + vao inf 200 + 10x175 mm uteis + maleiro y=2215 (550 mm).
-Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Tampo + Regua Teto Sapateira;1;356;925;15;Duratex Branco Artico Tx;1C;x=3279..3635, y=2780 + regua 20 mm.
-Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Rodape Sapateira;1;895;100;18;Duratex Branco Artico Tx;1C;Base recuada 0..100 mm.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Laterais Sapateira (2x Inf + 2x Sup);4;396;2150;15;Duratex Branco Artico Tx;1C;x=3239..3635 (inclui 40 mm p/ embutir trilhos e portas), sem LED interno.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);10 Prateleiras Sapateira (350 mm uteis);10;895;350;15;Duratex Branco Artico Tx;1C;x=3279..3629 (350 mm uteis atras dos trilhos), 10x175 mm uteis + vao inf 200 mm.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Base + Maleiro Sapateira (c/ area trilho);2;895;390;15;Duratex Branco Artico Tx;1C;x=3239..3629: base y=100 e maleiro y=2215 avancados 40 mm p/ embutir trilhos (maleiro 550 mm).
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Tampo + Regua Teto Sapateira;1;396;925;15;Duratex Branco Artico Tx;1C;x=3239..3635, y=2780 + regua 20 mm.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Rodape Sapateira;1;895;100;18;Duratex Branco Artico Tx;1C;Base recuada 0..100 mm (x=3269..3629).
 Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Fundo 6 mm Sapateira;1;895;2720;6;Duratex Branco Artico Tx;Nenhuma;x=3629..3635 contra a parede Leste.
-Zona 2 - Torre Sapateira;Portas Sapateira;Portas de Correr Sapateira Itapua (2x);2;465;2095;15;Duratex Itapua;4L;y=110..2205 (abaixo do maleiro, que fica aberto). Sobreposicao central 35 mm.
-Zona 2 - Torre Sapateira;Portas Sapateira;Trilhos 2 Vias Sapateira (Sup + Inf);2;895;38;12;Aluminio Anodizado / Fosco;Nenhuma;Trilho inferior (sobre base y=100) + trilho superior (sob maleiro y=2215), 2 vias.
+Zona 2 - Torre Sapateira;Portas Sapateira;Portas de Correr Sapateira Itapua (2x);2;465;2088;15;Duratex Itapua;4L;Embutidas em x=3243..3276, y=120..2208 (abaixo do maleiro, que fica aberto). Sobreposicao central 35 mm.
+Zona 2 - Torre Sapateira;Portas Sapateira;Trilhos 2 Vias Sapateira (Sup + Inf);2;895;38;12;Aluminio Anodizado / Fosco;Nenhuma;Embutidos dentro do movel (x=3241..3279): inferior sobre base y=115 + superior sob maleiro y=2215.
 Zona 3 - Parede TV;Moldura L Organica;Faixa Vertical Esquerda Itapua c/ Frisos;1;600;2800;15;Duratex Itapua;4L;x=925..1525, y=0..2800 (emenda 2265 mm). 3 frisos verticais sutis (sem ripado).
 Zona 3 - Parede TV;Moldura L Organica;Fundo Itapua + Faixa Sup. ate Parede Leste (2x);2;1055;2800;15;Duratex Itapua;4L;x=1525..3635 (encostado na parede Leste). Recebe luz do LED atras do painel branco.
 Zona 3 - Parede TV;Painel Interno TV;Painel Branco Artico Avancado c/ Arco R=380 (2x);2;1055;2480;18;Duratex Branco Artico Tx;4L;x=1525..3635, y=0..2480 ate a parede Leste. Avancado 23 mm na frente do Itapua c/ LED oculto atras.

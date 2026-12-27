@@ -431,14 +431,15 @@ function renderEstimativa() {
       { id: 'Z2-5', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Base', peca: 'Rodapé / Base Recuada (2x)', qtd: 2, l: 1382, a: 100, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: '1C', obs: 'Nivelamento (0..100 mm).' },
       { id: 'Z2-7', elev: 'armario-norte', zona: 'Zona 2 - Fundos', modulo: 'Fundo', peca: 'Fundo 6 mm contra alvenaria (2x)', qtd: 2, l: 1382, a: 2720, e: 6, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'z=0..6, encostado na parede Norte.' },
 
-      // Zona 2 - Torre Sapateira (350 mm de área útil / 356 mm total c/ fundo 6 mm)
-      { id: 'Z2-8', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Laterais Sapateira (2x Inf + 2x Sup)', qtd: 4, l: 356, a: 2150, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f8fafc', fita: '1C', obs: 'x=3279..3635, sem LED interno.' },
-      { id: 'Z2-9', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Base + 10 Prateleiras + Maleiro', qtd: 12, l: 895, a: 350, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: 'Base y=100 + vão inf. 200 + 10×175 mm úteis + maleiro y=2215 (550 mm).' },
-      { id: 'Z2-10', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Tampo + Régua Teto Sapateira', qtd: 1, l: 356, a: 925, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#cbd5e1', fita: '1C', obs: 'x=3279..3635, y=2780 + régua 20 mm.' },
-      { id: 'Z2-11', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Rodapé Sapateira', qtd: 1, l: 895, a: 100, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: '1C', obs: 'Base recuada 0..100 mm.' },
+      // Zona 2 - Torre Sapateira (350 mm úteis + 40 mm trilho embutido = 396 mm total c/ fundo 6 mm)
+      { id: 'Z2-8', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Laterais Sapateira (2x Inf + 2x Sup)', qtd: 4, l: 396, a: 2150, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f8fafc', fita: '1C', obs: 'x=3239..3635 (inclui 40 mm p/ embutir trilhos e portas), sem LED interno.' },
+      { id: 'Z2-9', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: '10 Prateleiras Sapateira (350 mm úteis)', qtd: 10, l: 895, a: 350, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: 'x=3279..3629 (350 mm úteis atrás dos trilhos), 10×175 mm úteis + vão inf. 200 mm.' },
+      { id: 'Z2-9B', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Base + Maleiro Sapateira (c/ área trilho)', qtd: 2, l: 895, a: 390, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: 'x=3239..3629: base y=100 e maleiro y=2215 avançados 40 mm p/ embutir trilhos (maleiro 550 mm).' },
+      { id: 'Z2-10', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Tampo + Régua Teto Sapateira', qtd: 1, l: 396, a: 925, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#cbd5e1', fita: '1C', obs: 'x=3239..3635, y=2780 + régua 20 mm.' },
+      { id: 'Z2-11', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Rodapé Sapateira', qtd: 1, l: 895, a: 100, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: '1C', obs: 'Base recuada 0..100 mm (x=3269..3629).' },
       { id: 'Z2-12', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Fundo 6 mm Sapateira', qtd: 1, l: 895, a: 2720, e: 6, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'x=3629..3635 contra a parede Leste.' },
-      { id: 'Z2-13', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Portas Sapateira', peca: 'Portas de Correr Sapateira Itapuã (2x)', qtd: 2, l: 465, a: 2095, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'y=110..2205 (abaixo do maleiro, que fica aberto). Sobreposição central 35 mm.' },
-      { id: 'Z2-14', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Portas Sapateira', peca: 'Trilhos 2 Vias Sapateira (Sup + Inf)', qtd: 2, l: 895, a: 38, e: 12, mat: 'Alumínio Anodizado / Fosco', cor: '#b8c0c8', fita: 'Nenhuma', obs: 'Trilho inferior (sobre base y=100) + trilho superior (sob maleiro y=2215), 2 vias.' },
+      { id: 'Z2-13', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Portas Sapateira', peca: 'Portas de Correr Sapateira Itapuã (2x)', qtd: 2, l: 465, a: 2088, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'Embutidas em x=3243..3276, y=120..2208 (abaixo do maleiro, que fica aberto). Sobreposição central 35 mm.' },
+      { id: 'Z2-14', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Portas Sapateira', peca: 'Trilhos 2 Vias Sapateira (Sup + Inf)', qtd: 2, l: 895, a: 38, e: 12, mat: 'Alumínio Anodizado / Fosco', cor: '#b8c0c8', fita: 'Nenhuma', obs: 'Embutidos dentro do móvel (x=3241..3279): inferior sobre base y=115 + superior sob maleiro y=2215.' },
 
       // Zona 3 - Parede Sul (V4 Orgânico Curvo em L com LED Indireto + Painel Branco Ártico até o piso, SEM rack)
       { id: 'Z3-1', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Faixa Vertical Esquerda Itapuã c/ Frisos', qtd: 1, l: 600, a: 2800, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=925..1525, y=0..2800 (emenda 2265 mm). 3 frisos verticais sutis (sem ripado).' },
@@ -607,11 +608,11 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
         <text x="${ox+mm(460)}" y="${oy+mm(5906)+24}" font-size="11" text-anchor="middle" fill="#1f3df0" font-weight="700">Porta Entrada 920 mm</text>
         <rect x="${ox+mm(3635)-7}" y="${oy+mm(2696)}" width="14" height="${mm(2070)}" fill="#bae6fd" stroke="#0284c7" stroke-width="2" />
         <text x="${ox+mm(3635)+18}" y="${oy+mm(3731)}" font-size="11" fill="#0284c7" font-weight="700" transform="rotate(90, ${ox+mm(3635)+18}, ${oy+mm(3731)})" text-anchor="middle">Janela 2070×1680 (Peitoril 461)</text>
-        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 2 — Armário Norte (espelho) + Torre Sapateira do fundo', 'Norte: 2780 × 560 (x=855..3635, z=0..560) | Sapateira: 356 × 925 (350 útil, x=3279..3635, z=560..1485)', 'Armário vai até a parede Leste; a Sapateira permanece no fim do corredor, sem sobrepor. Idêntico à face do closet da divisória: cabideiro 905 | colmeia 535 | cabideiro duplo 1265. Corredor livre 925 mm.', 'armario-norte', this)">
+        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 2 — Armário Norte (espelho) + Torre Sapateira do fundo', 'Norte: 2780 × 560 (x=855..3635, z=0..560) | Sapateira: 396 × 925 (350 útil + trilho embutido, x=3239..3635, z=560..1485)', 'Armário vai até a parede Leste; a Sapateira permanece no fim do corredor, sem sobrepor. Idêntico à face do closet da divisória: cabideiro 905 | colmeia 535 | cabideiro duplo 1265. Corredor livre 925 mm.', 'armario-norte', this)">
           <rect x="${ox+mm(870)}" y="${oy}" width="${mm(2765)}" height="${mm(560)}" fill="#f8fafc" stroke="#64748b" stroke-width="2" />
           <rect x="${ox+mm(855)}" y="${oy}" width="${mm(15)}" height="${mm(560)}" fill="#c8ae8d" />
-          <rect x="${ox+mm(3279)}" y="${oy+mm(560)}" width="${mm(356)}" height="${mm(925)}" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
-          <text x="${ox+mm(3457)}" y="${oy+mm(1030)}" font-size="10" text-anchor="middle" font-weight="700" fill="#1e293b">Sapateira</text>
+          <rect x="${ox+mm(3239)}" y="${oy+mm(560)}" width="${mm(396)}" height="${mm(925)}" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
+          <text x="${ox+mm(3437)}" y="${oy+mm(1030)}" font-size="10" text-anchor="middle" font-weight="700" fill="#1e293b">Sapateira</text>
           <text x="${ox+mm(2250)}" y="${oy+mm(290)}" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">Armário Norte (2765×560) — espelho</text>
         </g>
         <g class="clickable-piece" onclick="inspectPlantaZona('Zona 1 — Divisória Cabeceira × Closet (V4)', '2780 × 560 × 2800 mm (x=855..3635, z=1485..2045)', 'Painel liso Duratex Itapuã piso-teto (sem ripado), cabeceira estofada Queen, 2 mesas de cabeceira off-white 2 gavetas com base e puxadores concha dourados.', 'cabeceira', this)">
@@ -740,7 +741,7 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
         content += pieceRect('Z2-10', ox, oy, w, mm(20), '#cbd5e1', 'Tampo + Régua', '');
         content += pieceRect('Z2-8', ox, oy+mm(20), mm(15), mm(2680), '#f8fafc', '', '');
         content += pieceRect('Z2-8', ox+mm(910), oy+mm(20), mm(15), mm(2680), '#f8fafc', '', '');
-        content += pieceRect('Z2-9', ox+mm(15), oy+mm(2800-2215-15), mm(895), mm(15), '#f1f5f9', 'Maleiro (550 mm)', '');
+        content += pieceRect('Z2-9B', ox+mm(15), oy+mm(2800-2215-15), mm(895), mm(15), '#f1f5f9', 'Maleiro (550 mm)', '');
         for (let i = 0; i < 10; i++) {
           content += pieceRect('Z2-9', ox+mm(15), oy+mm(2800-(315+i*190)-15), mm(895), mm(15), '#f1f5f9', i===4?'10 Prateleiras (175 mm úteis)':'', '');
         }
@@ -1147,24 +1148,24 @@ function init3D() {
       for (let g = 0; g < 3; g++) addBoard('Z2-3G', 1815, 125 + g * 220, 40, 515, 200, 500, matBrancoTx);
       for (let i = 1; i <= 3; i++) addBoard('Z2-3G', 1805, 820 + i * 360, 6, 535, 15, 554, matBranco);
       addBoard('Z2-4', 870, 2780, 0, 2765, 20, 560, matBrancoTx);
-      // === TORRE SAPATEIRA (x=3279..3635, z=560..1485, útil=350, total=356) ===
-      addBoard('Z2-8', 3279, 0, 560, 356, 2780, 15, matBranco);
-      addBoard('Z2-8', 3279, 0, 1470, 356, 2780, 15, matBranco);
-      addBoard('Z2-11', 3309, 0, 575, 320, 100, 895, matBrancoTx);
-      addBoard('Z2-9', 3279, 100, 575, 350, 15, 895, matBranco);
+      // === TORRE SAPATEIRA (x=3239..3635, z=560..1485, útil=350 + 40 trilho embutido, total=396) ===
+      addBoard('Z2-8', 3239, 0, 560, 396, 2780, 15, matBranco);
+      addBoard('Z2-8', 3239, 0, 1470, 396, 2780, 15, matBranco);
+      addBoard('Z2-11', 3269, 0, 575, 360, 100, 895, matBrancoTx);
+      addBoard('Z2-9B', 3239, 100, 575, 390, 15, 895, matBranco);
       for (let i = 0; i < 10; i++) addBoard('Z2-9', 3279, 315 + i*190, 575, 350, 15, 895, matBranco);
-      addBoard('Z2-9', 3279, 2215, 575, 350, 15, 895, matBranco);
+      addBoard('Z2-9B', 3239, 2215, 575, 390, 15, 895, matBranco);
       addBoard('Z2-12', 3629, 0, 575, 6, 2780, 895, matBrancoTx);
-      addBoard('Z2-10', 3279, 2780, 560, 356, 20, 925, matBrancoTx);
+      addBoard('Z2-10', 3239, 2780, 560, 396, 20, 925, matBrancoTx);
 
       // === PORTAS DE CORRER (SAPATEIRA + ENTRADA DO CLOSET) ===
       const doorsGroup = new THREE.Group();
       scene3D.add(doorsGroup);
-      // Sapateira: trilhos 2 vias (y=100..112 e y=2203..2215) + 2 portas Itapuã (maleiro aberto acima)
-      addBoard('Z2-14', 3241, 100, 575, 38, 12, 895, matMetal, doorsGroup);
+      // Sapateira: trilhos 2 vias embutidos dentro do móvel (x=3241..3279) + 2 portas Itapuã (maleiro aberto acima)
+      addBoard('Z2-14', 3241, 115, 575, 38, 8, 895, matMetal, doorsGroup);
       addBoard('Z2-14', 3241, 2203, 575, 38, 12, 895, matMetal, doorsGroup);
-      const sapDoorN = addBoard('Z2-13', 3243, 107, 575, 15, 2098, 465, matNodo, doorsGroup);
-      const sapDoorS = addBoard('Z2-13', 3261, 107, 1005, 15, 2098, 465, matNodo, doorsGroup);
+      const sapDoorN = addBoard('Z2-13', 3243, 120, 575, 15, 2088, 465, matNodo, doorsGroup);
+      const sapDoorS = addBoard('Z2-13', 3261, 120, 1005, 15, 2088, 465, matNodo, doorsGroup);
       // Entrada do Closet: Fixo superior (y=2265..2800) + Trilho duplo Oeste (x=813..855) + 2 portas Itapuã
       addBoard('Z1C-1', 855, 2265, 560, 15, 535, 925, matNodo, doorsGroup);
       addBoard('Z1C-3', 813, 2245, 0, 42, 45, 2045, matMetal, doorsGroup);
