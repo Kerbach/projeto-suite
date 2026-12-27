@@ -11,7 +11,11 @@ Zona 1 - Divisoria;Mesas de Cabeceira;Base Metalica Tubular Dourada (2x);2;480;4
 Zona 1 - Divisoria;Miolo Estrutural;Fundo Estrutural Central (3x Inf + 3x Sup);6;922;2265;18;Duratex Branco Artico Tx;Nenhuma;z=2012..2030. Camara tecnica p/ sanca LED e tomadas.
 Zona 1 - Divisoria;Closet Face Norte;Divisorias Verticais Closet (4x Inf + 4x Sup);8;527;2150;15;Duratex Branco Artico Tx;1C;z=1485..2012. Divide os 3 vaos: 800 (entrada) / 535 / 1370 mm.
 Zona 1 - Divisoria;Closet Face Norte;Bases / Maleiros (800 / 535 / 1370);6;1370;527;15;Duratex Branco Artico Tx;1C;Canaleta 12x8 mm recuada 35 mm para Perfil LED Stella 3000K.
-Zona 1 - Divisoria;Closet Face Norte;Gaveteiro Blum 3x23cm + 4 Prateleiras (Vao 800);7;800;527;15;Duratex Branco Artico Tx;1C;Vao esquerdo/entrada (800 mm): 3 gavetas (780x230x500 mm) c/ puxador cava reta no topo (260x32 mm) + 4 prateleiras (~329 mm).
+Zona 1 - Divisoria;Closet Face Norte;4 Prateleiras Vao Entrada (800 mm);4;800;527;15;Duratex Branco Artico Tx;1C;Tampo do gaveteiro (y=835) + 3 prateleiras (y=1179, 1523, 1867) em vaos iguais (~329 mm).
+Zona 1 - Divisoria;Gaveteiro Oculto;Frentes de Gaveta c/ Cava (3x);3;780;230;15;Duratex Branco Artico Tx;4L;Recorte cava reta no topo (260x32 mm). Corredicas telescopicas ocultas/invisiveis sob o fundo.
+Zona 1 - Divisoria;Gaveteiro Oculto;Laterais de Gaveta (3x pares);6;450;170;15;Duratex Branco Artico Tx;1C;Recuo inferior de 12 mm p/ embutir corredica invisivel (Blum Tandem 450 mm).
+Zona 1 - Divisoria;Gaveteiro Oculto;Traseiras + Contra-frentes Gaveta (6x);6;728;170;15;Duratex Branco Artico Tx;1C;Caixote largura externa 758 mm (folga 21 mm/lado p/ corredica oculta).
+Zona 1 - Divisoria;Gaveteiro Oculto;Fundos de Gaveta 6 mm (3x);3;744;440;6;Duratex Branco Artico Tx;Nenhuma;Encaixado em rasgo a 12 mm da base p/ corredica oculta invisivel.
 Zona 1 - Divisoria;Closet Face Norte;5 Prateleiras Alinhadas Vao Central (6 vaos, 535);5;535;527;15;Duratex Branco Artico Tx;1C;Vao central (535 mm): alinhadas as do vao 800 (y=491, 835, 1179, 1523, 1867) - 5x329 mm + vao inf 376 mm.
 Zona 1 - Divisoria;Closet Face Norte;Tampo Superior + Regua Teto (2x);2;1382;545;15;Duratex Branco Artico Tx;1C;y=2780 mm + regua ajuste 20 mm. Acesso tecnico fontes LED.
 Zona 1 - Divisoria;Base;Rodape / Base Recuada (2x);2;1194;100;18;Duratex Branco Artico Tx;1C;x=870..3257 (para no inicio da sapateira, 0..100 mm) + fechamento 30x100 mm.
@@ -21,7 +25,11 @@ Zona 1 - Divisoria;Entrada Closet;Trilho Duplo + Bando Entrada Closet (2 vias);1
 Zona 2 - Armario Norte;Topo Corredor Oeste;Topo Lateral Oeste (Inf. 2265 + Sup. 535);2;560;2265;15;Duratex Itapua;4L;x=855..870, z=0..560. Alinhado ao topo da divisoria.
 Zona 2 - Armario Norte;Caixaria Norte;Divisorias Verticais Norte (4x Inf + 4x Sup);8;554;2150;15;Duratex Branco Artico Tx;1C;z=6..560. Espelho da divisoria (vaos 800 / 535 / 1370).
 Zona 2 - Armario Norte;Caixaria Norte;Bases / Maleiros (800 / 535 / 1370);6;1370;554;15;Duratex Branco Artico Tx;1C;Canaleta 12x8 mm para Perfil LED Stella 3000K.
-Zona 2 - Armario Norte;Caixaria Norte;Gaveteiro Blum 3x23cm + 4 Prateleiras (Vao 800);7;800;554;15;Duratex Branco Artico Tx;1C;Vao esquerdo/entrada (800 mm): 3 gavetas (780x230x500 mm) c/ puxador cava reta no topo (260x32 mm) + 4 prateleiras (~329 mm).
+Zona 2 - Armario Norte;Caixaria Norte;4 Prateleiras Vao Entrada (800 mm);4;800;554;15;Duratex Branco Artico Tx;1C;Tampo do gaveteiro (y=835) + 3 prateleiras (y=1179, 1523, 1867) em vaos iguais (~329 mm).
+Zona 2 - Armario Norte;Gaveteiro Oculto;Frentes de Gaveta c/ Cava (3x);3;780;230;15;Duratex Branco Artico Tx;4L;Recorte cava reta no topo (260x32 mm). Corredicas telescopicas ocultas/invisiveis sob o fundo.
+Zona 2 - Armario Norte;Gaveteiro Oculto;Laterais de Gaveta (3x pares);6;450;170;15;Duratex Branco Artico Tx;1C;Recuo inferior de 12 mm p/ embutir corredica invisivel (Blum Tandem 450 mm).
+Zona 2 - Armario Norte;Gaveteiro Oculto;Traseiras + Contra-frentes Gaveta (6x);6;728;170;15;Duratex Branco Artico Tx;1C;Caixote largura externa 758 mm (folga 21 mm/lado p/ corredica oculta).
+Zona 2 - Armario Norte;Gaveteiro Oculto;Fundos de Gaveta 6 mm (3x);3;744;440;6;Duratex Branco Artico Tx;Nenhuma;Encaixado em rasgo a 12 mm da base p/ corredica oculta invisivel.
 Zona 2 - Armario Norte;Caixaria Norte;5 Prateleiras Alinhadas Vao Central (6 vaos, 535);5;535;554;15;Duratex Branco Artico Tx;1C;Vao central (535 mm): alinhadas as do vao 800 (y=491, 835, 1179, 1523, 1867) - 5x329 mm + vao inf 376 mm.
 Zona 2 - Armario Norte;Caixaria Norte;Tampo Superior + Regua Teto (2x);2;1382;527;15;Duratex Branco Artico Tx;1C;x=870..3635 + regua de ajuste 20 mm.
 Zona 2 - Armario Norte;Base;Rodape / Base Recuada (2x);2;1194;100;18;Duratex Branco Artico Tx;1C;x=870..3257 (para no inicio da sapateira, 0..100 mm) + fechamento 30x100 mm.

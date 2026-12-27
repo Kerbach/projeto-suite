@@ -69,7 +69,7 @@
   - **2× Criados-Mudos Flutuantes Retos (`480 × 260 × 400 mm`, `y = 320..580 mm`):** Cantos `90°`, **1 gaveta ampla cada** em Itapuã com corrediças ocultas **Blum Tandem Blumotion** e LED inferior.
 - **Face Norte (Closet):**
   - Vãos `800 / 535 / 1370 mm` em **Duratex Branco Ártico Tx (`15 mm`)** (espelhado no Armário Norte):
-    - **Vão Esquerdo / Entrada (`800 mm`):** `3` gavetas (`780 × 230 × 500 mm`) com **puxador cava reta usinada no topo (`260 × 32 mm`)** e corrediças telescópicas/ocultas com amortecedor + `4` prateleiras acima em espaços iguais (`~329 mm` úteis).
+    - **Vão Esquerdo / Entrada (`800 mm`):** `3` gavetas completas (`15 mm` frentes `780 × 230`, laterais `450 × 170`, traseira/contra-frente `728 × 170` + fundo `6 mm` `744 × 440`) com **puxador cava reta oca (`260 × 32 mm`)** e **corrediças telescópicas ocultas/invisíveis** sob o fundo + `4` prateleiras acima (`~329 mm` úteis).
     - **Vão Central (`535 mm`):** base + `5` prateleiras alinhadas às do vão `800` (`5 × 329 mm` + vão inferior maior de `376 mm`).
     - **Vão Direito / Fundo (`1370 mm`):** cabideiro duplo.
 
