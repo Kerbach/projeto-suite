@@ -739,9 +739,9 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
         });
         for (let g = 0; g < 3; g++) {
           const gy = 2800 - (120 + g*240) - 230;
-          content += pieceRect('Z1B-4', ox+mm(25), oy+mm(gy+32), mm(780), mm(198), '#e2e8f0', g===1?'Gaveteiro Blum (cava)':'', '');
-          content += pieceRect('Z1B-4', ox+mm(25), oy+mm(gy), mm(260), mm(32), '#e2e8f0', '', '');
-          content += pieceRect('Z1B-4', ox+mm(25+520), oy+mm(gy), mm(260), mm(32), '#e2e8f0', '', '');
+          const xL = ox+mm(25), yT = oy+mm(gy), fw = mm(780), fh = mm(230), c1 = ox+mm(25+260), c2 = ox+mm(25+520), ch = oy+mm(gy+32);
+          content += `<path class="clickable-piece" data-piece="Z1B-4" onclick="clickPiece('Z1B-4',this)" d="M ${xL} ${yT+fh} H ${xL+fw} V ${yT} H ${c2} L ${c2-mm(8)} ${ch} H ${c1+mm(8)} L ${c1} ${yT} H ${xL} Z" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>`;
+          if (g === 1) content += `<text x="${ox+mm(25+390)}" y="${oy+mm(gy+130)}" font-size="10" text-anchor="middle" fill="#334155" pointer-events="none">Gaveteiro (cava)</text>`;
         }
         [491, 835, 1179, 1523, 1867].forEach((py, idx) => {
           content += pieceRect('Z1B-4P', ox+mm(830), oy+mm(2800 - py - 15), mm(535), mm(15), '#f1f5f9', idx===2?'6 vãos':'', '');
@@ -761,9 +761,9 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
         });
         for (let g = 0; g < 3; g++) {
           const gy = 2800 - (120 + g*240) - 230;
-          content += pieceRect('Z2-3G', ox+mm(25), oy+mm(gy+32), mm(780), mm(198), '#e2e8f0', g===1?'Gaveteiro Blum (cava)':'', '');
-          content += pieceRect('Z2-3G', ox+mm(25), oy+mm(gy), mm(260), mm(32), '#e2e8f0', '', '');
-          content += pieceRect('Z2-3G', ox+mm(25+520), oy+mm(gy), mm(260), mm(32), '#e2e8f0', '', '');
+          const xL = ox+mm(25), yT = oy+mm(gy), fw = mm(780), fh = mm(230), c1 = ox+mm(25+260), c2 = ox+mm(25+520), ch = oy+mm(gy+32);
+          content += `<path class="clickable-piece" data-piece="Z2-3G" onclick="clickPiece('Z2-3G',this)" d="M ${xL} ${yT+fh} H ${xL+fw} V ${yT} H ${c2} L ${c2-mm(8)} ${ch} H ${c1+mm(8)} L ${c1} ${yT} H ${xL} Z" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>`;
+          if (g === 1) content += `<text x="${ox+mm(25+390)}" y="${oy+mm(gy+130)}" font-size="10" text-anchor="middle" fill="#334155" pointer-events="none">Gaveteiro (cava)</text>`;
         }
         [491, 835, 1179, 1523, 1867].forEach((py, idx) => {
           content += pieceRect('Z2-3P', ox+mm(830), oy+mm(2800 - py - 15), mm(535), mm(15), '#f1f5f9', idx===2?'6 vãos':'', '');
@@ -1157,7 +1157,25 @@ function init3D() {
         addBoard('Z1B-3', v[0], 100, 1485, v[1], 15, 527, matBranco);
         addBoard('Z1B-3', v[0], 2210, 1485, v[1], 15, 527, matBranco);
       });
-      // Helper para montar gaveta real (frente c/ cava oca + 2 laterais + traseira + contra-frente + fundo 6mm) com corrediça oculta
+      // Helper para montar gaveta real (frente ÚNICA c/ cava usinada + 2 laterais + traseira + contra-frente + fundo 6mm)
+      function addCavaFront(pieceId, x0, y0, z0, wMm, hMm, dMm, cutW, cutH, material, parent) {
+        const w = M(wMm), h = M(hMm), d = M(dMm), cw = M(cutW), ch = M(cutH), r = M(8);
+        const cx0 = (w - cw) / 2, cx1 = (w + cw) / 2;
+        const s = new THREE.Shape();
+        s.moveTo(0, 0); s.lineTo(w, 0); s.lineTo(w, h);
+        s.lineTo(cx1, h); s.lineTo(cx1 - r, h - ch); s.lineTo(cx0 + r, h - ch); s.lineTo(cx0, h);
+        s.lineTo(0, h); s.closePath();
+        const geo = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false });
+        const mesh = new THREE.Mesh(geo, material.clone());
+        mesh.position.set(M(x0), M(y0), M(z0));
+        mesh.castShadow = true; mesh.receiveShadow = true;
+        mesh.userData.pieceId = pieceId;
+        parent.add(mesh);
+        const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x1b1f23, transparent: true, opacity: 0.55 }));
+        mesh.add(edges); mesh.userData.edges = edges;
+        clickableMeshes.push(mesh);
+        return mesh;
+      }
       const drawerItems = [];
       function buildDrawer(ids, x0, y0, zFront, dirZ) {
         const g = new THREE.Group();
@@ -1167,10 +1185,8 @@ function init3D() {
         const zContra = dirZ < 0 ? zBox0 : zBox0 + 450 - 15;
         const zTras = dirZ < 0 ? zBox0 + 450 - 15 : zBox0;
         const tag = m => { m.userData.drawerIdx = drawerItems.length; };
-        // Frente 780x230x15 com recorte cava 260x32 no topo
-        tag(addBoard(ids.frente, x0, y0, zF, 780, 198, 15, matBrancoTx, g));
-        tag(addBoard(ids.frente, x0, y0 + 198, zF, 260, 32, 15, matBrancoTx, g));
-        tag(addBoard(ids.frente, x0 + 520, y0 + 198, zF, 260, 32, 15, matBrancoTx, g));
+        // Frente ÚNICA 780x230x15 com recorte cava 260x32 no topo
+        tag(addCavaFront(ids.frente, x0, y0, zF, 780, 230, 15, 260, 32, matBrancoTx, g));
         // Caixote (largura externa 758 = folga 21 mm/lado p/ corrediça oculta invisível; recuo 11 mm do x0 da frente)
         const bx = x0 + 11;
         tag(addBoard(ids.lat, bx, y0 + 8, zBox0, 15, 170, 450, matBrancoTx, g));
