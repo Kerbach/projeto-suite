@@ -23,6 +23,7 @@ Zona 1 - Divisoria;Gaveteiro Oculto;Laterais de Gaveta (3x pares);6;450;170;15;D
 Zona 1 - Divisoria;Gaveteiro Oculto;Traseiras + Contra-frentes Gaveta (6x);6;728;170;15;Duratex Branco Artico Tx;1C;Caixote largura externa 758 mm (folga 21 mm/lado p/ corredica oculta).
 Zona 1 - Divisoria;Gaveteiro Oculto;Fundos de Gaveta 6 mm (3x);3;744;440;6;Duratex Branco Artico Tx;Nenhuma;Encaixado em rasgo a 12 mm da base p/ corredica oculta invisivel.
 Zona 1 - Divisoria;Closet Face Norte;5 Prateleiras Alinhadas Vao Central (6 vaos, 535);5;535;527;15;Duratex Branco Artico Tx;1C;Vao central (535 mm): alinhadas as do vao 800 (y=491, 835, 1179, 1523, 1867) - 5x329 mm + vao inf 376 mm.
+Zona 1 - Divisoria;Closet Face Norte;Prateleira Inferior Cabideiro (1370 mm);1;1370;527;15;Duratex Branco Artico Tx;1C;y=330..345 (215 mm de altura util abaixo sobre a base y=115).
 Zona 1 - Divisoria;Closet Face Norte;Tampo Superior + Regua Teto (2x);2;1382;545;15;Duratex Branco Artico Tx;1C;y=2780 mm + regua ajuste 20 mm. Acesso tecnico fontes LED.
 Zona 1 - Divisoria;Base;Rodape / Base Recuada (2x);2;1194;100;18;Duratex Branco Artico Tx;1C;x=870..3257 (para no inicio da sapateira, 0..100 mm) + fechamento 30x100 mm.
 Zona 1 - Divisoria;Entrada Closet;Painel Fixo Superior Entrada Closet (Itapua);1;925;535;15;Duratex Itapua;4L;x=855..870, z=560..1485, y=2265..2800 (bandeira fixa sobre as portas).
@@ -37,6 +38,7 @@ Zona 2 - Armario Norte;Gaveteiro Oculto;Laterais de Gaveta (3x pares);6;450;170;
 Zona 2 - Armario Norte;Gaveteiro Oculto;Traseiras + Contra-frentes Gaveta (6x);6;728;170;15;Duratex Branco Artico Tx;1C;Caixote largura externa 758 mm (folga 21 mm/lado p/ corredica oculta).
 Zona 2 - Armario Norte;Gaveteiro Oculto;Fundos de Gaveta 6 mm (3x);3;744;440;6;Duratex Branco Artico Tx;Nenhuma;Encaixado em rasgo a 12 mm da base p/ corredica oculta invisivel.
 Zona 2 - Armario Norte;Caixaria Norte;5 Prateleiras Alinhadas Vao Central (6 vaos, 535);5;535;554;15;Duratex Branco Artico Tx;1C;Vao central (535 mm): alinhadas as do vao 800 (y=491, 835, 1179, 1523, 1867) - 5x329 mm + vao inf 376 mm.
+Zona 2 - Armario Norte;Caixaria Norte;Prateleira Inferior Cabideiro (1370 mm);1;1370;554;15;Duratex Branco Artico Tx;1C;y=330..345 (215 mm de altura util abaixo sobre a base y=115).
 Zona 2 - Armario Norte;Caixaria Norte;Tampo Superior + Regua Teto (2x);2;1382;527;15;Duratex Branco Artico Tx;1C;x=870..3635 + regua de ajuste 20 mm.
 Zona 2 - Armario Norte;Base;Rodape / Base Recuada (2x);2;1194;100;18;Duratex Branco Artico Tx;1C;x=870..3257 (para no inicio da sapateira, 0..100 mm) + fechamento 30x100 mm.
 Zona 2 - Fundos;Fundo;Fundo 6 mm contra alvenaria (2x);2;1382;2720;6;Duratex Branco Artico Tx;Nenhuma;z=0..6, encostado na parede Norte.
