@@ -13,7 +13,7 @@ Zona 1 - Divisoria;Closet Face Norte;Divisorias Verticais Closet (4x Inf + 4x Su
 Zona 1 - Divisoria;Closet Face Norte;Bases / Maleiros (905 / 535 / 1265);6;905;527;15;Duratex Branco Artico Tx;1C;Canaleta 12x8 mm recuada 35 mm para Perfil LED Stella 3000K.
 Zona 1 - Divisoria;Closet Face Norte;Prateleiras (3x) + Gaveteiro Blum (3x gav.);6;535;500;15;Duratex Branco Artico Tx;1C;3 gavetas inferiores c/ corredicas telescopicas amortecidas + 3 prateleiras.
 Zona 1 - Divisoria;Closet Face Norte;Tampo Superior + Regua Teto (2x);2;1382;545;15;Duratex Branco Artico Tx;1C;y=2780 mm + regua ajuste 20 mm. Acesso tecnico fontes LED.
-Zona 1 - Divisoria;Base;Rodape / Base Recuada (2x);2;1382;100;18;Duratex Branco Artico Tx;1C;Nivelamento e apoio no piso (0..100 mm).
+Zona 1 - Divisoria;Base;Rodape / Base Recuada (2x);2;1194;100;18;Duratex Branco Artico Tx;1C;x=870..3257 (para no inicio da sapateira, 0..100 mm) + fechamento 30x100 mm.
 Zona 1 - Divisoria;Entrada Closet;Painel Fixo Superior Entrada Closet (Itapua);1;925;535;15;Duratex Itapua;4L;x=855..870, z=560..1485, y=2265..2800 (bandeira fixa sobre as portas).
 Zona 1 - Divisoria;Entrada Closet;Portas de Correr Entrada Closet Itapua (2x);2;485;2245;15;Duratex Itapua;4L;Correm na face Oeste (x=813..855) na frente das laterais do closet. Prever desempenador + sobreposicao 45 mm.
 Zona 1 - Divisoria;Entrada Closet;Trilho Duplo + Bando Entrada Closet (2 vias);1;2045;45;42;Aluminio Anodizado / Fosco;Nenhuma;Trilho superior 2 vias fixado na face Oeste (x=813..855, y=2245..2290, z=0..2045).
@@ -22,7 +22,7 @@ Zona 2 - Armario Norte;Caixaria Norte;Divisorias Verticais Norte (4x Inf + 4x Su
 Zona 2 - Armario Norte;Caixaria Norte;Bases / Maleiros (905 / 535 / 1265);6;905;554;15;Duratex Branco Artico Tx;1C;Canaleta 12x8 mm para Perfil LED Stella 3000K.
 Zona 2 - Armario Norte;Caixaria Norte;Prateleiras (3x) + Gaveteiro Blum (3x gav.);6;535;500;15;Duratex Branco Artico Tx;1C;3 gavetas c/ corredicas telescopicas amortecidas + 3 prateleiras.
 Zona 2 - Armario Norte;Caixaria Norte;Tampo Superior + Regua Teto (2x);2;1382;527;15;Duratex Branco Artico Tx;1C;x=870..3635 + regua de ajuste 20 mm.
-Zona 2 - Armario Norte;Base;Rodape / Base Recuada (2x);2;1382;100;18;Duratex Branco Artico Tx;1C;Nivelamento (0..100 mm).
+Zona 2 - Armario Norte;Base;Rodape / Base Recuada (2x);2;1194;100;18;Duratex Branco Artico Tx;1C;x=870..3257 (para no inicio da sapateira, 0..100 mm) + fechamento 30x100 mm.
 Zona 2 - Fundos;Fundo;Fundo 6 mm contra alvenaria (2x);2;1382;2720;6;Duratex Branco Artico Tx;Nenhuma;z=0..6, encostado na parede Norte.
 Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Laterais Sapateira (2x Inf + 2x Sup);4;396;2150;15;Duratex Branco Artico Tx;1C;x=3239..3635 (inclui 40 mm p/ embutir trilhos e portas), sem LED interno.
 Zona 2 - Torre Sapateira;Torre Sapateira (fundo);10 Prateleiras Sapateira (350 mm uteis);10;895;350;15;Duratex Branco Artico Tx;1C;x=3279..3629 (350 mm uteis atras dos trilhos), 10x175 mm uteis + vao inf 200 mm.
