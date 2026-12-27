@@ -731,8 +731,9 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
         });
         for (let g = 0; g < 3; g++) {
           const gy = 2800 - (120 + g*240) - 230;
-          content += pieceRect('Z1B-4', ox+mm(25), oy+mm(gy), mm(780), mm(230), '#e2e8f0', g===1?'Gaveteiro Blum (cava)':'', '');
-          content += `<rect x="${ox+mm(25+260)}" y="${oy+mm(gy)}" width="${mm(260)}" height="${mm(32)}" fill="#1e293b" opacity="0.78" pointer-events="none"/>`;
+          content += pieceRect('Z1B-4', ox+mm(25), oy+mm(gy+32), mm(780), mm(198), '#e2e8f0', g===1?'Gaveteiro Blum (cava)':'', '');
+          content += pieceRect('Z1B-4', ox+mm(25), oy+mm(gy), mm(260), mm(32), '#e2e8f0', '', '');
+          content += pieceRect('Z1B-4', ox+mm(25+520), oy+mm(gy), mm(260), mm(32), '#e2e8f0', '', '');
         }
         for (let i = 1; i <= 5; i++) {
           content += pieceRect('Z1B-4P', ox+mm(830), oy+mm(2800 - (115 + i*351.67) - 15), mm(535), mm(15), '#f1f5f9', i===3?'6 vãos':'', '');
@@ -752,8 +753,9 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
         });
         for (let g = 0; g < 3; g++) {
           const gy = 2800 - (120 + g*240) - 230;
-          content += pieceRect('Z2-3G', ox+mm(25), oy+mm(gy), mm(780), mm(230), '#e2e8f0', g===1?'Gaveteiro Blum (cava)':'', '');
-          content += `<rect x="${ox+mm(25+260)}" y="${oy+mm(gy)}" width="${mm(260)}" height="${mm(32)}" fill="#1e293b" opacity="0.78" pointer-events="none"/>`;
+          content += pieceRect('Z2-3G', ox+mm(25), oy+mm(gy+32), mm(780), mm(198), '#e2e8f0', g===1?'Gaveteiro Blum (cava)':'', '');
+          content += pieceRect('Z2-3G', ox+mm(25), oy+mm(gy), mm(260), mm(32), '#e2e8f0', '', '');
+          content += pieceRect('Z2-3G', ox+mm(25+520), oy+mm(gy), mm(260), mm(32), '#e2e8f0', '', '');
         }
         for (let i = 1; i <= 5; i++) {
           content += pieceRect('Z2-3P', ox+mm(830), oy+mm(2800 - (115 + i*351.67) - 15), mm(535), mm(15), '#f1f5f9', i===3?'6 vãos':'', '');
@@ -1146,13 +1148,12 @@ function init3D() {
         addBoard('Z1B-3', v[0], 100, 1485, v[1], 15, 527, matBranco);
         addBoard('Z1B-3', v[0], 2210, 1485, v[1], 15, 527, matBranco);
       });
-      // Vão Esquerdo/Entrada (800 mm): 3 gavetas (230 mm cada) + puxador cava topo + 4 prateleiras (~329 mm)
+      // Vão Esquerdo/Entrada (800 mm): 3 gavetas (230 mm cada) c/ corte cava oco no topo (260×32 mm) + 4 prateleiras (~329 mm)
       for (let g = 0; g < 3; g++) {
         const gy = 120 + g * 240;
-        addBoard('Z1B-4', 895, gy, 1500, 780, 230, 500, matBrancoTx);
-        const cava = new THREE.Mesh(new THREE.BoxGeometry(M(260), M(32), M(12)), matPreto);
-        cava.position.set(M(895 + 390), M(gy + 230 - 16), M(1497));
-        scene3D.add(cava);
+        addBoard('Z1B-4', 895, gy, 1500, 780, 198, 500, matBrancoTx);
+        addBoard('Z1B-4', 895, gy + 198, 1500, 260, 32, 500, matBrancoTx);
+        addBoard('Z1B-4', 895 + 520, gy + 198, 1500, 260, 32, 500, matBrancoTx);
       }
       [835, 1179, 1523, 1867].forEach(py => addBoard('Z1B-4', 885, py, 1485, 800, 15, 527, matBranco));
       // Vão Central (535 mm): base + 5 prateleiras formando 6 vãos iguais (~337 mm úteis)
@@ -1182,10 +1183,9 @@ function init3D() {
       });
       for (let g = 0; g < 3; g++) {
         const gy = 120 + g * 240;
-        addBoard('Z2-3G', 895, gy, 40, 780, 230, 500, matBrancoTx);
-        const cava = new THREE.Mesh(new THREE.BoxGeometry(M(260), M(32), M(12)), matPreto);
-        cava.position.set(M(895 + 390), M(gy + 230 - 16), M(543));
-        scene3D.add(cava);
+        addBoard('Z2-3G', 895, gy, 40, 780, 198, 500, matBrancoTx);
+        addBoard('Z2-3G', 895, gy + 198, 40, 260, 32, 500, matBrancoTx);
+        addBoard('Z2-3G', 895 + 520, gy + 198, 40, 260, 32, 500, matBrancoTx);
       }
       [835, 1179, 1523, 1867].forEach(py => addBoard('Z2-3G', 885, py, 6, 800, 15, 554, matBranco));
       for (let i = 1; i <= 5; i++) addBoard('Z2-3P', 1700, Math.round(115 + i * 351.67 - 15), 6, 535, 15, 554, matBranco);
