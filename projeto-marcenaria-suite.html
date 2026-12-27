@@ -434,7 +434,7 @@ function renderEstimativa() {
       { id: 'Z1B-6', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Base', peca: 'Rodapé / Base Recuada (2x)', qtd: 2, l: 1194, a: 100, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: '1C', obs: 'x=870..3257 (para no início da sapateira, 0..100 mm) + fechamento 30×100 mm.' },
       { id: 'Z1C-1', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Entrada Closet', peca: 'Painel Fixo Superior Entrada Closet (Itapuã)', qtd: 1, l: 925, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=855..870, z=560..1485, y=2265..2800 (bandeira fixa sobre as portas).' },
       { id: 'Z1C-2', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Entrada Closet', peca: 'Portas de Correr Entrada Closet Itapuã (2x)', qtd: 2, l: 485, a: 2245, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'Correm na face Oeste (x=813..855) na frente das laterais do closet. Prever desempenador + sobreposição 45 mm.' },
-      { id: 'Z1C-3', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Entrada Closet', peca: 'Trilho Duplo + Bandô Entrada Closet (2 vias)', qtd: 1, l: 2045, a: 45, e: 42, mat: 'Alumínio Anodizado / Fosco', cor: '#b8c0c8', fita: 'Nenhuma', obs: 'Trilho superior 2 vias fixado na face Oeste (x=813..855, y=2245..2290, z=0..2045).' },
+      { id: 'Z1C-3', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Entrada Closet', peca: 'Bandô Itapuã + Trilho Duplo Entrada Closet (2 vias)', qtd: 1, l: 2045, a: 45, e: 42, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'Trilho superior 2 vias oculto por bandô em Duratex Itapuã na face Oeste (x=813..855, y=2245..2290, z=0..2045).' },
 
       // Zona 2 - Armário Parede Norte (ESPELHO da face do closet da divisória)
       { id: 'Z2-1', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste (Inf. 2265 + Sup. 535)', qtd: 2, l: 560, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=855..870, z=0..560. Alinhado ao topo da divisória.' },
@@ -1268,7 +1268,7 @@ function init3D() {
       const sapDoorS = addBoard('Z2-13', 3261, 120, 1005, 15, 2088, 465, matNodo, doorsGroup);
       // Entrada do Closet: Fixo superior (y=2265..2800) + Trilho duplo Oeste (x=813..855) + 2 portas Itapuã
       addBoard('Z1C-1', 855, 2265, 560, 15, 535, 925, matNodo, doorsGroup);
-      addBoard('Z1C-3', 813, 2245, 0, 42, 45, 2045, matMetal, doorsGroup);
+      addBoard('Z1C-3', 813, 2245, 0, 42, 45, 2045, matNodo, doorsGroup);
       const closetDoorN = addBoard('Z1C-2', 815, 10, 560, 15, 2245, 485, matNodo, doorsGroup);
       const closetDoorS = addBoard('Z1C-2', 835, 10, 1000, 15, 2245, 485, matNodo, doorsGroup);
       let doorsOpen = false, doorsAnim = 0;

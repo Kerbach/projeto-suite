@@ -28,7 +28,7 @@ Zona 1 - Divisoria;Closet Face Norte;Tampo Superior + Regua Teto (2x);2;1382;545
 Zona 1 - Divisoria;Base;Rodape / Base Recuada (2x);2;1194;100;18;Duratex Branco Artico Tx;1C;x=870..3257 (para no inicio da sapateira, 0..100 mm) + fechamento 30x100 mm.
 Zona 1 - Divisoria;Entrada Closet;Painel Fixo Superior Entrada Closet (Itapua);1;925;535;15;Duratex Itapua;4L;x=855..870, z=560..1485, y=2265..2800 (bandeira fixa sobre as portas).
 Zona 1 - Divisoria;Entrada Closet;Portas de Correr Entrada Closet Itapua (2x);2;485;2245;15;Duratex Itapua;4L;Correm na face Oeste (x=813..855) na frente das laterais do closet. Prever desempenador + sobreposicao 45 mm.
-Zona 1 - Divisoria;Entrada Closet;Trilho Duplo + Bando Entrada Closet (2 vias);1;2045;45;42;Aluminio Anodizado / Fosco;Nenhuma;Trilho superior 2 vias fixado na face Oeste (x=813..855, y=2245..2290, z=0..2045).
+Zona 1 - Divisoria;Entrada Closet;Bando Itapua + Trilho Duplo Entrada Closet (2 vias);1;2045;45;42;Duratex Itapua;4L;Trilho superior 2 vias oculto por bando em Duratex Itapua na face Oeste (x=813..855, y=2245..2290, z=0..2045).
 Zona 2 - Armario Norte;Topo Corredor Oeste;Topo Lateral Oeste (Inf. 2265 + Sup. 535);2;560;2265;15;Duratex Itapua;4L;x=855..870, z=0..560. Alinhado ao topo da divisoria.
 Zona 2 - Armario Norte;Caixaria Norte;Divisorias Verticais Norte (4x Inf + 4x Sup);8;554;2150;15;Duratex Branco Artico Tx;1C;z=6..560. Espelho da divisoria (vaos 800 / 535 / 1370).
 Zona 2 - Armario Norte;Caixaria Norte;Bases / Maleiros (800 / 535 / 1370);6;1370;554;15;Duratex Branco Artico Tx;1C;Canaleta 12x8 mm para Perfil LED Stella 3000K.
