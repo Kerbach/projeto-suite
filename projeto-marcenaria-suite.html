@@ -428,7 +428,7 @@ function renderEstimativa() {
 
       // Zona 2 - Torre Sapateira (350 mm de área útil / 356 mm total c/ fundo 6 mm)
       { id: 'Z2-8', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Laterais Sapateira (2x Inf + 2x Sup)', qtd: 4, l: 356, a: 2150, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f8fafc', fita: '1C', obs: 'Canaleta vertical 45° nas laterais para Perfil LED Stella 3000K.' },
-      { id: 'Z2-9', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Base + 10 Prateleiras + Maleiro', qtd: 12, l: 895, a: 350, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: 'Base y=100 + vão inf. 150 + 10×180 mm úteis + maleiro y=2215 (550 mm).' },
+      { id: 'Z2-9', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Base + 10 Prateleiras + Maleiro', qtd: 12, l: 895, a: 350, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: 'Base y=100 + vão inf. 200 + 10×175 mm úteis + maleiro y=2215 (550 mm).' },
       { id: 'Z2-10', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Tampo + Régua Teto Sapateira', qtd: 1, l: 356, a: 925, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#cbd5e1', fita: '1C', obs: 'x=3279..3635, y=2780 + régua 20 mm.' },
       { id: 'Z2-11', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Rodapé Sapateira', qtd: 1, l: 895, a: 100, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: '1C', obs: 'Base recuada 0..100 mm.' },
       { id: 'Z2-12', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Fundo 6 mm Sapateira', qtd: 1, l: 895, a: 2720, e: 6, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'x=3629..3635 contra a parede Leste.' },
@@ -737,7 +737,7 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
         content += `<line x1="${ox+mm(903)}" y1="${oy+mm(600)}" x2="${ox+mm(903)}" y2="${oy+mm(2730)}" stroke="#facc15" stroke-width="3" pointer-events="none"/>`;
         content += pieceRect('Z2-9', ox+mm(15), oy+mm(2800-2215-15), mm(895), mm(15), '#f1f5f9', 'Maleiro (550 mm)', '');
         for (let i = 0; i < 10; i++) {
-          content += pieceRect('Z2-9', ox+mm(15), oy+mm(2800-(265+i*195)-15), mm(895), mm(15), '#f1f5f9', i===4?'10 Prateleiras (180 mm úteis)':'', '');
+          content += pieceRect('Z2-9', ox+mm(15), oy+mm(2800-(315+i*190)-15), mm(895), mm(15), '#f1f5f9', i===4?'10 Prateleiras (175 mm úteis)':'', '');
         }
         content += pieceRect('Z2-11', ox, oy+mm(2700), w, mm(100), '#cbd5e1', 'Rodapé 100', '');
       } else if (elevId === 'parede-tv') {
@@ -1143,7 +1143,7 @@ function init3D() {
       addBoard('Z2-8', 3279, 0, 1470, 356, 2780, 15, matBranco);
       addBoard('Z2-11', 3309, 0, 575, 320, 100, 895, matBrancoTx);
       addBoard('Z2-9', 3279, 100, 575, 350, 15, 895, matBranco);
-      for (let i = 0; i < 10; i++) addBoard('Z2-9', 3279, 265 + i*195, 575, 350, 15, 895, matBranco);
+      for (let i = 0; i < 10; i++) addBoard('Z2-9', 3279, 315 + i*190, 575, 350, 15, 895, matBranco);
       addBoard('Z2-9', 3279, 2215, 575, 350, 15, 895, matBranco);
       addBoard('Z2-12', 3629, 0, 575, 6, 2780, 895, matBrancoTx);
       addBoard('Z2-10', 3279, 2780, 560, 356, 20, 925, matBrancoTx);
