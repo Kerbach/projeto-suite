@@ -312,6 +312,8 @@ function renderEstimativa() {
         <button class="chip" type="button" id="t-walls" aria-pressed="true">Paredes transparentes</button>
         <button class="chip" type="button" id="t-bed" aria-pressed="true">Cama</button>
         <button class="chip" type="button" id="t-curtain" aria-pressed="true">Cortina: Fechada</button>
+        <button class="chip" type="button" id="t-doors" aria-pressed="false">Portas: Fechadas</button>
+        <button class="chip" type="button" id="t-doors-vis" aria-pressed="true">Ver Portas</button>
         <button class="chip" type="button" id="t-dims" aria-pressed="true">Medidas 3D</button>
         <button class="chip" type="button" id="t-trena" aria-pressed="false" title="Atalho: tecla M">Trena (M)</button>
         <button class="chip" type="button" id="t-trena-clr" style="display:none">Limpar trena</button>
@@ -416,6 +418,9 @@ function renderEstimativa() {
       { id: 'Z1B-4', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Prateleiras (3x) + Gaveteiro Blum (3x gav.)', qtd: 6, l: 535, a: 500, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: '3 gavetas inferiores c/ corrediças telescópicas amortecidas + 3 prateleiras.' },
       { id: 'Z1B-5', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Closet Face Norte', peca: 'Tampo Superior + Régua Teto (2x)', qtd: 2, l: 1382, a: 545, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#cbd5e1', fita: '1C', obs: 'y=2780 mm + régua ajuste 20 mm. Acesso técnico fontes LED.' },
       { id: 'Z1B-6', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Base', peca: 'Rodapé / Base Recuada (2x)', qtd: 2, l: 1382, a: 100, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: '1C', obs: 'Nivelamento e apoio no piso (0..100 mm).' },
+      { id: 'Z1C-1', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Entrada Closet', peca: 'Painel Fixo Superior Entrada Closet (Itapuã)', qtd: 1, l: 925, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=855..870, z=560..1485, y=2265..2800 (bandeira fixa sobre as portas).' },
+      { id: 'Z1C-2', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Entrada Closet', peca: 'Portas de Correr Entrada Closet Itapuã (2x)', qtd: 2, l: 485, a: 2245, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'Correm na face Oeste (x=813..855) na frente das laterais do closet. Prever desempenador + sobreposição 45 mm.' },
+      { id: 'Z1C-3', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Entrada Closet', peca: 'Trilho Duplo + Bandô Entrada Closet (2 vias)', qtd: 1, l: 2045, a: 45, e: 42, mat: 'Alumínio Anodizado / Fosco', cor: '#b8c0c8', fita: 'Nenhuma', obs: 'Trilho superior 2 vias fixado na face Oeste (x=813..855, y=2245..2290, z=0..2045).' },
 
       // Zona 2 - Armário Parede Norte (ESPELHO da face do closet da divisória)
       { id: 'Z2-1', elev: 'armario-norte', zona: 'Zona 2 - Armário Norte', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste (Inf. 2265 + Sup. 535)', qtd: 2, l: 560, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=855..870, z=0..560. Alinhado ao topo da divisória.' },
@@ -427,11 +432,13 @@ function renderEstimativa() {
       { id: 'Z2-7', elev: 'armario-norte', zona: 'Zona 2 - Fundos', modulo: 'Fundo', peca: 'Fundo 6 mm contra alvenaria (2x)', qtd: 2, l: 1382, a: 2720, e: 6, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'z=0..6, encostado na parede Norte.' },
 
       // Zona 2 - Torre Sapateira (350 mm de área útil / 356 mm total c/ fundo 6 mm)
-      { id: 'Z2-8', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Laterais Sapateira (2x Inf + 2x Sup)', qtd: 4, l: 356, a: 2150, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f8fafc', fita: '1C', obs: 'Canaleta vertical 45° nas laterais para Perfil LED Stella 3000K.' },
+      { id: 'Z2-8', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Laterais Sapateira (2x Inf + 2x Sup)', qtd: 4, l: 356, a: 2150, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f8fafc', fita: '1C', obs: 'x=3279..3635, sem LED interno.' },
       { id: 'Z2-9', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Base + 10 Prateleiras + Maleiro', qtd: 12, l: 895, a: 350, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f1f5f9', fita: '1C', obs: 'Base y=100 + vão inf. 200 + 10×175 mm úteis + maleiro y=2215 (550 mm).' },
       { id: 'Z2-10', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Tampo + Régua Teto Sapateira', qtd: 1, l: 356, a: 925, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#cbd5e1', fita: '1C', obs: 'x=3279..3635, y=2780 + régua 20 mm.' },
       { id: 'Z2-11', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Rodapé Sapateira', qtd: 1, l: 895, a: 100, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: '1C', obs: 'Base recuada 0..100 mm.' },
       { id: 'Z2-12', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Torre Sapateira (fundo)', peca: 'Fundo 6 mm Sapateira', qtd: 1, l: 895, a: 2720, e: 6, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'x=3629..3635 contra a parede Leste.' },
+      { id: 'Z2-13', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Portas Sapateira', peca: 'Portas de Correr Sapateira Itapuã (2x)', qtd: 2, l: 465, a: 2095, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'y=110..2205 (abaixo do maleiro, que fica aberto). Sobreposição central 35 mm.' },
+      { id: 'Z2-14', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Portas Sapateira', peca: 'Trilhos 2 Vias Sapateira (Sup + Inf)', qtd: 2, l: 895, a: 38, e: 12, mat: 'Alumínio Anodizado / Fosco', cor: '#b8c0c8', fita: 'Nenhuma', obs: 'Trilho inferior (sobre base y=100) + trilho superior (sob maleiro y=2215), 2 vias.' },
 
       // Zona 3 - Parede Sul (V4 Orgânico Curvo em L com LED Indireto + Painel Branco Ártico até o piso, SEM rack)
       { id: 'Z3-1', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Faixa Vertical Esquerda Itapuã c/ Frisos', qtd: 1, l: 600, a: 2800, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=925..1525, y=0..2800 (emenda 2265 mm). 3 frisos verticais sutis (sem ripado).' },
@@ -450,14 +457,14 @@ const ZONES = [
   { id: 'cabeceira', nome: 'Cabeceira (V4)', sub: 'Painel liso Itapuã + mesas off-white/dourado', cam: 'cabeceira' },
   { id: 'closet-divisoria', nome: 'Closet — divisória', sub: 'Gaveteiro Blum + LED 3000K', cam: 'divisoria' },
   { id: 'armario-norte', nome: 'Closet — parede Norte', sub: 'Espelho + gaveteiro Blum + LED', cam: 'norte' },
-  { id: 'sapateira', nome: 'Torre sapateira', sub: 'Fundo do corredor + LED 45°', cam: 'sapateira' },
+  { id: 'sapateira', nome: 'Torre sapateira', sub: 'Fundo do corredor · Portas de correr Itapuã', cam: 'sapateira' },
   { id: 'parede-tv', nome: 'Parede da TV (V4)', sub: 'Arco orgânico LED + painel claro (sem rack)', cam: 'tv' }
 ];
 const ELEV_TITLES = {
   'cabeceira': 'Cabeceira V4 — Painel Liso Itapuã + Mesas Off-White/Dourado (sem ripado)',
   'closet-divisoria': 'Divisória — face do closet (Gaveteiro Blum + LED 3000K)',
   'armario-norte': 'Armário Norte — espelho da divisória (Gaveteiro Blum + LED)',
-  'sapateira': 'Torre sapateira — vista do corredor (LED vertical 45°)',
+  'sapateira': 'Torre sapateira — vista do corredor (portas de correr Itapuã, sem LED)',
   'parede-tv': 'Parede Sul V4 — Moldura L Orgânica Itapuã c/ LED + Painel Claro (Sem Rack)'
 };
 const CAMS = {
@@ -731,15 +738,16 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
         const w = mm(925);
         content += pieceRect('Z2-12', ox, oy, w, mm(2800), '#e2e8f0', '', '');
         content += pieceRect('Z2-10', ox, oy, w, mm(20), '#cbd5e1', 'Tampo + Régua', '');
-        content += pieceRect('Z2-8', ox, oy+mm(20), mm(15), mm(2720), '#f8fafc', '', '');
-        content += pieceRect('Z2-8', ox+mm(910), oy+mm(20), mm(15), mm(2720), '#f8fafc', '', '');
-        content += `<line x1="${ox+mm(22)}" y1="${oy+mm(600)}" x2="${ox+mm(22)}" y2="${oy+mm(2730)}" stroke="#facc15" stroke-width="3" pointer-events="none"/>`;
-        content += `<line x1="${ox+mm(903)}" y1="${oy+mm(600)}" x2="${ox+mm(903)}" y2="${oy+mm(2730)}" stroke="#facc15" stroke-width="3" pointer-events="none"/>`;
+        content += pieceRect('Z2-8', ox, oy+mm(20), mm(15), mm(2680), '#f8fafc', '', '');
+        content += pieceRect('Z2-8', ox+mm(910), oy+mm(20), mm(15), mm(2680), '#f8fafc', '', '');
         content += pieceRect('Z2-9', ox+mm(15), oy+mm(2800-2215-15), mm(895), mm(15), '#f1f5f9', 'Maleiro (550 mm)', '');
         for (let i = 0; i < 10; i++) {
           content += pieceRect('Z2-9', ox+mm(15), oy+mm(2800-(315+i*190)-15), mm(895), mm(15), '#f1f5f9', i===4?'10 Prateleiras (175 mm úteis)':'', '');
         }
         content += pieceRect('Z2-11', ox, oy+mm(2700), w, mm(100), '#cbd5e1', 'Rodapé 100', '');
+        content += `<rect x="${ox+mm(15)}" y="${oy+mm(2800-2205)}" width="${mm(465)}" height="${mm(2095)}" fill="#c8ae8d" fill-opacity="0.22" stroke="#8c7150" stroke-width="1.5" stroke-dasharray="6 4" pointer-events="none"/>`;
+        content += `<rect x="${ox+mm(445)}" y="${oy+mm(2800-2205)}" width="${mm(465)}" height="${mm(2095)}" fill="#c8ae8d" fill-opacity="0.22" stroke="#8c7150" stroke-width="1.5" stroke-dasharray="6 4" pointer-events="none"/>`;
+        content += `<text x="${ox+mm(462)}" y="${oy+mm(2800-1150)}" font-size="11" font-weight="700" fill="#6b5235" text-anchor="middle" pointer-events="none">2 Portas de Correr Itapuã (trilhos sup./inf.)</text>`;
       } else if (elevId === 'parede-tv') {
         // Fundo Itapua (x=0..2710) ate a parede Leste + Painel Branco Artico avancado (x=600..2710)
         content += pieceRect('Z3-1', ox, oy, mm(600), mm(2800), '#c8ae8d', 'Faixa Vert. Itapuã', '600×2800');
@@ -1048,7 +1056,7 @@ function init3D() {
       scene3D.add(winMesh);
 
       // Helper to add clickable board (x0, y0, z0 = min corner in mm; dx, dy, dz = dimensions in mm)
-      function addBoard(pieceId, x0, y0, z0, dx, dy, dz, material) {
+      function addBoard(pieceId, x0, y0, z0, dx, dy, dz, material, parent = scene3D) {
         const geo = new THREE.BoxGeometry(M(dx), M(dy), M(dz));
         scaleUV(geo, dx, dy, dz);
         const mesh = new THREE.Mesh(geo, material.clone());
@@ -1056,11 +1064,12 @@ function init3D() {
         mesh.castShadow = true;
         mesh.receiveShadow = true;
         mesh.userData.pieceId = pieceId;
-        scene3D.add(mesh);
+        parent.add(mesh);
         const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x1b1f23, transparent: true, opacity: 0.55 }));
         mesh.add(edges);
         mesh.userData.edges = edges;
         clickableMeshes.push(mesh);
+        return mesh;
       }
 
       // Helper para chapas com cantos arredondados (CNC / curvas modernas)
@@ -1147,6 +1156,32 @@ function init3D() {
       addBoard('Z2-9', 3279, 2215, 575, 350, 15, 895, matBranco);
       addBoard('Z2-12', 3629, 0, 575, 6, 2780, 895, matBrancoTx);
       addBoard('Z2-10', 3279, 2780, 560, 356, 20, 925, matBrancoTx);
+
+      // === PORTAS DE CORRER (SAPATEIRA + ENTRADA DO CLOSET) ===
+      const doorsGroup = new THREE.Group();
+      scene3D.add(doorsGroup);
+      // Sapateira: trilhos 2 vias (y=100..112 e y=2203..2215) + 2 portas Itapuã (maleiro aberto acima)
+      addBoard('Z2-14', 3241, 100, 575, 38, 12, 895, matMetal, doorsGroup);
+      addBoard('Z2-14', 3241, 2203, 575, 38, 12, 895, matMetal, doorsGroup);
+      const sapDoorN = addBoard('Z2-13', 3243, 107, 575, 15, 2098, 465, matNodo, doorsGroup);
+      const sapDoorS = addBoard('Z2-13', 3261, 107, 1005, 15, 2098, 465, matNodo, doorsGroup);
+      // Entrada do Closet: Fixo superior (y=2265..2800) + Trilho duplo Oeste (x=813..855) + 2 portas Itapuã
+      addBoard('Z1C-1', 855, 2265, 560, 15, 535, 925, matNodo, doorsGroup);
+      addBoard('Z1C-3', 813, 2245, 0, 42, 45, 2045, matMetal, doorsGroup);
+      const closetDoorN = addBoard('Z1C-2', 815, 10, 560, 15, 2245, 485, matNodo, doorsGroup);
+      const closetDoorS = addBoard('Z1C-2', 835, 10, 1000, 15, 2245, 485, matNodo, doorsGroup);
+      let doorsOpen = false, doorsAnim = 0;
+      $('#t-doors').addEventListener('click', e => {
+        doorsOpen = !doorsOpen;
+        e.currentTarget.setAttribute('aria-pressed', doorsOpen);
+        e.currentTarget.textContent = doorsOpen ? 'Portas: Abertas' : 'Portas: Fechadas';
+      });
+      $('#t-doors-vis').addEventListener('click', e => {
+        const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+        e.currentTarget.setAttribute('aria-pressed', on);
+        e.currentTarget.textContent = on ? 'Ver Portas' : 'Portas Ocultas';
+        doorsGroup.visible = on;
+      });
       [ {x1:895,x2:1780,y:2050}, {x1:2365,x2:3610,y:2050}, {x1:2365,x2:3610,y:1080} ].forEach(r => {
         const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, M(r.x2-r.x1), 12), matMetal);
         rod.rotation.z = Math.PI/2;
@@ -1330,8 +1365,6 @@ function init3D() {
   addLedBar(2250, 2204, 1525, 2700, 10, 14, glowMat); // LED sob maleiro Divisória
   addLedBar(2985, 1074, 520, 1240, 10, 14, glowMat); // LED cabideiro duplo Norte
   addLedBar(2985, 1074, 1525, 1240, 10, 14, glowMat); // LED cabideiro duplo Divisória
-  addLedBar(3299, 1150, 585, 14, 2100, 14, glowMat); // Sapateira LED vertical 45° Esq
-  addLedBar(3299, 1150, 1460, 14, 2100, 14, glowMat); // Sapateira LED vertical 45° Dir
 
   // 2. Cabeceira V4: 2 arandelas de leitura sobre as mesas de cabeceira
   [1135, 3370].forEach(ax => {
@@ -1714,6 +1747,13 @@ function init3D() {
       curtainScaleZ += (targetCurtain - curtainScaleZ) * (1 - Math.exp(-8 * dt));
       cNorth.scale.z = curtainScaleZ;
       cSouth.scale.z = curtainScaleZ;
+    }
+    const targetDoors = doorsOpen ? 1 : 0;
+    if (Math.abs(doorsAnim - targetDoors) > 0.001) {
+      doorsAnim += (targetDoors - doorsAnim) * (1 - Math.exp(-8 * dt));
+      closetDoorN.position.z = M(802.5 - 520 * doorsAnim);
+      closetDoorS.position.z = M(1242.5 + 520 * doorsAnim);
+      sapDoorN.position.z = M(807.5 + 430 * doorsAnim);
     }
     if (!walkState.active) controls3D.update();
     renderer3D.render(scene3D, camera3D);
