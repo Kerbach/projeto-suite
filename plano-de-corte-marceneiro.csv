@@ -21,9 +21,9 @@ Zona 2 - Armario Norte;Caixaria Norte;Prateleiras (3x) + Gaveteiro Blum (3x gav.
 Zona 2 - Armario Norte;Caixaria Norte;Tampo Superior + Regua Teto (2x);2;1382;527;15;Duratex Branco Artico Tx;1C;x=870..3635 + regua de ajuste 20 mm.
 Zona 2 - Armario Norte;Base;Rodape / Base Recuada (2x);2;1382;60;18;Duratex Branco Artico Tx;1C;Nivelamento (0..60 mm).
 Zona 2 - Fundos;Fundo;Fundo 6 mm contra alvenaria (2x);2;1382;2720;6;Duratex Branco Artico Tx;Nenhuma;z=0..6, encostado na parede Norte.
-Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Laterais Sapateira (2x Inf + 2x Sup);4;350;2150;15;Duratex Branco Artico Tx;1C;Canaleta vertical 45 graus nas laterais para Perfil LED Stella 3000K.
-Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Base + 10 Prateleiras + Maleiro;12;895;344;15;Duratex Branco Artico Tx;1C;Base y=60 + 10 prateleiras + maleiro y=2210.
-Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Tampo + Regua Teto Sapateira;1;350;925;15;Duratex Branco Artico Tx;1C;x=3285..3635, y=2780 + regua 20 mm.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Laterais Sapateira (2x Inf + 2x Sup);4;356;2150;15;Duratex Branco Artico Tx;1C;Canaleta vertical 45 graus nas laterais para Perfil LED Stella 3000K.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Base + 10 Prateleiras + Maleiro;12;895;350;15;Duratex Branco Artico Tx;1C;Base y=60 + 10 prateleiras + maleiro y=2210 (350 mm uteis).
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Tampo + Regua Teto Sapateira;1;356;925;15;Duratex Branco Artico Tx;1C;x=3279..3635, y=2780 + regua 20 mm.
 Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Rodape Sapateira;1;895;60;18;Duratex Branco Artico Tx;1C;Base recuada 0..60 mm.
 Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Fundo 6 mm Sapateira;1;895;2720;6;Duratex Branco Artico Tx;Nenhuma;x=3629..3635 contra a parede Leste.
 Zona 3 - Parede TV;Moldura L Organica;Faixa Vertical Esquerda Itapua c/ Frisos;1;600;2800;15;Duratex Itapua;4L;x=925..1525, y=0..2800 (emenda 2265 mm). 3 frisos verticais sutis (sem ripado).

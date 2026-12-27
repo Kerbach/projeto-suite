@@ -73,7 +73,7 @@
 
 ### Zona 2 — Armário Norte + Torre Sapateira
 - Espelho exato da face closet da divisória (`x = 855..3635`, `z = 0..560`), também com **gaveteiro de 3 gavetas** no vão central e **perfis LED Stella** internos.
-- **Torre Sapateira (`x = 3285..3635`, `z = 560..1485`, profundidade `350 mm`):** `10` prateleiras + maleiro + perfis LED `45°` internos.
+- **Torre Sapateira (`x = 3279..3635`, `z = 560..1485`, `350 mm` úteis / `356 mm` total):** `10` prateleiras + maleiro + perfis LED `45°` internos.
 
 ### Zona 3 — Parede Sul / TV (`x = 925..3635`, `z = 4673..4986`)
 - **Módulo Esquerdo (`x = 925..1375`, `450 mm`):** Painel fundo + **ripado vertical em Duratex Itapuã (`15 mm`)** até o teto (`10 ripas 30×15 mm`, emenda `2265 mm`).
