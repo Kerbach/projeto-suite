@@ -161,7 +161,8 @@ function renderEstimativa() {
   const sheetArea = 2.75 * 1.84;
   const catalog = [
     { mat: 'Duratex Itapuã', e: 15, unit: 510, faixa: 'R$ 494 – R$ 533', uso: 'Painel liso cabeceira piso-teto + moldura curva em L da TV', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Itapua+15mm' },
-    { mat: 'Duratex Branco Ártico Tx', e: 15, unit: 285, faixa: 'R$ 250 – R$ 320', uso: 'Caixaria closet, sapateira e 2 mesas de cabeceira (2 gavetas)', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+15mm' },
+    { mat: 'Duratex Branco Ártico Tx', e: 15, unit: 285, faixa: 'R$ 250 – R$ 320', uso: 'Caixaria closet, sapateira e prateleiras', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+15mm' },
+    { mat: 'Duratex Off-White Acetinado', e: 15, unit: 340, faixa: 'R$ 310 – R$ 380', uso: '2 Mesas de cabeceira (caixaria + gavetas)', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Off+White+15mm' },
     { mat: 'Duratex Branco Ártico Tx', e: 18, unit: 350, faixa: 'R$ 290 – R$ 490', uso: 'Miolo estrutural da divisória, painel interno TV e sarrafos', loja: 'Gasômetro Madeiras', url: 'https://www.madeirasgasometro.com.br/busca?q=Duratex+Branco+Artico+18mm' },
     { mat: 'Duratex Branco Ártico Tx', e: 6, unit: 225, faixa: 'R$ 200 – R$ 250', uso: 'Fundos 6 mm encaixados contra alvenaria', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+6mm' }
   ];
@@ -409,7 +410,13 @@ function renderEstimativa() {
       { id: 'Z1A-5', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul (Maleiro)', peca: 'Painel Maleiro Cabeceira Itapuã (Centro)', qtd: 1, l: 925, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1790..2715, y=2265..2800. Emenda planejada a 2265 mm.' },
       { id: 'Z1A-7', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Inferior (Itapuã)', qtd: 1, l: 560, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#bfa380', fita: '4L', obs: 'x=855..870, y=0..2265. Face visível do corredor.' },
       { id: 'Z1A-8', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Superior (Itapuã)', qtd: 1, l: 560, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#bfa380', fita: '4L', obs: 'x=855..870, y=2265..2800. Continuação superior do topo Oeste.' },
-      { id: 'Z1A-12', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Mesas de Cabeceira 2 Gavetas Off-White (2x)', qtd: 2, l: 480, a: 400, e: 15, mat: 'Duratex Branco Ártico Tx', cor: '#f6f7f4', fita: '4L', obs: 'Caixaria 480×400×400 mm (y=160..560) com 2 gavetas Blum Tandem + 4 puxadores concha dourados.' },
+      { id: 'Z1A-12', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Tampos + Bases Mesas de Cabeceira (4x)', qtd: 4, l: 480, a: 385, e: 15, mat: 'Duratex Off-White Acetinado', cor: '#f4eee3', fita: '4L', obs: 'Caixaria externa 480×400×400 mm (y=160..560) sobre base dourada.' },
+      { id: 'Z1A-12L', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Laterais Mesas de Cabeceira (4x)', qtd: 4, l: 385, a: 370, e: 15, mat: 'Duratex Off-White Acetinado', cor: '#f4eee3', fita: '1C', obs: 'Entre base (y=175) e tampo (y=545).' },
+      { id: 'Z1A-12B', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Fundos 6 mm Mesas de Cabeceira (2x)', qtd: 2, l: 450, a: 370, e: 6, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'z=2060..2066 contra o painel Itapuã.' },
+      { id: 'Z1A-12G', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Frentes de Gaveta Off-White (4x)', qtd: 4, l: 476, a: 197, e: 15, mat: 'Duratex Off-White Acetinado', cor: '#f4eee3', fita: '4L', obs: '2 gavetas por mesa c/ puxadores concha dourados e corrediça oculta 350 mm.' },
+      { id: 'Z1A-12GL', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Laterais Gaveta Mesa Cabeceira (8x)', qtd: 8, l: 350, a: 135, e: 15, mat: 'Duratex Off-White Acetinado', cor: '#f4eee3', fita: '1C', obs: 'Recuo 12 mm p/ corrediça oculta invisível Blum Tandem 350 mm.' },
+      { id: 'Z1A-12GT', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Traseiras + Contra-frentes Mesas (8x)', qtd: 8, l: 378, a: 135, e: 15, mat: 'Duratex Off-White Acetinado', cor: '#f4eee3', fita: '1C', obs: 'Caixote largura externa 408 mm (folga 21 mm/lado).' },
+      { id: 'Z1A-12GF', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Fundos 6 mm Gavetas Mesas (4x)', qtd: 4, l: 394, a: 340, e: 6, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'Encaixado sob o caixote p/ corrediça invisível.' },
       { id: 'Z1A-13', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Base Metálica Tubular Dourada (2x)', qtd: 2, l: 480, a: 400, e: 20, mat: 'Metalon Dourado / Latão', cor: '#d4af37', fita: 'Nenhuma', obs: 'Estrutura tubular 20×20 mm altura 160 mm (y=0..160) apoiada no piso.' },
 
       // Zona 1B - Divisória Face Closet
@@ -861,7 +868,8 @@ function renderEstimativa() {
   const sheetArea = 2.75 * 1.84;
   const catalog = [
     { mat: 'Duratex Itapuã', e: 15, unit: 510, faixa: 'R$ 494 – R$ 533', uso: 'Painel liso cabeceira piso-teto + moldura curva em L da TV', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Itapua+15mm' },
-    { mat: 'Duratex Branco Ártico Tx', e: 15, unit: 285, faixa: 'R$ 250 – R$ 320', uso: 'Caixaria closet, sapateira e 2 mesas de cabeceira (2 gavetas)', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+15mm' },
+    { mat: 'Duratex Branco Ártico Tx', e: 15, unit: 285, faixa: 'R$ 250 – R$ 320', uso: 'Caixaria closet, sapateira e prateleiras', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+15mm' },
+    { mat: 'Duratex Off-White Acetinado', e: 15, unit: 340, faixa: 'R$ 310 – R$ 380', uso: '2 Mesas de cabeceira (caixaria + gavetas)', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Off+White+15mm' },
     { mat: 'Duratex Branco Ártico Tx', e: 18, unit: 350, faixa: 'R$ 290 – R$ 490', uso: 'Miolo estrutural da divisória, painel interno TV e sarrafos', loja: 'Gasômetro Madeiras', url: 'https://www.madeirasgasometro.com.br/busca?q=Duratex+Branco+Artico+18mm' },
     { mat: 'Duratex Branco Ártico Tx', e: 6, unit: 225, faixa: 'R$ 200 – R$ 250', uso: 'Fundos 6 mm encaixados contra alvenaria', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+6mm' }
   ];
@@ -1053,6 +1061,7 @@ function init3D() {
       const matNodo = texMat(woodTex, 0.48, woodTex);
       const matBranco = texMat(brancoMapTex, 0.42);
       const matBrancoTx = texMat(brancoTxMapTex, 0.55);
+      const matOffWhite = new THREE.MeshStandardMaterial({ color: 0xf4eee3, map: melaminaTex('#f4eee3', '#e7decb', 41), roughness: 0.36, metalness: 0.03 });
       const matPreto = texMat(pretoMapTex, 0.38);
       const matGrafite = new THREE.MeshStandardMaterial({ color: 0x3b424c, roughness: 0.45, metalness: 0.05 });
       const matCouro = new THREE.MeshStandardMaterial({ color: 0xb87333, roughness: 0.65 });
@@ -1383,17 +1392,31 @@ function init3D() {
         addBoard('Z1A-13', cx, 0, 2444, 480, 16, 16, matGold);
         addBoard('Z1A-13', cx, 0, 2060, 16, 16, 400, matGold);
         addBoard('Z1A-13', cx + 464, 0, 2060, 16, 16, 400, matGold);
-        // Corpo Off-White 2 Gavetas (y=160..560)
-        addBoard('Z1A-12', cx, 160, 2060, 480, 400, 400, matBranco);
-        const seam = new THREE.Mesh(new THREE.BoxGeometry(M(476), M(3), M(4)), matGrafite);
-        seam.position.set(M(cx + 240), M(360), M(2460));
-        scene3D.add(seam);
-        [260, 460].forEach(py => {
+        // Caixaria real Off-White Acetinado (y=160..560, z=2060..2445) + 2 gavetas reais com puxador concha dourado
+        addBoard('Z1A-12', cx, 160, 2060, 480, 15, 385, matOffWhite);
+        addBoard('Z1A-12', cx, 545, 2060, 480, 15, 385, matOffWhite);
+        addBoard('Z1A-12L', cx, 175, 2060, 15, 370, 385, matOffWhite);
+        addBoard('Z1A-12L', cx + 465, 175, 2060, 15, 370, 385, matOffWhite);
+        addBoard('Z1A-12B', cx + 15, 175, 2060, 450, 370, 6, matBrancoTx);
+        [162, 362].forEach(gy => {
+          const g = new THREE.Group();
+          scene3D.add(g);
+          const tag = m => { m.userData.drawerIdx = drawerItems.length; };
+          tag(addBoard('Z1A-12G', cx + 2, gy, 2445, 476, 197, 15, matOffWhite, g));
+          tag(addBoard('Z1A-12GL', cx + 36, gy + 15, 2095, 15, 135, 350, matOffWhite, g));
+          tag(addBoard('Z1A-12GL', cx + 429, gy + 15, 2095, 15, 135, 350, matOffWhite, g));
+          tag(addBoard('Z1A-12GT', cx + 51, gy + 15, 2430, 378, 135, 15, matOffWhite, g));
+          tag(addBoard('Z1A-12GT', cx + 51, gy + 15, 2095, 378, 135, 15, matOffWhite, g));
+          tag(addBoard('Z1A-12GF', cx + 43, gy + 27, 2100, 394, 6, 340, matBrancoTx, g));
           const pull = new THREE.Mesh(new THREE.CylinderGeometry(M(26), M(26), M(14), 14, 1, false, 0, Math.PI), matGold);
           pull.rotation.z = Math.PI / 2;
           pull.rotation.y = Math.PI / 2;
-          pull.position.set(M(cx + 240), M(py), M(2462));
-          scene3D.add(pull);
+          pull.position.set(M(cx + 240), M(gy + 98), M(2462));
+          pull.userData.drawerIdx = drawerItems.length;
+          pull.userData.pieceId = 'Z1A-12G';
+          g.add(pull);
+          clickableMeshes.push(pull);
+          drawerItems.push({ group: g, open: false, anim: 0, dirZ: 1, dist: 280 });
         });
       });
 
@@ -1870,7 +1893,7 @@ function init3D() {
       const targetD = d.open ? 1 : 0;
       if (Math.abs(d.anim - targetD) > 0.001) {
         d.anim += (targetD - d.anim) * (1 - Math.exp(-9 * dt));
-        d.group.position.z = M(400 * d.dirZ * d.anim);
+        d.group.position.z = M((d.dist || 400) * d.dirZ * d.anim);
       }
     });
     if (!walkState.active && !freeLook.dragging) controls3D.update();

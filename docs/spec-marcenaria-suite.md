@@ -66,7 +66,7 @@
   - **Friso LED (`y = 1200..1220 mm`):** Perfil LED Stella embutido apontado para cima.
   - **Superior (`y = 1220..2800 mm`):** **Duratex Branco Ártico Tx (`15 mm`)** liso contínuo (`920 + 925 + 920 mm`), com emenda planejada a `2265 mm`, recebendo `2×` quadros minimalistas centralizados.
   - **Cabeceira Estofada Reta (`1600 × 650 × 100 mm`, `y = 550..1200 mm`):** Linho bege/fendi liso, cantos retos.
-  - **2× Criados-Mudos Flutuantes Retos (`480 × 260 × 400 mm`, `y = 320..580 mm`):** Cantos `90°`, **1 gaveta ampla cada** em Itapuã com corrediças ocultas **Blum Tandem Blumotion** e LED inferior.
+  - **2× Mesas de Cabeceira Off-White Acetinado (`480 × 400 × 400 mm`, `y = 160..560 mm` sobre base dourada):** caixaria real (`tampo, base, laterais 15 mm + fundo 6 mm`) + **2 gavetas reais por mesa** com **corrediças ocultas Blum Tandem 350 mm** e 4 puxadores concha dourados.
 - **Face Norte (Closet):**
   - Vãos `800 / 535 / 1370 mm` em **Duratex Branco Ártico Tx (`15 mm`)** (espelhado no Armário Norte):
     - **Vão Esquerdo / Entrada (`800 mm`):** `3` gavetas completas (`15 mm` frentes `780 × 230`, laterais `450 × 170`, traseira/contra-frente `728 × 170` + fundo `6 mm` `744 × 440`) com **puxador cava reta oca (`260 × 32 mm`)** e **corrediças telescópicas ocultas/invisíveis** sob o fundo + `4` prateleiras acima (`~329 mm` úteis).

@@ -6,7 +6,13 @@ Zona 1 - Divisoria;Cabeceira Face Sul (Maleiro);Painel Maleiro Cabeceira Itapua 
 Zona 1 - Divisoria;Cabeceira Face Sul (Maleiro);Painel Maleiro Cabeceira Itapua (Centro);1;925;535;15;Duratex Itapua;4L;x=1790..2715, y=2265..2800. Emenda planejada a 2265 mm.
 Zona 1 - Divisoria;Topo Corredor Oeste;Topo Lateral Oeste Inferior (Itapua);1;560;2265;15;Duratex Itapua;4L;x=855..870, y=0..2265. Face visivel do corredor.
 Zona 1 - Divisoria;Topo Corredor Oeste;Topo Lateral Oeste Superior (Itapua);1;560;535;15;Duratex Itapua;4L;x=855..870, y=2265..2800. Continuacao superior do topo Oeste.
-Zona 1 - Divisoria;Mesas de Cabeceira;Mesas de Cabeceira 2 Gavetas Off-White (2x);2;480;400;15;Duratex Branco Artico Tx;4L;Caixaria 480x400x400 mm (y=160..560) com 2 gavetas Blum Tandem + 4 puxadores concha dourados.
+Zona 1 - Divisoria;Mesas de Cabeceira;Tampos + Bases Mesas de Cabeceira (4x);4;480;385;15;Duratex Off-White Acetinado;4L;Caixaria externa 480x400x400 mm (y=160..560) sobre base dourada.
+Zona 1 - Divisoria;Mesas de Cabeceira;Laterais Mesas de Cabeceira (4x);4;385;370;15;Duratex Off-White Acetinado;1C;Entre base (y=175) e tampo (y=545).
+Zona 1 - Divisoria;Mesas de Cabeceira;Fundos 6 mm Mesas de Cabeceira (2x);2;450;370;6;Duratex Branco Artico Tx;Nenhuma;z=2060..2066 contra o painel Itapua.
+Zona 1 - Divisoria;Mesas de Cabeceira;Frentes de Gaveta Off-White (4x);4;476;197;15;Duratex Off-White Acetinado;4L;2 gavetas por mesa c/ puxadores concha dourados e corredica oculta 350 mm.
+Zona 1 - Divisoria;Mesas de Cabeceira;Laterais Gaveta Mesa Cabeceira (8x);8;350;135;15;Duratex Off-White Acetinado;1C;Recuo 12 mm p/ corredica oculta invisivel Blum Tandem 350 mm.
+Zona 1 - Divisoria;Mesas de Cabeceira;Traseiras + Contra-frentes Mesas (8x);8;378;135;15;Duratex Off-White Acetinado;1C;Caixote largura externa 408 mm (folga 21 mm/lado).
+Zona 1 - Divisoria;Mesas de Cabeceira;Fundos 6 mm Gavetas Mesas (4x);4;394;340;6;Duratex Branco Artico Tx;Nenhuma;Encaixado sob o caixote p/ corredica invisivel.
 Zona 1 - Divisoria;Mesas de Cabeceira;Base Metalica Tubular Dourada (2x);2;480;400;20;Metalon Dourado / Latao;Nenhuma;Estrutura tubular 20x20 mm altura 160 mm (y=0..160) apoiada no piso.
 Zona 1 - Divisoria;Miolo Estrutural;Fundo Estrutural Central (3x Inf + 3x Sup);6;922;2265;18;Duratex Branco Artico Tx;Nenhuma;z=2012..2030. Camara tecnica p/ sanca LED e tomadas.
 Zona 1 - Divisoria;Closet Face Norte;Divisorias Verticais Closet (4x Inf + 4x Sup);8;527;2150;15;Duratex Branco Artico Tx;1C;z=1485..2012. Divide os 3 vaos: 800 (entrada) / 535 / 1370 mm.
