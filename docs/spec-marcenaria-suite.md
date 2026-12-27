@@ -52,7 +52,7 @@
 | **Cabeceira (Leitura)** | `2×` Pendentes cilíndricos delgados sobre criados | Pendente cilíndrico preto/latão c/ LED focal | `2700K` | Interruptores individuais esquerdo e direito |
 | **Parede TV (Moldura 3 Lados)** | Topo + laterais esq./dir. do painel liso (`1655 × 2265 mm`) | Perfil Embutir `17×8 mm` + Fita LED `24V 10W/m` | `2700K` | Cena *Cinema* (moldura arquitetônica limpa, zero reflexo na tela) |
 | **Parede TV (Rack + Nichos)** | Sob o rack reto (`y = 215 mm`) + topo dos 4 nichos | Perfil Micro `12×8 mm` + Fita `4,8W/m` | `2700K` | Destaque decorativo + efeito flutuante |
-| **Closet (Armários)** | Sob maleiro (`y = 2210 mm`, `2× 2700 mm`) + cabideiro duplo (`y = 1080 mm`) | Perfil Embutir `12×8 mm` recuado `35 mm` da borda | `3000K` | Sensor de presença / porta (`IRC 90` p/ fidelidade de cor das roupas) |
+| **Closet (Armários)** | Sob maleiro (`y = 2210 mm`, `2× 2700 mm`) | Perfil Embutir `12×8 mm` recuado `35 mm` da borda | `3000K` | Sensor de presença / porta (`IRC 90` p/ fidelidade de cor das roupas) |
 | **Closet (Sapateira)** | Perfis verticais internos nas laterais frontais (`y = 60..2200 mm`) | Perfil `45°` interno nas 2 laterais | `3000K` | Acionamento conjunto com sensor do closet |
 | **Teto Corredor + Closet** | `6×` Spots embutidos + Perfil Linear L no forro (`x=420`, `z=1020`) | Mini Spot Stella No-Frame + Perfil Linear Embutido | `3000K` | Iluminação geral funcional do corredor e closet |
 
