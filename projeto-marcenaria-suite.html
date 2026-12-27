@@ -413,11 +413,11 @@ function renderEstimativa() {
       { id: 'Z1A-12', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Tampos + Bases Mesas de Cabeceira (4x)', qtd: 4, l: 480, a: 385, e: 15, mat: 'Duratex Off-White Acetinado', cor: '#f4eee3', fita: '4L', obs: 'Caixaria externa 480×400×400 mm (y=160..560) sobre base dourada.' },
       { id: 'Z1A-12L', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Laterais Mesas de Cabeceira (4x)', qtd: 4, l: 385, a: 370, e: 15, mat: 'Duratex Off-White Acetinado', cor: '#f4eee3', fita: '1C', obs: 'Entre base (y=175) e tampo (y=545).' },
       { id: 'Z1A-12B', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Fundos 6 mm Mesas de Cabeceira (2x)', qtd: 2, l: 450, a: 370, e: 6, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'z=2060..2066 contra o painel Itapuã.' },
-      { id: 'Z1A-12G', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Frentes de Gaveta Off-White (4x)', qtd: 4, l: 476, a: 197, e: 15, mat: 'Duratex Off-White Acetinado', cor: '#f4eee3', fita: '4L', obs: '2 gavetas por mesa c/ puxadores concha dourados e corrediça oculta 350 mm.' },
+      { id: 'Z1A-12G', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Frentes de Gaveta Off-White Provençal (4x)', qtd: 4, l: 476, a: 197, e: 15, mat: 'Duratex Off-White Acetinado', cor: '#f4eee3', fita: '4L', obs: '2 gavetas por mesa c/ rebaixo central estilo provençal (borda 32 mm), puxadores concha dourados e corrediça oculta 350 mm.' },
       { id: 'Z1A-12GL', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Laterais Gaveta Mesa Cabeceira (8x)', qtd: 8, l: 350, a: 135, e: 15, mat: 'Duratex Off-White Acetinado', cor: '#f4eee3', fita: '1C', obs: 'Recuo 12 mm p/ corrediça oculta invisível Blum Tandem 350 mm.' },
       { id: 'Z1A-12GT', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Traseiras + Contra-frentes Mesas (8x)', qtd: 8, l: 378, a: 135, e: 15, mat: 'Duratex Off-White Acetinado', cor: '#f4eee3', fita: '1C', obs: 'Caixote largura externa 408 mm (folga 21 mm/lado).' },
       { id: 'Z1A-12GF', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Fundos 6 mm Gavetas Mesas (4x)', qtd: 4, l: 394, a: 340, e: 6, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'Encaixado sob o caixote p/ corrediça invisível.' },
-      { id: 'Z1A-13', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Base Metálica Tubular Dourada (2x)', qtd: 2, l: 480, a: 400, e: 20, mat: 'Metalon Dourado / Latão', cor: '#d4af37', fita: 'Nenhuma', obs: 'Estrutura tubular 20×20 mm altura 160 mm (y=0..160) apoiada no piso.' },
+      { id: 'Z1A-13', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Base Metálica Tubular Dourada (2x)', qtd: 2, l: 480, a: 400, e: 20, mat: 'Metalon Dourado / Latão', cor: '#d4af37', fita: 'Nenhuma', obs: 'Estrutura tubular 20×20 mm altura 160 mm fechada nas laterais e atrás, frente aberta no piso p/ robô aspirador.' },
 
       // Zona 1B - Divisória Face Closet
       { id: 'Z1B-0', elev: 'closet-divisoria', zona: 'Zona 1 - Divisória', modulo: 'Miolo Estrutural', peca: 'Fundo Estrutural Central (3x Inf + 3x Sup)', qtd: 6, l: 922, a: 2265, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'z=2012..2030. Câmara técnica p/ arandelas, sanca LED e tomadas.' },
@@ -1397,16 +1397,19 @@ function init3D() {
       scene3D.add(bedGroup);
       // 2x Mesas de Cabeceira Off-White 2 Gavetas + Base Metálica Dourada + Puxadores Concha Dourados (folga ~37 mm da cama)
       [895, 3130].forEach(cx => {
-        // Base metalon dourada (y=0..160)
+        // Base metalon dourada (y=0..160): fechada nas laterais e atrás, frente aberta no piso p/ robô aspirador
         addBoard('Z1A-13', cx, 0, 2060, 20, 160, 20, matGold);
         addBoard('Z1A-13', cx + 460, 0, 2060, 20, 160, 20, matGold);
         addBoard('Z1A-13', cx, 0, 2440, 20, 160, 20, matGold);
         addBoard('Z1A-13', cx + 460, 0, 2440, 20, 160, 20, matGold);
-        addBoard('Z1A-13', cx, 0, 2060, 480, 16, 16, matGold);
-        addBoard('Z1A-13', cx, 0, 2444, 480, 16, 16, matGold);
-        addBoard('Z1A-13', cx, 0, 2060, 16, 16, 400, matGold);
-        addBoard('Z1A-13', cx + 464, 0, 2060, 16, 16, 400, matGold);
-        // Caixaria real Off-White Acetinado (y=160..560, z=2060..2445) + 2 gavetas reais com puxador concha dourado
+        addBoard('Z1A-13', cx, 0, 2060, 480, 16, 16, matGold);   // barra inferior traseira
+        addBoard('Z1A-13', cx, 144, 2060, 480, 16, 16, matGold); // barra superior traseira
+        addBoard('Z1A-13', cx, 144, 2444, 480, 16, 16, matGold); // barra superior frontal (sob o móvel)
+        addBoard('Z1A-13', cx, 0, 2060, 16, 16, 400, matGold);   // barra inferior lateral esquerda
+        addBoard('Z1A-13', cx + 464, 0, 2060, 16, 16, 400, matGold); // barra inferior lateral direita
+        addBoard('Z1A-13', cx, 144, 2060, 16, 16, 400, matGold); // barra superior lateral esquerda
+        addBoard('Z1A-13', cx + 464, 144, 2060, 16, 16, 400, matGold); // barra superior lateral direita
+        // Caixaria real Off-White Acetinado (y=160..560, z=2060..2445) + 2 gavetas reais estilo provençal (rebaixo central) com puxador concha dourado
         addBoard('Z1A-12', cx, 160, 2060, 480, 15, 385, matOffWhite);
         addBoard('Z1A-12', cx, 545, 2060, 480, 15, 385, matOffWhite);
         addBoard('Z1A-12L', cx, 175, 2060, 15, 370, 385, matOffWhite);
@@ -1416,7 +1419,12 @@ function init3D() {
           const g = new THREE.Group();
           scene3D.add(g);
           const tag = m => { m.userData.drawerIdx = drawerItems.length; };
-          tag(addBoard('Z1A-12G', cx + 2, gy, 2445, 476, 197, 15, matOffWhite, g));
+          // Frente com rebaixo central (almofada 12 mm + moldura 32 mm saliente 4 mm)
+          tag(addBoard('Z1A-12G', cx + 2, gy, 2445, 476, 197, 11, matOffWhite, g));
+          tag(addBoard('Z1A-12G', cx + 2, gy + 167, 2456, 476, 30, 4, matOffWhite, g)); // borda sup
+          tag(addBoard('Z1A-12G', cx + 2, gy, 2456, 476, 30, 4, matOffWhite, g));       // borda inf
+          tag(addBoard('Z1A-12G', cx + 2, gy + 30, 2456, 30, 137, 4, matOffWhite, g));  // borda esq
+          tag(addBoard('Z1A-12G', cx + 448, gy + 30, 2456, 30, 137, 4, matOffWhite, g));// borda dir
           tag(addBoard('Z1A-12GL', cx + 36, gy + 15, 2095, 15, 135, 350, matOffWhite, g));
           tag(addBoard('Z1A-12GL', cx + 429, gy + 15, 2095, 15, 135, 350, matOffWhite, g));
           tag(addBoard('Z1A-12GT', cx + 51, gy + 15, 2430, 378, 135, 15, matOffWhite, g));
@@ -1425,7 +1433,7 @@ function init3D() {
           const pull = new THREE.Mesh(new THREE.CylinderGeometry(M(26), M(26), M(14), 14, 1, false, 0, Math.PI), matGold);
           pull.rotation.z = Math.PI / 2;
           pull.rotation.y = Math.PI / 2;
-          pull.position.set(M(cx + 240), M(gy + 98), M(2462));
+          pull.position.set(M(cx + 240), M(gy + 132), M(2458));
           pull.userData.drawerIdx = drawerItems.length;
           pull.userData.pieceId = 'Z1A-12G';
           g.add(pull);
