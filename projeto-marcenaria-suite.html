@@ -1473,16 +1473,10 @@ function init3D() {
     bar.position.set(M(x), M(y), M(z));
     fixtures.add(bar);
   }
-  // 1. Closet: 6 spots + perfil linear L no teto + perfis internos sob maleiros
-  [[1.5, 0.78], [2.3, 0.78], [3.0, 0.78], [1.5, 1.26], [2.3, 1.26], [3.0, 1.26]].forEach(([x, z]) => {
-    const trim = new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.054, 0.010, 20), ledTrimMat); trim.position.set(x, 2.792, z); fixtures.add(trim);
-    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.013, 20), glowMat); disc.position.set(x, 2.789, z); fixtures.add(disc);
-    const pl = new THREE.PointLight(0xfff0d2, 1.35, 4.2, 2); pl.position.set(x, 2.68, z); fixtures.add(pl); interiorLights.push(pl);
-  });
-  addLedBar(420, 2795, 2200, 35, 12, 2400, glowMat); // Perfil linear teto corredor Oeste
-  addLedBar(1680, 2795, 1020, 2520, 12, 35, glowMat); // Perfil linear teto entrando no closet
+  // 1. Closet: perfis LED internos sob maleiros (iluminação de teto existente no local removida do modelo)
   addLedBar(2250, 2204, 520, 2700, 10, 14, glowMat); // LED sob maleiro Norte
   addLedBar(2250, 2204, 1525, 2700, 10, 14, glowMat); // LED sob maleiro Divisória
+  const closetL = new THREE.PointLight(0xfff0d2, 0.85, 4.5, 1.6); closetL.position.set(M(2100), M(2450), M(1020)); fixtures.add(closetL); interiorLights.push(closetL);
 
   // 2. Cabeceira V4: 2 arandelas de leitura sobre as mesas de cabeceira
   [1135, 3370].forEach(ax => {
