@@ -11,7 +11,7 @@ Zona 1 - Divisoria;Mesas de Cabeceira;Base Metalica Tubular Dourada (2x);2;480;4
 Zona 1 - Divisoria;Miolo Estrutural;Fundo Estrutural Central (3x Inf + 3x Sup);6;922;2265;18;Duratex Branco Artico Tx;Nenhuma;z=2012..2030. Camara tecnica p/ sanca LED e tomadas.
 Zona 1 - Divisoria;Closet Face Norte;Divisorias Verticais Closet (4x Inf + 4x Sup);8;527;2150;15;Duratex Branco Artico Tx;1C;z=1485..2012. Divide os 3 vaos: 800 (entrada) / 535 / 1370 mm.
 Zona 1 - Divisoria;Closet Face Norte;Bases / Maleiros (800 / 535 / 1370);6;1370;527;15;Duratex Branco Artico Tx;1C;Canaleta 12x8 mm recuada 35 mm para Perfil LED Stella 3000K.
-Zona 1 - Divisoria;Closet Face Norte;Gaveteiro Blum 3x23cm + 4 Prateleiras (Vao 800);7;800;527;15;Duratex Branco Artico Tx;1C;Vao esquerdo/entrada (800 mm): 3 gavetas (780x230x500 mm) + 4 prateleiras em espacos iguais (~329 mm).
+Zona 1 - Divisoria;Closet Face Norte;Gaveteiro Blum 3x23cm + 4 Prateleiras (Vao 800);7;800;527;15;Duratex Branco Artico Tx;1C;Vao esquerdo/entrada (800 mm): 3 gavetas (780x230x500 mm) c/ puxador cava reta no topo (260x32 mm) + 4 prateleiras (~329 mm).
 Zona 1 - Divisoria;Closet Face Norte;5 Prateleiras Iguais Vao Central (6 vaos, 535);5;535;527;15;Duratex Branco Artico Tx;1C;Vao central (535 mm): base + 5 prateleiras formando 6 espacos iguais (~337 mm uteis) ate o maleiro.
 Zona 1 - Divisoria;Closet Face Norte;Tampo Superior + Regua Teto (2x);2;1382;545;15;Duratex Branco Artico Tx;1C;y=2780 mm + regua ajuste 20 mm. Acesso tecnico fontes LED.
 Zona 1 - Divisoria;Base;Rodape / Base Recuada (2x);2;1194;100;18;Duratex Branco Artico Tx;1C;x=870..3257 (para no inicio da sapateira, 0..100 mm) + fechamento 30x100 mm.
@@ -21,7 +21,7 @@ Zona 1 - Divisoria;Entrada Closet;Trilho Duplo + Bando Entrada Closet (2 vias);1
 Zona 2 - Armario Norte;Topo Corredor Oeste;Topo Lateral Oeste (Inf. 2265 + Sup. 535);2;560;2265;15;Duratex Itapua;4L;x=855..870, z=0..560. Alinhado ao topo da divisoria.
 Zona 2 - Armario Norte;Caixaria Norte;Divisorias Verticais Norte (4x Inf + 4x Sup);8;554;2150;15;Duratex Branco Artico Tx;1C;z=6..560. Espelho da divisoria (vaos 800 / 535 / 1370).
 Zona 2 - Armario Norte;Caixaria Norte;Bases / Maleiros (800 / 535 / 1370);6;1370;554;15;Duratex Branco Artico Tx;1C;Canaleta 12x8 mm para Perfil LED Stella 3000K.
-Zona 2 - Armario Norte;Caixaria Norte;Gaveteiro Blum 3x23cm + 4 Prateleiras (Vao 800);7;800;554;15;Duratex Branco Artico Tx;1C;Vao esquerdo/entrada (800 mm): 3 gavetas (780x230x500 mm) + 4 prateleiras em espacos iguais (~329 mm).
+Zona 2 - Armario Norte;Caixaria Norte;Gaveteiro Blum 3x23cm + 4 Prateleiras (Vao 800);7;800;554;15;Duratex Branco Artico Tx;1C;Vao esquerdo/entrada (800 mm): 3 gavetas (780x230x500 mm) c/ puxador cava reta no topo (260x32 mm) + 4 prateleiras (~329 mm).
 Zona 2 - Armario Norte;Caixaria Norte;5 Prateleiras Iguais Vao Central (6 vaos, 535);5;535;554;15;Duratex Branco Artico Tx;1C;Vao central (535 mm): base + 5 prateleiras formando 6 espacos iguais (~337 mm uteis) ate o maleiro.
 Zona 2 - Armario Norte;Caixaria Norte;Tampo Superior + Regua Teto (2x);2;1382;527;15;Duratex Branco Artico Tx;1C;x=870..3635 + regua de ajuste 20 mm.
 Zona 2 - Armario Norte;Base;Rodape / Base Recuada (2x);2;1194;100;18;Duratex Branco Artico Tx;1C;x=870..3257 (para no inicio da sapateira, 0..100 mm) + fechamento 30x100 mm.
