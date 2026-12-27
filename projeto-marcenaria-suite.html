@@ -1462,16 +1462,21 @@ function init3D() {
 
   // luminárias Stella do projeto: spots + perfil linear L + LED cabeceira + backlight TV + LEDs internos closet
   fixtures = new THREE.Group();
-  const glowMat = new THREE.MeshBasicMaterial({ color: 0xfff4d6 });
-  const glowWarm = new THREE.MeshBasicMaterial({ color: 0xffd28a });
+  const glowMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+  const glowWarm = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
+  const ledTrimMat = new THREE.MeshBasicMaterial({ color: 0x334155 });
   function addLedBar(x, y, z, dx, dy, dz, mat = glowWarm) {
+    const housing = new THREE.Mesh(new THREE.BoxGeometry(M(dx + 4), M(dy + 3), M(dz + 4)), ledTrimMat);
+    housing.position.set(M(x), M(y + 1.5), M(z));
+    fixtures.add(housing);
     const bar = new THREE.Mesh(new THREE.BoxGeometry(M(dx), M(dy), M(dz)), mat);
     bar.position.set(M(x), M(y), M(z));
     fixtures.add(bar);
   }
-  // 1. Closet: 6 spots + perfil linear L no teto + perfis internos sob maleiros e sapateira
+  // 1. Closet: 6 spots + perfil linear L no teto + perfis internos sob maleiros
   [[1.5, 0.78], [2.3, 0.78], [3.0, 0.78], [1.5, 1.26], [2.3, 1.26], [3.0, 1.26]].forEach(([x, z]) => {
-    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.012, 20), glowMat); disc.position.set(x, 2.79, z); fixtures.add(disc);
+    const trim = new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.054, 0.010, 20), ledTrimMat); trim.position.set(x, 2.792, z); fixtures.add(trim);
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.013, 20), glowMat); disc.position.set(x, 2.789, z); fixtures.add(disc);
     const pl = new THREE.PointLight(0xfff0d2, 1.35, 4.2, 2); pl.position.set(x, 2.68, z); fixtures.add(pl); interiorLights.push(pl);
   });
   addLedBar(420, 2795, 2200, 35, 12, 2400, glowMat); // Perfil linear teto corredor Oeste
@@ -1488,34 +1493,22 @@ function init3D() {
     const pl = new THREE.PointLight(0xffb866, 1.15, 3.2, 2); pl.position.set(M(ax), 1.42, 2.22); fixtures.add(pl); interiorLights.push(pl);
   });
 
-  // 3. Parede TV V4: Fita LED Stella 2700K oculta ATRÁS da borda do painel branco avançado (z=4949), lavando a madeira Itapuã
-  addLedBar(1527, 1050, 4949, 12, 2100, 10, glowWarm); // Trecho vertical esquerdo
+  // 3. Parede TV V4: Fita LED Stella 2700K oculta ATRÁS da borda do painel branco avançado (z=4950), lavando suavemente a madeira Itapuã
+  addLedBar(1525, 1050, 4950, 10, 2100, 8, glowWarm); // Trecho vertical esquerdo
   for (let i = 0; i < 18; i++) {
     const a = Math.PI - (i + 0.5) / 18 * (Math.PI / 2);
-    const lx = 1905 + Math.cos(a) * 378;
-    const ly = 2100 + Math.sin(a) * 378;
-    const seg = new THREE.Mesh(new THREE.BoxGeometry(M(42), M(12), M(10)), glowWarm);
-    seg.position.set(M(lx), M(ly), M(4949));
+    const lx = 1905 + Math.cos(a) * 380;
+    const ly = 2100 + Math.sin(a) * 380;
+    const seg = new THREE.Mesh(new THREE.BoxGeometry(M(42), M(10), M(8)), glowWarm);
+    seg.position.set(M(lx), M(ly), M(4950));
     seg.rotation.z = a - Math.PI / 2;
     fixtures.add(seg);
   }
-  addLedBar(2770, 2478, 4949, 1730, 12, 10, glowWarm); // Trecho horizontal superior até parede Leste (ilumina p/ cima na madeira!)
-  // Múltiplos pontos de luz suaves ao longo do arco para lavar a madeira Itapuã com degradê realista
-  [[1.50, 0.75, 4.91], [1.50, 1.65, 4.91], [1.66, 2.28, 4.91], [2.25, 2.54, 4.91], [3.05, 2.54, 4.91]].forEach(([lx, ly, lz]) => {
-    const pl = new THREE.PointLight(0xffb866, 0.65, 2.4, 2);
+  addLedBar(2770, 2480, 4950, 1730, 10, 8, glowWarm); // Trecho horizontal superior até parede Leste
+  // Luz indireta suave posicionada fora da frente do painel branco, lavando apenas a moldura Itapuã sem manchar o painel
+  [[1.40, 0.80, 4.93], [1.40, 1.70, 4.93], [1.62, 2.42, 4.93], [2.25, 2.62, 4.93], [3.05, 2.62, 4.93]].forEach(([lx, ly, lz]) => {
+    const pl = new THREE.PointLight(0xffb866, 0.35, 1.6, 2);
     pl.position.set(lx, ly, lz); fixtures.add(pl); interiorLights.push(pl);
-  });
-  // Halo suave aditivo atrás da borda do painel branco
-  const glowCanvas = document.createElement('canvas'); glowCanvas.width = 64; glowCanvas.height = 64;
-  const gctx = glowCanvas.getContext('2d');
-  const grad = gctx.createRadialGradient(32, 32, 2, 32, 32, 32);
-  grad.addColorStop(0, 'rgba(255,195,110,0.45)');
-  grad.addColorStop(1, 'rgba(255,195,110,0)');
-  gctx.fillStyle = grad; gctx.fillRect(0, 0, 64, 64);
-  const glowTex = new THREE.CanvasTexture(glowCanvas);
-  const haloMat = new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true });
-  [[1.52, 0.65], [1.52, 1.40], [1.55, 2.12], [1.72, 2.38], [2.15, 2.49], [2.75, 2.49], [3.30, 2.49]].forEach(([hx, hy]) => {
-    const hs = new THREE.Sprite(haloMat); hs.position.set(hx, hy, 4.948); hs.scale.set(0.65, 0.65, 1); fixtures.add(hs);
   });
   scene3D.add(fixtures);
 
