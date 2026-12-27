@@ -314,6 +314,7 @@ function renderEstimativa() {
         <button class="chip" type="button" id="t-curtain" aria-pressed="true">Cortina: Fechada</button>
         <button class="chip" type="button" id="t-doors" aria-pressed="false">Portas: Fechadas</button>
         <button class="chip" type="button" id="t-doors-vis" aria-pressed="true">Ver Portas</button>
+        <button class="chip" type="button" id="t-restore-hidden" style="display:none">Restaurar ocultas (0)</button>
         <button class="chip" type="button" id="t-dims" aria-pressed="true">Medidas 3D</button>
         <button class="chip" type="button" id="t-trena" aria-pressed="false" title="Atalho: tecla M">Trena (M)</button>
         <button class="chip" type="button" id="t-trena-clr" style="display:none">Limpar trena</button>
@@ -550,6 +551,7 @@ function renderLabel(p) {
       <div class="tag-actions">
         <button class="btn line" type="button" id="b-copy">Copiar medidas</button>
         <button class="btn line" type="button" id="b-show">Ver no 3D</button>
+        <button class="btn line" type="button" id="b-hide">${hiddenPieces.has(p.id) ? 'Mostrar no 3D' : 'Esconder no 3D'}</button>
       </div>
     </div>
   </article>`;
@@ -559,6 +561,21 @@ function renderLabel(p) {
     setTimeout(() => e.target.textContent = 'Copiar medidas', 1600);
   };
   $('#b-show').onclick = () => { setView('3d'); if (p.elev) { state.zone = p.elev; $$('.zone').forEach(b => b.setAttribute('aria-pressed', b.dataset.zone === p.elev)); applyZone3D(); setCamPreset(ZONES.find(z => z.id === p.elev).cam); } };
+  $('#b-hide').onclick = () => toggleHidePiece(p.id);
+}
+const hiddenPieces = new Set();
+function syncHidden3D() {
+  clickableMeshes.forEach(m => { m.visible = !hiddenPieces.has(m.userData.pieceId); });
+  const btn = $('#t-restore-hidden');
+  if (btn) {
+    btn.style.display = hiddenPieces.size ? '' : 'none';
+    btn.textContent = `Restaurar ocultas (${hiddenPieces.size})`;
+  }
+}
+function toggleHidePiece(id) {
+  if (hiddenPieces.has(id)) hiddenPieces.delete(id); else hiddenPieces.add(id);
+  syncHidden3D();
+  if (state.sel === id && BYID[id]) renderLabel(BYID[id]);
 }
 function renderEmptyLabel() {
   $('#label-body').innerHTML = `<div class="empty"><b>Nenhuma peça selecionada</b>Clique numa chapa no modelo 3D, na elevação ou numa linha da lista de corte. A etiqueta mostra a medida exata, o material e em quais bordas vai fita.</div>`;
@@ -1200,7 +1217,7 @@ function init3D() {
       });
 
       // === ZONA 3: PAREDE SUL / TV V4 (Fundo Itapuã + Painel Branco Avançado até a Parede Leste x=3635) ===
-      addBoard('Z3-7', 960, 60, 4968, 2640, 2680, 18, matBrancoTx);
+      [945, 1315, 1685, 2055, 2425, 2795, 3165, 3535].forEach(sx => addBoard('Z3-7', sx, 75, 4968, 80, 2650, 18, matBrancoTx));
       // Fundo Duratex Itapuã recuado (x=925..3635, y=0..2800, z=4953..4968)
       addBoard('Z3-1', 925, 0, 4953, 600, 2265, 15, matNodo);
       addBoard('Z3-1', 925, 2265, 4953, 600, 535, 15, matNodo);
@@ -1537,7 +1554,7 @@ function init3D() {
     mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
     mouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
     ray.setFromCamera(mouse, camera3D);
-    return ray.intersectObjects(targets, false)[0];
+    return ray.intersectObjects(targets.filter(m => m.visible && (!m.parent || m.parent.visible)), false)[0];
   }
   // ---- Modo Pessoa (1,80m — olhos a 1,68m) + escolha do ponto inicial ----
   const walkState = { active: false, pickFloor: false, yaw: 0, pitch: 0, dragging: false, lastX: 0, lastY: 0 };
@@ -1824,6 +1841,11 @@ $('#t-dims').addEventListener('click', e => {
   const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
   e.currentTarget.setAttribute('aria-pressed', on);
   if (dimsGroup) dimsGroup.visible = on;
+});
+$('#t-restore-hidden').addEventListener('click', () => {
+  hiddenPieces.clear();
+  syncHidden3D();
+  if (state.sel && BYID[state.sel]) renderLabel(BYID[state.sel]);
 });
 $('#t-hour').addEventListener('input', e => setTime(+e.target.value));
 $$('[data-hour]').forEach(b => b.addEventListener('click', () => { $('#t-hour').value = b.dataset.hour; setTime(+b.dataset.hour); }));
