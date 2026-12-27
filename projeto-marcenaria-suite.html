@@ -1562,16 +1562,16 @@ function init3D() {
   function makeTrenaBadge(text, colorHex = '#1f3df0', isPreview = false) {
     const c = document.createElement('canvas'); c.width = 512; c.height = 96;
     const ctx = c.getContext('2d');
-    ctx.fillStyle = isPreview ? 'rgba(20,23,26,0.58)' : 'rgba(20,23,26,0.74)';
-    ctx.strokeStyle = colorHex; ctx.lineWidth = 5;
+    ctx.fillStyle = isPreview ? 'rgba(20,23,26,0.72)' : 'rgba(20,23,26,0.82)';
+    ctx.strokeStyle = colorHex; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.roundRect(8, 8, 496, 80, 16); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#ffd400'; ctx.font = 'bold 34px system-ui, sans-serif';
+    ctx.fillStyle = '#ffd400'; ctx.font = 'bold 30px system-ui, sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(text, 256, 49);
     const tex = new THREE.CanvasTexture(c); tex.encoding = THREE.sRGBEncoding;
-    const baseOp = isPreview ? 0.55 : 0.80;
+    const baseOp = isPreview ? 0.45 : 0.55;
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true, opacity: baseOp }));
-    sp.scale.set(isPreview ? 0.68 : 0.78, isPreview ? 0.128 : 0.146, 1);
+    sp.scale.set(isPreview ? 0.38 : 0.42, isPreview ? 0.072 : 0.079, 1);
     sp.renderOrder = 1000;
     sp.userData.isTrenaBadge = true;
     sp.userData.baseOpacity = baseOp;
@@ -1806,10 +1806,20 @@ function init3D() {
       measureGroup.traverse(o => {
         if (!o.userData.isTrenaBadge) return;
         const p = o.getWorldPosition(new THREE.Vector3()).project(camera3D);
-        const near = Math.hypot(p.x - mx, p.y - my) < 0.26;
-        o.material.opacity = near ? 0.18 : (trenaState.p1 ? Math.min(o.userData.baseOpacity, 0.48) : o.userData.baseOpacity);
+        const near = Math.hypot(p.x - mx, p.y - my) < 0.18;
+        o.material.opacity = near ? 1.0 : o.userData.baseOpacity;
       });
       return;
+    }
+    if (measureGroup.children.length) {
+      const r = el.getBoundingClientRect();
+      const mx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      const my = -((e.clientY - r.top) / r.height) * 2 + 1;
+      measureGroup.traverse(o => {
+        if (!o.userData.isTrenaBadge) return;
+        const p = o.getWorldPosition(new THREE.Vector3()).project(camera3D);
+        o.material.opacity = Math.hypot(p.x - mx, p.y - my) < 0.18 ? 1.0 : o.userData.baseOpacity;
+      });
     }
     el.style.cursor = pick(e) ? 'pointer' : 'grab';
   });
