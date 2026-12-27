@@ -967,7 +967,8 @@ function init3D() {
   controls3D = new THREE.OrbitControls(camera3D, renderer3D.domElement);
   controls3D.enableDamping = true; controls3D.dampingFactor = 0.07;
   controls3D.screenSpacePanning = true;
-  controls3D.minDistance = 0.35; controls3D.maxDistance = 16;
+  controls3D.enableRotate = false;
+  controls3D.enableZoom = false;
 
       const M = v => v / 1000; // mm -> meters
       // ---- texturas procedurais (sem arquivos externos) ----
@@ -1615,14 +1616,20 @@ function init3D() {
   window._exitWalk = () => { if (walkState.active) toggleWalk(false); };
   $$('#walk-hud [data-spawn]').forEach(b => b.addEventListener('click', () => setWalkSpawn(b.dataset.spawn)));
 
+  const freeLook = { dragging: false, lastX: 0, lastY: 0, yaw: 0, pitch: 0 };
   el.addEventListener('pointerdown', e => {
     down = { x: e.clientX, y: e.clientY };
     if (walkState.active && !walkState.pickFloor && e.button === 0) {
       walkState.dragging = true; walkState.lastX = e.clientX; walkState.lastY = e.clientY;
       el.style.cursor = 'grabbing';
+    } else if (!walkState.active && e.button === 0) {
+      freeLook.dragging = true; freeLook.lastX = e.clientX; freeLook.lastY = e.clientY;
+      const eu = new THREE.Euler().setFromQuaternion(camera3D.quaternion, 'YXZ');
+      freeLook.yaw = eu.y; freeLook.pitch = eu.x;
+      el.style.cursor = 'grabbing';
     }
   });
-  window.addEventListener('pointerup', () => { walkState.dragging = false; });
+  window.addEventListener('pointerup', () => { walkState.dragging = false; freeLook.dragging = false; });
   el.addEventListener('pointerup', e => {
     if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) return;
     if (walkState.active && walkState.pickFloor) {
@@ -1672,6 +1679,16 @@ function init3D() {
       }
       return;
     }
+    if (!walkState.active && freeLook.dragging) {
+      const dx = e.clientX - freeLook.lastX, dy = e.clientY - freeLook.lastY;
+      freeLook.lastX = e.clientX; freeLook.lastY = e.clientY;
+      freeLook.yaw -= dx * 0.0045;
+      freeLook.pitch = Math.max(-1.48, Math.min(1.48, freeLook.pitch - dy * 0.0045));
+      camera3D.quaternion.setFromEuler(new THREE.Euler(freeLook.pitch, freeLook.yaw, 0, 'YXZ'));
+      const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera3D.quaternion);
+      controls3D.target.copy(camera3D.position).addScaledVector(fwd, 2.2);
+      return;
+    }
     if (e.buttons) return;
     if (trenaState.active) {
       el.style.cursor = 'crosshair';
@@ -1703,11 +1720,17 @@ function init3D() {
     return pickAny(e, clickableMeshes.filter(m => m.material.opacity > 0.5));
   }
 
-  // ---- Ctrl + Scroll = Pan (igual botão do meio + arrastar) ----
+  // ---- Scroll = avançar/recuar no eixo da câmera | Ctrl + Scroll = Pan ----
   el.addEventListener('wheel', e => {
-    if (!e.ctrlKey) return;
     e.preventDefault();
     e.stopImmediatePropagation();
+    if (!e.ctrlKey) {
+      const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera3D.quaternion);
+      const step = -e.deltaY * 0.0022;
+      camera3D.position.addScaledVector(fwd, step);
+      controls3D.target.addScaledVector(fwd, step);
+      return;
+    }
     const dist = camera3D.position.distanceTo(controls3D.target);
     const factor = dist * 0.0014;
     const fwd = new THREE.Vector3().subVectors(controls3D.target, camera3D.position).normalize();
@@ -1796,7 +1819,7 @@ function init3D() {
       closetDoorS.position.z = M(1242.5 + 520 * doorsAnim);
       sapDoorN.position.z = M(807.5 + 430 * doorsAnim);
     }
-    if (!walkState.active) controls3D.update();
+    if (!walkState.active && !freeLook.dragging) controls3D.update();
     renderer3D.render(scene3D, camera3D);
   })();
   setCamPreset('overview');
