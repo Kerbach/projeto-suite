@@ -70,7 +70,7 @@
 - **Face Norte (Closet):**
   - Vãos `800 / 535 / 1370 mm` em **Duratex Branco Ártico Tx (`15 mm`)** (espelhado no Armário Norte):
     - **Vão Esquerdo / Entrada (`800 mm`):** `3` gavetas (`780 × 230 × 500 mm`) com **puxador cava reta usinada no topo (`260 × 32 mm`)** e corrediças telescópicas/ocultas com amortecedor + `4` prateleiras acima em espaços iguais (`~329 mm` úteis).
-    - **Vão Central (`535 mm`):** base + `5` prateleiras formando `6` espaços iguais (`~337 mm` úteis) até o maleiro.
+    - **Vão Central (`535 mm`):** base + `5` prateleiras alinhadas às do vão `800` (`5 × 329 mm` + vão inferior maior de `376 mm`).
     - **Vão Direito / Fundo (`1370 mm`):** cabideiro duplo.
 
 ### Zona 2 — Armário Norte + Torre Sapateira
