@@ -74,7 +74,7 @@
 ### Zona 2 — Armário Norte + Torre Sapateira
 - Espelho exato da face closet da divisória (`x = 855..3635`, `z = 0..560`), também com **gaveteiro de 3 gavetas** no vão central e **perfis LED Stella** internos.
 - **Torre Sapateira (`x = 3239..3635`, `z = 560..1485`, `350 mm` úteis + `40 mm` trilho embutido = `396 mm` total):** rodapé `100 mm`, base e maleiro avançados (`390 mm`), vão inferior `200 mm`, `10` prateleiras com `175 mm` úteis cada + maleiro `550 mm` (aberto) + **2 portas de correr em Duratex Itapuã** embutidas abaixo do maleiro (`y = 120..2208 mm`) com trilhos `2 vias` internos (sem LED interno).
-- **Entrada do Closet (`x = 813..855`, `z = 560..1485`):** painel **Fixo** superior em Duratex Itapuã (`y = 2265..2800 mm`) + **2 portas de correr em Duratex Itapuã** (`485 × 2245 mm`, abrindo do centro para os lados sobre as laterais Oeste do closet) com trilho duplo `2 vias`.
+- **Entrada do Closet (`x = 828..855`, `z = 560..1485`):** painel **Fixo** superior em Duratex Itapuã (`y = 2265..2800 mm`) + **2 portas de correr em Duratex Itapuã alinhadas no mesmo plano** (`462 × 2245 mm`, abrindo do centro para os lados sobre as laterais Oeste do closet) com trilho simples `1 via`, bandô Itapuã e puxador cava vertical usinado na madeira (`35 × 200 mm`).
 
 ### Zona 3 — Parede Sul / TV (`x = 925..3635`, `z = 4673..4986`)
 - **Módulo Esquerdo (`x = 925..1375`, `450 mm`):** Painel fundo + **ripado vertical em Duratex Itapuã (`15 mm`)** até o teto (`10 ripas 30×15 mm`, emenda `2265 mm`).

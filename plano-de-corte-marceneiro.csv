@@ -27,8 +27,8 @@ Zona 1 - Divisoria;Closet Face Norte;Prateleira Inferior Cabideiro (1370 mm);1;1
 Zona 1 - Divisoria;Closet Face Norte;Tampo Superior + Regua Teto (2x);2;1382;545;15;Duratex Branco Artico Tx;1C;y=2780 mm + regua ajuste 20 mm. Acesso tecnico fontes LED.
 Zona 1 - Divisoria;Base;Rodape / Base Recuada (2x);2;1194;100;18;Duratex Branco Artico Tx;1C;x=870..3257 (para no inicio da sapateira, 0..100 mm) + fechamento 30x100 mm.
 Zona 1 - Divisoria;Entrada Closet;Painel Fixo Superior Entrada Closet (Itapua);1;925;535;15;Duratex Itapua;4L;x=855..870, z=560..1485, y=2265..2800 (bandeira fixa sobre as portas).
-Zona 1 - Divisoria;Entrada Closet;Portas de Correr Entrada Closet Itapua (2x);2;485;2245;15;Duratex Itapua;4L;Correm na face Oeste (x=813..855) na frente das laterais do closet. Prever desempenador + sobreposicao 45 mm.
-Zona 1 - Divisoria;Entrada Closet;Bando Itapua + Trilho Duplo Entrada Closet (2 vias);1;2045;45;42;Duratex Itapua;4L;Trilho superior 2 vias oculto por bando em Duratex Itapua na face Oeste (x=813..855, y=2245..2290, z=0..2045).
+Zona 1 - Divisoria;Entrada Closet;Portas de Correr Entrada Closet Itapua (2x);2;462;2245;15;Duratex Itapua;4L;Alinhadas no mesmo plano (trilho simples x=830..845), abrem p/ os lados. Puxador cava vertical usinado na madeira (35x200 mm).
+Zona 1 - Divisoria;Entrada Closet;Bando Itapua + Trilho Simples Entrada Closet (1 via);1;2045;45;27;Duratex Itapua;4L;Trilho superior 1 via oculto por bando em Duratex Itapua na face Oeste (x=828..855, y=2245..2290, z=0..2045).
 Zona 2 - Armario Norte;Topo Corredor Oeste;Topo Lateral Oeste (Inf. 2265 + Sup. 535);2;560;2265;15;Duratex Itapua;4L;x=855..870, z=0..560. Alinhado ao topo da divisoria.
 Zona 2 - Armario Norte;Caixaria Norte;Divisorias Verticais Norte (4x Inf + 4x Sup);8;554;2150;15;Duratex Branco Artico Tx;1C;z=6..560. Espelho da divisoria (vaos 800 / 535 / 1370).
 Zona 2 - Armario Norte;Caixaria Norte;Bases / Maleiros (800 / 535 / 1370);6;1370;554;15;Duratex Branco Artico Tx;1C;Canaleta 12x8 mm para Perfil LED Stella 3000K.
@@ -48,7 +48,7 @@ Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Base + Maleiro Sapateira (c/ ar
 Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Tampo + Regua Teto Sapateira;1;396;925;15;Duratex Branco Artico Tx;1C;x=3239..3635, y=2780 + regua 20 mm.
 Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Rodape Sapateira;1;895;100;18;Duratex Branco Artico Tx;1C;Base recuada 0..100 mm (x=3269..3629).
 Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Fundo 6 mm Sapateira;1;895;2720;6;Duratex Branco Artico Tx;Nenhuma;x=3629..3635 contra a parede Leste.
-Zona 2 - Torre Sapateira;Portas Sapateira;Portas de Correr Sapateira Itapua (2x);2;465;2088;15;Duratex Itapua;4L;Embutidas em x=3243..3276, y=120..2208 (abaixo do maleiro, que fica aberto). Sobreposicao central 35 mm.
+Zona 2 - Torre Sapateira;Portas Sapateira;Portas de Correr Sapateira Itapua (2x);2;465;2088;15;Duratex Itapua;4L;Embutidas em x=3243..3276, y=120..2208 (abaixo do maleiro, que fica aberto). Puxador cava vertical (35x200 mm) + sobreposicao 35 mm.
 Zona 2 - Torre Sapateira;Portas Sapateira;Trilhos 2 Vias Sapateira (Sup + Inf);2;895;38;12;Aluminio Anodizado / Fosco;Nenhuma;Embutidos dentro do movel (x=3241..3279): inferior sobre base y=115 + superior sob maleiro y=2215.
 Zona 3 - Parede TV;Moldura L Organica;Faixa Vertical Esquerda Itapua c/ Frisos;1;600;2800;15;Duratex Itapua;4L;x=925..1525, y=0..2800 (emenda 2265 mm). 3 frisos verticais sutis (sem ripado).
 Zona 3 - Parede TV;Moldura L Organica;Faixa Superior Itapua ate Parede Leste (2x);2;1055;370;15;Duratex Itapua;4L;x=1525..3635, y=2430..2800 (so o trecho visivel acima + 50 mm de sobreposicao).
