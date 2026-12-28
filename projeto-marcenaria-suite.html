@@ -187,7 +187,7 @@ function renderEstimativa() {
   const marcenariaMax = Math.round(totalInsumos * 2.25 / 100) * 100;
   $('#est-body').innerHTML = `
     <div class="est-note">
-      <b>Estimativa V4 (dez/2026):</b> Inclui chapas Duratex MaDeFibra BP (cabeceira lisa Itapuã piso-teto sem ripado + painel TV curvo em L com usinagem CNC, sem rack), <b>2 mesas de cabeceira off-white com base metálica e puxadores concha dourados</b>, <b>iluminação Stella 24V</b> e <b>ferragens Blum/Hettich</b>.
+      <b>Estimativa V5 (dez/2026):</b> Inclui chapas Duratex MaDeFibra BP (cabeceira lisa Itapuã piso-teto sem ripado + painel TV curvo em L com usinagem CNC, sem rack), <b>2 mesas de cabeceira off-white com base metálica e puxadores concha dourados</b>, <b>iluminação Stella 24V</b> e <b>ferragens Blum/Hettich</b>.
     </div>
     <div class="est-cards">
       <div class="est-card"><small>Chapas Duratex (${totalChapas} un.)</small><b>R$ ${totalMat.toLocaleString('pt-BR')}</b><span>Itapuã + Branco Ártico Tx</span></div>
@@ -272,13 +272,14 @@ function renderEstimativa() {
   <header class="top">
     <div class="mark">
       <div>
-        <h1>Suíte Casal <span style="font-size:16px;color:var(--pencil)">V4</span></h1>
+        <h1>Suíte Casal <span style="font-size:16px;color:var(--pencil)">V5</span></h1>
         <p>cabeceira lisa Itapuã + mesas off-white/dourado · painel TV orgânico LED sem rack · cotas 3D</p>
       </div>
     </div>
     <div class="top-actions">
       <select class="btn" aria-label="Versão do projeto" onchange="if(this.value)location.href=this.value" style="background:var(--ink);color:#f4f5f2">
-        <option value="projeto-marcenaria-suite.html" selected>Versão: V4 (Atual — Painel TV Curvo LED s/ Rack + Cabeceira Lisa)</option>
+        <option value="projeto-marcenaria-suite.html" selected>Versão: V5 (Atual — Off-White Acetinado · Portas de Correr · Mesas Provençal)</option>
+        <option value="projeto-marcenaria-suite-v4.html">Versão: V4 (Painel TV Curvo LED s/ Rack + Cabeceira Lisa)</option>
         <option value="projeto-marcenaria-suite-v1.html">Versão: V1 (Original — Base Mooble)</option>
       </select>
       <button class="btn" type="button" onclick="window.print()">Imprimir / salvar PDF</button>
@@ -474,7 +475,7 @@ const $ = (q, r = document) => r.querySelector(q);
 const $$ = (q, r = document) => [...r.querySelectorAll(q)];
 
 const ZONES = [
-  { id: 'all', nome: 'Todas as zonas', sub: 'Projeto V4 completo + cotas', cam: 'overview' },
+  { id: 'all', nome: 'Todas as zonas', sub: 'Projeto V5 completo + cotas', cam: 'overview' },
   { id: 'cabeceira', nome: 'Cabeceira (V4)', sub: 'Painel liso Itapuã + mesas off-white/dourado', cam: 'cabeceira' },
   { id: 'closet-divisoria', nome: 'Closet — divisória', sub: 'Gaveteiro Blum + LED 3000K', cam: 'divisoria' },
   { id: 'armario-norte', nome: 'Closet — parede Norte', sub: 'Espelho + gaveteiro Blum + LED', cam: 'norte' },
@@ -902,7 +903,7 @@ function renderEstimativa() {
   const marcenariaMax = Math.round(totalInsumos * 2.25 / 100) * 100;
   $('#est-body').innerHTML = `
     <div class="est-note">
-      <b>Estimativa V4 (dez/2026):</b> Inclui chapas Duratex MaDeFibra BP (cabeceira lisa Itapuã piso-teto sem ripado + painel TV curvo em L com usinagem CNC, sem rack), <b>2 mesas de cabeceira off-white com base metálica e puxadores concha dourados</b>, <b>iluminação Stella 24V</b> e <b>ferragens Blum/Hettich</b>.
+      <b>Estimativa V5 (dez/2026):</b> Inclui chapas Duratex MaDeFibra BP (cabeceira lisa Itapuã piso-teto sem ripado + painel TV curvo em L com usinagem CNC, sem rack), <b>2 mesas de cabeceira off-white com base metálica e puxadores concha dourados</b>, <b>iluminação Stella 24V</b> e <b>ferragens Blum/Hettich</b>.
     </div>
     <div class="est-cards">
       <div class="est-card"><small>Chapas Duratex (${totalChapas} un.)</small><b>R$ ${totalMat.toLocaleString('pt-BR')}</b><span>Itapuã + Branco Ártico Tx</span></div>
