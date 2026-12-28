@@ -463,7 +463,8 @@ function renderEstimativa() {
 
       // Zona 3 - Parede Sul (V4 Orgânico Curvo em L com LED Indireto + Painel Branco Ártico até o piso, SEM rack)
       { id: 'Z3-1', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Faixa Vertical Esquerda Itapuã c/ Frisos', qtd: 1, l: 600, a: 2800, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=925..1525, y=0..2800 (emenda 2265 mm). 3 frisos verticais sutis (sem ripado).' },
-      { id: 'Z3-2', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Fundo Itapuã + Faixa Sup. até Parede Leste (2x)', qtd: 2, l: 1055, a: 2800, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1525..3635 (encostado na parede Leste). Recebe luz do LED atrás do painel branco.' },
+      { id: 'Z3-2', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Faixa Superior Itapuã até Parede Leste (2x)', qtd: 2, l: 1055, a: 370, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1525..3635, y=2430..2800 (só o trecho visível acima + 50 mm de sobreposição). Economia de ~1 chapa inteira.' },
+      { id: 'Z3-2C', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Recorte Canto Curvo Itapuã (sob Arco R=380)', qtd: 1, l: 430, a: 430, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1525..1955, y=2050..2480 — apenas o canto visível atrás da curva R=380.' },
       { id: 'Z3-3', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Interno TV', peca: 'Painel Branco Ártico Avançado c/ Arco R=380 (2x)', qtd: 2, l: 1055, a: 2480, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#f6f7f4', fita: '4L', obs: 'x=1525..3635, y=0..2480 até a parede Leste. Avançado 23 mm na frente do Itapuã c/ LED oculto atrás.' },
       { id: 'Z3-7', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Estrutura', peca: 'Sarrafos de Afastamento + Acesso Fontes (8x)', qtd: 8, l: 80, a: 2650, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: 'Nenhuma', obs: 'Afastamento 18 mm p/ cabos HDMI/rede e fonte 24V Stella.' }
     ];
@@ -1302,8 +1303,8 @@ function init3D() {
       // Fundo Duratex Itapuã recuado (x=925..3635, y=0..2800, z=4953..4968)
       addBoard('Z3-1', 925, 0, 4953, 600, 2265, 15, matNodo);
       addBoard('Z3-1', 925, 2265, 4953, 600, 535, 15, matNodo);
-      addBoard('Z3-2', 1525, 0, 4953, 2110, 2265, 15, matNodo);
-      addBoard('Z3-2', 1525, 2265, 4953, 2110, 535, 15, matNodo);
+      addBoard('Z3-2', 1525, 2430, 4953, 2110, 370, 15, matNodo);
+      addBoard('Z3-2C', 1525, 2050, 4953, 430, 430, 15, matNodo);
       // 3 frisos verticais sutis na faixa esquerda (sem ripado)
       [995, 1065, 1135].forEach(fx => {
         const friso = new THREE.Mesh(new THREE.BoxGeometry(M(4), M(2800), M(3)), matPreto);

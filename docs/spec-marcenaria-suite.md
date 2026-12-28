@@ -78,7 +78,7 @@
 
 ### Zona 3 — Parede Sul / TV (`x = 925..3635`, `z = 4673..4986`)
 - **Módulo Esquerdo (`x = 925..1375`, `450 mm`):** Painel fundo + **ripado vertical em Duratex Itapuã (`15 mm`)** até o teto (`10 ripas 30×15 mm`, emenda `2265 mm`).
-- **Módulo Central (`x = 1375..3030`, `1655 mm`):** Painel liso retangular em **Duratex Branco Ártico Tx (`18 mm`)** avançado `20 mm` sobre sarrafos `18 mm`, com **moldura luminosa LED Stella `2700K`** nas bordas esquerda, topo e direita. Comporta TV de `40"` até `55"`.
+- **Módulo Central + Direito (`x = 1525..3635`):** **Faixa superior Itapuã (`2× 1055 × 370 mm`)** + **recorte canto curvo (`430 × 430 mm`)** apenas nos trechos visíveis (sem desperdiçar chapa inteira atrás do painel branco) + **Painel Branco Ártico Tx (`18 mm`)** avançado com arco `R = 380 mm` e LED oculto.
 - **Módulo Direito — Torre de Nichos Iluminados (`x = 3030..3510`, `480 mm`):** Caixaria em **Duratex Itapuã (`15 mm`)** com `260 mm` de profundidade, base fechada (`y = 0..540 mm` alinhada ao rack), **4 nichos abertos (`y = 540..2520 mm`)** com **LED Stella `2700K`** embutido no topo de cada vão e fechamento superior até `2800 mm`. Mantém **`125 mm` de folga livre** até a parede Leste (`x = 3635`) para cortina.
 - **Rack Suspenso Reto Slim (`2105 × 320 × 280 mm`, `x = 925..3030`, `y = 220..540 mm`):** 100% reto (`R = 0`), tampo/base em **Itapuã `25 mm`**, `2` gavetões laterais (**Blum Tandem**) + `1` porta basculante central (**Blum Clip Top Blumotion + Aventos HK-S**) em **Itapuã `15 mm`**, com perfil LED inferior.
 
