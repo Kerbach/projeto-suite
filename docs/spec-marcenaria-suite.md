@@ -49,7 +49,6 @@
 | :--- | :--- | :--- | :---: | :--- |
 | **Cabeceira (Sanca Horizontal)** | Friso contínuo a `y = 1200 mm` (`2765 mm` L) | Perfil Embutir `17×8 mm` + Fita LED `14W/m 24V` | `2700K` | Interruptor paralelo cabeceira / cena *Aconchego* (lava painel claro superior) |
 | **Cabeceira (Criados-Mudos)** | Sob a base dos 2 criados flutuantes (`y = 315 mm`) | Perfil Micro `12×8 mm` + Fita LED `4,8W/m` | `2700K` | Luz guia noturna (balizamento sem ofuscar) |
-| **Cabeceira (Leitura)** | `2×` Pendentes cilíndricos delgados sobre criados | Pendente cilíndrico preto/latão c/ LED focal | `2700K` | Interruptores individuais esquerdo e direito |
 | **Parede TV (Moldura 3 Lados)** | Topo + laterais esq./dir. do painel liso (`1655 × 2265 mm`) | Perfil Embutir `17×8 mm` + Fita LED `24V 10W/m` | `2700K` | Cena *Cinema* (moldura arquitetônica limpa, zero reflexo na tela) |
 | **Parede TV (Rack + Nichos)** | Sob o rack reto (`y = 215 mm`) + topo dos 4 nichos | Perfil Micro `12×8 mm` + Fita `4,8W/m` | `2700K` | Destaque decorativo + efeito flutuante |
 | **Closet (Armários + Maleiro Sapateira)** | Embutidos rente ao MDF: verticais nos vãos `800`/`535` + horizontais sob maleiro/tampo do vão `1370` + sob tampo do maleiro da sapateira | Perfil Embutir `12×8 mm` usinado rente ao MDF | `3000K` | Sensor de presença / porta (`IRC 90` p/ fidelidade de cor das roupas) |

@@ -728,10 +728,7 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
           content += `<path d="M ${cx+mm(200)} ${oy+mm(2800-510)} a 12 12 0 0 0 50 0 Z" fill="#d4af37" stroke="#92400e" stroke-width="1" pointer-events="none"/>`;
           content += `<path d="M ${cx+mm(200)} ${oy+mm(2800-290)} a 12 12 0 0 0 50 0 Z" fill="#d4af37" stroke="#92400e" stroke-width="1" pointer-events="none"/>`;
         });
-        // 2x Arandelas sobre os criados
-        [px+mm(260), px+mm(2380)].forEach(ax => {
-          content += `<circle cx="${ax}" cy="${oy+mm(1480)}" r="7" fill="#fde047" stroke="#b45309" stroke-width="1.5" pointer-events="none"/>`;
-        });
+        // 2x Arandelas removidas (mantém cabeceira limpa)
         // Cotas horizontais cabeceira
         content += `<line x1="${px}" y1="${oy+mm(2800)+24}" x2="${px+mm(2765)}" y2="${oy+mm(2800)+24}" stroke="#1f3df0" stroke-width="1.5"/>`;
         content += `<text x="${px+mm(1382)}" y="${oy+mm(2800)+40}" font-size="11" font-weight="700" fill="#1f3df0" text-anchor="middle">2765 mm (920 + 925 + 920)</text>`;
@@ -1512,14 +1509,8 @@ function init3D() {
   addLedBar(3275, 2779.5, 1022.5, 12, 2, 890, glowMat); // Embutido sob tampo maleiro da sapateira
   const closetL = new THREE.PointLight(0xfff0d2, 0.85, 4.5, 1.6); closetL.position.set(M(2100), M(2450), M(1020)); fixtures.add(closetL); interiorLights.push(closetL);
 
-  // 2. Cabeceira V4: 2 arandelas de leitura sobre as mesas de cabeceira
-  [1135, 3370].forEach(ax => {
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.02, 16), matGold);
-    base.rotation.x = Math.PI / 2; base.position.set(M(ax), 1.48, 2.055); fixtures.add(base);
-    const globe = new THREE.Mesh(new THREE.SphereGeometry(0.055, 16, 16), glowWarm);
-    globe.position.set(M(ax), 1.48, 2.13); fixtures.add(globe);
-    const pl = new THREE.PointLight(0xffb866, 1.15, 3.2, 2); pl.position.set(M(ax), 1.42, 2.22); fixtures.add(pl); interiorLights.push(pl);
-  });
+  // 2. Cabeceira V4: arandelas removidas (iluminação ambiente suave sobre a cama)
+  const bedL = new THREE.PointLight(0xffcf99, 0.55, 4.0, 1.8); bedL.position.set(M(2250), M(2100), M(2500)); fixtures.add(bedL); interiorLights.push(bedL);
 
   // 3. Parede TV V4: Fita LED Stella 2700K oculta ATRÁS da borda do painel branco avançado (z=4950), lavando suavemente a madeira Itapuã
   addLedBar(1525, 1050, 4950, 10, 2100, 8, glowWarm); // Trecho vertical esquerdo
