@@ -403,13 +403,13 @@ function renderEstimativa() {
 <script>
     const PIECES = [
       // Zona 1A - Cabeceira Face Cama (V4 Lisa Itapuã piso-teto sem ripado + Mesas de Cabeceira Off-White/Dourado)
-      { id: 'Z1A-1', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior Liso (Esq)', qtd: 1, l: 920, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=870..1790, y=0..2265. Chapa lisa sem ripado. Prever furo arandela esquerda.' },
+      { id: 'Z1A-1', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior Liso (Esq)', qtd: 1, l: 935, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=855..1790, y=0..2265. Cobre o topo Oeste na face da cabeceira (sem recorte aparente).' },
       { id: 'Z1A-2', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior Liso (Centro)', qtd: 1, l: 925, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1790..2715, y=0..2265. Chapa lisa contínua atrás da cama.' },
-      { id: 'Z1A-3', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior Liso (Dir)', qtd: 1, l: 920, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=2715..3635, y=0..2265. Chapa lisa sem ripado. Prever furo arandela direita.' },
-      { id: 'Z1A-4', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul (Maleiro)', peca: 'Painel Maleiro Cabeceira Itapuã (Esq/Dir)', qtd: 2, l: 920, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'y=2265..2800. Emenda planejada a 2265 mm.' },
+      { id: 'Z1A-3', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior Liso (Dir)', qtd: 1, l: 920, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=2715..3635, y=0..2265. Chapa lisa sem ripado.' },
+      { id: 'Z1A-4', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul (Maleiro)', peca: 'Painel Maleiro Cabeceira Itapuã (Esq 935 / Dir 920)', qtd: 2, l: 935, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'y=2265..2800 (esq 935 mm cobrindo topo Oeste; dir 920 mm). Emenda planejada a 2265 mm.' },
       { id: 'Z1A-5', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul (Maleiro)', peca: 'Painel Maleiro Cabeceira Itapuã (Centro)', qtd: 1, l: 925, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1790..2715, y=2265..2800. Emenda planejada a 2265 mm.' },
-      { id: 'Z1A-7', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Inferior (Itapuã)', qtd: 1, l: 560, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#bfa380', fita: '4L', obs: 'x=855..870, y=0..2265. Face visível do corredor.' },
-      { id: 'Z1A-8', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Superior (Itapuã)', qtd: 1, l: 560, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#bfa380', fita: '4L', obs: 'x=855..870, y=2265..2800. Continuação superior do topo Oeste.' },
+      { id: 'Z1A-7', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Inferior (Itapuã)', qtd: 1, l: 545, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#bfa380', fita: '4L', obs: 'x=855..870, z=1485..2030, y=0..2265. Recorte encosta atrás do painel da cabeceira.' },
+      { id: 'Z1A-8', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Superior (Itapuã)', qtd: 1, l: 545, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#bfa380', fita: '4L', obs: 'x=855..870, z=1485..2030, y=2265..2800. Continuação superior do topo Oeste.' },
       { id: 'Z1A-12', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Tampos + Bases Mesas de Cabeceira (4x)', qtd: 4, l: 450, a: 335, e: 15, mat: 'Duratex Off-White Acetinado', cor: '#f4eee3', fita: '4L', obs: 'Caixaria externa 450×440×350 mm (y=160..600) sobre base dourada.' },
       { id: 'Z1A-12L', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Laterais Mesas de Cabeceira (4x)', qtd: 4, l: 335, a: 410, e: 15, mat: 'Duratex Off-White Acetinado', cor: '#f4eee3', fita: '1C', obs: 'Entre base (y=175) e tampo (y=585).' },
       { id: 'Z1A-12B', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Fundos 6 mm Mesas de Cabeceira (2x)', qtd: 2, l: 420, a: 410, e: 6, mat: 'Duratex Branco Ártico Tx', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'z=2060..2066 contra o painel Itapuã.' },
@@ -1151,14 +1151,14 @@ function init3D() {
       }
 
       // === ZONA 1: DIVISÓRIA CABECEIRA x CLOSET V4 (Painel Liso Itapuã Piso-Teto, SEM Ripado) ===
-      // Topo Oeste Itapuã
-      addBoard('Z1A-7', 855, 0, 1485, 15, 2265, 560, matNodo);
-      addBoard('Z1A-8', 855, 2265, 1485, 15, 535, 560, matNodo);
-      // Face Sul Lisa Contínua Itapuã (emenda planejada a 2265 mm, SEM ripado)
-      addBoard('Z1A-1', 870, 0, 2030, 920, 2265, 15, matNodo);
+      // Topo Oeste Itapuã (z=1485..2030, encosta atrás do painel da cabeceira p/ não marcar a face da cama)
+      addBoard('Z1A-7', 855, 0, 1485, 15, 2265, 545, matNodo);
+      addBoard('Z1A-8', 855, 2265, 1485, 15, 535, 545, matNodo);
+      // Face Sul Lisa Contínua Itapuã (x=855..3635, emenda planejada a 2265 mm)
+      addBoard('Z1A-1', 855, 0, 2030, 935, 2265, 15, matNodo);
       addBoard('Z1A-2', 1790, 0, 2030, 925, 2265, 15, matNodo);
       addBoard('Z1A-3', 2715, 0, 2030, 920, 2265, 15, matNodo);
-      addBoard('Z1A-4', 870, 2265, 2030, 920, 535, 15, matNodo);
+      addBoard('Z1A-4', 855, 2265, 2030, 935, 535, 15, matNodo);
       addBoard('Z1A-5', 1790, 2265, 2030, 925, 535, 15, matNodo);
       addBoard('Z1A-4', 2715, 2265, 2030, 920, 535, 15, matNodo);
       // Fundo Estrutural 18mm (z=2012..2030)
@@ -1472,7 +1472,6 @@ function init3D() {
       addOutlet(2580, 1320, 4929, 0, 3); // Atrás da TV: força + HDMI/rede
       addOutlet(2580, 380, 4929, 0, 2);  // Tomada baixa parede TV
       addOutlet(924, 1100, 5250, -Math.PI / 2, 2); // Parede corredor entrada: interruptor geral/cenas (z=4986..5906)
-      addOutlet(854, 1150, 1620, -Math.PI / 2, 1); // Topo Oeste da divisória (z=1485..2045): interruptor closet
 
 
 

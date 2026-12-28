@@ -1,11 +1,11 @@
 ﻿Zona;Modulo;Peca;Qtd;Largura_mm;Altura_Comp_mm;Espessura_mm;Material;Fita_Borda;Observacao
-Zona 1 - Divisoria;Cabeceira Face Sul;Painel Cabeceira Inferior Liso (Esq);1;920;2265;15;Duratex Itapua;4L;x=870..1790, y=0..2265. Chapa lisa sem ripado. Prever furo arandela esquerda.
+Zona 1 - Divisoria;Cabeceira Face Sul;Painel Cabeceira Inferior Liso (Esq);1;935;2265;15;Duratex Itapua;4L;x=855..1790, y=0..2265. Cobre o topo Oeste na face da cabeceira (sem recorte aparente).
 Zona 1 - Divisoria;Cabeceira Face Sul;Painel Cabeceira Inferior Liso (Centro);1;925;2265;15;Duratex Itapua;4L;x=1790..2715, y=0..2265. Chapa lisa continua atras da cama.
-Zona 1 - Divisoria;Cabeceira Face Sul;Painel Cabeceira Inferior Liso (Dir);1;920;2265;15;Duratex Itapua;4L;x=2715..3635, y=0..2265. Chapa lisa sem ripado. Prever furo arandela direita.
-Zona 1 - Divisoria;Cabeceira Face Sul (Maleiro);Painel Maleiro Cabeceira Itapua (Esq/Dir);2;920;535;15;Duratex Itapua;4L;y=2265..2800. Emenda planejada a 2265 mm.
+Zona 1 - Divisoria;Cabeceira Face Sul;Painel Cabeceira Inferior Liso (Dir);1;920;2265;15;Duratex Itapua;4L;x=2715..3635, y=0..2265. Chapa lisa sem ripado.
+Zona 1 - Divisoria;Cabeceira Face Sul (Maleiro);Painel Maleiro Cabeceira Itapua (Esq 935 / Dir 920);2;935;535;15;Duratex Itapua;4L;y=2265..2800 (esq 935 mm cobrindo topo Oeste; dir 920 mm). Emenda planejada a 2265 mm.
 Zona 1 - Divisoria;Cabeceira Face Sul (Maleiro);Painel Maleiro Cabeceira Itapua (Centro);1;925;535;15;Duratex Itapua;4L;x=1790..2715, y=2265..2800. Emenda planejada a 2265 mm.
-Zona 1 - Divisoria;Topo Corredor Oeste;Topo Lateral Oeste Inferior (Itapua);1;560;2265;15;Duratex Itapua;4L;x=855..870, y=0..2265. Face visivel do corredor.
-Zona 1 - Divisoria;Topo Corredor Oeste;Topo Lateral Oeste Superior (Itapua);1;560;535;15;Duratex Itapua;4L;x=855..870, y=2265..2800. Continuacao superior do topo Oeste.
+Zona 1 - Divisoria;Topo Corredor Oeste;Topo Lateral Oeste Inferior (Itapua);1;545;2265;15;Duratex Itapua;4L;x=855..870, z=1485..2030, y=0..2265. Recorte encosta atras do painel da cabeceira.
+Zona 1 - Divisoria;Topo Corredor Oeste;Topo Lateral Oeste Superior (Itapua);1;545;535;15;Duratex Itapua;4L;x=855..870, z=1485..2030, y=2265..2800. Continuacao superior do topo Oeste.
 Zona 1 - Divisoria;Mesas de Cabeceira;Tampos + Bases Mesas de Cabeceira (4x);4;450;335;15;Duratex Off-White Acetinado;4L;Caixaria externa 450x440x350 mm (y=160..600) sobre base dourada.
 Zona 1 - Divisoria;Mesas de Cabeceira;Laterais Mesas de Cabeceira (4x);4;335;410;15;Duratex Off-White Acetinado;1C;Entre base (y=175) e tampo (y=585).
 Zona 1 - Divisoria;Mesas de Cabeceira;Fundos 6 mm Mesas de Cabeceira (2x);2;420;410;6;Duratex Branco Artico Tx;Nenhuma;z=2060..2066 contra o painel Itapua.
