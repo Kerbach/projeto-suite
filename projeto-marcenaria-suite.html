@@ -462,9 +462,9 @@ function renderEstimativa() {
       { id: 'Z2-14', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Portas Sapateira', peca: 'Trilhos 2 Vias Sapateira (Sup + Inf)', qtd: 2, l: 895, a: 38, e: 12, mat: 'Alumínio Anodizado / Fosco', cor: '#b8c0c8', fita: 'Nenhuma', obs: 'Embutidos dentro do móvel (x=3241..3279): inferior sobre base y=115 + superior sob maleiro y=2215.' },
 
       // Zona 3 - Parede Sul (V4 Orgânico Curvo em L com LED Indireto + Painel Branco Ártico até o piso, SEM rack)
-      { id: 'Z3-1', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Faixa Vertical Esquerda Itapuã c/ Frisos', qtd: 1, l: 600, a: 2800, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=925..1525, y=0..2800 (emenda 2265 mm). 3 frisos verticais sutis (sem ripado).' },
-      { id: 'Z3-2', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Faixa Superior Itapuã até Parede Leste (2x)', qtd: 2, l: 1055, a: 370, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1525..3635, y=2430..2800 (só o trecho visível acima + 50 mm de sobreposição). Economia de ~1 chapa inteira.' },
-      { id: 'Z3-2C', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Recorte Canto Curvo Itapuã (sob Arco R=380)', qtd: 1, l: 430, a: 380, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1525..1955, y=2050..2430 — encaixa sob Z3-2 atrás do painel branco (emenda oculta).' },
+      { id: 'Z3-1', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Faixa Vertical Esquerda Itapuã c/ Frisos', qtd: 1, l: 600, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=925..1525, y=0..2265. 3 frisos verticais sutis (sem ripado).' },
+      { id: 'Z3-2', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Faixa Superior Contínua Itapuã (s/ emenda)', qtd: 1, l: 2710, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=925..3635, y=2265..2800 — peça única na largura da parede (cabe na chapa 2750 mm, sem emenda vertical no topo).' },
+      { id: 'Z3-2C', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Recorte Canto Curvo Itapuã (sob Arco R=380)', qtd: 1, l: 430, a: 215, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1525..1955, y=2050..2265 — encaixa sob Z3-2 atrás do painel branco.' },
       { id: 'Z3-3', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Interno TV', peca: 'Painel Branco Ártico Avançado c/ Arco R=380 (2x)', qtd: 2, l: 1055, a: 2480, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#f6f7f4', fita: '4L', obs: 'x=1525..3635, y=0..2480 até a parede Leste. Avançado 23 mm na frente do Itapuã c/ LED oculto atrás.' },
       { id: 'Z3-7', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Estrutura', peca: 'Sarrafos de Afastamento + Acesso Fontes (8x)', qtd: 8, l: 80, a: 2650, e: 18, mat: 'Duratex Branco Ártico Tx', cor: '#94a3b8', fita: 'Nenhuma', obs: 'Afastamento 18 mm p/ cabos HDMI/rede e fonte 24V Stella.' }
     ];
@@ -1310,11 +1310,10 @@ function init3D() {
 
       // === ZONA 3: PAREDE SUL / TV V4 (Fundo Itapuã + Painel Branco Avançado até a Parede Leste x=3635) ===
       [945, 1315, 1685, 2055, 2425, 2795, 3165, 3535].forEach(sx => addBoard('Z3-7', sx, 75, 4968, 80, 2650, 18, matBrancoTx));
-      // Fundo Duratex Itapuã recuado (x=925..3635, y=0..2800, z=4953..4968)
+      // Fundo Duratex Itapuã recuado: faixa esquerda (y=0..2265) + faixa superior contínua (y=2265..2800) + recorte canto R=380
       addBoard('Z3-1', 925, 0, 4953, 600, 2265, 15, matNodo);
-      addBoard('Z3-1', 925, 2265, 4953, 600, 535, 15, matNodo);
-      addBoard('Z3-2', 1525, 2430, 4953, 2110, 370, 15, matNodo);
-      addBoard('Z3-2C', 1525, 2050, 4953, 430, 380, 15, matNodo);
+      addBoard('Z3-2', 925, 2265, 4953, 2710, 535, 15, matNodo);
+      addBoard('Z3-2C', 1525, 2050, 4953, 430, 215, 15, matNodo);
       // 3 frisos verticais sutis na faixa esquerda (sem ripado)
       [995, 1065, 1135].forEach(fx => {
         const friso = new THREE.Mesh(new THREE.BoxGeometry(M(4), M(2800), M(3)), matPreto);
