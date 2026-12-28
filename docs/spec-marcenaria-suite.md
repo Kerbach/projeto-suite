@@ -1,4 +1,4 @@
-# Spec: Projeto Executivo de Marcenaria & Luminotécnica — Suíte Casal (V4)
+﻿# Spec: Projeto Executivo de Marcenaria & Luminotécnica — Suíte Casal (V4)
 
 **Branch:** `main` (evolução direta da V3 com feedback da Michele)  
 **Versão Anterior Preservada (V1):** [`projeto-marcenaria-suite-v1.html`](../projeto-marcenaria-suite-v1.html) | [`spec-marcenaria-suite-v1.md`](./spec-marcenaria-suite-v1.md) | [`plano-de-corte-marceneiro-v1.csv`](../plano-de-corte-marceneiro-v1.csv) | Branch git `backup/v1-original`  
@@ -61,11 +61,11 @@
 - **Face Sul (Cama):**
   - **Inferior (`y = 0..1200 mm`):** **Duratex Itapuã (`15 mm`)**, dividido em `920 + 925 + 920 mm`, revestido por **ripado vertical contínuo** (`60 ripas 30×15 mm`, passo `45 mm`).
   - **Friso LED (`y = 1200..1220 mm`):** Perfil LED Stella embutido apontado para cima.
-  - **Superior (`y = 1220..2800 mm`):** **Duratex Branco Ártico Tx (`15 mm`)** liso contínuo (`920 + 925 + 920 mm`), com emenda planejada a `2265 mm`, recebendo `2×` quadros minimalistas centralizados.
+  - **Superior (`y = 1220..2800 mm`):** **Duratex Off-White Acetinado (`15 mm`)** liso contínuo (`920 + 925 + 920 mm`), com emenda planejada a `2265 mm`, recebendo `2×` quadros minimalistas centralizados.
   - **Cabeceira Estofada Reta (`1600 × 650 × 100 mm`, `y = 550..1200 mm`):** Linho bege/fendi liso, cantos retos.
   - **2× Mesas de Cabeceira Off-White Acetinado (`450 × 600 × 350 mm`, `y = 160..600 mm` sobre base dourada):** caixaria real (`tampo, base, laterais 15 mm + fundo 6 mm`) + **2 gavetas reais estilo provençal** (frentes com rebaixo central) + **corrediças ocultas Blum Tandem 300 mm** + 4 puxadores concha dourados + base metálica fechada nas laterais (frente livre no piso para robô aspirador).
 - **Face Norte (Closet):**
-  - Vãos `800 / 535 / 1370 mm` em **Duratex Branco Ártico Tx (`15 mm`)** (espelhado no Armário Norte):
+  - Vãos `800 / 535 / 1370 mm` em **Duratex Off-White Acetinado (`15 mm`)** (espelhado no Armário Norte):
     - **Vão Esquerdo / Entrada (`800 mm`):** `3` gavetas completas (`15 mm` frentes `780 × 230`, laterais `450 × 170`, traseira/contra-frente `728 × 170` + fundo `6 mm` `744 × 440`) com **puxador cava reta oca (`260 × 32 mm`)** e **corrediças telescópicas ocultas/invisíveis** sob o fundo + `4` prateleiras acima (`~329 mm` úteis).
     - **Vão Central (`535 mm`):** base + `5` prateleiras alinhadas às do vão `800` (`5 × 329 mm` + vão inferior maior de `376 mm`).
     - **Vão Direito / Fundo (`1370 mm`):** cabideiro duplo + prateleira inferior (`y = 330..345 mm`, `215 mm` úteis abaixo).
