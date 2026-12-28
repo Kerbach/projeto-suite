@@ -181,7 +181,7 @@ function renderEstimativa() {
     </tr>`;
   }).join('');
   const ferragens = 2600;
-  const iluminacaoStella = 2900;
+  const iluminacaoStella = 1750;
   const totalInsumos = totalMat + ferragens + iluminacaoStella;
   const marcenariaMin = Math.round(totalInsumos * 1.8 / 100) * 100;
   const marcenariaMax = Math.round(totalInsumos * 2.25 / 100) * 100;
@@ -190,10 +190,10 @@ function renderEstimativa() {
       <b>Estimativa V5 (dez/2026):</b> Inclui chapas Duratex MaDeFibra BP (cabeceira lisa Itapuã piso-teto sem ripado + painel TV curvo em L com usinagem CNC, sem rack), <b>2 mesas de cabeceira off-white com base metálica e puxadores concha dourados</b>, <b>iluminação Stella 24V</b> e <b>ferragens Blum/Hettich</b>.
     </div>
     <div class="est-cards">
-      <div class="est-card"><small>Chapas Duratex (${totalChapas} un.)</small><b>R$ ${totalMat.toLocaleString('pt-BR')}</b><span>Itapuã + Branco Ártico Tx</span></div>
-      <div class="est-card"><small>Ferragens Blum + Metalon Dourado</small><b>~R$ ${ferragens.toLocaleString('pt-BR')}</b><span>10x corrediças c/ amortecedor + bases e puxadores dourados</span></div>
-      <div class="est-card"><small>Luminotécnica Stella (24V)</small><b>~R$ ${iluminacaoStella.toLocaleString('pt-BR')}</b><span>Arco LED TV + perfis closet + 6 spots + 2 arandelas</span></div>
-      <div class="est-card hl"><small>Projeto Completo (estimativa)</small><b>R$ ${(marcenariaMin/1000).toFixed(1)}k – ${(marcenariaMax/1000).toFixed(1)}k</b><span>Marcenaria + serralheria dourada + elétrica LED</span></div>
+      <div class="est-card"><small>Chapas Duratex (${totalChapas} un.)</small><b>R$ ${totalMat.toLocaleString('pt-BR')}</b><span>Itapuã + Off-White Acetinado</span></div>
+      <div class="est-card"><small>Ferragens Blum + Metalon Dourado</small><b>~R$ ${ferragens.toLocaleString('pt-BR')}</b><span>10x corrediças ocultas + trilhos + bases e puxadores</span></div>
+      <div class="est-card"><small>LEDs dos Móveis (Stella 24V)</small><b>~R$ ${iluminacaoStella.toLocaleString('pt-BR')}</b><span>Arco LED TV + perfis embutidos do closet e sapateira</span></div>
+      <div class="est-card hl"><small>Projeto Completo (estimativa)</small><b>R$ ${(marcenariaMin/1000).toFixed(1)}k – ${(marcenariaMax/1000).toFixed(1)}k</b><span>Marcenaria + serralheria dourada + LEDs dos móveis</span></div>
     </div>
     <div class="tablewrap" style="border:1px solid var(--line);background:#fff">
       <table>
@@ -203,17 +203,17 @@ function renderEstimativa() {
     </div>
     <div class="est-grid2">
       <div class="est-box">
-        <h4>Luminotécnica Stella (Especificação)</h4>
+        <h4>LEDs dos Móveis — Stella 24V (Especificação)</h4>
         <ul>
-          <li><b>Parede TV + Cabeceira (2700K aconchego):</b> Fita LED <code>24V 10W/m</code> contornando todo o arco orgânico da TV (~<code>5,0 m</code>) + <code>2</code> arandelas de leitura na cabeceira.</li>
-          <li><b>Closet + Corredor (3000K IRC 90):</b> Perfis embutidos sob maleiros e cabideiros, perfis <code>45°</code> na sapateira, <code>6</code> mini spots + perfil linear L no teto com sensor de presença.</li>
+          <li><b>Painel da TV (2700K aconchego):</b> Fita LED <code>24V 10W/m</code> contornando todo o arco orgânico da TV (~<code>5,0 m</code>) oculta atrás do painel Off-White.</li>
+          <li><b>Closet + Maleiro Sapateira (3000K IRC 90):</b> Perfis embutidos rente ao MDF (verticais nos vãos <code>800</code>/<code>535</code>, horizontais sob maleiro/tampo do vão <code>1370</code> e sob tampo do maleiro da sapateira) com sensor de presença.</li>
         </ul>
       </div>
       <div class="est-box">
         <h4>Ferragens e Metais de Primeira Linha</h4>
         <ul>
           <li><b>Corrediças com Amortecedor:</b> <b>Blum Tandem Plus Blumotion</b> (ou Hettich Quadro V6) extração total — 4 gavetas mesas de cabeceira + 6 gavetas closet.</li>
-          <li><b>Serralheria & Puxadores:</b> <code>2</code> bases metálicas tubulares em latão/dourado escovado (<code>480×160×400 mm</code>) + <code>4</code> puxadores concha dourados + <b>Blum Clip Top</b> nas tampas técnicas.</li>
+          <li><b>Serralheria & Puxadores:</b> <code>2</code> bases metálicas tubulares em latão/dourado escovado (<code>450×160×350 mm</code>) + <code>4</code> puxadores concha dourados + <b>Blum Clip Top</b> nas tampas técnicas.</li>
         </ul>
       </div>
     </div>`;
@@ -897,7 +897,7 @@ function renderEstimativa() {
     </tr>`;
   }).join('');
   const ferragens = 2600;
-  const iluminacaoStella = 2900;
+  const iluminacaoStella = 1750;
   const totalInsumos = totalMat + ferragens + iluminacaoStella;
   const marcenariaMin = Math.round(totalInsumos * 1.8 / 100) * 100;
   const marcenariaMax = Math.round(totalInsumos * 2.25 / 100) * 100;
@@ -906,10 +906,10 @@ function renderEstimativa() {
       <b>Estimativa V5 (dez/2026):</b> Inclui chapas Duratex MaDeFibra BP (cabeceira lisa Itapuã piso-teto sem ripado + painel TV curvo em L com usinagem CNC, sem rack), <b>2 mesas de cabeceira off-white com base metálica e puxadores concha dourados</b>, <b>iluminação Stella 24V</b> e <b>ferragens Blum/Hettich</b>.
     </div>
     <div class="est-cards">
-      <div class="est-card"><small>Chapas Duratex (${totalChapas} un.)</small><b>R$ ${totalMat.toLocaleString('pt-BR')}</b><span>Itapuã + Branco Ártico Tx</span></div>
-      <div class="est-card"><small>Ferragens Blum + Metalon Dourado</small><b>~R$ ${ferragens.toLocaleString('pt-BR')}</b><span>10x corrediças c/ amortecedor + bases e puxadores dourados</span></div>
-      <div class="est-card"><small>Luminotécnica Stella (24V)</small><b>~R$ ${iluminacaoStella.toLocaleString('pt-BR')}</b><span>Arco LED TV + perfis closet + 6 spots + 2 arandelas</span></div>
-      <div class="est-card hl"><small>Projeto Completo (estimativa)</small><b>R$ ${(marcenariaMin/1000).toFixed(1)}k – ${(marcenariaMax/1000).toFixed(1)}k</b><span>Marcenaria + serralheria dourada + elétrica LED</span></div>
+      <div class="est-card"><small>Chapas Duratex (${totalChapas} un.)</small><b>R$ ${totalMat.toLocaleString('pt-BR')}</b><span>Itapuã + Off-White Acetinado</span></div>
+      <div class="est-card"><small>Ferragens Blum + Metalon Dourado</small><b>~R$ ${ferragens.toLocaleString('pt-BR')}</b><span>10x corrediças ocultas + trilhos + bases e puxadores</span></div>
+      <div class="est-card"><small>LEDs dos Móveis (Stella 24V)</small><b>~R$ ${iluminacaoStella.toLocaleString('pt-BR')}</b><span>Arco LED TV + perfis embutidos do closet e sapateira</span></div>
+      <div class="est-card hl"><small>Projeto Completo (estimativa)</small><b>R$ ${(marcenariaMin/1000).toFixed(1)}k – ${(marcenariaMax/1000).toFixed(1)}k</b><span>Marcenaria + serralheria dourada + LEDs dos móveis</span></div>
     </div>
     <div class="tablewrap" style="border:1px solid var(--line);background:#fff">
       <table>
@@ -919,17 +919,17 @@ function renderEstimativa() {
     </div>
     <div class="est-grid2">
       <div class="est-box">
-        <h4>Luminotécnica Stella (Especificação)</h4>
+        <h4>LEDs dos Móveis — Stella 24V (Especificação)</h4>
         <ul>
-          <li><b>Parede TV + Cabeceira (2700K aconchego):</b> Fita LED <code>24V 10W/m</code> contornando todo o arco orgânico da TV (~<code>5,0 m</code>) + <code>2</code> arandelas de leitura na cabeceira.</li>
-          <li><b>Closet + Corredor (3000K IRC 90):</b> Perfis embutidos sob maleiros e cabideiros, perfis <code>45°</code> na sapateira, <code>6</code> mini spots + perfil linear L no teto com sensor de presença.</li>
+          <li><b>Painel da TV (2700K aconchego):</b> Fita LED <code>24V 10W/m</code> contornando todo o arco orgânico da TV (~<code>5,0 m</code>) oculta atrás do painel Off-White.</li>
+          <li><b>Closet + Maleiro Sapateira (3000K IRC 90):</b> Perfis embutidos rente ao MDF (verticais nos vãos <code>800</code>/<code>535</code>, horizontais sob maleiro/tampo do vão <code>1370</code> e sob tampo do maleiro da sapateira) com sensor de presença.</li>
         </ul>
       </div>
       <div class="est-box">
         <h4>Ferragens e Metais de Primeira Linha</h4>
         <ul>
           <li><b>Corrediças com Amortecedor:</b> <b>Blum Tandem Plus Blumotion</b> (ou Hettich Quadro V6) extração total — 4 gavetas mesas de cabeceira + 6 gavetas closet.</li>
-          <li><b>Serralheria & Puxadores:</b> <code>2</code> bases metálicas tubulares em latão/dourado escovado (<code>480×160×400 mm</code>) + <code>4</code> puxadores concha dourados + <b>Blum Clip Top</b> nas tampas técnicas.</li>
+          <li><b>Serralheria & Puxadores:</b> <code>2</code> bases metálicas tubulares em latão/dourado escovado (<code>450×160×350 mm</code>) + <code>4</code> puxadores concha dourados + <b>Blum Clip Top</b> nas tampas técnicas.</li>
         </ul>
       </div>
     </div>`;
