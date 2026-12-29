@@ -205,7 +205,7 @@ function renderEstimativa() {
   const marcenariaMax = Math.round(totalInsumos * 2.25 / 100) * 100;
   $('#est-body').innerHTML = `
     <div class="est-note">
-      <b>Estimativa V5 (dez/2026):</b> Inclui chapas Duratex MaDeFibra BP (cabeceira lisa Itapuã piso-teto sem ripado + painel TV curvo em L com usinagem CNC, sem rack), <b>2 mesas de cabeceira off-white com base metálica e puxadores concha dourados</b>, <b>iluminação Stella 24V</b> e <b>ferragens Blum/Hettich</b>.
+      <b>Estimativa V6 (dez/2026):</b> Inclui chapas Duratex MaDeFibra BP (cabeceira lisa Itapuã piso-teto sem ripado + painel TV curvo em L com usinagem CNC e 8 sarrafos 80×2650, sem rack), <b>2 mesas de cabeceira off-white com base metálica e puxadores concha dourados</b>, <b>iluminação Stella 24V (baixo lúmen no closet)</b> e <b>ferragens Blum/Hettich</b>.
     </div>
     <div class="est-cards">
       <div class="est-card"><small>Chapas Duratex (${totalChapas} un.)</small><b>R$ ${totalMat.toLocaleString('pt-BR')}</b><span>Itapuã + Off-White Acetinado</span></div>
@@ -335,13 +335,14 @@ function renderEstimativa() {
   <header class="top">
     <div class="mark">
       <div>
-        <h1>Suíte Casal <span style="font-size:16px;color:var(--pencil)">V5</span></h1>
+        <h1>Suíte Casal <span style="font-size:16px;color:var(--pencil)">V6</span></h1>
         <p>cabeceira lisa Itapuã + mesas off-white/dourado · painel TV orgânico sem rack · cotas 3D</p>
       </div>
     </div>
     <div class="top-actions">
       <select class="btn" aria-label="Versão do projeto" onchange="if(this.value)location.href=this.value" style="background:var(--ink);color:#f4f5f2">
-        <option value="projeto-marcenaria-suite.html" selected>Versão: V5 (Atual — Off-White Acetinado · Portas de Correr · Mesas Provençal)</option>
+        <option value="projeto-marcenaria-suite.html" selected>Versão: V6 (Atual — Luzes Reais Teto · LEDs Closet Baixo Lúmen · Sarrafos TV)</option>
+        <option value="projeto-marcenaria-suite-v5.html">Versão: V5 (Off-White Acetinado · Portas de Correr · Mesas Provençal)</option>
         <option value="projeto-marcenaria-suite-v4.html">Versão: V4 (Painel TV Curvo LED s/ Rack + Cabeceira Lisa)</option>
         <option value="projeto-marcenaria-suite-v1.html">Versão: V1 (Original — Base Mooble)</option>
       </select>
@@ -561,7 +562,7 @@ const $ = (q, r = document) => r.querySelector(q);
 const $$ = (q, r = document) => [...r.querySelectorAll(q)];
 
 const ZONES = [
-  { id: 'all', nome: 'Todas as zonas', sub: 'Projeto V5 completo + cotas', cam: 'overview' },
+  { id: 'all', nome: 'Todas as zonas', sub: 'Projeto V6 completo + cotas', cam: 'overview' },
   { id: 'cabeceira', nome: 'Cabeceira (V4)', sub: 'Painel liso Itapuã + mesas off-white/dourado', cam: 'cabeceira' },
   { id: 'closet-divisoria', nome: 'Closet — divisória', sub: 'Gaveteiro Blum + LED 3000K', cam: 'divisoria' },
   { id: 'armario-norte', nome: 'Closet — parede Norte', sub: 'Espelho + gaveteiro Blum + LED', cam: 'norte' },
@@ -1100,12 +1101,12 @@ function preparePrintDossier() {
   dossier.innerHTML = `
     <header class="pd-header">
       <div>
-        <h1>Suíte Casal V5 — Dossiê Executivo de Marcenaria</h1>
+        <h1>Suíte Casal V6 — Dossiê Executivo de Marcenaria</h1>
         <p>Cabeceira lisa Itapuã + mesas off-white/dourado · closet e sapateira portas de correr · painel TV orgânico sem rack</p>
       </div>
       <div class="pd-meta">
         Emitido em ${nowStr}<br>
-        Versão V5 (dez/2026)
+        Versão V6 (dez/2026)
       </div>
     </header>
 
@@ -1128,7 +1129,7 @@ function preparePrintDossier() {
     <section class="pd-section pd-page-break">
       <h2 class="pd-h2">2. Planta Baixa Cotada (Medidas em mm)</h2>
       <div class="pd-svg-box">
-        <h3>Planta Baixa — Suíte Casal V5</h3>
+        <h3>Planta Baixa — Suíte Casal V6</h3>
         <p class="pd-sub">Conferir em obra: parede Leste 4986 mm (Mooble) × 4920 mm (planta à mão); pé-direito 2810 × 2800 mm + régua de fechamento 20 mm.</p>
         ${plantaClone.outerHTML}
       </div>
@@ -1201,7 +1202,7 @@ function renderEstimativa() {
   const marcenariaMax = Math.round(totalInsumos * 2.25 / 100) * 100;
   $('#est-body').innerHTML = `
     <div class="est-note">
-      <b>Estimativa V5 (dez/2026):</b> Inclui chapas Duratex MaDeFibra BP (cabeceira lisa Itapuã piso-teto sem ripado + painel TV curvo em L com usinagem CNC, sem rack), <b>2 mesas de cabeceira off-white com base metálica e puxadores concha dourados</b>, <b>iluminação Stella 24V</b> e <b>ferragens Blum/Hettich</b>.
+      <b>Estimativa V6 (dez/2026):</b> Inclui chapas Duratex MaDeFibra BP (cabeceira lisa Itapuã piso-teto sem ripado + painel TV curvo em L com usinagem CNC e 8 sarrafos 80×2650, sem rack), <b>2 mesas de cabeceira off-white com base metálica e puxadores concha dourados</b>, <b>iluminação Stella 24V (baixo lúmen no closet)</b> e <b>ferragens Blum/Hettich</b>.
     </div>
     <div class="est-cards">
       <div class="est-card"><small>Chapas Duratex (${totalChapas} un.)</small><b>R$ ${totalMat.toLocaleString('pt-BR')}</b><span>Itapuã + Off-White Acetinado</span></div>
@@ -1646,8 +1647,11 @@ function init3D() {
         scene3D.add(rod);
       });
 
-      // === ZONA 3: PAREDE SUL / TV V4 (Moldura Itapuã 50 cm s/ emenda no arco + Painel Claro Avançado 2210 mm: 1700 + 200 + 310) ===
-      addBoard('Z3-7', 960, 60, 4968, 2640, 2680, 18, matBrancoTx);
+      // === ZONA 3: PAREDE SUL / TV V6 (8 Sarrafos 80×2650×18 + Moldura Itapuã 50 cm + Painel Claro Avançado 2210 mm: 1700 + 200 + 310) ===
+      // 8 sarrafos verticais de afastamento (80×2650×18 mm em z=4968..4986) deixando vão livre central em x=2280 p/ tomadas e cabos da TV
+      [955, 1322, 1689, 2056, 2423, 2790, 3157, 3525].forEach(sx => {
+        addBoard('Z3-7', sx, 75, 4968, 80, 2650, 18, matBrancoTx);
+      });
       // Fundo Duratex Itapuã recuado (z=4953..4968): faixa esquerda 500x2050 + topo esq contínuo 860x750 + topo dir 1850x535
       addBoard('Z3-1', 925, 0, 4953, 500, 2050, 15, matNodo);
       addBoard('Z3-1S', 925, 2050, 4953, 860, 750, 15, matNodo);
@@ -2507,7 +2511,7 @@ function init3D() {
     const url = renderer3D.domElement.toDataURL('image/png');
     const a = document.createElement('a');
     a.href = url;
-    a.download = `render-suite-v5-${prevMode}-${state.zone || 'geral'}-2k.png`;
+    a.download = `render-suite-v6-${prevMode}-${state.zone || 'geral'}-2k.png`;
     a.click();
     camera3D.aspect = prevW / prevH; camera3D.updateProjectionMatrix();
     renderer3D.setSize(prevW, prevH, false);
