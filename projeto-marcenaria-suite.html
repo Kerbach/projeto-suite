@@ -24,58 +24,233 @@ button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
 .mono{font-family:var(--f-mono)}
 
-.app{height:100dvh;display:grid;grid-template-columns:248px minmax(0,1fr) 352px;grid-template-rows:auto minmax(0,1fr) auto;
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.app{--rail-col:42px;--label-col:42px;height:100dvh;display:grid;grid-template-columns:var(--rail-col) minmax(0,1fr) var(--label-col);grid-template-rows:auto minmax(0,1fr) auto;
   grid-template-areas:"top top top" "rail stage label" "strip strip strip"}
+.app[data-rail="open"]{--rail-col:262px}
+.app[data-label="open"]{--label-col:356px}
+@media (prefers-reduced-motion:no-preference){
+  .app{transition:grid-template-columns .24s cubic-bezier(.22,1,.36,1)}
+}
 
 /* ---------- topo ---------- */
-.top{grid-area:top;background:var(--ink);color:#f4f5f2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;flex-wrap:wrap}
-.mark{display:flex;align-items:center;gap:14px;min-width:0}
-.mark::before{content:"";width:6px;height:34px;background:var(--pencil);transform:skewX(-14deg);flex:none}
-.mark h1{margin:0;font-family:var(--f-display);font-weight:800;font-size:30px;letter-spacing:.05em;line-height:1;text-transform:uppercase}
-.mark p{margin:3px 0 0;font:400 12px/1.3 var(--f-mono);color:#a9b1b6}
-.top-actions{display:flex;gap:8px;flex-wrap:wrap}
-.btn{border:1px solid #4a535a;background:transparent;color:inherit;padding:8px 14px;border-radius:3px;cursor:pointer;font-weight:600;font-size:13px;transition:background .15s,border-color .15s}
-.btn:hover{background:#262c31;border-color:#7b868e}
+.top{grid-area:top;background:var(--ink);color:#f4f5f2;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 18px;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:12px;min-width:0}
+.mark::before{content:"";width:6px;height:30px;background:var(--pencil);transform:skewX(-14deg);flex:none}
+.mark h1{margin:0;font-family:var(--f-display);font-weight:800;font-size:28px;letter-spacing:.05em;line-height:1;text-transform:uppercase}
+.mark p{margin:2px 0 0;font:400 11.5px/1.3 var(--f-mono);color:#a9b1b6}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.top-actions select{max-width:min(360px,42vw);text-overflow:ellipsis}
+.btn{border:1px solid #4a535a;background:transparent;color:inherit;padding:7px 13px;border-radius:3px;cursor:pointer;font-weight:600;font-size:13px}
+@media (prefers-reduced-motion:no-preference){.btn{transition:background .15s,border-color .15s}}
+@media (hover:hover){.btn:hover{background:#262c31;border-color:#7b868e}}
 .btn.solid{background:var(--pencil);border-color:var(--pencil);color:var(--ink)}
-.btn.solid:hover{background:#ffe24a;border-color:#ffe24a}
+@media (hover:hover){.btn.solid:hover{background:#ffe24a;border-color:#ffe24a}}
 
-/* ---------- lista de zonas ---------- */
-.rail{grid-area:rail;overflow:auto;padding:16px 12px 16px 20px;scrollbar-width:thin}
-#zone-list{display:contents}.rail h2{margin:0 0 8px;font:500 11px/1 var(--f-mono);letter-spacing:.14em;color:var(--ink-2);text-transform:uppercase}
-.zone{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;text-align:left;padding:11px 12px 11px 14px;margin:0 0 -1px;border:1px solid var(--line);border-left:5px solid transparent;background:transparent;cursor:pointer;position:relative}
-.zone:hover{background:var(--panel)}
-.zone b{font-weight:650;font-size:14px}
-.zone small{grid-column:1;color:var(--ink-2);font-size:12px;line-height:1.3}
-.zone .n{grid-row:1;grid-column:2;font:500 12px var(--f-mono);align-self:start;color:var(--ink-2)}
+/* ---------- painéis laterais sanfona (esquerda e direita) ---------- */
+.pane{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--bg)}
+.rail{grid-area:rail}
+.label{grid-area:label}
+.pane-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:0;border-bottom:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 14px;cursor:pointer;text-align:left;flex:none}
+@media (hover:hover){.pane-toggle:hover{background:#ecefe9}}
+.pane-toggle .pt-left{display:flex;align-items:center;gap:8px;min-width:0}
+.pane-toggle .pt-title{font:600 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.pane-toggle .pt-badge{font:600 10.5px/1 var(--f-mono);padding:3px 6px;border-radius:2px;background:var(--bg);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+.pane-toggle .pt-badge.is-hl{background:var(--pencil);border-color:var(--ink);color:var(--ink)}
+.pane-toggle .pt-badge:empty{display:none}
+.pane-toggle .pt-chev{width:16px;height:16px;flex:none;color:var(--ink-2)}
+@media (prefers-reduced-motion:no-preference){.pane-toggle .pt-chev{transition:transform .22s ease}}
+.pane-body{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+.rail .pane-body{padding:12px 12px 16px 14px}
+.label .pane-body{padding:14px 16px 16px}
+@media (prefers-reduced-motion:no-preference){
+  .pane-body:not([hidden]){animation:paneIn .2s ease-out}
+}
+@keyframes paneIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* estado minimizado em desktop: lombada vertical estilo sanfona */
+.app[data-rail="closed"] .rail .pane-body,
+.app[data-label="closed"] .label .pane-body{display:none}
+.app[data-rail="closed"] .rail .pane-toggle,
+.app[data-label="closed"] .label .pane-toggle{
+  height:100%;flex-direction:column;justify-content:flex-start;align-items:center;gap:14px;
+  padding:14px 4px;border-bottom:0;background:#ecefe9;
+}
+@media (hover:hover){
+  .app[data-rail="closed"] .rail .pane-toggle:hover,
+  .app[data-label="closed"] .label .pane-toggle:hover{background:var(--paper)}
+}
+.app[data-rail="closed"] .rail .pane-toggle .pt-left,
+.app[data-label="closed"] .label .pane-toggle .pt-left{flex-direction:column;gap:12px}
+.app[data-rail="closed"] .rail .pane-toggle .pt-title{writing-mode:vertical-rl;transform:rotate(180deg);color:var(--ink)}
+.app[data-label="closed"] .label .pane-toggle .pt-title{writing-mode:vertical-rl;color:var(--ink)}
+.app[data-rail="closed"] .rail .pane-toggle .pt-chev{order:-1;transform:rotate(180deg)}
+.app[data-label="closed"] .label .pane-toggle .pt-chev{order:-1;transform:rotate(180deg)}
+.app[data-rail="closed"] .rail .pane-toggle .pt-badge{padding:4px 3px;font-size:10px;max-width:34px;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.app[data-label="closed"] .label .pane-toggle .pt-badge{writing-mode:vertical-rl;padding:6px 4px;font-size:10px;letter-spacing:.04em;max-width:none;max-height:92px;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- lista de zonas + sanfona de materiais ---------- */
+#zone-list{display:grid;gap:0}
+.zone{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;text-align:left;padding:10px 12px 10px 14px;margin:0 0 -1px;border:1px solid var(--line);border-left:5px solid transparent;background:var(--paper);cursor:pointer;position:relative}
+@media (hover:hover){.zone:hover{background:#fff}}
+.zone b{font-weight:650;font-size:13.5px}
+.zone small{grid-column:1;color:var(--ink-2);font-size:11.5px;line-height:1.3}
+.zone .n{grid-row:1;grid-column:2;font:500 11.5px var(--f-mono);align-self:start;color:var(--ink-2)}
 .zone[aria-pressed="true"]{background:var(--ink);color:#f4f5f2;border-color:var(--ink);border-left-color:var(--pencil);z-index:1}
 .zone[aria-pressed="true"] small,.zone[aria-pressed="true"] .n{color:#b8c0c5}
-.legend{margin-top:18px;display:grid;gap:7px;font-size:12px;color:var(--ink-2)}
+
+.acc-box{margin-top:14px;border:1px solid var(--line);background:var(--paper);border-radius:3px}
+.acc-box>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:9px 10px;cursor:pointer;font:600 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);user-select:none}
+.acc-box>summary::-webkit-details-marker{display:none}
+.acc-box>summary::before{content:"";width:12px;height:12px;flex:none;background-color:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain;
+  rotate:-90deg}
+.acc-box[open]>summary::before{rotate:0deg}
+@media (prefers-reduced-motion:no-preference){.acc-box>summary::before{transition:rotate .2s ease}}
+.acc-box .sw-mini{margin-left:auto;display:inline-flex;gap:3px}
+.acc-box .sw-mini i{width:9px;height:9px;border:1px solid rgba(0,0,0,.35);display:block}
+.acc-box::details-content{interpolate-size:allow-keywords;overflow:clip;contain:layout}
+.acc-box:not([open])::details-content{block-size:0}
+@media (prefers-reduced-motion:no-preference){
+  .acc-box::details-content{transition:block-size .24s ease,content-visibility .24s ease;transition-behavior:allow-discrete}
+}
+.legend{padding:4px 10px 10px;display:grid;gap:7px;font-size:12px;color:var(--ink-2)}
 .legend span{display:flex;align-items:center;gap:8px}
 .sw{width:14px;height:14px;border:1px solid rgba(0,0,0,.35);display:inline-block;flex:none}
 
 /* ---------- palco ---------- */
 .stage{grid-area:stage;display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--panel);border:1px solid var(--line);border-width:0 1px}
-.stage-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 14px;border-bottom:1px solid var(--line);background:var(--paper)}
-.seg{display:flex;gap:2px;flex-wrap:wrap}
-.seg button{background:none;border:0;padding:14px 12px 11px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink-2);border-bottom:3px solid transparent}
-.seg button:hover{color:var(--ink)}
+.stage-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--paper);flex:none}
+.seg{display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{background:none;border:0;padding:10px 11px 8px;cursor:pointer;font-weight:600;font-size:13.5px;color:var(--ink-2);border-bottom:3px solid transparent;white-space:nowrap}
+@media (hover:hover){.seg button:hover{color:var(--ink)}}
 .seg button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--pencil);box-shadow:inset 0 -1px 0 var(--ink)}
-.tools{display:flex;gap:6px;flex-wrap:wrap;padding:6px 0}
-.sep{width:1px;background:var(--line);margin:2px 4px}
-.hour{display:flex;align-items:center;gap:8px;font:500 12px var(--f-mono);padding:0 4px}
-.hour input{width:120px;accent-color:var(--ink)}
-.hour output{min-width:42px;text-align:right}
+.stage-zone-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:4px 9px;border-radius:3px;font:500 11.5px/1 var(--f-mono);cursor:pointer;white-space:nowrap;flex:none}
+@media (hover:hover){.stage-zone-pill:hover{border-color:var(--ink);background:#fff}}
+.stage-zone-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--pencil);border:1px solid var(--ink);flex:none}
+.stage-zone-pill b{font-weight:600}
+
+/* ---------- caixa de ferramentas flutuante + menu expansível sob demanda ---------- */
+#tools-3d{
+  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:6;
+  display:flex;align-items:center;gap:3px;padding:5px 6px;max-width:calc(100% - 20px);
+  background:rgba(20,23,26,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:#f4f5f2;border:1px solid rgba(255,255,255,.16);border-radius:10px;
+  box-shadow:0 10px 28px rgba(0,0,0,.32);
+}
+#tools-3d .tb-group{display:flex;align-items:center;gap:2px}
+#tools-3d .tb-sep{width:1px;height:22px;background:rgba(255,255,255,.16);border-left:1px solid transparent;margin:0 4px;flex:none}
+.tb-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-inline-size:36px;min-block-size:36px;padding:0 7px;
+  border:1px solid transparent;border-radius:7px;background:transparent;color:#e4e8eb;
+  cursor:pointer;font:600 12px/1 var(--f-mono);position:relative;
+}
+.tb-btn svg{width:18px;height:18px;flex:none;display:block}
+@media (prefers-reduced-motion:no-preference){.tb-btn{transition:background .15s,color .15s,border-color .15s,transform .12s}}
+@media (hover:hover){.tb-btn:hover{background:rgba(255,255,255,.12);color:#fff}}
+.tb-btn:active{transform:scale(.96)}
+.tb-btn[aria-pressed="true"]{background:var(--pencil);color:var(--ink);border-color:var(--pencil);box-shadow:inset 0 0 0 1px rgba(20,23,26,.22)}
+@media (hover:hover){.tb-btn[aria-pressed="true"]:hover{background:#ffe24a;color:var(--ink)}}
+.tb-btn.tb-accent{color:var(--pencil);border-color:rgba(255,212,0,.35);background:rgba(255,212,0,.09)}
+@media (hover:hover){.tb-btn.tb-accent:hover{background:var(--pencil);color:var(--ink)}}
+.tb-btn.tb-danger{color:#fca5a5;border-color:rgba(248,113,113,.35);background:rgba(239,68,68,.14)}
+@media (hover:hover){.tb-btn.tb-danger:hover{background:#ef4444;color:#fff}}
+.tb-btn.tb-expand{padding:0 10px;background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18);color:#fff;anchor-name:--tools-more}
+.tb-btn.tb-expand[aria-expanded="true"]{background:var(--cobalt);border-color:#60a5fa;color:#fff}
+.tb-btn.tb-expand .chev-up{width:14px;height:14px}
+@media (prefers-reduced-motion:no-preference){.tb-btn.tb-expand .chev-up{transition:transform .2s ease}}
+.tb-btn.tb-expand[aria-expanded="true"] .chev-up{transform:rotate(180deg)}
+.tb-btn .tb-count{font-size:10.5px;background:var(--pencil);color:var(--ink);padding:1px 5px;border-radius:99px;font-weight:700}
+@media (pointer:coarse){.tb-btn{min-inline-size:42px;min-block-size:42px}}
+
+/* tooltips modernos com popover="hint" + interestfor */
+[popover="hint"].tb-tip{
+  inset:auto;margin:0 0 8px 0;padding:5px 9px;border-radius:5px;
+  background:var(--ink);color:#f4f5f2;border:1px solid rgba(255,255,255,.22);
+  font:500 11.5px/1.2 var(--f-mono);box-shadow:0 6px 16px rgba(0,0,0,.3);
+  position-area:block-start;position-try-fallbacks:flip-block;pointer-events:none;
+}
+[interestfor]{interest-delay:.22s .1s}
+
+/* menu expansível flutuante (Popover API + Anchor Positioning + fallback) */
+@supports not selector(:popover-open){
+  [popover]:not(.\:popover-open){display:none}
+}
+#tools-drawer{
+  width:min(352px,calc(100vw - 24px));max-height:min(76dvh,540px);overflow:auto;scrollbar-width:thin;
+  padding:12px;border-radius:11px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(20,23,26,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  color:#f4f5f2;box-shadow:0 18px 44px rgba(0,0,0,.45);
+}
+#tools-drawer:is(:popover-open,.\:popover-open){display:grid;gap:12px}
+@supports (position-area:block-start){
+  #tools-drawer{
+    position-anchor:--tools-more;inset:auto;margin:0 0 10px 0;
+    position-area:block-start span-inline-start;
+    position-try-fallbacks:flip-block,flip-inline,flip-block flip-inline;
+  }
+}
+@supports not (position-area:block-start){
+  #tools-drawer{position:fixed;inset:auto;margin:0}
+}
+.td-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.12)}
+.td-head b{font:600 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pencil)}
+.td-close{border:1px solid rgba(255,255,255,.18);background:transparent;color:#cbd5e1;width:26px;height:26px;border-radius:5px;display:grid;place-items:center;cursor:pointer}
+@media (hover:hover){.td-close:hover{background:rgba(255,255,255,.12);color:#fff}}
+.td-sec{display:grid;gap:7px}
+.td-sec-title{display:flex;align-items:center;justify-content:space-between;font:500 10.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#94a3b8}
+.td-grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.td-chip{
+  display:inline-flex;align-items:center;gap:7px;min-block-size:34px;padding:6px 9px;
+  border:1px solid rgba(255,255,255,.16);border-radius:6px;background:rgba(255,255,255,.05);
+  color:#e2e8f0;font:500 11.5px/1.2 var(--f-mono);cursor:pointer;text-align:left;
+}
+.td-chip svg{width:15px;height:15px;flex:none}
+@media (hover:hover){.td-chip:hover{border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.11)}}
+.td-chip[aria-pressed="true"]{background:var(--pencil);border-color:var(--pencil);color:var(--ink);font-weight:600}
+.td-hour-row{display:flex;align-items:center;gap:10px}
+.td-hour-row input{flex:1;accent-color:var(--pencil);cursor:pointer}
+.td-hour-row output{min-width:44px;text-align:right;font:600 12px var(--f-mono);color:var(--pencil)}
+.td-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.td-presets .td-chip{justify-content:center;padding:5px 4px;font-size:11px;min-block-size:30px}
+.render-seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(255,255,255,.22);border-radius:6px;overflow:hidden;background:rgba(255,255,255,.04)}
+.render-seg button{border:0;border-right:1px solid rgba(255,255,255,.14);background:transparent;padding:7px 6px;font:600 11px/1.2 var(--f-mono);cursor:pointer;color:#e2e8f0}
+.render-seg button:last-child{border-right:0}
+@media (hover:hover){.render-seg button:hover{background:rgba(255,255,255,.1)}}
+.render-seg button[aria-pressed="true"]{background:var(--pencil);color:var(--ink)}
+.render-seg button[data-rmode="pathtrace"][aria-pressed="true"]{background:var(--cobalt);color:#fff}
+
+.td-acc{border-top:1px solid rgba(255,255,255,.12);padding-top:8px}
+.td-acc>summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;user-select:none}
+.td-acc>summary::-webkit-details-marker{display:none}
+.td-acc>summary::before{content:"";width:12px;height:12px;flex:none;background-color:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain;
+  rotate:-90deg}
+.td-acc[open]>summary::before{rotate:0deg}
+@media (prefers-reduced-motion:no-preference){.td-acc>summary::before{transition:rotate .2s ease}}
+.td-acc::details-content{interpolate-size:allow-keywords;overflow:clip;contain:layout}
+.td-acc:not([open])::details-content{block-size:0}
+@media (prefers-reduced-motion:no-preference){
+  .td-acc::details-content{transition:block-size .22s ease,content-visibility .22s ease;transition-behavior:allow-discrete}
+}
+.td-keys{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font:400 11px/1.35 var(--f-mono);color:#cbd5e1}
+.td-keys kbd{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);border-radius:3px;padding:1px 5px;color:#fff;font:inherit;text-align:center}
+
+@media (forced-colors:active){
+  #tools-3d,#tools-drawer,.tb-btn,.td-chip,.pane-toggle{border:1px solid ButtonText}
+  .tb-btn[aria-pressed="true"],.td-chip[aria-pressed="true"]{background:Highlight;color:HighlightText}
+}
+
 #viewport-3d.night{background-color:#1b2233;background-image:linear-gradient(#273049 1px,transparent 1px),linear-gradient(90deg,#273049 1px,transparent 1px)}
-.chip{border:1px solid var(--line);background:var(--panel);padding:5px 10px;border-radius:2px;font:500 12px var(--f-mono);cursor:pointer}
-.chip:hover{border-color:var(--ink)}
-.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .views{flex:1;min-height:0;position:relative}
 .view{position:absolute;inset:0;display:none}
 .view.is-on{display:flex;flex-direction:column}
 #viewport-3d{position:absolute;inset:0;overflow:hidden;background-color:#eceee9;
   background-image:linear-gradient(#d4d9d3 1px,transparent 1px),linear-gradient(90deg,#d4d9d3 1px,transparent 1px);background-size:32px 32px}
 #viewport-3d canvas{display:block;width:100%;height:100%;position:relative;z-index:1}
-.hint{position:absolute;left:12px;bottom:12px;z-index:2;margin:0;padding:6px 10px;background:var(--ink);color:#e9ecea;font:400 11.5px/1.3 var(--f-mono);max-width:calc(100% - 24px);pointer-events:none}
 #trena-hud{position:absolute;top:12px;left:12px;z-index:3;display:none;align-items:center;gap:8px;flex-wrap:wrap;font:600 12px/1.3 var(--f-mono);color:#fff;background:rgba(20,23,26,.92);border:1.5px solid var(--pencil);padding:7px 11px;border-radius:4px;pointer-events:none}
 #trena-hud.is-on{display:flex}
 #trena-hud b{color:var(--pencil)}
@@ -86,13 +261,7 @@ button,input,select{font:inherit;color:inherit}
 #walk-hud button{border:1px solid #475569;background:#1e293b;color:#f8fafc;padding:4px 8px;border-radius:3px;font:600 11px/1.2 var(--f-mono);cursor:pointer}
 #walk-hud button:hover{border-color:#38bdf8;color:#38bdf8}
 #walk-hud button.active{background:#0284c7;border-color:#38bdf8;color:#fff}
-.render-seg{display:inline-flex;border:1px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--panel)}
-.render-seg button{border:0;border-right:1px solid var(--line);background:transparent;padding:5px 10px;font:600 12px var(--f-mono);cursor:pointer;color:var(--ink)}
-.render-seg button:last-child{border-right:0}
-.render-seg button:hover{background:#e7ebe5}
-.render-seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.render-seg button[data-rmode="pathtrace"][aria-pressed="true"]{background:#1f3df0;color:#fff}
-#render-hud{position:absolute;right:12px;bottom:42px;z-index:4;display:none;flex-direction:column;gap:7px;width:308px;font:500 11.5px/1.35 var(--f-mono);color:#f8fafc;background:rgba(15,23,42,.94);border:1.5px solid #3b82f6;padding:10px 12px;border-radius:5px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#render-hud{position:absolute;right:12px;bottom:70px;z-index:4;display:none;flex-direction:column;gap:7px;width:308px;font:500 11.5px/1.35 var(--f-mono);color:#f8fafc;background:rgba(15,23,42,.94);border:1.5px solid #3b82f6;padding:10px 12px;border-radius:5px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 #render-hud.is-on{display:flex}
 #render-hud .rh-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 #render-hud .rh-head b{color:#60a5fa;letter-spacing:.04em}
@@ -149,8 +318,6 @@ td.note{color:var(--ink-2);font-size:12px;min-width:220px}
 .est-box ul{margin:0;padding-left:18px;font-size:12.5px;display:grid;gap:5px}
 
 /* ---------- etiqueta ---------- */
-.label{grid-area:label;overflow:auto;padding:16px 20px 16px 16px;scrollbar-width:thin}
-.label>h2{margin:0 0 8px;font:500 11px/1 var(--f-mono);letter-spacing:.14em;color:var(--ink-2);text-transform:uppercase}
 .tag{background:var(--paper);border:2px solid var(--ink);animation:tagin .22s ease-out}
 @keyframes tagin{from{transform:translateY(6px);opacity:.4}to{transform:none;opacity:1}}
 .tag-head{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#e9ecea;padding:6px 12px;font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
@@ -175,101 +342,59 @@ td.note{color:var(--ink-2);font-size:12px;min-width:220px}
 .empty{border:2px dashed var(--ink-2);padding:22px 18px;color:var(--ink-2);font-size:14px}
 .empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
 
-function renderEstimativa() {
-  const sheetArea = 2.75 * 1.84;
-  const catalog = [
-    { mat: 'Duratex Itapuã', e: 15, unit: 510, faixa: 'R$ 494 – R$ 533', uso: 'Painel liso cabeceira piso-teto + moldura curva em L da TV', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Itapua+15mm' },
-    { mat: 'Duratex Off-White Acetinado', e: 15, unit: 340, faixa: 'R$ 310 – R$ 380', uso: 'Caixaria closet, sapateira, prateleiras e 2 mesas de cabeceira', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Off+White+15mm' },
-    { mat: 'Duratex Off-White Acetinado', e: 18, unit: 350, faixa: 'R$ 290 – R$ 490', uso: 'Miolo estrutural da divisória, painel interno TV e sarrafos', loja: 'Gasômetro Madeiras', url: 'https://www.madeirasgasometro.com.br/busca?q=Duratex+Branco+Artico+18mm' },
-    { mat: 'Duratex Off-White Acetinado', e: 6, unit: 225, faixa: 'R$ 200 – R$ 250', uso: 'Fundos 6 mm encaixados contra alvenaria', loja: 'Leo Madeiras', url: 'https://www.leomadeiras.com.br/busca?q=Duratex+Branco+Artico+6mm' }
-  ];
-  let totalChapas = 0, totalMat = 0;
-  const rows = catalog.map(c => {
-    const area = PIECES.filter(p => p.mat === c.mat && p.e === c.e).reduce((a, p) => a + p.qtd * p.l * p.a, 0) / 1e6;
-    const qtd = Math.max(1, Math.ceil(area / (sheetArea * 0.8)));
-    const sub = qtd * c.unit;
-    totalChapas += qtd; totalMat += sub;
-    return `<tr>
-      <td><b>${c.mat} (${c.e} mm)</b><div class="zn">${c.uso}</div></td>
-      <td class="med">${area.toFixed(2)} m²</td>
-      <td class="med">${qtd} ch.</td>
-      <td class="med">R$ ${c.unit.toLocaleString('pt-BR')}</td>
-      <td class="med"><b>R$ ${sub.toLocaleString('pt-BR')}</b><div class="zn">${c.faixa}</div></td>
-      <td><a class="store-link" href="${c.url}" target="_blank" rel="noopener">Ver na ${c.loja} ↗</a></td>
-    </tr>`;
-  }).join('');
-  const ferragens = 2600;
-  const iluminacaoStella = 1750;
-  const totalInsumos = totalMat + ferragens + iluminacaoStella;
-  const marcenariaMin = Math.round(totalInsumos * 1.8 / 100) * 100;
-  const marcenariaMax = Math.round(totalInsumos * 2.25 / 100) * 100;
-  $('#est-body').innerHTML = `
-    <div class="est-note">
-      <b>Estimativa V6 (dez/2026):</b> Inclui chapas Duratex MaDeFibra BP (cabeceira lisa Itapuã piso-teto sem ripado + painel TV curvo em L com usinagem CNC e 8 sarrafos 80×2650, sem rack), <b>2 mesas de cabeceira off-white com base metálica e puxadores concha dourados</b>, <b>iluminação Stella 24V (baixo lúmen no closet)</b> e <b>ferragens Blum/Hettich</b>.
-    </div>
-    <div class="est-cards">
-      <div class="est-card"><small>Chapas Duratex (${totalChapas} un.)</small><b>R$ ${totalMat.toLocaleString('pt-BR')}</b><span>Itapuã + Off-White Acetinado</span></div>
-      <div class="est-card"><small>Ferragens Blum + Metalon Dourado</small><b>~R$ ${ferragens.toLocaleString('pt-BR')}</b><span>10x corrediças ocultas + trilhos + bases e puxadores</span></div>
-      <div class="est-card"><small>LEDs dos Móveis (Stella 24V)</small><b>~R$ ${iluminacaoStella.toLocaleString('pt-BR')}</b><span>Perfis embutidos do closet e sapateira</span></div>
-      <div class="est-card hl"><small>Projeto Completo (estimativa)</small><b>R$ ${(marcenariaMin/1000).toFixed(1)}k – ${(marcenariaMax/1000).toFixed(1)}k</b><span>Marcenaria + serralheria dourada + LEDs dos móveis</span></div>
-    </div>
-    <div class="tablewrap" style="border:1px solid var(--line);background:#fff">
-      <table>
-        <thead><tr><th>Chapa Duratex MaDeFibra BP</th><th>Área líquida</th><th>Qtd est.</th><th>Preço ref.</th><th>Subtotal</th><th>Onde comprar (referência)</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>
-    <div class="est-grid2">
-      <div class="est-box">
-        <h4>LEDs dos Móveis — Stella 24V (Especificação)</h4>
-        <ul>
-          <li><b>Closet + Maleiro Sapateira (3000K IRC 90):</b> Perfis embutidos rente ao MDF (verticais nos vãos <code>800</code>/<code>535</code>, horizontais sob maleiro/tampo do vão <code>1370</code> e sob tampo do maleiro da sapateira) com sensor de presença.</li>
-        </ul>
-      </div>
-      <div class="est-box">
-        <h4>Ferragens e Metais de Primeira Linha</h4>
-        <ul>
-          <li><b>Corrediças com Amortecedor:</b> <b>Blum Tandem Plus Blumotion</b> (ou Hettich Quadro V6) extração total — 4 gavetas mesas de cabeceira + 6 gavetas closet.</li>
-          <li><b>Serralheria & Puxadores:</b> <code>2</code> bases metálicas tubulares em latão/dourado escovado (<code>450×160×350 mm</code>) + <code>4</code> puxadores concha dourados + <b>Blum Clip Top</b> nas tampas técnicas.</li>
-        </ul>
-      </div>
-    </div>`;
-}
-
 /* ---------- rodapé ---------- */
-.strip{grid-area:strip;background:#d3d8d2;border-top:1px solid var(--line);padding:8px 20px;display:flex;flex-wrap:wrap;gap:4px 22px;font:400 12px/1.4 var(--f-mono);color:var(--ink)}
+.strip{grid-area:strip;background:#d3d8d2;border-top:1px solid var(--line);padding:6px 18px;display:flex;flex-wrap:wrap;gap:4px 20px;font:400 11.5px/1.35 var(--f-mono);color:var(--ink)}
 .strip b{font-weight:500;color:var(--ink-2)}
 .strip .warn{background:var(--pencil);padding:0 8px}
 
 /* ---------- tela cheia + barra flutuante ocultável ---------- */
 .stage.is-fs{position:fixed;inset:0;z-index:9999;width:100vw;height:100dvh;border:0;background:var(--paper)}
 .stage.is-fs .views{height:100%}
-.stage.is-fs .stage-bar{position:absolute;top:12px;left:12px;z-index:5;max-width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 64px);overflow-y:auto;background:rgba(246,247,244,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-.stage.is-fs .seg{flex-wrap:wrap;padding:0 10px}
-.stage.is-fs .tools{padding:8px 10px}
-.stage.is-fs.hide-bar .stage-bar,.stage.is-fs.hide-bar .hint{display:none!important}
-#fs-corner{position:absolute;bottom:12px;right:12px;z-index:6;display:none;gap:6px}
+.stage.is-fs .stage-bar{position:absolute;top:12px;left:12px;z-index:5;max-width:calc(100vw - 24px);background:rgba(246,247,244,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:7px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.stage.is-fs .stage-zone-pill{display:none}
+.stage.is-fs.hide-bar .stage-bar,.stage.is-fs.hide-bar #tools-3d{display:none!important}
+#fs-corner{position:absolute;bottom:14px;right:14px;z-index:6;display:none;gap:6px}
 .stage.is-fs #fs-corner{display:flex}
-#fs-corner button{border:1px solid var(--line);background:rgba(20,23,26,.86);color:#fff;padding:6px 10px;border-radius:4px;font:600 11.5px/1.2 var(--f-mono);cursor:pointer}
-#fs-corner button:hover{border-color:var(--pencil);color:var(--pencil)}
+#fs-corner button{border:1px solid var(--line);background:rgba(20,23,26,.88);color:#fff;padding:6px 10px;border-radius:5px;font:600 11.5px/1.2 var(--f-mono);cursor:pointer}
+@media (hover:hover){#fs-corner button:hover{border-color:var(--pencil);color:var(--pencil)}}
 
 /* ---------- responsivo ---------- */
 @media (max-width:1100px){
   .app{height:auto;min-height:100dvh;grid-template-columns:minmax(0,1fr);grid-template-rows:none;
-    grid-template-areas:"top" "rail" "stage" "label" "strip"}
-  .rail{display:flex;gap:6px;overflow-x:auto;padding:12px 14px}
-  .rail h2,.legend{display:none}
+    grid-template-areas:"top" "rail" "stage" "label" "strip";transition:none}
+  .app[data-rail="closed"] .rail .pane-toggle,
+  .app[data-label="closed"] .label .pane-toggle{
+    height:auto;flex-direction:row;justify-content:space-between;padding:10px 14px;gap:8px;border-bottom:1px solid var(--line);background:var(--paper);
+  }
+  .app[data-rail="closed"] .rail .pane-toggle .pt-left,
+  .app[data-label="closed"] .label .pane-toggle .pt-left{flex-direction:row;gap:8px}
+  .app[data-rail="closed"] .rail .pane-toggle .pt-title,
+  .app[data-label="closed"] .label .pane-toggle .pt-title{writing-mode:horizontal-tb;transform:none}
+  .app[data-rail="closed"] .rail .pane-toggle .pt-chev,
+  .app[data-label="closed"] .label .pane-toggle .pt-chev{order:0;transform:rotate(-90deg)}
+  .app[data-rail="open"] .rail .pane-toggle .pt-chev,
+  .app[data-label="open"] .label .pane-toggle .pt-chev{transform:rotate(0deg)}
+  .app[data-rail="closed"] .rail .pane-toggle .pt-badge,
+  .app[data-label="closed"] .label .pane-toggle .pt-badge{max-width:none;padding:3px 6px}
+  .rail .pane-body{padding:10px 14px}
+  #zone-list{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
   .zone{flex:0 0 auto;width:auto;min-width:168px;margin:0;border-left-width:1px}
   .zone[aria-pressed="true"]{border-left-width:5px}
-  .stage{height:min(76dvh,720px);min-height:420px;border-width:1px 0}
-  .label{padding:16px 14px}
+  .stage{height:min(78dvh,740px);min-height:440px;border-width:1px 0}
+  .label .pane-body{padding:14px}
   .dim .num{font-size:48px}
+  .stage-zone-pill{display:none}
 }
-@media (max-width:700px){table{min-width:0}.badge{white-space:normal;align-items:flex-start}thead th:nth-child(n+4),tbody td:nth-child(n+4){display:none}}
+@media (max-width:700px){
+  table{min-width:0}.badge{white-space:normal;align-items:flex-start}thead th:nth-child(n+4),tbody td:nth-child(n+4){display:none}
+  #tools-3d{gap:2px;padding:4px 5px}
+  #tools-3d .tb-sep{margin:0 2px}
+  .tb-btn.tb-expand .tb-exp-lbl{display:none}
+}
 @media (max-width:560px){
-  .mark h1{font-size:24px}.mark p{display:none}
-  .stage{height:70dvh}
-  .seg button{padding:12px 9px 9px;font-size:13px}
+  .mark h1{font-size:23px}.mark p{display:none}
+  .stage{height:72dvh}
+  .seg button{padding:10px 9px 8px;font-size:13px}
   .edge{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -331,7 +456,7 @@ function renderEstimativa() {
 </style>
 </head>
 <body>
-<div class="app">
+<div class="app" data-rail="closed" data-label="closed">
   <header class="top">
     <div class="mark">
       <div>
@@ -351,14 +476,33 @@ function renderEstimativa() {
     </div>
   </header>
 
-  <nav class="rail" aria-label="Zonas do projeto">
-    <h2>Zonas</h2>
-    <div id="zone-list"></div>
-    <div class="legend" aria-hidden="true">
-      <span><i class="sw" style="background:#c8ae8d"></i>Duratex Itapuã (cabeceira lisa + arco TV)</span>
-      <span><i class="sw" style="background:#f4eee3"></i>Duratex Off-White Acetinado (closet, painel TV, criados)</span>
-      <span><i class="sw" style="background:#d4af37"></i>Latão / Dourado (base e puxadores criados)</span>
-      <span><i class="sw" style="background:#fde047"></i>Perfis LED Stella (3000K)</span>
+  <nav class="pane rail" aria-label="Zonas do projeto">
+    <button type="button" class="pane-toggle" id="toggle-rail" aria-expanded="false" aria-controls="rail-body" title="Abrir ou minimizar painel de Zonas">
+      <span class="pt-left">
+        <span class="pt-title">Zonas</span>
+        <span class="pt-badge" id="rail-badge">187</span>
+      </span>
+      <svg class="pt-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <div class="pane-body" id="rail-body" hidden>
+      <div id="zone-list"></div>
+      <details class="acc-box">
+        <summary>
+          Materiais
+          <span class="sw-mini" aria-hidden="true">
+            <i style="background:#c8ae8d"></i>
+            <i style="background:#f4eee3"></i>
+            <i style="background:#d4af37"></i>
+            <i style="background:#fde047"></i>
+          </span>
+        </summary>
+        <div class="legend">
+          <span><i class="sw" style="background:#c8ae8d"></i>Duratex Itapuã (cabeceira lisa + arco TV)</span>
+          <span><i class="sw" style="background:#f4eee3"></i>Duratex Off-White Acetinado (closet, painel TV, criados)</span>
+          <span><i class="sw" style="background:#d4af37"></i>Latão / Dourado (base e puxadores criados)</span>
+          <span><i class="sw" style="background:#fde047"></i>Perfis LED Stella (3000K)</span>
+        </div>
+      </details>
     </div>
   </nav>
 
@@ -371,35 +515,10 @@ function renderEstimativa() {
         <button role="tab" data-view="corte" aria-selected="false">Lista de corte</button>
         <button role="tab" data-view="estimativa" aria-selected="false">Estimativa de preço</button>
       </div>
-      <div class="tools" id="tools-3d">
-        <button class="chip" type="button" data-cam="overview">Visão geral</button>
-        <button class="chip" type="button" id="t-walk" aria-pressed="false" title="Atalho: tecla V — 2ª opção de câmera (altura 1,80m)">Caminhar 1,80m (V)</button>
-        <button class="chip" type="button" id="t-walls" aria-pressed="true">Paredes transparentes</button>
-        <button class="chip" type="button" id="t-bed" aria-pressed="true">Cama</button>
-        <button class="chip" type="button" id="t-curtain" aria-pressed="true">Cortina: Fechada</button>
-        <button class="chip" type="button" id="t-doors" aria-pressed="false">Portas: Fechadas</button>
-        <button class="chip" type="button" id="t-doors-vis" aria-pressed="true">Ver Portas</button>
-        <button class="chip" type="button" id="t-restore-hidden" style="display:none">Restaurar ocultas (0)</button>
-        <button class="chip" type="button" id="t-dims" aria-pressed="true">Medidas 3D</button>
-        <button class="chip" type="button" id="t-trena" aria-pressed="false" title="Atalho: tecla M">Trena (M)</button>
-        <button class="chip" type="button" id="t-trena-clr" style="display:none">Limpar trena</button>
-        <button class="chip" type="button" id="t-recenter" title="Atalho: tecla C — volta o giro da câmera para o centro da suíte">Centrar giro (C)</button>
-        <span class="sep" aria-hidden="true"></span>
-        <label class="hour">Luz do dia <input id="t-hour" type="range" min="5" max="21" step="0.25" value="21"><output id="t-hour-o">21:00</output></label>
-        <button class="chip" type="button" data-hour="8.5">Manhã</button>
-        <button class="chip" type="button" data-hour="12">Meio-dia</button>
-        <button class="chip" type="button" data-hour="17.5">Fim de tarde</button>
-        <button class="chip" type="button" data-hour="20.5">Noite</button>
-        <button class="chip" type="button" id="t-lights" aria-pressed="true">Luz interna</button>
-        <span class="sep" aria-hidden="true"></span>
-        <div class="render-seg" role="group" aria-label="Modo de renderização">
-          <button type="button" data-rmode="tecnico" aria-pressed="false" title="Vista técnica com arestas (ultra-leve)">Técnico</button>
-          <button type="button" data-rmode="realista" aria-pressed="true" title="Iluminação realista leve na GPU (N8AO + luzes de área + bloom, 60 FPS)">Realista</button>
-          <button type="button" data-rmode="pathtrace" aria-pressed="false" title="Path Tracing físico real na GPU (luz indireta, reflexos e sombras reais)">Fotorrealista GPU</button>
-        </div>
-        <button class="chip" type="button" id="t-snap" style="background:var(--pencil);border-color:var(--pencil);color:var(--ink);font-weight:700">Exportar Foto 2K</button>
-        <button class="chip" type="button" id="t-fs" aria-pressed="false" title="Atalho: tecla F">Tela cheia (F)</button>
-      </div>
+      <button type="button" class="stage-zone-pill" id="stage-zone-btn" title="Abrir/fechar menu de Zonas">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="stage-zone-name">Todas as zonas</span>
+      </button>
     </div>
     <div class="views">
       <div class="view is-on" id="view-3d">
@@ -434,7 +553,137 @@ function renderEstimativa() {
           </div>
           <div class="rh-note">Gire a câmera normalmente — o render reinicia sozinho ao parar.</div>
         </div>
-        <p class="hint">arrastar: girar · roda: zoom · Ctrl+scroll / botão direito: mover · WASD/setas: navegar · V: caminhar 1,80m · M: trena · clique: etiqueta</p>
+
+        <!-- Caixa de ferramentas flutuante -->
+        <div id="tools-3d" role="toolbar" focusgroup="toolbar wrap" aria-label="Ferramentas 3D" aria-controls="viewport-3d">
+          <div class="tb-group" role="group" aria-label="Câmera">
+            <button class="tb-btn" type="button" data-cam="overview" aria-label="Visão geral" title="Visão geral">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+            </button>
+            <button class="tb-btn" type="button" id="t-walk" aria-pressed="false" aria-label="Caminhar 1,80m (V)" title="Caminhar 1,80m (V)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="m9 21 1.5-6 3 2.5V21"/><path d="m10.5 15 1-4.5 3.5 2 2.5-1"/><path d="M11.5 10.5 8 12l-1.5 2.5"/></svg>
+            </button>
+            <button class="tb-btn" type="button" id="t-recenter" aria-label="Centrar giro (C)" title="Centrar giro da câmera (C)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+            </button>
+          </div>
+
+          <span class="tb-sep" role="separator" aria-orientation="vertical"></span>
+
+          <div class="tb-group" role="group" aria-label="Inspeção e medidas">
+            <button class="tb-btn" type="button" id="t-walls" aria-pressed="true" aria-label="Paredes transparentes" title="Paredes transparentes">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9" stroke-dasharray="2.5 2"/></svg>
+            </button>
+            <button class="tb-btn" type="button" id="t-dims" aria-pressed="true" aria-label="Medidas 3D" title="Mostrar ou ocultar medidas 3D">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7v10M20 7v10M4 12h16"/><path d="m7 9-3 3 3 3M17 9l3 3-3 3"/></svg>
+            </button>
+            <button class="tb-btn" type="button" id="t-trena" aria-pressed="false" aria-label="Trena (M)" title="Trena 3D (M)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 5 5-13 13-5-5L16 3Z"/><path d="m13 6 2 2M10 9l2 2M7 12l2 2"/></svg>
+            </button>
+            <button class="tb-btn tb-danger" type="button" id="t-trena-clr" style="display:none" aria-label="Limpar trena" title="Limpar medidas da trena">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <button class="tb-btn" type="button" id="t-restore-hidden" style="display:none" aria-label="Restaurar peças ocultas" title="Restaurar peças ocultas">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span class="tb-count" id="t-restore-count">0</span>
+            </button>
+          </div>
+
+          <span class="tb-sep" role="separator" aria-orientation="vertical"></span>
+
+          <div class="tb-group" role="group" aria-label="Captura e tela">
+            <button class="tb-btn tb-accent" type="button" id="t-snap" aria-label="Exportar Foto 2K" title="Exportar Foto 2K (PNG)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="14" r="3.5"/></svg>
+            </button>
+            <button class="tb-btn" type="button" id="t-fs" aria-pressed="false" aria-label="Tela cheia (F)" title="Tela cheia (F)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+            </button>
+          </div>
+
+          <span class="tb-sep" role="separator" aria-orientation="vertical"></span>
+
+          <button class="tb-btn tb-expand" type="button" id="tools-more-btn" popovertarget="tools-drawer" aria-expanded="false" aria-label="Mais ferramentas: cena, iluminação e render" title="Cena, iluminação e render">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></svg>
+            <span class="tb-exp-lbl">Opções</span>
+            <svg class="chev-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+          </button>
+        </div>
+
+        <!-- Menu expansível sob demanda (Popover API) -->
+        <div id="tools-drawer" popover="auto" aria-label="Opções de cena, iluminação e renderização">
+          <div class="td-head">
+            <b>Opções do Modelo 3D</b>
+            <button type="button" class="td-close" popovertarget="tools-drawer" popovertargetaction="hide" aria-label="Fechar opções" title="Fechar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <div class="td-sec">
+            <div class="td-sec-title"><span>Cena &amp; elementos</span></div>
+            <div class="td-grid2">
+              <button class="td-chip" type="button" id="t-bed" aria-pressed="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v11M21 11v7M3 14h18M5 14v-3a2 2 0 0 1 2-2h3v5M10 11h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="lbl">Cama</span>
+              </button>
+              <button class="td-chip" type="button" id="t-curtain" aria-pressed="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18M5 4v16M9 4v16M15 4v16M19 4v16M5 12h4M15 12h4"/></svg>
+                <span class="lbl">Cortina: Fechada</span>
+              </button>
+              <button class="td-chip" type="button" id="t-doors" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16M8.5 12h1M14.5 12h1"/></svg>
+                <span class="lbl">Portas: Fechadas</span>
+              </button>
+              <button class="td-chip" type="button" id="t-doors-vis" aria-pressed="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span class="lbl">Ver Portas</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="td-sec">
+            <div class="td-sec-title">
+              <span>Iluminação &amp; horário</span>
+              <button class="td-chip" type="button" id="t-lights" aria-pressed="true" style="min-block-size:26px;padding:3px 8px;font-size:11px">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2Z"/></svg>
+                <span class="lbl">Luz interna</span>
+              </button>
+            </div>
+            <label class="td-hour-row">
+              <span class="sr-only">Hora do dia</span>
+              <input id="t-hour" type="range" min="5" max="21" step="0.25" value="21">
+              <output id="t-hour-o" for="t-hour">21:00</output>
+            </label>
+            <div class="td-presets">
+              <button class="td-chip" type="button" data-hour="8.5">Manhã</button>
+              <button class="td-chip" type="button" data-hour="12">Meio-dia</button>
+              <button class="td-chip" type="button" data-hour="17.5">Tarde</button>
+              <button class="td-chip" type="button" data-hour="20.5">Noite</button>
+            </div>
+          </div>
+
+          <div class="td-sec">
+            <div class="td-sec-title"><span>Qualidade visual</span></div>
+            <div class="render-seg" role="group" aria-label="Modo de renderização">
+              <button type="button" data-rmode="tecnico" aria-pressed="false" title="Vista técnica com arestas (ultra-leve)">Técnico</button>
+              <button type="button" data-rmode="realista" aria-pressed="true" title="Iluminação realista leve na GPU (N8AO + luzes de área + bloom, 60 FPS)">Realista</button>
+              <button type="button" data-rmode="pathtrace" aria-pressed="false" title="Path Tracing físico real na GPU (luz indireta, reflexos e sombras reais)">Foto GPU</button>
+            </div>
+          </div>
+
+          <details class="td-acc">
+            <summary>Atalhos de navegação</summary>
+            <dl class="td-keys">
+              <dt><kbd>Arrastar</kbd></dt><dd>Girar câmera</dd>
+              <dt><kbd>Roda</kbd></dt><dd>Zoom (Ctrl+roda / dir.: mover)</dd>
+              <dt><kbd>WASD</kbd></dt><dd>Navegar pelo ambiente</dd>
+              <dt><kbd>V</kbd> / <kbd>M</kbd></dt><dd>Caminhar 1,80m / Trena 3D</dd>
+              <dt><kbd>C</kbd> / <kbd>F</kbd></dt><dd>Centrar giro / Tela cheia</dd>
+              <dt><kbd>Clique</kbd></dt><dd>Abrir etiqueta da peça</dd>
+            </dl>
+          </details>
+        </div>
+
+        <p role="status" class="sr-only" id="toolbar-status"></p>
       </div>
       <div class="view" id="view-planta">
         <div class="drawing">
@@ -475,9 +724,17 @@ function renderEstimativa() {
     </div>
   </section>
 
-  <aside class="label" aria-live="polite">
-    <h2>Etiqueta da peça</h2>
-    <div id="label-body"></div>
+  <aside class="pane label" aria-live="polite">
+    <button type="button" class="pane-toggle" id="toggle-label" aria-expanded="false" aria-controls="label-pane-body" title="Abrir ou minimizar Etiqueta da peça">
+      <span class="pt-left">
+        <span class="pt-title">Etiqueta da peça</span>
+        <span class="pt-badge" id="label-badge"></span>
+      </span>
+      <svg class="pt-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <div class="pane-body" id="label-pane-body" hidden>
+      <div id="label-body"></div>
+    </div>
   </aside>
 
   <footer class="strip" id="strip"></footer>
@@ -587,6 +844,31 @@ const CAMS = {
 const state = { view: '3d', zone: 'all', sel: null };
 
 /* ---------- zonas ---------- */
+function syncZoneIndicators() {
+  const z = ZONES.find(x => x.id === state.zone) || ZONES[0];
+  const n = PIECES.filter(p => state.zone === 'all' || p.elev === state.zone).reduce((a, p) => a + p.qtd, 0);
+  const rb = $('#rail-badge');
+  if (rb) { rb.textContent = String(n); rb.classList.toggle('is-hl', state.zone !== 'all'); }
+  const sz = $('#stage-zone-name');
+  if (sz) sz.textContent = z.nome;
+}
+function setPane(side, open) {
+  const app = $('.app');
+  const attr = side === 'rail' ? 'data-rail' : 'data-label';
+  const cur = app.getAttribute(attr) === 'open';
+  const next = open === undefined ? !cur : !!open;
+  app.setAttribute(attr, next ? 'open' : 'closed');
+  const btn = $(side === 'rail' ? '#toggle-rail' : '#toggle-label');
+  const body = $(side === 'rail' ? '#rail-body' : '#label-pane-body');
+  if (btn) btn.setAttribute('aria-expanded', String(next));
+  if (body) body.hidden = !next;
+}
+function announceTool(msg) {
+  const s = $('#toolbar-status');
+  if (!s) return;
+  s.textContent = '';
+  requestAnimationFrame(() => { s.textContent = msg; });
+}
 function buildRail() {
   $('#zone-list').innerHTML = ZONES.map(z => {
     const n = PIECES.filter(p => z.id === 'all' || p.elev === z.id).reduce((a, p) => a + p.qtd, 0);
@@ -594,10 +876,12 @@ function buildRail() {
       <b>${z.nome}</b><span class="n">${n} pç</span><small>${z.sub}</small></button>`;
   }).join('');
   $$('.zone').forEach(b => b.addEventListener('click', () => setZone(b.dataset.zone)));
+  syncZoneIndicators();
 }
 function setZone(id) {
   state.zone = id;
   $$('.zone').forEach(b => b.setAttribute('aria-pressed', b.dataset.zone === id));
+  syncZoneIndicators();
   applyZone3D();
   const z = ZONES.find(x => x.id === id);
   if (state.view === '3d') setCamPreset(z.cam);
@@ -609,6 +893,10 @@ function setView(v) {
   $$('.seg button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
   $$('.view').forEach(el => el.classList.toggle('is-on', el.id === 'view-' + v));
   $('#tools-3d').hidden = v !== '3d';
+  if (v !== '3d') {
+    const drawer = $('#tools-drawer');
+    if (drawer && drawer.matches && drawer.matches(':popover-open') && drawer.hidePopover) drawer.hidePopover();
+  }
   if (v === 'planta') fitSvg($('#svg-planta'));
   if (v === 'elev') drawElev();
   if (v === 'corte') renderCutTable();
@@ -674,7 +962,11 @@ function syncHidden3D() {
   const btn = $('#t-restore-hidden');
   if (btn) {
     btn.style.display = hiddenPieces.size ? '' : 'none';
-    btn.textContent = `Restaurar ocultas (${hiddenPieces.size})`;
+    const cnt = $('#t-restore-count');
+    if (cnt) cnt.textContent = String(hiddenPieces.size);
+    const txt = `Restaurar peças ocultas (${hiddenPieces.size})`;
+    btn.setAttribute('aria-label', txt);
+    btn.title = txt;
   }
 }
 function toggleHidePiece(id) {
@@ -683,12 +975,17 @@ function toggleHidePiece(id) {
   if (state.sel === id && BYID[id]) renderLabel(BYID[id]);
 }
 function renderEmptyLabel() {
+  const lb = $('#label-badge');
+  if (lb) { lb.textContent = ''; lb.classList.remove('is-hl'); }
   $('#label-body').innerHTML = `<div class="empty"><b>Nenhuma peça selecionada</b>Clique numa chapa no modelo 3D, na elevação ou numa linha da lista de corte. A etiqueta mostra a medida exata, o material e em quais bordas vai fita.</div>`;
 }
 function selectPiece(id, from) {
   const p = BYID[id]; if (!p) return;
   state.sel = id;
   renderLabel(p);
+  const lb = $('#label-badge');
+  if (lb) { lb.textContent = p.id; lb.classList.add('is-hl'); }
+  setPane('label', true);
   highlight3D(id);
   $$('#cut-body tr').forEach(tr => tr.setAttribute('aria-selected', tr.dataset.id === id));
   if (from === 'table' && matchMedia('(max-width:1100px)').matches) $('.label').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -701,6 +998,9 @@ function clickPiece(id, el) {
 function inspectPlantaZona(titulo, dim, desc, elevId, el) {
   $$('#svg-planta .clickable-piece').forEach(n => n.classList.remove('selected'));
   el.classList.add('selected');
+  const lb = $('#label-badge');
+  if (lb) { lb.textContent = 'ZONA'; lb.classList.add('is-hl'); }
+  setPane('label', true);
   $('#label-body').innerHTML = `
   <article class="tag zone-info">
     <div class="tag-head"><span>Zona</span><b>planta</b></div>
@@ -1665,12 +1965,14 @@ function init3D() {
       $('#t-doors').addEventListener('click', e => {
         doorsOpen = !doorsOpen;
         e.currentTarget.setAttribute('aria-pressed', doorsOpen);
-        e.currentTarget.textContent = doorsOpen ? 'Portas: Abertas' : 'Portas: Fechadas';
+        const lbl = e.currentTarget.querySelector('.lbl') || e.currentTarget;
+        lbl.textContent = doorsOpen ? 'Portas: Abertas' : 'Portas: Fechadas';
       });
       $('#t-doors-vis').addEventListener('click', e => {
         const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
         e.currentTarget.setAttribute('aria-pressed', on);
-        e.currentTarget.textContent = on ? 'Ver Portas' : 'Portas Ocultas';
+        const lbl = e.currentTarget.querySelector('.lbl') || e.currentTarget;
+        lbl.textContent = on ? 'Ver Portas' : 'Portas Ocultas';
         doorsGroup.visible = on;
       });
       [ {x1:2260,x2:3610,y:2125}, {x1:2260,x2:3610,y:1165} ].forEach(r => {
@@ -1776,7 +2078,8 @@ function init3D() {
       $('#t-curtain').addEventListener('click', e => {
         curtainClosed = !curtainClosed;
         e.currentTarget.setAttribute('aria-pressed', curtainClosed);
-        e.currentTarget.textContent = curtainClosed ? 'Cortina: Fechada' : 'Cortina: Aberta';
+        const lbl = e.currentTarget.querySelector('.lbl') || e.currentTarget;
+        lbl.textContent = curtainClosed ? 'Cortina: Fechada' : 'Cortina: Aberta';
       });
 
       // === CAMA + CABECEIRA ESTOFADA + 2 QUADROS + 2 MESAS DE CABECEIRA OFF-WHITE (SEM SOBREPOSIÇÃO!) ===
@@ -2126,12 +2429,13 @@ function init3D() {
     if (trenaState.active) updateTrenaHud('Clique no ponto inicial (A)');
   }
   $('#t-trena').addEventListener('click', () => toggleTrena());
-  $('#t-trena-clr').addEventListener('click', () => clearTrena(true));
+  $('#t-trena-clr').addEventListener('click', () => { clearTrena(true); announceTool('Medidas da trena limpas'); });
   function recenterOrbit() {
     const z = ZONES.find(z => z.id === state.zone);
     const c = (z && CAMS[z.cam]) ? CAMS[z.cam].t : CAMS.overview.t;
     controls3D.target.set(...c);
     controls3D.update();
+    announceTool('Giro da câmera centralizado');
   }
   $('#t-recenter').addEventListener('click', recenterOrbit);
 
@@ -2744,8 +3048,18 @@ function highlight3D(id) {
 }
 
 /* ---------- init ---------- */
+$('#toggle-rail').addEventListener('click', () => setPane('rail'));
+$('#toggle-label').addEventListener('click', () => setPane('label'));
+$('#stage-zone-btn').addEventListener('click', () => setPane('rail'));
 $$('.seg button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
-$('[data-cam]').addEventListener('click', () => { state.zone = 'all'; $$('.zone').forEach(b => b.setAttribute('aria-pressed', b.dataset.zone === 'all')); applyZone3D(); setCamPreset('overview'); });
+$('[data-cam]').addEventListener('click', () => {
+  state.zone = 'all';
+  $$('.zone').forEach(b => b.setAttribute('aria-pressed', b.dataset.zone === 'all'));
+  syncZoneIndicators();
+  applyZone3D();
+  setCamPreset('overview');
+  announceTool('Visão geral restaurada');
+});
 $('#t-walls').addEventListener('click', e => {
   const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
   e.currentTarget.setAttribute('aria-pressed', on);
@@ -2814,9 +3128,88 @@ $('#rh-ceil').addEventListener('click', e => {
 });
 $('#rh-save').addEventListener('click', () => { if (window._renderSnapshot2K) window._renderSnapshot2K(); });
 $('#rh-glb').addEventListener('click', () => { if (window._exportGLB) window._exportGLB(); });
-$('#t-snap').addEventListener('click', () => { if (window._renderSnapshot2K) window._renderSnapshot2K(); });
+$('#t-snap').addEventListener('click', () => { if (window._renderSnapshot2K) { window._renderSnapshot2K(); announceTool('Exportando foto 2K'); } });
 $('#f-q').addEventListener('input', renderCutTable);
 $('#f-mat').addEventListener('change', renderCutTable);
+
+/* ---------- caixa flutuante: popover, fallback de ancoragem, focusgroup e hints ---------- */
+(function initFloatingToolbar() {
+  const bar = $('#tools-3d');
+  const drawer = $('#tools-drawer');
+  const moreBtn = $('#tools-more-btn');
+
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    const s = document.createElement('script');
+    s.type = 'module';
+    s.src = 'https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js';
+    document.head.appendChild(s);
+  }
+
+  function positionDrawerFallback() {
+    if (!drawer || !moreBtn || CSS.supports('position-area', 'block-start')) return;
+    const t = moreBtn.getBoundingClientRect();
+    const d = drawer.getBoundingClientRect();
+    const pad = 10;
+    const above = t.top - d.height - pad >= 8;
+    drawer.style.top = `${Math.max(8, above ? t.top - d.height - pad : t.bottom + pad)}px`;
+    drawer.style.left = `${Math.max(12, Math.min(t.right - d.width, window.innerWidth - d.width - 12))}px`;
+  }
+
+  if (drawer && moreBtn) {
+    drawer.addEventListener('toggle', e => {
+      const open = e.newState === 'open';
+      moreBtn.setAttribute('aria-expanded', String(open));
+      if (open) positionDrawerFallback();
+    });
+    window.addEventListener('resize', () => {
+      if (drawer.matches && drawer.matches(':popover-open')) positionDrawerFallback();
+    });
+  }
+
+  // Fallback roving tabindex somente se focusgroup nativo não existir
+  if (bar && !('focusGroup' in HTMLElement.prototype)) {
+    const getItems = () => $$('button', bar).filter(b => b.style.display !== 'none' && !b.hidden);
+    const syncTab = active => getItems().forEach((b, i) => { b.tabIndex = active ? (b === active ? 0 : -1) : (i === 0 ? 0 : -1); });
+    syncTab(null);
+    bar.addEventListener('focusin', ({ target }) => {
+      const items = getItems();
+      if (items.includes(target)) syncTab(target);
+    });
+    bar.addEventListener('keydown', e => {
+      const items = getItems();
+      const idx = items.indexOf(document.activeElement);
+      if (idx < 0) return;
+      const rtl = getComputedStyle(bar).direction === 'rtl';
+      let next = null;
+      if (e.key === 'ArrowRight') next = (idx + (rtl ? -1 : 1) + items.length) % items.length;
+      else if (e.key === 'ArrowLeft') next = (idx + (rtl ? 1 : -1) + items.length) % items.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = items.length - 1;
+      if (next !== null) { e.preventDefault(); syncTab(items[next]); items[next].focus(); }
+    });
+  }
+
+  // Upgrade de tooltips title -> popover="hint" apenas onde interestfor + anchor positioning são nativos
+  if (bar && 'interestForElement' in HTMLButtonElement.prototype && CSS.supports('position-area', 'block-start')) {
+    $$('button[title]', bar).forEach((b, i) => {
+      const text = (b.title || '').trim();
+      if (!text) return;
+      const tip = document.createElement('div');
+      tip.id = `tb-tip-${i}`;
+      tip.className = 'tb-tip';
+      tip.setAttribute('popover', 'hint');
+      tip.textContent = text;
+      const name = (b.getAttribute('aria-label') || b.textContent || '').replace(/\s+/g, ' ').trim();
+      if (text.replace(/\s+/g, ' ') !== name) {
+        tip.setAttribute('role', 'tooltip');
+        if (!b.hasAttribute('aria-describedby')) b.setAttribute('aria-describedby', tip.id);
+      }
+      b.setAttribute('interestfor', tip.id);
+      b.removeAttribute('title');
+      ($('.stage') || document.body).append(tip);
+    });
+  }
+})();
 
 function toggleFullscreen() {
   const st = $('.stage');
