@@ -757,6 +757,15 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
           <rect x="${ox+mm(1425)}" y="${oy+mm(4930)}" width="${mm(2210)}" height="${mm(20)}" fill="#f8fafc" stroke="#475569" stroke-width="1.2" />
           <text x="${ox+mm(2280)}" y="${oy+mm(4915)}" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="700">Painel TV V4 até Parede Leste (Off-White 2210 mm · Sem Rack)</text>
         </g>
+        <g stroke="#d97706" stroke-width="2.6" fill="none" opacity="0.72" pointer-events="none">
+          <!-- Iluminação real do teto: perfil linear Oeste, perfil em U closet, plafon quadrado e 3 spots TV -->
+          <line x1="${ox+mm(460)}" y1="${oy+mm(20)}" x2="${ox+mm(460)}" y2="${oy+mm(5880)}" stroke-dasharray="10,4" />
+          <path d="M ${ox+mm(1700)},${oy+mm(632)} H ${ox+mm(3200)} V ${oy+mm(1412)} H ${ox+mm(1700)}" stroke-dasharray="8,4" />
+          <rect x="${ox+mm(2170)}" y="${oy+mm(3810)}" width="${mm(220)}" height="${mm(220)}" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+          <circle cx="${ox+mm(1480)}" cy="${oy+mm(4680)}" r="4.5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+          <circle cx="${ox+mm(2280)}" cy="${oy+mm(4680)}" r="4.5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+          <circle cx="${ox+mm(3080)}" cy="${oy+mm(4680)}" r="4.5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+        </g>
         <g stroke="#1f3df0" stroke-width="1.2" fill="#1f3df0" font-size="11" font-weight="700">
           <line x1="${ox}" y1="${oy-36}" x2="${ox+mm(3635)}" y2="${oy-36}" />
           <text x="${ox+mm(1817)}" y="${oy-42}" text-anchor="middle" stroke="none">3635 mm (Parede Norte)</text>
@@ -1241,7 +1250,7 @@ function buildStrip() {
 /* ---------- 3D ---------- */
 let sun, hemi, moonL, winLight, winAreaLight, bedAreaLight, closetAreaLight, fixtures, dimsGroup, ceilingMesh = null, interiorLights = [];
 let scene3D, camera3D, renderer3D, controls3D, bedGroup = null, wallMeshes = [], clickableMeshes = [];
-let envRoomTex = null, envPtTex = null, matWallRef = null, glowMatRef = null, glowWarmRef = null;
+let envRoomTex = null, envPtTex = null, matWallRef = null, glowMatRef = null, glowWarmRef = null, glowClosetRef = null, glowCeilNeutralRef = null;
 let renderMode = 'realista'; // 'tecnico' | 'realista' | 'pathtrace'
 let composerReal = null, n8aoPass = null, bloomEff = null;
 let pathTracer = null, ptReady = false, ptPaused = false, ptCeilingOn = true;
@@ -1393,13 +1402,18 @@ function init3D() {
       const matGlass = new THREE.MeshPhysicalMaterial({ color: 0xdbeafe, transparent: true, opacity: 0.32, roughness: 0.06, metalness: 0.05, transmission: 0.65, ior: 1.5, thickness: 0.01 });
 
       // Teto fosco voltado para baixo (invisível na visão geral de cima; rebate luz real no modo Realista/PathTracer)
-      ceilingMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(M(3635), M(4986)),
-        new THREE.MeshStandardMaterial({ color: 0xf5f4f0, roughness: 0.92, metalness: 0, side: THREE.FrontSide })
-      );
-      ceilingMesh.rotation.x = Math.PI / 2;
-      ceilingMesh.position.set(M(3635 / 2), M(2810), M(4986 / 2));
-      ceilingMesh.receiveShadow = true;
+      ceilingMesh = new THREE.Group();
+      const matCeiling = new THREE.MeshStandardMaterial({ color: 0xf5f4f0, roughness: 0.92, metalness: 0, side: THREE.FrontSide });
+      const ceilMain = new THREE.Mesh(new THREE.PlaneGeometry(M(3635), M(4986)), matCeiling);
+      ceilMain.rotation.x = Math.PI / 2;
+      ceilMain.position.set(M(3635 / 2), M(2810), M(4986 / 2));
+      ceilMain.receiveShadow = true;
+      ceilingMesh.add(ceilMain);
+      const ceilCorridor = new THREE.Mesh(new THREE.PlaneGeometry(M(925), M(920)), matCeiling);
+      ceilCorridor.rotation.x = Math.PI / 2;
+      ceilCorridor.position.set(M(925 / 2), M(2810), M(4986 + 920 / 2));
+      ceilCorridor.receiveShadow = true;
+      ceilingMesh.add(ceilCorridor);
       scene3D.add(ceilingMesh);
 
       // Floor (L-shape)
@@ -1818,40 +1832,134 @@ function init3D() {
   winAreaLight.lookAt(M(1800), M(1150), M(3730));
   scene3D.add(winAreaLight);
 
-  // luminárias Stella do projeto: LEDs emissivos reais (brilham com Bloom no Realista e iluminam no PathTracer)
+  // luminárias do teto (desenho real do quarto) + LEDs Stella internos do closet (baixo lúmen, conforto visual)
   fixtures = new THREE.Group();
-  const glowMat = new THREE.MeshStandardMaterial({ color: 0xfff5d6, emissive: 0xffcf70, emissiveIntensity: 3.4, roughness: 0.25, metalness: 0 });
-  const glowWarm = new THREE.MeshStandardMaterial({ color: 0xffe8b6, emissive: 0xffb347, emissiveIntensity: 3.2, roughness: 0.25, metalness: 0 });
-  glowMatRef = glowMat; glowWarmRef = glowWarm;
+  // Teto: perfis lineares (branco neutro-quente ~3800K) e plafon/spots (branco neutro ~4200K)
+  const glowMat = new THREE.MeshStandardMaterial({ color: 0xfff8eb, emissive: 0xffeacc, emissiveIntensity: 3.4, roughness: 0.22, metalness: 0, side: THREE.FrontSide });
+  const glowCeilNeutral = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xf4f8ff, emissiveIntensity: 3.8, roughness: 0.20, metalness: 0, side: THREE.FrontSide });
+  // Closet interno: LED 2700K-3000K de baixo lúmen (suave na altura dos olhos, sem ofuscar)
+  const glowCloset = new THREE.MeshStandardMaterial({ color: 0xffefd6, emissive: 0xffc675, emissiveIntensity: 1.9, roughness: 0.28, metalness: 0 });
+  const glowWarm = glowCloset;
+  glowMatRef = glowMat; glowWarmRef = glowWarm; glowClosetRef = glowCloset; glowCeilNeutralRef = glowCeilNeutral;
   const ledTrimMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5, metalness: 0.5 });
-  function addLedBar(x, y, z, dx, dy, dz, mat = glowWarm) {
-    const trim = new THREE.Mesh(new THREE.BoxGeometry(M(dx + (dx < 6 ? 0.5 : 3)), M(dy + (dy < 6 ? 0.5 : 3)), M(dz + (dz < 6 ? 0.5 : 3))), ledTrimMat);
-    trim.position.set(M(x), M(y), M(z));
+  const ceilTrimMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.45, metalness: 0.1, side: THREE.FrontSide });
+
+  // Helper de perfil LED embutido no móvel: difusor emissivo fica SEMPRE exposto na face de emissão (nunca tampado pelo trim)
+  function addLedBar(x, y, z, dx, dy, dz, mat = glowCloset, emitDir = '-y') {
+    const ox = emitDir === '-x' ? 2.0 : (emitDir === '+x' ? -2.0 : 0);
+    const oy = emitDir === '-y' ? 2.0 : (emitDir === '+y' ? -2.0 : 0);
+    const oz = emitDir === '-z' ? 2.0 : (emitDir === '+z' ? -2.0 : 0);
+    const trim = new THREE.Mesh(
+      new THREE.BoxGeometry(M(dx + (ox ? 0 : 3)), M(dy + (oy ? 0 : 3)), M(dz + (oz ? 0 : 3))),
+      ledTrimMat
+    );
+    trim.position.set(M(x + ox), M(y + oy), M(z + oz));
     fixtures.add(trim);
     const bar = new THREE.Mesh(new THREE.BoxGeometry(M(dx), M(dy), M(dz)), mat);
     bar.position.set(M(x), M(y), M(z));
     fixtures.add(bar);
   }
-  // 1. Closet (espelhado nos 2 lados + maleiro sapateira): perfis LED embutidos rente ao MDF
-  [520, 1525].forEach(lz => {
-    addLedBar(1684.5, 1445, lz, 2, 2650, 12, glowMat); // Embutido vertical rente face direita vão 800 (visível da entrada)
-    addLedBar(2234.5, 1445, lz, 2, 2650, 12, glowMat); // Embutido vertical rente face direita vão 535 (visível da entrada)
-    addLedBar(2935, 2209.5, lz, 1350, 2, 12, glowMat); // Embutido sob maleiro cabideiro (1370)
-    addLedBar(2935, 2779.5, lz, 1350, 2, 12, glowMat); // Embutido sob tampo maleiro cabideiro (1370)
-  });
-  addLedBar(3275, 2779.5, 1022.5, 12, 2, 890, glowMat); // Embutido sob tampo maleiro da sapateira
-  const closetL = new THREE.PointLight(0xfff0d2, 4.5, 5.0, 2); closetL.position.set(M(2100), M(2450), M(1020)); fixtures.add(closetL); interiorLights.push(closetL);
-  closetAreaLight = new THREE.RectAreaLight(0xffebc2, 4.0, M(1600), M(550));
-  closetAreaLight.position.set(M(2200), M(2740), M(1020));
-  closetAreaLight.lookAt(M(2200), 0, M(1020));
-  fixtures.add(closetAreaLight); interiorLights.push(closetAreaLight);
 
-  // 2. Cabeceira V4: iluminação ambiente suave sobre a cama (plafon / luz de área)
-  const bedL = new THREE.PointLight(0xffd6a6, 3.8, 5.5, 2); bedL.position.set(M(2250), M(2150), M(2800)); fixtures.add(bedL); interiorLights.push(bedL);
-  bedAreaLight = new THREE.RectAreaLight(0xffe4c4, 3.2, M(1400), M(950));
-  bedAreaLight.position.set(M(2250), M(2740), M(3350));
-  bedAreaLight.lookAt(M(2250), 0, M(3350));
+  // Helper de luminária de teto embutida (FrontSide voltado para baixo -Y: visível de dentro do quarto, invisível de cima)
+  function addCeilingStrip(cx, cz, lenX, lenZ, mat = glowMat) {
+    const frame = new THREE.Mesh(new THREE.PlaneGeometry(M(lenX + 10), M(lenZ + 10)), ceilTrimMat);
+    frame.rotation.x = Math.PI / 2;
+    frame.position.set(M(cx), M(2808.5), M(cz));
+    fixtures.add(frame);
+    const diffuser = new THREE.Mesh(new THREE.PlaneGeometry(M(lenX), M(lenZ)), mat);
+    diffuser.rotation.x = Math.PI / 2;
+    diffuser.position.set(M(cx), M(2807.5), M(cz));
+    fixtures.add(diffuser);
+  }
+  function addCeilingSpot(cx, cz, rLens = 33, rTrim = 45, mat = glowCeilNeutral) {
+    const ring = new THREE.Mesh(new THREE.CircleGeometry(M(rTrim), 24), ceilTrimMat);
+    ring.rotation.x = Math.PI / 2;
+    ring.position.set(M(cx), M(2808.5), M(cz));
+    fixtures.add(ring);
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(M(rLens), 24), mat);
+    lens.rotation.x = Math.PI / 2;
+    lens.position.set(M(cx), M(2807.5), M(cz));
+    fixtures.add(lens);
+  }
+
+  // === ILUMINAÇÃO REAL DO TETO (CONFORME FOTOS DO QUARTO) ===
+  // A) Perfil LED linear longo contínuo no corredor Oeste (x=460, da parede Norte até a porta de entrada Sul)
+  addCeilingStrip(460, 2950, 28, 5860, glowMat);
+  const westLineArea = new THREE.RectAreaLight(0xffefd8, 2.2, M(160), M(5400));
+  westLineArea.position.set(M(460), M(2792), M(2950));
+  westLineArea.lookAt(M(460), 0, M(2950));
+  fixtures.add(westLineArea); interiorLights.push(westLineArea);
+
+  // B) Perfil LED em "U" embutido sobre o closet (fechado perto da parede Leste x=3200, aberto para Oeste x=1700)
+  addCeilingStrip(2450, 632, 1500, 26, glowMat);   // Braço Norte do U
+  addCeilingStrip(2450, 1412, 1500, 26, glowMat);  // Braço Sul do U
+  addCeilingStrip(3200, 1022, 26, 806, glowMat);   // Base Leste fechando o U
+  closetAreaLight = new THREE.RectAreaLight(0xfff1dc, 2.6, M(1450), M(780));
+  closetAreaLight.position.set(M(2450), M(2790), M(1022));
+  closetAreaLight.lookAt(M(2450), 0, M(1022));
+  fixtures.add(closetAreaLight); interiorLights.push(closetAreaLight);
+  const closetL = new THREE.PointLight(0xfff2dc, 1.8, 4.2, 2);
+  closetL.position.set(M(2350), M(2600), M(1022));
+  fixtures.add(closetL); interiorLights.push(closetL);
+
+  // C) Plafon LED quadrado de embutir (220×220 mm) centralizado no quarto / pé da cama (x=2280, z=3920)
+  addCeilingStrip(2280, 3920, 220, 220, glowCeilNeutral);
+  bedAreaLight = new THREE.RectAreaLight(0xf6f9ff, 4.0, M(580), M(580));
+  bedAreaLight.position.set(M(2280), M(2790), M(3920));
+  bedAreaLight.lookAt(M(2280), 0, M(3920));
   fixtures.add(bedAreaLight); interiorLights.push(bedAreaLight);
+  const bedL = new THREE.PointLight(0xf4f8ff, 2.6, 5.8, 2);
+  bedL.position.set(M(2280), M(2560), M(3820));
+  fixtures.add(bedL); interiorLights.push(bedL);
+
+  // D) 3 Mini Spots redondos de embutir lavando a parede da TV (z=4680, x=1480 / 2280 / 3080)
+  [1480, 2280, 3080].forEach(sx => {
+    addCeilingSpot(sx, 4680, 32, 44, glowCeilNeutral);
+    const sp = new THREE.SpotLight(0xf8faff, 4.4, 4.2, Math.PI / 4.2, 0.72, 2);
+    sp.position.set(M(sx), M(2788), M(4680));
+    sp.target.position.set(M(sx), M(1450), M(4910));
+    fixtures.add(sp, sp.target);
+    interiorLights.push(sp);
+  });
+
+  // === LEDs INTERNOS DO CLOSET (BAIXO LÚMEN — 2700K/3000K SUAVE NA ALTURA DOS OLHOS) ===
+  // Perfis embutidos rente ao MDF (espelhado nos 2 lados + maleiro sapateira) com luz de área direcional suave para dentro dos nichos
+  [520, 1525].forEach(lz => {
+    const insideZ = lz < 1000 ? 455 : 1590;
+    // Vertical vão 800 mm (emite para -X, dentro das prateleiras)
+    addLedBar(1682, 1445, lz, 4, 2640, 12, glowCloset, '-x');
+    const l800 = new THREE.RectAreaLight(0xffd59e, 1.15, M(220), M(2350));
+    l800.position.set(M(1668), M(1445), M(insideZ));
+    l800.lookAt(M(1100), M(1445), M(insideZ));
+    fixtures.add(l800); interiorLights.push(l800);
+
+    // Vertical vão 535 mm (emite para -X, dentro dos 6 nichos)
+    addLedBar(2232, 1445, lz, 4, 2640, 12, glowCloset, '-x');
+    const l535 = new THREE.RectAreaLight(0xffd59e, 1.05, M(220), M(2350));
+    l535.position.set(M(2218), M(1445), M(insideZ));
+    l535.lookAt(M(1800), M(1445), M(insideZ));
+    fixtures.add(l535); interiorLights.push(l535);
+
+    // Horizontal sob maleiro do cabideiro 1370 mm (emite para -Y)
+    addLedBar(2935, 2207, lz, 1340, 4, 12, glowCloset, '-y');
+    const lCab = new THREE.RectAreaLight(0xffd59e, 1.35, M(1280), M(180));
+    lCab.position.set(M(2935), M(2192), M(insideZ));
+    lCab.lookAt(M(2935), M(900), M(insideZ));
+    fixtures.add(lCab); interiorLights.push(lCab);
+
+    // Horizontal sob tampo superior do maleiro 1370 mm (emite para -Y)
+    addLedBar(2935, 2777, lz, 1340, 4, 12, glowCloset, '-y');
+    const lMal = new THREE.RectAreaLight(0xffd59e, 1.10, M(1280), M(180));
+    lMal.position.set(M(2935), M(2762), M(insideZ));
+    lMal.lookAt(M(2935), M(2200), M(insideZ));
+    fixtures.add(lMal); interiorLights.push(lMal);
+  });
+  // Horizontal sob tampo do maleiro da sapateira (emite para -Y)
+  addLedBar(3275, 2777, 1022.5, 12, 4, 880, glowCloset, '-y');
+  const lSap = new THREE.RectAreaLight(0xffd59e, 1.15, M(180), M(820));
+  lSap.position.set(M(3330), M(2762), M(1022.5));
+  lSap.lookAt(M(3330), M(2200), M(1022.5));
+  fixtures.add(lSap); interiorLights.push(lSap);
 
   // 3. Parede TV V4: sem LED no painel da TV
   scene3D.add(fixtures);
@@ -2331,7 +2439,8 @@ function init3D() {
       renderer3D.toneMapping = THREE.ACESFilmicToneMapping;
       renderer3D.toneMappingExposure = 1.05;
       if (glowMatRef) glowMatRef.emissiveIntensity = 2.0;
-      if (glowWarmRef) glowWarmRef.emissiveIntensity = 1.8;
+      if (glowCeilNeutralRef) glowCeilNeutralRef.emissiveIntensity = 2.2;
+      if (glowClosetRef) glowClosetRef.emissiveIntensity = 1.4;
     } else if (mode === 'realista') {
       initRealistaComposer();
       clickableMeshes.forEach(m => { if (m.userData.edges) m.userData.edges.visible = false; });
@@ -2344,7 +2453,8 @@ function init3D() {
       scene3D.environmentIntensity = 0.62;
       renderer3D.toneMappingExposure = 1.08;
       if (glowMatRef) glowMatRef.emissiveIntensity = 3.4;
-      if (glowWarmRef) glowWarmRef.emissiveIntensity = 3.2;
+      if (glowCeilNeutralRef) glowCeilNeutralRef.emissiveIntensity = 3.8;
+      if (glowClosetRef) glowClosetRef.emissiveIntensity = 1.9;
     } else if (mode === 'pathtrace') {
       initRealistaComposer();
       ptPaused = false;
@@ -2354,8 +2464,9 @@ function init3D() {
         matWallRef.opacity = wantWallsTransp ? 0.22 : 1.0;
         matWallRef.needsUpdate = true;
       }
-      if (glowMatRef) glowMatRef.emissiveIntensity = 9.0;
-      if (glowWarmRef) glowWarmRef.emissiveIntensity = 8.0;
+      if (glowMatRef) glowMatRef.emissiveIntensity = 8.5;
+      if (glowCeilNeutralRef) glowCeilNeutralRef.emissiveIntensity = 9.5;
+      if (glowClosetRef) glowClosetRef.emissiveIntensity = 3.2;
       scene3D.environmentIntensity = 0.52;
       renderer3D.toneMappingExposure = 0.92;
       updatePtHud('Compilando shaders GPU...');
