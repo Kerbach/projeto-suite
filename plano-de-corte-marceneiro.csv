@@ -4,8 +4,8 @@ Zona 1 - Divisoria;Cabeceira Face Sul;Painel Cabeceira Inferior Liso (Centro);1;
 Zona 1 - Divisoria;Cabeceira Face Sul;Painel Cabeceira Inferior Liso (Dir);1;917;2262;15;Duratex Itapua;4L;x=2718..3635, y=0..2262. Chapa lisa com sancas de 5 mm (0,5 cm) nas juntas.
 Zona 1 - Divisoria;Cabeceira Face Sul (Maleiro);Painel Maleiro Cabeceira Itapua (Esq 932 / Dir 917);2;932;533;15;Duratex Itapua;4L;y=2267..2800 (esq 932 mm cobrindo topo Oeste; dir 917 mm). Junta/sanca de 5 mm (0,5 cm) horizontal e vertical.
 Zona 1 - Divisoria;Cabeceira Face Sul (Maleiro);Painel Maleiro Cabeceira Itapua (Centro);1;921;533;15;Duratex Itapua;4L;x=1792..2713, y=2267..2800. Junta/sanca de 5 mm (0,5 cm) horizontal e vertical.
-Zona 1 - Divisoria;Topo Corredor Oeste;Topo Lateral Oeste Inferior (Itapua);1;545;2262;15;Duratex Itapua;4L;x=855..870, z=1485..2030, y=0..2262. Recorte encosta atras do painel da cabeceira (sanca 5 mm a y=2262..2267).
-Zona 1 - Divisoria;Topo Corredor Oeste;Topo Lateral Oeste Superior (Itapua);1;545;533;15;Duratex Itapua;4L;x=855..870, z=1485..2030, y=2267..2800. Continuacao superior do topo Oeste com sanca de 5 mm.
+Zona 1 - Divisoria;Topo Corredor Oeste;Topo Lateral Oeste Inferior (Itapua);1;543;2262;15;Duratex Itapua;4L;x=855..870, z=1487..2030, y=0..2262. Recorte encosta atras do painel da cabeceira (sancas 5 mm / 0,5 cm nas juntas).
+Zona 1 - Divisoria;Topo Corredor Oeste;Topo Lateral Oeste Superior (Itapua);1;543;533;15;Duratex Itapua;4L;x=855..870, z=1487..2030, y=2267..2800. Continuacao superior do topo Oeste com sancas de 5 mm (0,5 cm).
 Zona 1 - Divisoria;Mesas de Cabeceira;Tampos + Bases Mesas de Cabeceira (4x);4;450;335;15;Duratex Off-White Acetinado;4L;Caixaria externa 450x440x350 mm (y=160..600) sobre base dourada.
 Zona 1 - Divisoria;Mesas de Cabeceira;Laterais Mesas de Cabeceira (4x);4;335;410;15;Duratex Off-White Acetinado;1C;Entre base (y=175) e tampo (y=585).
 Zona 1 - Divisoria;Mesas de Cabeceira;Fundos 6 mm Mesas de Cabeceira (2x);2;420;410;6;Duratex Off-White Acetinado;Nenhuma;z=2060..2066 contra o painel Itapua.
@@ -26,10 +26,10 @@ Zona 1 - Divisoria;Closet Face Norte;5 Prateleiras Alinhadas Vao Central (6 vaos
 Zona 1 - Divisoria;Closet Face Norte;Prateleira Inferior Cabideiro (1370 mm);1;1370;527;15;Duratex Off-White Acetinado;1C;y=330..345 (215 mm de altura util abaixo sobre a base y=115).
 Zona 1 - Divisoria;Closet Face Norte;Tampo Superior + Regua Teto (2x);2;1382;545;15;Duratex Off-White Acetinado;1C;y=2780 mm + regua ajuste 20 mm. Acesso tecnico fontes LED.
 Zona 1 - Divisoria;Base;Rodape / Base Recuada (2x);2;1194;100;18;Duratex Off-White Acetinado;1C;x=870..3257 (para no inicio da sapateira, 0..100 mm) + fechamento 30x100 mm.
-Zona 1 - Divisoria;Entrada Closet;Painel Fixo Superior Entrada Closet (Itapua);1;925;535;15;Duratex Itapua;4L;x=855..870, z=560..1485, y=2265..2800 (bandeira fixa sobre as portas).
-Zona 1 - Divisoria;Entrada Closet;Portas de Correr Entrada Closet Itapua (2x);2;462;2245;15;Duratex Itapua;4L;Alinhadas no mesmo plano (trilho simples x=830..845), abrem p/ os lados. Puxador cava vertical usinado na madeira (35x200 mm).
+Zona 1 - Divisoria;Entrada Closet;Painel Fixo Superior Entrada Closet (Itapua);1;919;533;15;Duratex Itapua;4L;x=855..870, z=563..1482, y=2267..2800 (bandeira fixa sobre as portas com sancas de 5 mm / 0,5 cm nas juntas).
+Zona 1 - Divisoria;Entrada Closet;Portas de Correr Entrada Closet Itapua (2x);2;460;2245;15;Duratex Itapua;4L;Alinhadas no mesmo plano (trilho simples x=830..845), folga central de 5 mm (0,5 cm) fechadas. Puxador cava vertical (35x200 mm).
 Zona 1 - Divisoria;Entrada Closet;Bando Itapua + Trilho Simples Entrada Closet (1 via);1;2045;45;27;Duratex Itapua;4L;Trilho superior 1 via oculto por bando em Duratex Itapua na face Oeste (x=828..855, y=2245..2290, z=0..2045).
-Zona 2 - Armario Norte;Topo Corredor Oeste;Topo Lateral Oeste (Inf. 2265 + Sup. 535);2;560;2265;15;Duratex Itapua;4L;x=855..870, z=0..560. Alinhado ao topo da divisoria.
+Zona 2 - Armario Norte;Topo Corredor Oeste;Topo Lateral Oeste (Inf. 2262 + Sup. 533);2;558;2262;15;Duratex Itapua;4L;x=855..870, z=0..558. Sancas de 5 mm (0,5 cm) horizontal (y=2262..2267) e vertical contra a bandeira (z=558..563).
 Zona 2 - Armario Norte;Caixaria Norte;Divisorias Verticais Norte (4x Inf + 4x Sup);8;554;2150;15;Duratex Off-White Acetinado;1C;z=6..560. Espelho da divisoria (vaos 800 / 535 / 1370).
 Zona 2 - Armario Norte;Caixaria Norte;Bases / Maleiros (800 / 535 / 1370);6;1370;554;15;Duratex Off-White Acetinado;1C;Canaleta 12x8 mm para Perfil LED Stella 3000K.
 Zona 2 - Armario Norte;Caixaria Norte;4 Prateleiras Vao Entrada (800 mm);4;800;554;15;Duratex Off-White Acetinado;1C;Tampo do gaveteiro (y=835) + 3 prateleiras (y=1179, 1523, 1867) em vaos iguais (~329 mm).
