@@ -7,7 +7,8 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314171a'/%3E%3Cpath d='M12 52V12h16v40z' fill='%23c8ae8d'/%3E%3Cpath d='M28 12h24v10H28z' fill='%23c8ae8d'/%3E%3Cpath d='M28 52V32a10 10 0 0 1 10-10h14' fill='none' stroke='%23fde047' stroke-width='3.5' stroke-linecap='round'/%3E%3Crect x='34' y='30' width='16' height='12' rx='1.5' fill='%23f6f7f4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --bg:#e2e5e0; --panel:#f6f7f4; --paper:#fbfbf9; --ink:#14171a; --ink-2:#50585e; --line:#c3c9c3;
@@ -664,8 +665,8 @@ td.note{color:var(--ink-2);font-size:12px;min-width:220px}
           <div class="td-sec">
             <div class="td-sec-title"><span>Qualidade visual</span></div>
             <div class="render-seg" role="group" aria-label="Modo de renderização">
-              <button type="button" data-rmode="tecnico" aria-pressed="false" title="Vista técnica com arestas (ultra-leve)">Técnico</button>
-              <button type="button" data-rmode="realista" aria-pressed="true" title="Iluminação realista leve na GPU (N8AO + luzes de área + bloom, 60 FPS)">Realista</button>
+              <button type="button" data-rmode="tecnico" aria-pressed="true" title="Vista técnica com arestas (ultra-leve)">Técnico</button>
+              <button type="button" data-rmode="realista" aria-pressed="false" title="Iluminação realista leve na GPU (N8AO + luzes de área + bloom, 60 FPS)">Realista</button>
               <button type="button" data-rmode="pathtrace" aria-pressed="false" title="Path Tracing físico real na GPU (luz indireta, reflexos e sombras reais)">Foto GPU</button>
             </div>
           </div>
@@ -741,7 +742,6 @@ td.note{color:var(--ink-2);font-size:12px;min-width:220px}
 </div>
 <div id="print-dossier" aria-hidden="true"></div>
 
-<script src="vendor/render-engine.bundle.js"></script>
 <script>
     const PIECES = [
       // Zona 1A - Cabeceira Face Cama (V6 Lisa Itapuã piso-teto c/ sancas de 5 mm nas juntas + Mesas de Cabeceira Off-White/Dourado)
@@ -888,6 +888,10 @@ function setZone(id) {
   if (state.view === 'elev') drawElev();
   if (state.view === 'corte') renderCutTable();
 }
+let plantaRendered = false;
+function ensurePlantaRendered() {
+  if (!plantaRendered) { renderPlanta(); plantaRendered = true; }
+}
 function setView(v) {
   state.view = v;
   $$('.seg button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
@@ -897,11 +901,17 @@ function setView(v) {
     const drawer = $('#tools-drawer');
     if (drawer && drawer.matches && drawer.matches(':popover-open') && drawer.hidePopover) drawer.hidePopover();
   }
-  if (v === 'planta') fitSvg($('#svg-planta'));
+  if (v === 'planta') { ensurePlantaRendered(); fitSvg($('#svg-planta')); }
   if (v === 'elev') drawElev();
   if (v === 'corte') renderCutTable();
   if (v === 'estimativa') renderEstimativa();
-  if (v === '3d') { const z = ZONES.find(x => x.id === state.zone); setCamPreset(z.cam); }
+  if (v === '3d') {
+    ensure3DLoaded().then(() => {
+      const z = ZONES.find(x => x.id === state.zone);
+      setCamPreset(z.cam);
+      wake3D();
+    });
+  }
 }
 
 /* ---------- etiqueta ---------- */
@@ -968,6 +978,8 @@ function syncHidden3D() {
     btn.setAttribute('aria-label', txt);
     btn.title = txt;
   }
+  ptMarkDirty('scene');
+  wake3D();
 }
 function toggleHidePiece(id) {
   if (hiddenPieces.has(id)) hiddenPieces.delete(id); else hiddenPieces.add(id);
@@ -1349,7 +1361,7 @@ function preparePrintDossier() {
   if (!viewPlanta.classList.contains('is-on')) {
     viewPlanta.style.cssText = 'display:block;visibility:hidden;position:fixed;left:-9999px;top:0;width:820px;height:1020px';
   }
-  renderPlanta();
+  ensurePlantaRendered();
   const plantaSvg = $('#svg-planta');
   fitSvg(plantaSvg);
   const plantaClone = plantaSvg.cloneNode(true);
@@ -1469,7 +1481,8 @@ function preparePrintDossier() {
   `;
 }
 
-function printProjectPDF() {
+async function printProjectPDF() {
+  await ensure3DLoaded();
   preparePrintDossier();
   window.print();
 }
@@ -1552,13 +1565,17 @@ function buildStrip() {
 }
 
 /* ---------- 3D ---------- */
-let sun, hemi, moonL, winLight, winAreaLight, bedAreaLight, closetAreaLight, fixtures, dimsGroup, ceilingMesh = null, interiorLights = [];
+let sun, hemi, moonL, winLight, winAreaLight = null, bedAreaLight = null, closetAreaLight = null, closetPtL = null, bedPtL = null, tvTechFillL = null;
+let fixtures, dimsGroup, ceilingMesh = null, interiorLights = [], heavyInteriorLights = [], heavyLightsReady = false, interiorOn = true;
 let scene3D, camera3D, renderer3D, controls3D, bedGroup = null, wallMeshes = [], clickableMeshes = [];
 let envRoomTex = null, envPtTex = null, matWallRef = null, glowMatRef = null, glowWarmRef = null, glowClosetRef = null, glowCeilNeutralRef = null;
-let renderMode = 'realista'; // 'tecnico' | 'realista' | 'pathtrace'
+let edgeMatOn = null, edgeMatDim = null;
+let renderMode = 'tecnico'; // abre sempre na visão técnica (ultra-leve) primeiro
 let composerReal = null, n8aoPass = null, bloomEff = null;
 let pathTracer = null, ptReady = false, ptPaused = false, ptCeilingOn = true;
 let ptTargetSamples = 128, ptQuality = 'balanced', ptDirty = 'none', ptLastMoveT = 0;
+let wake3D = () => {};
+let engine3DPromise = null;
 const PT_PRESETS = {
   fast:     { scale: 0.60, bounces: 3, samples: 64 },
   balanced: { scale: 0.85, bounces: 4, samples: 128 },
@@ -1569,6 +1586,51 @@ function ptMarkDirty(kind = 'scene') {
   const rank = { none: 0, camera: 1, lights: 2, materials: 3, scene: 4 };
   if (rank[kind] > rank[ptDirty]) ptDirty = kind;
   ptLastMoveT = performance.now();
+  wake3D(6);
+}
+function markSceneMaterialsUpdate() {
+  if (!scene3D) return;
+  const seen = new Set();
+  scene3D.traverse(o => {
+    const m = o.material;
+    if (m && !seen.has(m)) { seen.add(m); m.needsUpdate = true; }
+  });
+}
+function ensure3DLoaded() {
+  if (renderer3D) return Promise.resolve();
+  if (engine3DPromise) return engine3DPromise;
+  const host = $('#viewport-3d');
+  if (host && !host.querySelector('canvas')) {
+    host.innerHTML = '<div class="offline" id="boot-3d-msg"><p><b>Carregando visão técnica 3D…</b></p></div>';
+  }
+  engine3DPromise = new Promise(resolve => {
+    const boot = () => {
+      const msg = $('#boot-3d-msg');
+      if (msg) msg.remove();
+      init3D();
+      applyZone3D();
+      syncHidden3D();
+      if (state.sel) highlight3D(state.sel);
+      const z = ZONES.find(x => x.id === state.zone) || ZONES[0];
+      setCamPreset(z.cam);
+      wake3D(6);
+      resolve();
+    };
+    if (typeof THREE !== 'undefined' && THREE.OrbitControls) {
+      boot();
+      return;
+    }
+    const s = document.createElement('script');
+    s.src = 'vendor/render-engine.bundle.js';
+    s.async = true;
+    s.onload = boot;
+    s.onerror = () => {
+      if (host) host.innerHTML = '<div class="offline"><p><b>O modelo 3D não pôde ser carregado.</b><br>Verifique se o arquivo <code>vendor/render-engine.bundle.js</code> está presente.</p></div>';
+      resolve();
+    };
+    document.head.appendChild(s);
+  });
+  return engine3DPromise;
 }
 function init3D() {
   const host = $('#viewport-3d');
@@ -1577,23 +1639,20 @@ function init3D() {
     return;
   }
   try {
-    renderer3D = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+    renderer3D = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: false, powerPreference: 'default' });
   } catch (e) {
     host.innerHTML = '<div class="offline"><p><b>Este navegador não conseguiu iniciar o 3D (WebGL).</b><br>Use as outras vistas ou abra o arquivo no Chrome ou Edge.</p></div>';
     return;
   }
-  if (window.RenderEngine && RenderEngine.RectAreaLightUniformsLib) {
-    RenderEngine.RectAreaLightUniformsLib.init();
-  }
   scene3D = new THREE.Scene();
   camera3D = new THREE.PerspectiveCamera(42, 1, 0.1, 60);
-  renderer3D.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer3D.shadowMap.enabled = true;
+  renderer3D.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer3D.shadowMap.enabled = false;
   renderer3D.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer3D.outputColorSpace = THREE.SRGBColorSpace;
   renderer3D.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer3D.toneMappingExposure = 1.1;
-  // ---- Environment Map PBR (RoomEnvironment p/ Técnico e Realista + GradientEquirect p/ Path Tracing GPU) ----
+  renderer3D.toneMappingExposure = 1.05;
+  // ---- Environment Map PBR leve para reflexos metálicos (GradientEquirect só é criado se abrir Foto GPU) ----
   {
     const pmrem = new THREE.PMREMGenerator(renderer3D);
     if (window.RenderEngine && RenderEngine.RoomEnvironment) {
@@ -1605,13 +1664,7 @@ function init3D() {
     }
     pmrem.dispose();
     scene3D.environment = envRoomTex;
-    scene3D.environmentIntensity = 0.55;
-    if (window.RenderEngine && RenderEngine.GradientEquirectTexture) {
-      envPtTex = new RenderEngine.GradientEquirectTexture(64);
-      envPtTex.topColor.set(0x1e293b);
-      envPtTex.bottomColor.set(0x1f1a15);
-      envPtTex.update();
-    }
+    scene3D.environmentIntensity = 0.50;
   }
   host.appendChild(renderer3D.domElement);
   controls3D = new THREE.OrbitControls(camera3D, renderer3D.domElement);
@@ -1621,27 +1674,28 @@ function init3D() {
   controls3D.enableZoom = false;
 
       const M = v => v / 1000; // mm -> meters
-      // ---- texturas procedurais (sem arquivos externos) ----
+      // ---- texturas procedurais leves e sem duplicação ----
       const lcg = seed => { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
+      const maxAniso = Math.min(4, renderer3D.capabilities.getMaxAnisotropy());
       const canvasTex = (w, h, draw, srgb = true) => {
         const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
         const tx = new THREE.CanvasTexture(c);
         tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
-        tx.anisotropy = renderer3D.capabilities.getMaxAnisotropy();
+        tx.anisotropy = maxAniso;
         if (srgb) tx.colorSpace = THREE.SRGBColorSpace;
         return tx;
       };
-      const woodTex = canvasTex(512, 512, (ctx, w, h) => {
+      const woodTex = canvasTex(256, 256, (ctx, w, h) => {
         // Duratex Itapuã: madeira clara, tom neutro/amendoado suave, alta uniformidade e poucos veios
         ctx.fillStyle = '#cbb395'; ctx.fillRect(0, 0, w, h);
         const r = lcg(17);
-        for (let i = 0; i < 36; i++) { // variação sutil de lâmina uniforme
-          const x = r() * w, bw = 35 + r() * 90;
+        for (let i = 0; i < 28; i++) {
+          const x = r() * w, bw = 18 + r() * 46;
           ctx.fillStyle = r() < .5 ? `rgba(165,135,102,${.025 + r() * .035})` : `rgba(232,216,194,${.025 + r() * .04})`;
           for (const dx of [-w, 0, w]) ctx.fillRect(x + dx, 0, bw, h);
         }
-        for (let i = 0; i < 240; i++) { // poros finos e retos, baixa ondulação
-          const x = r() * w, lw = .35 + r() * .7, amp = .3 + r() * 1.1, ph = r() * 6.28;
+        for (let i = 0; i < 140; i++) {
+          const x = r() * w, lw = .35 + r() * .6, amp = .25 + r() * .8, ph = r() * 6.28;
           ctx.strokeStyle = r() < .55 ? `rgba(142,112,80,${.03 + r() * .05})` : `rgba(235,222,202,${.025 + r() * .04})`;
           ctx.lineWidth = lw;
           for (const dx of [-w, 0, w]) {
@@ -1650,35 +1704,34 @@ function init3D() {
             ctx.stroke();
           }
         }
-        for (let i = 0; i < 450; i++) { ctx.fillStyle = `rgba(120,92,64,${r() * .06})`; ctx.fillRect(r() * w, r() * h, 1, 2 + r() * 5); }
+        for (let i = 0; i < 220; i++) { ctx.fillStyle = `rgba(120,92,64,${r() * .06})`; ctx.fillRect(r() * w, r() * h, 1, 2 + r() * 4); }
       });
-      const melaminaTex = (base, grain, seed) => canvasTex(256, 256, (ctx, w, h) => {
+      const melaminaTex = (base, grainRgb, seed) => canvasTex(128, 128, (ctx, w, h) => {
         ctx.fillStyle = base; ctx.fillRect(0, 0, w, h);
         const r = lcg(seed);
-        for (let i = 0; i < 2600; i++) { ctx.fillStyle = `rgba(${grain},${r() * .07})`; ctx.fillRect(r() * w, r() * h, 1 + r() * 2, 1); }
+        for (let i = 0; i < 480; i++) { ctx.fillStyle = `rgba(${grainRgb},${r() * .055})`; ctx.fillRect(r() * w, r() * h, 1 + r() * 1.5, 1); }
       });
-      const brancoMapTex = melaminaTex('#f3f4f1', '90,95,100', 11);
-      const brancoTxMapTex = melaminaTex('#e4e7e5', '70,78,84', 23);
+      const offWhiteMapTex = melaminaTex('#f4eee3', '195,184,166', 41);
       const pretoMapTex = melaminaTex('#222226', '255,255,255', 31);
-      const carvalhoTex = canvasTex(512, 512, (ctx, w, h) => { // piso: tábuas ao longo da profundidade
+      const carvalhoTex = canvasTex(256, 256, (ctx, w, h) => {
         const r = lcg(99), n = 6, pw = w / n;
         for (let i = 0; i < n; i++) {
           const tone = 168 + Math.floor(r() * 26);
           ctx.fillStyle = `rgb(${tone + 22},${tone},${tone - 38})`; ctx.fillRect(i * pw, 0, pw, h);
-          for (let g = 0; g < 40; g++) {
+          for (let g = 0; g < 26; g++) {
             ctx.strokeStyle = r() < .5 ? `rgba(90,62,34,${.05 + r() * .1})` : `rgba(235,205,160,${.05 + r() * .1})`;
-            ctx.lineWidth = .6 + r() * 1.4;
-            const gx = i * pw + 4 + r() * (pw - 8), amp = 1 + r() * 3, ph = r() * 6.28;
+            ctx.lineWidth = .5 + r() * 1.1;
+            const gx = i * pw + 2 + r() * (pw - 4), amp = .8 + r() * 2, ph = r() * 6.28;
             ctx.beginPath();
             for (let y = 0; y <= h; y += 8) { const xx = gx + Math.sin(y / h * 6.283 + ph) * amp; y ? ctx.lineTo(xx, y) : ctx.moveTo(xx, y); }
             ctx.stroke();
           }
-          const cut = r() * h; // emenda da tábua
-          ctx.fillStyle = 'rgba(40,26,14,.55)'; ctx.fillRect(i * pw, cut, pw, 1.5);
-          ctx.fillStyle = 'rgba(40,26,14,.6)'; ctx.fillRect(i * pw, 0, 1.5, h);
+          const cut = r() * h;
+          ctx.fillStyle = 'rgba(40,26,14,.55)'; ctx.fillRect(i * pw, cut, pw, 1.2);
+          ctx.fillStyle = 'rgba(40,26,14,.6)'; ctx.fillRect(i * pw, 0, 1.2, h);
         }
       });
-      // UV em escala real (1 repetição = 1 m), para o veio não esticar em peças de tamanhos diferentes
+      // UV em escala real (1 repetição = 1 m), com cache de geometrias e materiais por peça
       function scaleUV(geo, dx, dy, dz) {
         const uv = geo.attributes.uv, dims = [[dz, dy], [dz, dy], [dx, dz], [dx, dz], [dx, dy], [dx, dy]];
         for (let f = 0; f < 6; f++) for (let k = 0; k < 4; k++) {
@@ -1686,7 +1739,27 @@ function init3D() {
         }
         uv.needsUpdate = true;
       }
-      function boxUV(dx, dy, dz) { const g = new THREE.BoxGeometry(M(dx), M(dy), M(dz)); scaleUV(g, dx, dy, dz); return g; }
+      const boxGeoCache = new Map(), edgeGeoCache = new Map(), pieceMatCache = new Map();
+      function boxUV(dx, dy, dz) {
+        const key = `${dx}|${dy}|${dz}`;
+        let g = boxGeoCache.get(key);
+        if (!g) { g = new THREE.BoxGeometry(M(dx), M(dy), M(dz)); scaleUV(g, dx, dy, dz); boxGeoCache.set(key, g); }
+        return g;
+      }
+      function boxEdges(dx, dy, dz, geo) {
+        const key = `${dx}|${dy}|${dz}`;
+        let eg = edgeGeoCache.get(key);
+        if (!eg) { eg = new THREE.EdgesGeometry(geo); edgeGeoCache.set(key, eg); }
+        return eg;
+      }
+      function getPieceMat(pieceId, baseMat) {
+        const key = `${pieceId || '_'}|${baseMat.uuid}`;
+        let m = pieceMatCache.get(key);
+        if (!m) { m = baseMat.clone(); pieceMatCache.set(key, m); }
+        return m;
+      }
+      edgeMatOn = new THREE.LineBasicMaterial({ color: 0x1b1f23, transparent: true, opacity: 0.55 });
+      edgeMatDim = new THREE.LineBasicMaterial({ color: 0x1b1f23, transparent: true, opacity: 0.08 });
       const texMat = (map, rough, bump) => new THREE.MeshStandardMaterial({ color: 0xffffff, map, roughness: rough, bumpMap: bump || null, bumpScale: bump ? 0.08 : 0 });
 
       // Materials
@@ -1695,9 +1768,9 @@ function init3D() {
       matWallRef = matWall;
       const matNodo = texMat(woodTex, 0.44, woodTex);
       matNodo.bumpScale = 0.008;
-      const matBranco = new THREE.MeshStandardMaterial({ color: 0xf4eee3, map: melaminaTex('#f4eee3', '#e7decb', 41), roughness: 0.34, metalness: 0.02 });
-      const matBrancoTx = new THREE.MeshStandardMaterial({ color: 0xf4eee3, map: melaminaTex('#f4eee3', '#e7decb', 42), roughness: 0.38, metalness: 0.02 });
-      const matOffWhite = new THREE.MeshStandardMaterial({ color: 0xf4eee3, map: melaminaTex('#f4eee3', '#e7decb', 41), roughness: 0.34, metalness: 0.02 });
+      const matBranco = new THREE.MeshStandardMaterial({ color: 0xf4eee3, map: offWhiteMapTex, roughness: 0.34, metalness: 0.02 });
+      const matBrancoTx = new THREE.MeshStandardMaterial({ color: 0xf4eee3, map: offWhiteMapTex, roughness: 0.38, metalness: 0.02 });
+      const matOffWhite = matBranco;
       const matPreto = texMat(pretoMapTex, 0.36);
       const matGrafite = new THREE.MeshStandardMaterial({ color: 0x3b424c, roughness: 0.42, metalness: 0.08 });
       const matCouro = new THREE.MeshStandardMaterial({ color: 0xb87333, roughness: 0.58 });
@@ -1756,15 +1829,14 @@ function init3D() {
 
       // Helper to add clickable board (x0, y0, z0 = min corner in mm; dx, dy, dz = dimensions in mm)
       function addBoard(pieceId, x0, y0, z0, dx, dy, dz, material, parent = scene3D) {
-        const geo = new THREE.BoxGeometry(M(dx), M(dy), M(dz));
-        scaleUV(geo, dx, dy, dz);
-        const mesh = new THREE.Mesh(geo, material.clone());
+        const geo = boxUV(dx, dy, dz);
+        const mesh = new THREE.Mesh(geo, getPieceMat(pieceId, material));
         mesh.position.set(M(x0 + dx/2), M(y0 + dy/2), M(z0 + dz/2));
         mesh.castShadow = true;
         mesh.receiveShadow = true;
         mesh.userData.pieceId = pieceId;
         parent.add(mesh);
-        const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x1b1f23, transparent: true, opacity: 0.55 }));
+        const edges = new THREE.LineSegments(boxEdges(dx, dy, dz, geo), edgeMatOn);
         mesh.add(edges);
         mesh.userData.edges = edges;
         clickableMeshes.push(mesh);
@@ -1782,12 +1854,12 @@ function init3D() {
         s.lineTo(0, rr); s.quadraticCurveTo(0, 0, rr, 0);
         const geo = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false, curveSegments: 18 });
         if (axis === 'y') { geo.rotateX(Math.PI / 2); geo.translate(0, d, 0); }
-        const mesh = new THREE.Mesh(geo, material.clone());
+        const mesh = new THREE.Mesh(geo, getPieceMat(pieceId, material));
         mesh.position.set(M(x0), M(y0), M(z0));
         mesh.castShadow = true; mesh.receiveShadow = true;
         mesh.userData.pieceId = pieceId;
         scene3D.add(mesh);
-        const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 22), new THREE.LineBasicMaterial({ color: 0x1b1f23, transparent: true, opacity: 0.55 }));
+        const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 22), edgeMatOn);
         mesh.add(edges); mesh.userData.edges = edges;
         clickableMeshes.push(mesh);
       }
@@ -1845,12 +1917,12 @@ function init3D() {
         s.lineTo(cx1, h); s.lineTo(cx1 - r, h - ch); s.lineTo(cx0 + r, h - ch); s.lineTo(cx0, h);
         s.lineTo(0, h); s.closePath();
         const geo = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false });
-        const mesh = new THREE.Mesh(geo, material.clone());
+        const mesh = new THREE.Mesh(geo, getPieceMat(pieceId, material));
         mesh.position.set(M(x0), M(y0), M(z0));
         mesh.castShadow = true; mesh.receiveShadow = true;
         mesh.userData.pieceId = pieceId;
         parent.add(mesh);
-        const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x1b1f23, transparent: true, opacity: 0.55 }));
+        const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMatOn);
         mesh.add(edges); mesh.userData.edges = edges;
         clickableMeshes.push(mesh);
         return mesh;
@@ -1967,6 +2039,7 @@ function init3D() {
         e.currentTarget.setAttribute('aria-pressed', doorsOpen);
         const lbl = e.currentTarget.querySelector('.lbl') || e.currentTarget;
         lbl.textContent = doorsOpen ? 'Portas: Abertas' : 'Portas: Fechadas';
+        wake3D(6);
       });
       $('#t-doors-vis').addEventListener('click', e => {
         const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
@@ -1974,6 +2047,8 @@ function init3D() {
         const lbl = e.currentTarget.querySelector('.lbl') || e.currentTarget;
         lbl.textContent = on ? 'Ver Portas' : 'Portas Ocultas';
         doorsGroup.visible = on;
+        ptMarkDirty('scene');
+        wake3D(4);
       });
       [ {x1:2260,x2:3610,y:2125}, {x1:2260,x2:3610,y:1165} ].forEach(r => {
         const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, M(r.x2-r.x1), 12), matMetal);
@@ -2019,12 +2094,12 @@ function init3D() {
         wShape.absarc(rr, ph - rr, rr, Math.PI / 2, Math.PI, false);
         wShape.lineTo(0, 0);
         const wGeo = new THREE.ExtrudeGeometry(wShape, { depth: M(18), bevelEnabled: false, curveSegments: 24 });
-        const wMesh = new THREE.Mesh(wGeo, matBranco.clone());
+        const wMesh = new THREE.Mesh(wGeo, getPieceMat('Z3-3', matBranco));
         wMesh.position.set(M(1425), 0, M(4930));
         wMesh.castShadow = true; wMesh.receiveShadow = true;
         wMesh.userData.pieceId = 'Z3-3';
         scene3D.add(wMesh);
-        const wEdges = new THREE.LineSegments(new THREE.EdgesGeometry(wGeo, 22), new THREE.LineBasicMaterial({ color: 0x1b1f23, transparent: true, opacity: 0.55 }));
+        const wEdges = new THREE.LineSegments(new THREE.EdgesGeometry(wGeo, 22), edgeMatOn);
         wMesh.add(wEdges); wMesh.userData.edges = wEdges;
         clickableMeshes.push(wMesh);
       }
@@ -2080,6 +2155,7 @@ function init3D() {
         e.currentTarget.setAttribute('aria-pressed', curtainClosed);
         const lbl = e.currentTarget.querySelector('.lbl') || e.currentTarget;
         lbl.textContent = curtainClosed ? 'Cortina: Fechada' : 'Cortina: Aberta';
+        wake3D(6);
       });
 
       // === CAMA + CABECEIRA ESTOFADA + 2 QUADROS + 2 MESAS DE CABECEIRA OFF-WHITE (SEM SOBREPOSIÇÃO!) ===
@@ -2134,7 +2210,7 @@ function init3D() {
           tag(addBoard('Z1A-12GT', cx + 51, gy + 15, 2380, 348, 150, 15, matOffWhite, g));
           tag(addBoard('Z1A-12GT', cx + 51, gy + 15, 2095, 348, 150, 15, matOffWhite, g));
           tag(addBoard('Z1A-12GF', cx + 43, gy + 27, 2100, 364, 6, 290, matBrancoTx, g));
-          const pull = new THREE.Mesh(new THREE.CylinderGeometry(M(26), M(26), M(14), 14, 1, false, 0, Math.PI), matGold);
+          const pull = new THREE.Mesh(new THREE.CylinderGeometry(M(26), M(26), M(14), 14, 1, false, 0, Math.PI), getPieceMat('Z1A-12G', matGold));
           pull.rotation.z = Math.PI / 2;
           pull.rotation.y = Math.PI / 2;
           pull.position.set(M(cx + 225), M(gy + 146), M(2408));
@@ -2168,27 +2244,23 @@ function init3D() {
 
 
 
-  // ---- iluminação dinâmica (unidades físicas PBR + RectAreaLight p/ Realista e PathTracer) ----
+  // ---- iluminação dinâmica (modo Técnico ultra-leve por padrão; RectAreaLights/SpotLights criados sob demanda no Realista/Foto GPU) ----
   hemi = new THREE.HemisphereLight(0xcfe3ff, 0xb8a58a, 1.1); scene3D.add(hemi);
   sun = new THREE.DirectionalLight(0xfff1dc, 2.5);
-  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  sun.castShadow = false; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 0.5, far: 30 });
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
   sun.target.position.set(1.85, 0.5, 2.5); scene3D.add(sun, sun.target);
   moonL = new THREE.DirectionalLight(0x7f9cff, 0); moonL.position.set(-4, 8, 3); scene3D.add(moonL);
   winLight = new THREE.PointLight(0xdbeaff, 0, 7, 2); winLight.position.set(3.2, 1.4, 3.7); scene3D.add(winLight);
-  winAreaLight = new THREE.RectAreaLight(0xdbeafe, 0, M(2070), M(1680));
-  winAreaLight.position.set(M(3555), M(1300), M(3730));
-  winAreaLight.lookAt(M(1800), M(1150), M(3730));
-  scene3D.add(winAreaLight);
 
   // luminárias do teto (desenho real do quarto) + LEDs Stella internos do closet (baixo lúmen, conforto visual)
   fixtures = new THREE.Group();
   // Teto: perfis lineares (branco neutro-quente ~3800K) e plafon/spots (branco neutro ~4200K)
-  const glowMat = new THREE.MeshStandardMaterial({ color: 0xfff8eb, emissive: 0xffeacc, emissiveIntensity: 3.4, roughness: 0.22, metalness: 0, side: THREE.FrontSide });
-  const glowCeilNeutral = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xf4f8ff, emissiveIntensity: 3.8, roughness: 0.20, metalness: 0, side: THREE.FrontSide });
+  const glowMat = new THREE.MeshStandardMaterial({ color: 0xfff8eb, emissive: 0xffeacc, emissiveIntensity: 2.0, roughness: 0.22, metalness: 0, side: THREE.FrontSide });
+  const glowCeilNeutral = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xf4f8ff, emissiveIntensity: 2.2, roughness: 0.20, metalness: 0, side: THREE.FrontSide });
   // Closet interno: LED 2700K-3000K de baixo lúmen (suave na altura dos olhos, sem ofuscar)
-  const glowCloset = new THREE.MeshStandardMaterial({ color: 0xffefd6, emissive: 0xffc675, emissiveIntensity: 1.9, roughness: 0.28, metalness: 0 });
+  const glowCloset = new THREE.MeshStandardMaterial({ color: 0xffefd6, emissive: 0xffc675, emissiveIntensity: 1.4, roughness: 0.28, metalness: 0 });
   const glowWarm = glowCloset;
   glowMatRef = glowMat; glowWarmRef = glowWarm; glowClosetRef = glowCloset; glowCeilNeutralRef = glowCeilNeutral;
   const ledTrimMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5, metalness: 0.5 });
@@ -2232,87 +2304,96 @@ function init3D() {
     fixtures.add(lens);
   }
 
-  // === ILUMINAÇÃO REAL DO TETO (CONFORME FOTOS DO QUARTO) ===
-  // A) Perfil LED linear longo contínuo no corredor Oeste (x=460, da parede Norte até a porta de entrada Sul)
+  // === GEOMETRIA DAS LUMINÁRIAS DO TETO + LUZES LEVES P/ VISÃO TÉCNICA ===
   addCeilingStrip(460, 2950, 28, 5860, glowMat);
-  const westLineArea = new THREE.RectAreaLight(0xffefd8, 2.2, M(160), M(5400));
-  westLineArea.position.set(M(460), M(2792), M(2950));
-  westLineArea.lookAt(M(460), 0, M(2950));
-  fixtures.add(westLineArea); interiorLights.push(westLineArea);
+  addCeilingStrip(2450, 632, 1500, 26, glowMat);
+  addCeilingStrip(2450, 1412, 1500, 26, glowMat);
+  addCeilingStrip(3200, 1022, 26, 806, glowMat);
+  closetPtL = new THREE.PointLight(0xfff2dc, 2.8, 5.5, 2);
+  closetPtL.position.set(M(2350), M(2600), M(1022));
+  fixtures.add(closetPtL); interiorLights.push(closetPtL);
 
-  // B) Perfil LED em "U" embutido sobre o closet (fechado perto da parede Leste x=3200, aberto para Oeste x=1700)
-  addCeilingStrip(2450, 632, 1500, 26, glowMat);   // Braço Norte do U
-  addCeilingStrip(2450, 1412, 1500, 26, glowMat);  // Braço Sul do U
-  addCeilingStrip(3200, 1022, 26, 806, glowMat);   // Base Leste fechando o U
-  closetAreaLight = new THREE.RectAreaLight(0xfff1dc, 2.6, M(1450), M(780));
-  closetAreaLight.position.set(M(2450), M(2790), M(1022));
-  closetAreaLight.lookAt(M(2450), 0, M(1022));
-  fixtures.add(closetAreaLight); interiorLights.push(closetAreaLight);
-  const closetL = new THREE.PointLight(0xfff2dc, 1.8, 4.2, 2);
-  closetL.position.set(M(2350), M(2600), M(1022));
-  fixtures.add(closetL); interiorLights.push(closetL);
-
-  // C) Plafon LED quadrado de embutir (220×220 mm) centralizado no quarto / pé da cama (x=2280, z=3920)
   addCeilingStrip(2280, 3920, 220, 220, glowCeilNeutral);
-  bedAreaLight = new THREE.RectAreaLight(0xf6f9ff, 4.0, M(580), M(580));
-  bedAreaLight.position.set(M(2280), M(2790), M(3920));
-  bedAreaLight.lookAt(M(2280), 0, M(3920));
-  fixtures.add(bedAreaLight); interiorLights.push(bedAreaLight);
-  const bedL = new THREE.PointLight(0xf4f8ff, 2.6, 5.8, 2);
-  bedL.position.set(M(2280), M(2560), M(3820));
-  fixtures.add(bedL); interiorLights.push(bedL);
+  bedPtL = new THREE.PointLight(0xf4f8ff, 3.6, 7.0, 2);
+  bedPtL.position.set(M(2280), M(2560), M(3650));
+  fixtures.add(bedPtL); interiorLights.push(bedPtL);
 
-  // D) 3 Mini Spots redondos de embutir lavando a parede da TV (z=4680, x=1480 / 2280 / 3080)
-  [1480, 2280, 3080].forEach(sx => {
-    addCeilingSpot(sx, 4680, 32, 44, glowCeilNeutral);
-    const sp = new THREE.SpotLight(0xf8faff, 4.4, 4.2, Math.PI / 4.2, 0.72, 2);
-    sp.position.set(M(sx), M(2788), M(4680));
-    sp.target.position.set(M(sx), M(1450), M(4910));
-    fixtures.add(sp, sp.target);
-    interiorLights.push(sp);
-  });
+  tvTechFillL = new THREE.PointLight(0xfff6e8, 1.5, 4.8, 2);
+  tvTechFillL.position.set(M(1050), M(2450), M(2600));
+  fixtures.add(tvTechFillL); interiorLights.push(tvTechFillL);
 
-  // === LEDs INTERNOS DO CLOSET (BAIXO LÚMEN — 2700K/3000K SUAVE NA ALTURA DOS OLHOS) ===
-  // Perfis embutidos rente ao MDF (espelhado nos 2 lados + maleiro sapateira) com luz de área direcional suave para dentro dos nichos
+  [1480, 2280, 3080].forEach(sx => addCeilingSpot(sx, 4680, 32, 44, glowCeilNeutral));
+
+  // Barras físicas dos LEDs internos do closet
   [520, 1525].forEach(lz => {
-    const insideZ = lz < 1000 ? 455 : 1590;
-    // Vertical vão 800 mm (emite para -X, dentro das prateleiras)
     addLedBar(1682, 1445, lz, 4, 2640, 12, glowCloset, '-x');
-    const l800 = new THREE.RectAreaLight(0xffd59e, 1.15, M(220), M(2350));
-    l800.position.set(M(1668), M(1445), M(insideZ));
-    l800.lookAt(M(1100), M(1445), M(insideZ));
-    fixtures.add(l800); interiorLights.push(l800);
-
-    // Vertical vão 535 mm (emite para -X, dentro dos 6 nichos)
     addLedBar(2232, 1445, lz, 4, 2640, 12, glowCloset, '-x');
-    const l535 = new THREE.RectAreaLight(0xffd59e, 1.05, M(220), M(2350));
-    l535.position.set(M(2218), M(1445), M(insideZ));
-    l535.lookAt(M(1800), M(1445), M(insideZ));
-    fixtures.add(l535); interiorLights.push(l535);
-
-    // Horizontal sob maleiro do cabideiro 1370 mm (emite para -Y)
     addLedBar(2935, 2207, lz, 1340, 4, 12, glowCloset, '-y');
-    const lCab = new THREE.RectAreaLight(0xffd59e, 1.35, M(1280), M(180));
-    lCab.position.set(M(2935), M(2192), M(insideZ));
-    lCab.lookAt(M(2935), M(900), M(insideZ));
-    fixtures.add(lCab); interiorLights.push(lCab);
-
-    // Horizontal sob tampo superior do maleiro 1370 mm (emite para -Y)
     addLedBar(2935, 2777, lz, 1340, 4, 12, glowCloset, '-y');
-    const lMal = new THREE.RectAreaLight(0xffd59e, 1.10, M(1280), M(180));
-    lMal.position.set(M(2935), M(2762), M(insideZ));
-    lMal.lookAt(M(2935), M(2200), M(insideZ));
-    fixtures.add(lMal); interiorLights.push(lMal);
   });
-  // Horizontal sob tampo do maleiro da sapateira (emite para -Y)
   addLedBar(3275, 2777, 1022.5, 12, 4, 880, glowCloset, '-y');
-  const lSap = new THREE.RectAreaLight(0xffd59e, 1.15, M(180), M(820));
-  lSap.position.set(M(3330), M(2762), M(1022.5));
-  lSap.lookAt(M(3330), M(2200), M(1022.5));
-  fixtures.add(lSap); interiorLights.push(lSap);
-
-  // 3. Parede TV V4: sem LED no painel da TV
   scene3D.add(fixtures);
+
+  // Luzes físicas pesadas (13 RectAreaLights + 3 SpotLights + GradientEquirect) criadas somente ao entrar em Realista / Foto GPU
+  function ensureHeavyLights() {
+    if (heavyLightsReady) return;
+    heavyLightsReady = true;
+    if (window.RenderEngine && RenderEngine.RectAreaLightUniformsLib) {
+      RenderEngine.RectAreaLightUniformsLib.init();
+    }
+    if (!envPtTex && window.RenderEngine && RenderEngine.GradientEquirectTexture) {
+      envPtTex = new RenderEngine.GradientEquirectTexture(64);
+      envPtTex.topColor.set(0x1e293b);
+      envPtTex.bottomColor.set(0x1f1a15);
+      envPtTex.update();
+    }
+    winAreaLight = new THREE.RectAreaLight(0xdbeafe, 0, M(2070), M(1680));
+    winAreaLight.position.set(M(3555), M(1300), M(3730));
+    winAreaLight.lookAt(M(1800), M(1150), M(3730));
+    scene3D.add(winAreaLight);
+
+    const addHeavy = l => { fixtures.add(l); interiorLights.push(l); heavyInteriorLights.push(l); return l; };
+    const westLineArea = addHeavy(new THREE.RectAreaLight(0xffefd8, 2.2, M(160), M(5400)));
+    westLineArea.position.set(M(460), M(2792), M(2950));
+    westLineArea.lookAt(M(460), 0, M(2950));
+
+    closetAreaLight = addHeavy(new THREE.RectAreaLight(0xfff1dc, 2.6, M(1450), M(780)));
+    closetAreaLight.position.set(M(2450), M(2790), M(1022));
+    closetAreaLight.lookAt(M(2450), 0, M(1022));
+
+    bedAreaLight = addHeavy(new THREE.RectAreaLight(0xf6f9ff, 4.0, M(580), M(580)));
+    bedAreaLight.position.set(M(2280), M(2790), M(3920));
+    bedAreaLight.lookAt(M(2280), 0, M(3920));
+
+    [1480, 2280, 3080].forEach(sx => {
+      const sp = addHeavy(new THREE.SpotLight(0xf8faff, 4.4, 4.2, Math.PI / 4.2, 0.72, 2));
+      sp.position.set(M(sx), M(2788), M(4680));
+      sp.target.position.set(M(sx), M(1450), M(4910));
+      fixtures.add(sp.target);
+    });
+
+    [520, 1525].forEach(lz => {
+      const insideZ = lz < 1000 ? 455 : 1590;
+      const l800 = addHeavy(new THREE.RectAreaLight(0xffd59e, 1.15, M(220), M(2350)));
+      l800.position.set(M(1668), M(1445), M(insideZ));
+      l800.lookAt(M(1100), M(1445), M(insideZ));
+
+      const l535 = addHeavy(new THREE.RectAreaLight(0xffd59e, 1.05, M(220), M(2350)));
+      l535.position.set(M(2218), M(1445), M(insideZ));
+      l535.lookAt(M(1800), M(1445), M(insideZ));
+
+      const lCab = addHeavy(new THREE.RectAreaLight(0xffd59e, 1.35, M(1280), M(180)));
+      lCab.position.set(M(2935), M(2192), M(insideZ));
+      lCab.lookAt(M(2935), M(900), M(insideZ));
+
+      const lMal = addHeavy(new THREE.RectAreaLight(0xffd59e, 1.10, M(1280), M(180)));
+      lMal.position.set(M(2935), M(2762), M(insideZ));
+      lMal.lookAt(M(2935), M(2200), M(insideZ));
+    });
+    const lSap = addHeavy(new THREE.RectAreaLight(0xffd59e, 1.15, M(180), M(820)));
+    lSap.position.set(M(3330), M(2762), M(1022.5));
+    lSap.lookAt(M(3330), M(2200), M(1022.5));
+  }
 
   // ---- Cotas 3D (Medidas visíveis direto na cena 3D) ----
   dimsGroup = new THREE.Group();
@@ -2419,6 +2500,7 @@ function init3D() {
     if (!keepActive) { trenaState.active = false; $('#t-trena').setAttribute('aria-pressed', 'false'); trenaState.hud.classList.remove('is-on'); }
     else updateTrenaHud('Clique no ponto inicial (A)');
     $('#t-trena-clr').style.display = 'none';
+    wake3D(4);
   }
   function toggleTrena(force) {
     trenaState.active = force !== undefined ? force : !trenaState.active;
@@ -2427,6 +2509,7 @@ function init3D() {
     trenaState.p1 = null;
     if (trenaState.preview) { measureGroup.remove(trenaState.preview); trenaState.preview = null; }
     if (trenaState.active) updateTrenaHud('Clique no ponto inicial (A)');
+    wake3D(4);
   }
   $('#t-trena').addEventListener('click', () => toggleTrena());
   $('#t-trena-clr').addEventListener('click', () => { clearTrena(true); announceTool('Medidas da trena limpas'); });
@@ -2436,8 +2519,10 @@ function init3D() {
     controls3D.target.set(...c);
     controls3D.update();
     announceTool('Giro da câmera centralizado');
+    wake3D(4);
   }
   $('#t-recenter').addEventListener('click', recenterOrbit);
+  controls3D.addEventListener('change', () => wake3D(4));
 
   const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
   let down = { x: 0, y: 0 };
@@ -2470,6 +2555,7 @@ function init3D() {
     walkState.yaw = s.yaw; walkState.pitch = s.pitch;
     camera3D.quaternion.setFromEuler(new THREE.Euler(walkState.pitch, walkState.yaw, 0, 'YXZ'));
     $('#walk-msg').textContent = `Início: ${s.label} · Arraste p/ olhar em volta · WASD/Setas p/ caminhar`;
+    wake3D(6);
   }
   function toggleWalk(force) {
     const on = force !== undefined ? force : !walkState.active;
@@ -2485,6 +2571,7 @@ function init3D() {
       const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera3D.quaternion);
       controls3D.target.copy(camera3D.position).addScaledVector(fwd, 2.2);
       controls3D.update();
+      wake3D(6);
     }
   }
   $('#t-walk').addEventListener('click', () => toggleWalk());
@@ -2515,6 +2602,7 @@ function init3D() {
         walkState.pickFloor = false;
         $$('#walk-hud [data-spawn]').forEach(b => b.classList.remove('active'));
         $('#walk-msg').textContent = 'Posicionado no piso · Arraste p/ olhar em volta · WASD/Setas p/ caminhar';
+        wake3D(6);
       }
       return;
     }
@@ -2540,41 +2628,23 @@ function init3D() {
         updateTrenaHud(`Medido: <b>${distMm} mm</b> · Clique para nova medida`);
         $('#t-trena-clr').style.display = '';
       }
+      wake3D(4);
       return;
     }
     const hit = pick(e);
     if (hit) {
       if (hit.object.userData.drawerIdx !== undefined) {
         const d = drawerItems[hit.object.userData.drawerIdx];
-        if (d) d.open = !d.open;
+        if (d) { d.open = !d.open; wake3D(6); }
       }
       selectPiece(hit.object.userData.pieceId, '3d');
     }
   });
-  el.addEventListener('pointermove', e => {
-    if (walkState.active) {
-      if (walkState.dragging) {
-        const dx = e.clientX - walkState.lastX, dy = e.clientY - walkState.lastY;
-        walkState.lastX = e.clientX; walkState.lastY = e.clientY;
-        walkState.yaw -= dx * 0.0045;
-        walkState.pitch = Math.max(-1.35, Math.min(1.35, walkState.pitch - dy * 0.0045));
-        camera3D.quaternion.setFromEuler(new THREE.Euler(walkState.pitch, walkState.yaw, 0, 'YXZ'));
-      } else {
-        el.style.cursor = walkState.pickFloor ? 'crosshair' : 'grab';
-      }
-      return;
-    }
-    if (!walkState.active && freeLook.dragging) {
-      const dx = e.clientX - freeLook.lastX, dy = e.clientY - freeLook.lastY;
-      freeLook.lastX = e.clientX; freeLook.lastY = e.clientY;
-      freeLook.yaw -= dx * 0.0045;
-      freeLook.pitch = Math.max(-1.48, Math.min(1.48, freeLook.pitch - dy * 0.0045));
-      camera3D.quaternion.setFromEuler(new THREE.Euler(freeLook.pitch, freeLook.yaw, 0, 'YXZ'));
-      const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera3D.quaternion);
-      controls3D.target.copy(camera3D.position).addScaledVector(fwd, 2.2);
-      return;
-    }
-    if (e.buttons) return;
+  let hoverRaf = 0, lastHoverEvent = null;
+  function runHoverCheck() {
+    hoverRaf = 0;
+    const e = lastHoverEvent;
+    if (!e || state.view !== '3d' || e.buttons || walkState.dragging || freeLook.dragging) return;
     if (trenaState.active) {
       el.style.cursor = 'crosshair';
       const r = el.getBoundingClientRect();
@@ -2602,19 +2672,52 @@ function init3D() {
         const near = Math.hypot(p.x - mx, p.y - my) < 0.18;
         o.material.opacity = near ? 1.0 : o.userData.baseOpacity;
       });
+      wake3D(2);
       return;
     }
     if (measureGroup.children.length) {
       const r = el.getBoundingClientRect();
       const mx = ((e.clientX - r.left) / r.width) * 2 - 1;
       const my = -((e.clientY - r.top) / r.height) * 2 + 1;
+      let changed = false;
       measureGroup.traverse(o => {
         if (!o.userData.isTrenaBadge) return;
         const p = o.getWorldPosition(new THREE.Vector3()).project(camera3D);
-        o.material.opacity = Math.hypot(p.x - mx, p.y - my) < 0.18 ? 1.0 : o.userData.baseOpacity;
+        const nextOp = Math.hypot(p.x - mx, p.y - my) < 0.18 ? 1.0 : o.userData.baseOpacity;
+        if (o.material.opacity !== nextOp) { o.material.opacity = nextOp; changed = true; }
       });
+      if (changed) wake3D(2);
     }
     el.style.cursor = pick(e) ? 'pointer' : 'grab';
+  }
+  el.addEventListener('pointermove', e => {
+    if (walkState.active) {
+      if (walkState.dragging) {
+        const dx = e.clientX - walkState.lastX, dy = e.clientY - walkState.lastY;
+        walkState.lastX = e.clientX; walkState.lastY = e.clientY;
+        walkState.yaw -= dx * 0.0045;
+        walkState.pitch = Math.max(-1.35, Math.min(1.35, walkState.pitch - dy * 0.0045));
+        camera3D.quaternion.setFromEuler(new THREE.Euler(walkState.pitch, walkState.yaw, 0, 'YXZ'));
+        wake3D(4);
+      } else {
+        el.style.cursor = walkState.pickFloor ? 'crosshair' : 'grab';
+      }
+      return;
+    }
+    if (!walkState.active && freeLook.dragging) {
+      const dx = e.clientX - freeLook.lastX, dy = e.clientY - freeLook.lastY;
+      freeLook.lastX = e.clientX; freeLook.lastY = e.clientY;
+      freeLook.yaw -= dx * 0.0045;
+      freeLook.pitch = Math.max(-1.48, Math.min(1.48, freeLook.pitch - dy * 0.0045));
+      camera3D.quaternion.setFromEuler(new THREE.Euler(freeLook.pitch, freeLook.yaw, 0, 'YXZ'));
+      const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera3D.quaternion);
+      controls3D.target.copy(camera3D.position).addScaledVector(fwd, 2.2);
+      wake3D(4);
+      return;
+    }
+    if (e.buttons) return;
+    lastHoverEvent = e;
+    if (!hoverRaf) hoverRaf = requestAnimationFrame(runHoverCheck);
   });
   function pick(e) {
     return pickAny(e, clickableMeshes.filter(m => m.material.opacity > 0.5));
@@ -2629,6 +2732,7 @@ function init3D() {
       const step = -e.deltaY * 0.0022;
       camera3D.position.addScaledVector(fwd, step);
       controls3D.target.addScaledVector(fwd, step);
+      wake3D(6);
       return;
     }
     const dist = camera3D.position.distanceTo(controls3D.target);
@@ -2642,6 +2746,7 @@ function init3D() {
     camera3D.position.add(pan);
     controls3D.target.add(pan);
     controls3D.update();
+    wake3D(6);
   }, { passive: false, capture: true });
 
   // ---- Navegação WASD / Setas + atalhos da Trena (M, X, Y, Z, L, Esc) ----
@@ -2662,10 +2767,10 @@ function init3D() {
       if (e.key === 'Escape') { clearTrena(true); return; }
     }
     if (['w', 'a', 's', 'd', 'q', 'e', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
-      if (state.view === '3d') { e.preventDefault(); keysDown.add(k); }
+      if (state.view === '3d') { e.preventDefault(); keysDown.add(k); wake3D(6); }
     }
   });
-  window.addEventListener('keyup', e => keysDown.delete(e.key.toLowerCase()));
+  window.addEventListener('keyup', e => { keysDown.delete(e.key.toLowerCase()); wake3D(6); });
   function initRealistaComposer() {
     if (composerReal || !window.RenderEngine || !RenderEngine.EffectComposer) return;
     try {
@@ -2776,7 +2881,28 @@ function init3D() {
     $('#render-hud').classList.toggle('is-on', mode === 'pathtrace');
     const wantDims = $('#t-dims').getAttribute('aria-pressed') === 'true';
     const wantWallsTransp = $('#t-walls').getAttribute('aria-pressed') === 'true';
+    const wantShadows = mode !== 'tecnico';
+    const targetPR = Math.min(window.devicePixelRatio || 1, mode === 'tecnico' ? 1.5 : 2);
+    if (renderer3D.getPixelRatio() !== targetPR) {
+      renderer3D.setPixelRatio(targetPR);
+      const w = host.clientWidth, h = host.clientHeight;
+      if (w && h) {
+        renderer3D.setSize(w, h, false);
+        if (composerReal) composerReal.setSize(w, h, false);
+      }
+    }
+    if (renderer3D.shadowMap.enabled !== wantShadows) {
+      renderer3D.shadowMap.enabled = wantShadows;
+      markSceneMaterialsUpdate();
+    }
     if (mode === 'tecnico') {
+      if (heavyLightsReady) {
+        heavyInteriorLights.forEach(l => { l.visible = false; });
+        if (winAreaLight) winAreaLight.visible = false;
+      }
+      if (closetPtL) { closetPtL.intensity = 2.8; closetPtL.distance = 5.5; closetPtL.visible = interiorOn; }
+      if (bedPtL) { bedPtL.intensity = 3.6; bedPtL.distance = 7.0; bedPtL.position.z = M(3650); bedPtL.visible = interiorOn; }
+      if (tvTechFillL) tvTechFillL.visible = interiorOn;
       clickableMeshes.forEach(m => { if (m.userData.edges) m.userData.edges.visible = true; });
       if (dimsGroup) dimsGroup.visible = wantDims;
       if (measureGroup) measureGroup.visible = true;
@@ -2793,6 +2919,12 @@ function init3D() {
       if (glowCeilNeutralRef) glowCeilNeutralRef.emissiveIntensity = 2.2;
       if (glowClosetRef) glowClosetRef.emissiveIntensity = 1.4;
     } else if (mode === 'realista') {
+      ensureHeavyLights();
+      heavyInteriorLights.forEach(l => { l.visible = interiorOn; });
+      if (winAreaLight) winAreaLight.visible = true;
+      if (closetPtL) { closetPtL.intensity = 1.8; closetPtL.distance = 4.2; closetPtL.visible = interiorOn; }
+      if (bedPtL) { bedPtL.intensity = 2.6; bedPtL.distance = 5.8; bedPtL.position.z = M(3820); bedPtL.visible = interiorOn; }
+      if (tvTechFillL) tvTechFillL.visible = false;
       initRealistaComposer();
       clickableMeshes.forEach(m => { if (m.userData.edges) m.userData.edges.visible = false; });
       if (dimsGroup) dimsGroup.visible = wantDims;
@@ -2807,6 +2939,12 @@ function init3D() {
       if (glowCeilNeutralRef) glowCeilNeutralRef.emissiveIntensity = 3.8;
       if (glowClosetRef) glowClosetRef.emissiveIntensity = 1.9;
     } else if (mode === 'pathtrace') {
+      ensureHeavyLights();
+      heavyInteriorLights.forEach(l => { l.visible = interiorOn; });
+      if (winAreaLight) winAreaLight.visible = true;
+      if (closetPtL) { closetPtL.intensity = 1.8; closetPtL.distance = 4.2; closetPtL.visible = interiorOn; }
+      if (bedPtL) { bedPtL.intensity = 2.6; bedPtL.distance = 5.8; bedPtL.position.z = M(3820); bedPtL.visible = interiorOn; }
+      if (tvTechFillL) tvTechFillL.visible = false;
       initRealistaComposer();
       ptPaused = false;
       $('#rh-pause').textContent = 'Pausar';
@@ -2822,16 +2960,26 @@ function init3D() {
       renderer3D.toneMappingExposure = 0.92;
       updatePtHud('Compilando shaders GPU...');
       if (ensurePathTracer()) {
-        setTimeout(() => { if (renderMode === 'pathtrace') syncPtScene(); }, 30);
+        setTimeout(() => { if (renderMode === 'pathtrace') { syncPtScene(); wake3D(6); } }, 30);
       } else {
         updatePtHud('PathTracer indisponível');
       }
     }
     setTime(+$('#t-hour').value);
+    wake3D(6);
   };
   window._renderSnapshot2K = function() {
     if (!renderer3D || !scene3D || !camera3D) return;
     if (renderMode === 'pathtrace') {
+      if (pathTracer && pathTracer._quad && pathTracer.target) {
+        const prevAC = renderer3D.autoClear;
+        renderer3D.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer3D.autoClear = true;
+        pathTracer._quad.material.map = pathTracer.target.texture;
+        pathTracer._quad.material.opacity = 1;
+        pathTracer._quad.render(renderer3D);
+        renderer3D.autoClear = prevAC;
+      }
       const url = renderer3D.domElement.toDataURL('image/png');
       const a = document.createElement('a');
       a.href = url;
@@ -2890,17 +3038,17 @@ function init3D() {
     renderer3D.setSize(w, h, false);
     if (composerReal) composerReal.setSize(w, h, false);
     if (renderMode === 'pathtrace' && pathTracer) ptMarkDirty('camera');
+    wake3D(4);
   };
   window._sync3DSize = sync3DSize;
   new ResizeObserver(sync3DSize).observe(host);
   const walkVel = new THREE.Vector3();
   const lastCamPos = new THREE.Vector3(), lastCamQuat = new THREE.Quaternion();
-  let lastFrameT = performance.now();
-  (function loop() {
-    requestAnimationFrame(loop);
+  let lastFrameT = performance.now(), loopRunning = false, wakeFrames = 6;
+  function tick() {
+    if (state.view !== '3d') { loopRunning = false; return; }
     const now = performance.now(), dt = Math.min(0.05, (now - lastFrameT) / 1000);
     lastFrameT = now;
-    if (state.view !== '3d') return;
     let sceneAnimMoved = false;
     const maxSpd = walkState.active ? 2.1 : 2.8;
     const targetVel = new THREE.Vector3();
@@ -2929,10 +3077,13 @@ function init3D() {
       camera3D.position.add(step);
       if (walkState.active) camera3D.position.y = 1.68;
       else controls3D.target.add(step);
+    } else if (!keysDown.size) {
+      walkVel.set(0, 0, 0);
     }
     const targetCurtain = curtainClosed ? 1.0 : 0.22;
     if (Math.abs(curtainScaleZ - targetCurtain) > 0.002) {
       curtainScaleZ += (targetCurtain - curtainScaleZ) * (1 - Math.exp(-8 * dt));
+      if (Math.abs(curtainScaleZ - targetCurtain) <= 0.002) curtainScaleZ = targetCurtain;
       cNorth.scale.z = curtainScaleZ;
       cSouth.scale.z = curtainScaleZ;
       sceneAnimMoved = true;
@@ -2940,6 +3091,7 @@ function init3D() {
     const targetDoors = doorsOpen ? 1 : 0;
     if (Math.abs(doorsAnim - targetDoors) > 0.001) {
       doorsAnim += (targetDoors - doorsAnim) * (1 - Math.exp(-8 * dt));
+      if (Math.abs(doorsAnim - targetDoors) <= 0.001) doorsAnim = targetDoors;
       closetDoorN.position.z = M(790 - 500 * doorsAnim);
       closetDoorS.position.z = M(1255 + 500 * doorsAnim);
       sapDoorN.position.z = M(807.5 + 430 * doorsAnim);
@@ -2949,6 +3101,7 @@ function init3D() {
       const targetD = d.open ? 1 : 0;
       if (Math.abs(d.anim - targetD) > 0.001) {
         d.anim += (targetD - d.anim) * (1 - Math.exp(-9 * dt));
+        if (Math.abs(d.anim - targetD) <= 0.001) d.anim = targetD;
         d.group.position.z = M((d.dist || 400) * d.dirZ * d.anim);
         sceneAnimMoved = true;
       }
@@ -2958,6 +3111,7 @@ function init3D() {
     if (camMoved) {
       lastCamPos.copy(camera3D.position);
       lastCamQuat.copy(camera3D.quaternion);
+      wakeFrames = Math.max(wakeFrames, 4);
     }
     if (renderMode === 'tecnico') {
       renderer3D.autoClear = true;
@@ -2992,7 +3146,23 @@ function init3D() {
         }
       }
     }
-  })();
+    if (wakeFrames > 0) wakeFrames--;
+    const ptActive = renderMode === 'pathtrace' && !ptPaused && (ptDirty !== 'none' || !ptReady || (pathTracer && pathTracer.samples < ptTargetSamples));
+    const keepAlive = wakeFrames > 0 || keysDown.size > 0 || walkVel.lengthSq() > 1e-6 || walkState.dragging || freeLook.dragging || sceneAnimMoved || camMoved || ptActive;
+    if (keepAlive) {
+      requestAnimationFrame(tick);
+    } else {
+      loopRunning = false;
+    }
+  }
+  wake3D = (frames = 4) => {
+    wakeFrames = Math.max(wakeFrames, frames);
+    if (!loopRunning && state.view === '3d') {
+      loopRunning = true;
+      lastFrameT = performance.now();
+      requestAnimationFrame(tick);
+    }
+  };
   setCamPreset('overview');
   window._applyRenderMode(renderMode);
 }
@@ -3005,10 +3175,11 @@ function setTime(h) {
   sun.position.set(1.85 + Math.cos(a) * 9, Math.max(elev, 0.04) * 9 + 0.4, 2.5 + Math.cos(a * 0.5) * 3);
   sun.color.setRGB(1, 0.62 + 0.36 * k, 0.38 + 0.58 * k);
   sun.intensity = day > 0 ? 0.6 + 2.6 * Math.pow(k, 0.7) : 0;
+  sun.castShadow = renderMode !== 'tecnico' && day > 0;
   const mix = (c1, c2, t) => new THREE.Color(c1).lerp(new THREE.Color(c2), t);
   hemi.color.copy(mix(0x3b4c80, 0xd8e8ff, Math.min(1, day * 1.4)));
   hemi.groundColor.copy(mix(0x2a241e, 0xc4b397, Math.min(1, day * 1.4)));
-  hemi.intensity = 0.75 + 0.65 * Math.min(1, day * 1.3);
+  hemi.intensity = (renderMode === 'tecnico' ? 0.90 : 0.75) + 0.60 * Math.min(1, day * 1.3);
   moonL.intensity = 1.2 * (1 - Math.min(1, day * 3));
   winLight.intensity = 4.2 * Math.min(1, day * 1.5);
   if (winAreaLight) {
@@ -3022,11 +3193,19 @@ function setTime(h) {
   }
   $('#viewport-3d').classList.toggle('night', elev < 0.04);
   ptMarkDirty('lights');
+  wake3D(4);
 }
 function setInterior(on) {
+  interiorOn = on;
   if (fixtures) fixtures.visible = on;
-  interiorLights.forEach(l => l.visible = on);
+  if (closetPtL) closetPtL.visible = on;
+  if (bedPtL) bedPtL.visible = on;
+  if (tvTechFillL) tvTechFillL.visible = on && renderMode === 'tecnico';
+  if (heavyLightsReady) {
+    heavyInteriorLights.forEach(l => { l.visible = on && renderMode !== 'tecnico'; });
+  }
   ptMarkDirty('scene');
+  wake3D(4);
 }
 function setCamPreset(name) {
   if (!camera3D) return;
@@ -3034,19 +3213,24 @@ function setCamPreset(name) {
   const c = CAMS[name] || CAMS.overview;
   camera3D.position.set(...c.p); controls3D.target.set(...c.t); controls3D.update();
   ptMarkDirty('camera');
+  wake3D(6);
 }
 function applyZone3D() {
+  if (!clickableMeshes.length) return;
   clickableMeshes.forEach(m => {
     const p = BYID[m.userData.pieceId];
     const on = state.zone === 'all' || (p && p.elev === state.zone);
     m.material.transparent = !on; m.material.opacity = on ? 1 : 0.1; m.material.depthWrite = on;
-    if (m.userData.edges) m.userData.edges.material.opacity = on ? 0.55 : 0.08;
+    if (m.userData.edges && edgeMatOn && edgeMatDim) m.userData.edges.material = on ? edgeMatOn : edgeMatDim;
   });
   ptMarkDirty('materials');
+  wake3D(4);
 }
 function highlight3D(id) {
+  if (!clickableMeshes.length) return;
   clickableMeshes.forEach(m => m.material.emissive.setHex(m.userData.pieceId === id ? 0x7a6400 : 0x000000));
   ptMarkDirty('materials');
+  wake3D(4);
 }
 
 /* ---------- init ---------- */
@@ -3073,23 +3257,25 @@ $('#t-walls').addEventListener('click', e => {
     wallMeshes.forEach(w => w.material.opacity = on ? 0.3 : 0.92);
   }
   ptMarkDirty('materials');
+  wake3D(4);
 });
 $('#t-bed').addEventListener('click', e => {
   const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
   e.currentTarget.setAttribute('aria-pressed', on);
   if (bedGroup) bedGroup.visible = on;
   ptMarkDirty('scene');
+  wake3D(4);
 });
 $('#t-dims').addEventListener('click', e => {
   const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
   e.currentTarget.setAttribute('aria-pressed', on);
   if (dimsGroup && renderMode !== 'pathtrace') dimsGroup.visible = on;
+  wake3D(4);
 });
 $('#t-restore-hidden').addEventListener('click', () => {
   hiddenPieces.clear();
   syncHidden3D();
   if (state.sel && BYID[state.sel]) renderLabel(BYID[state.sel]);
-  ptMarkDirty('scene');
 });
 $('#t-hour').addEventListener('input', e => setTime(+e.target.value));
 $$('[data-hour]').forEach(b => b.addEventListener('click', () => { $('#t-hour').value = b.dataset.hour; setTime(+b.dataset.hour); }));
@@ -3111,6 +3297,7 @@ $$('[data-ptq]').forEach(b => b.addEventListener('click', () => {
     pathTracer.reset();
     ptPaused = false;
     $('#rh-pause').textContent = 'Pausar';
+    wake3D(6);
   }
 }));
 $('#rh-pause').addEventListener('click', () => {
@@ -3119,6 +3306,7 @@ $('#rh-pause').addEventListener('click', () => {
   if (renderMode === 'pathtrace') {
     const st = $('#rh-status');
     if (st && pathTracer) st.textContent = (ptPaused ? 'Pausado · ' : '') + `${Math.floor(pathTracer.samples)} / ${ptTargetSamples}`;
+    if (!ptPaused) wake3D(6);
   }
 });
 $('#rh-ceil').addEventListener('click', e => {
@@ -3127,6 +3315,7 @@ $('#rh-ceil').addEventListener('click', e => {
   e.currentTarget.textContent = ptCeilingOn ? 'Teto GI: ON' : 'Teto GI: OFF';
   if (ceilingMesh) ceilingMesh.visible = ptCeilingOn;
   ptMarkDirty('scene');
+  wake3D(4);
 });
 $('#rh-save').addEventListener('click', () => { if (window._renderSnapshot2K) window._renderSnapshot2K(); });
 $('#rh-glb').addEventListener('click', () => { if (window._exportGLB) window._exportGLB(); });
@@ -3245,13 +3434,19 @@ document.addEventListener('fullscreenchange', () => {
   }
   requestAnimationFrame(() => window._sync3DSize && window._sync3DSize());
 });
-buildRail(); buildStrip(); renderEmptyLabel(); renderPlanta(); init3D();
+buildRail(); buildStrip(); renderEmptyLabel();
 // atalho: arquivo.html#vista/zona/idPeca  (ex.: #elev/sapateira/Z2-9; 4º item opcional = hora, ex.: #3d/all//20.5)
 const [hv, hz, hs, hh] = location.hash.slice(1).split('/');
 if (hh) { $('#t-hour').value = hh; setTime(+hh); }
 if (hz && ZONES.some(z => z.id === hz)) setZone(hz);
 if (['3d','planta','elev','corte','estimativa'].includes(hv)) setView(hv);
 if (hs && BYID[hs]) selectPiece(hs, 'hash');
+// Carrega a engine 3D logo após pintar a interface (ou em segundo plano se abriu em aba 2D)
+if (state.view === '3d') {
+  requestAnimationFrame(() => setTimeout(ensure3DLoaded, 0));
+} else if ('requestIdleCallback' in window) {
+  requestIdleCallback(() => ensure3DLoaded(), { timeout: 1500 });
+}
 </script>
 </body>
 </html>
