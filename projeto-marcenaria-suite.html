@@ -250,7 +250,7 @@ button,input,select{font:inherit;color:inherit}
 .view.is-on{display:flex;flex-direction:column}
 #viewport-3d{position:absolute;inset:0;overflow:hidden;background-color:#eceee9;
   background-image:linear-gradient(#d4d9d3 1px,transparent 1px),linear-gradient(90deg,#d4d9d3 1px,transparent 1px);background-size:32px 32px}
-#viewport-3d canvas{display:block;width:100%;height:100%;position:relative;z-index:1}
+#viewport-3d canvas{display:block;width:100%!important;height:100%!important;position:relative;z-index:1}
 #trena-hud{position:absolute;top:12px;left:12px;z-index:3;display:none;align-items:center;gap:8px;flex-wrap:wrap;font:600 12px/1.3 var(--f-mono);color:#fff;background:rgba(20,23,26,.92);border:1.5px solid var(--pencil);padding:7px 11px;border-radius:4px;pointer-events:none}
 #trena-hud.is-on{display:flex}
 #trena-hud b{color:var(--pencil)}
@@ -2671,7 +2671,7 @@ function init3D() {
     try {
       const w = Math.max(1, host.clientWidth), h = Math.max(1, host.clientHeight);
       composerReal = new RenderEngine.EffectComposer(renderer3D, { frameBufferType: THREE.HalfFloatType });
-      composerReal.setSize(w, h);
+      composerReal.setSize(w, h, false);
       composerReal.addPass(new RenderEngine.RenderPass(scene3D, camera3D));
       if (RenderEngine.N8AOPostPass) {
         n8aoPass = new RenderEngine.N8AOPostPass(scene3D, camera3D, w, h);
@@ -2846,7 +2846,7 @@ function init3D() {
     camera3D.aspect = 2560 / 1440; camera3D.updateProjectionMatrix();
     renderer3D.setSize(2560, 1440, false);
     if (prevMode === 'realista' && composerReal) {
-      composerReal.setSize(2560, 1440);
+      composerReal.setSize(2560, 1440, false);
       renderRealista();
     } else {
       renderer3D.autoClear = true;
@@ -2862,7 +2862,7 @@ function init3D() {
     a.click();
     camera3D.aspect = prevW / prevH; camera3D.updateProjectionMatrix();
     renderer3D.setSize(prevW, prevH, false);
-    if (composerReal) composerReal.setSize(prevW, prevH);
+    if (composerReal) composerReal.setSize(prevW, prevH, false);
     window._applyRenderMode(prevMode);
   };
   window._exportGLB = function() {
@@ -2883,14 +2883,16 @@ function init3D() {
       if (measureGroup && renderMode !== 'pathtrace') measureGroup.visible = prevMeas;
     }, err => { console.error('GLB export error:', err); window._applyRenderMode(renderMode); }, { binary: true });
   };
-  new ResizeObserver(() => {
+  const sync3DSize = () => {
     const w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return;
     camera3D.aspect = w / h; camera3D.updateProjectionMatrix();
     renderer3D.setSize(w, h, false);
-    if (composerReal) composerReal.setSize(w, h);
+    if (composerReal) composerReal.setSize(w, h, false);
     if (renderMode === 'pathtrace' && pathTracer) ptMarkDirty('camera');
-  }).observe(host);
+  };
+  window._sync3DSize = sync3DSize;
+  new ResizeObserver(sync3DSize).observe(host);
   const walkVel = new THREE.Vector3();
   const lastCamPos = new THREE.Vector3(), lastCamQuat = new THREE.Quaternion();
   let lastFrameT = performance.now();
@@ -3224,6 +3226,7 @@ function toggleFullscreen() {
     $('#fs-hidebar').textContent = 'Ocultar opções (H)';
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
   }
+  requestAnimationFrame(() => window._sync3DSize && window._sync3DSize());
 }
 function toggleHideBar() {
   const st = $('.stage');
@@ -3240,6 +3243,7 @@ document.addEventListener('fullscreenchange', () => {
     $('#t-fs').setAttribute('aria-pressed', 'false');
     $('#fs-hidebar').textContent = 'Ocultar opções (H)';
   }
+  requestAnimationFrame(() => window._sync3DSize && window._sync3DSize());
 });
 buildRail(); buildStrip(); renderEmptyLabel(); renderPlanta(); init3D();
 // atalho: arquivo.html#vista/zona/idPeca  (ex.: #elev/sapateira/Z2-9; 4º item opcional = hora, ex.: #3d/all//20.5)
