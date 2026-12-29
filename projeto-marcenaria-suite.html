@@ -487,14 +487,14 @@ function renderEstimativa() {
 <script src="vendor/render-engine.bundle.js"></script>
 <script>
     const PIECES = [
-      // Zona 1A - Cabeceira Face Cama (V4 Lisa Itapuã piso-teto sem ripado + Mesas de Cabeceira Off-White/Dourado)
-      { id: 'Z1A-1', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior Liso (Esq)', qtd: 1, l: 935, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=855..1790, y=0..2265. Cobre o topo Oeste na face da cabeceira (sem recorte aparente).' },
-      { id: 'Z1A-2', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior Liso (Centro)', qtd: 1, l: 925, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1790..2715, y=0..2265. Chapa lisa contínua atrás da cama.' },
-      { id: 'Z1A-3', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior Liso (Dir)', qtd: 1, l: 920, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=2715..3635, y=0..2265. Chapa lisa sem ripado.' },
-      { id: 'Z1A-4', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul (Maleiro)', peca: 'Painel Maleiro Cabeceira Itapuã (Esq 935 / Dir 920)', qtd: 2, l: 935, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'y=2265..2800 (esq 935 mm cobrindo topo Oeste; dir 920 mm). Emenda planejada a 2265 mm.' },
-      { id: 'Z1A-5', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul (Maleiro)', peca: 'Painel Maleiro Cabeceira Itapuã (Centro)', qtd: 1, l: 925, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1790..2715, y=2265..2800. Emenda planejada a 2265 mm.' },
-      { id: 'Z1A-7', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Inferior (Itapuã)', qtd: 1, l: 545, a: 2265, e: 15, mat: 'Duratex Itapuã', cor: '#bfa380', fita: '4L', obs: 'x=855..870, z=1485..2030, y=0..2265. Recorte encosta atrás do painel da cabeceira.' },
-      { id: 'Z1A-8', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Superior (Itapuã)', qtd: 1, l: 545, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#bfa380', fita: '4L', obs: 'x=855..870, z=1485..2030, y=2265..2800. Continuação superior do topo Oeste.' },
+      // Zona 1A - Cabeceira Face Cama (V6 Lisa Itapuã piso-teto c/ sancas de 5 mm nas juntas + Mesas de Cabeceira Off-White/Dourado)
+      { id: 'Z1A-1', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior Liso (Esq)', qtd: 1, l: 932, a: 2262, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=855..1787, y=0..2262. Cobre o topo Oeste na face da cabeceira; junta/sanca de 5 mm (0,5 cm) nas divisas.' },
+      { id: 'Z1A-2', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior Liso (Centro)', qtd: 1, l: 921, a: 2262, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1792..2713, y=0..2262. Chapa lisa contínua atrás da cama com sancas de 5 mm (0,5 cm) nas juntas.' },
+      { id: 'Z1A-3', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul', peca: 'Painel Cabeceira Inferior Liso (Dir)', qtd: 1, l: 917, a: 2262, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=2718..3635, y=0..2262. Chapa lisa com sancas de 5 mm (0,5 cm) nas juntas.' },
+      { id: 'Z1A-4', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul (Maleiro)', peca: 'Painel Maleiro Cabeceira Itapuã (Esq 932 / Dir 917)', qtd: 2, l: 932, a: 533, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'y=2267..2800 (esq 932 mm cobrindo topo Oeste; dir 917 mm). Junta/sanca de 5 mm (0,5 cm) horizontal e vertical.' },
+      { id: 'Z1A-5', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Cabeceira Face Sul (Maleiro)', peca: 'Painel Maleiro Cabeceira Itapuã (Centro)', qtd: 1, l: 921, a: 533, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1792..2713, y=2267..2800. Junta/sanca de 5 mm (0,5 cm) horizontal e vertical.' },
+      { id: 'Z1A-7', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Inferior (Itapuã)', qtd: 1, l: 545, a: 2262, e: 15, mat: 'Duratex Itapuã', cor: '#bfa380', fita: '4L', obs: 'x=855..870, z=1485..2030, y=0..2262. Recorte encosta atrás do painel da cabeceira (sanca 5 mm a y=2262..2267).' },
+      { id: 'Z1A-8', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Topo Corredor Oeste', peca: 'Topo Lateral Oeste Superior (Itapuã)', qtd: 1, l: 545, a: 533, e: 15, mat: 'Duratex Itapuã', cor: '#bfa380', fita: '4L', obs: 'x=855..870, z=1485..2030, y=2267..2800. Continuação superior do topo Oeste com sanca de 5 mm.' },
       { id: 'Z1A-12', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Tampos + Bases Mesas de Cabeceira (4x)', qtd: 4, l: 450, a: 335, e: 15, mat: 'Duratex Off-White Acetinado', cor: '#f4eee3', fita: '4L', obs: 'Caixaria externa 450×440×350 mm (y=160..600) sobre base dourada.' },
       { id: 'Z1A-12L', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Laterais Mesas de Cabeceira (4x)', qtd: 4, l: 335, a: 410, e: 15, mat: 'Duratex Off-White Acetinado', cor: '#f4eee3', fita: '1C', obs: 'Entre base (y=175) e tampo (y=585).' },
       { id: 'Z1A-12B', elev: 'cabeceira', zona: 'Zona 1 - Divisória', modulo: 'Mesas de Cabeceira', peca: 'Fundos 6 mm Mesas de Cabeceira (2x)', qtd: 2, l: 420, a: 410, e: 6, mat: 'Duratex Off-White Acetinado', cor: '#e2e8f0', fita: 'Nenhuma', obs: 'z=2060..2066 contra o painel Itapuã.' },
@@ -546,10 +546,10 @@ function renderEstimativa() {
       { id: 'Z2-13', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Portas Sapateira', peca: 'Portas de Correr Sapateira Itapuã (2x)', qtd: 2, l: 465, a: 2088, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'Embutidas em x=3243..3276, y=120..2208 (abaixo do maleiro, que fica aberto). Puxador cava vertical (35×200 mm) + sobreposição 35 mm.' },
       { id: 'Z2-14', elev: 'sapateira', zona: 'Zona 2 - Torre Sapateira', modulo: 'Portas Sapateira', peca: 'Trilhos 2 Vias Sapateira (Sup + Inf)', qtd: 2, l: 895, a: 38, e: 12, mat: 'Alumínio Anodizado / Fosco', cor: '#b8c0c8', fita: 'Nenhuma', obs: 'Embutidos dentro do móvel (x=3241..3279): inferior sobre base y=115 + superior sob maleiro y=2215.' },
 
-      // Zona 3 - Parede Sul (V4 Orgânico Curvo em L + Painel Claro até o piso, SEM rack e SEM LED)
-      { id: 'Z3-1', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Faixa Vertical Esquerda Itapuã Inferior c/ Sancas', qtd: 1, l: 500, a: 2050, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=925..1425 (50 cm), y=0..2050 (abaixo do início do arco). 3 sancas verticais de 1 cm (10 mm): 1ª a 10 cm da borda esq. e 6 cm entre elas (100..110, 170..180, 240..250 mm).' },
-      { id: 'Z3-1S', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Painel Superior Esquerdo Itapuã (s/ emenda no arco)', qtd: 1, l: 860, a: 750, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=925..1785, y=2050..2800 — peça contínua cobrindo os 50 cm da esquerda e o canto do arco sem emenda horizontal na curva (continuação das 3 sancas de 1 cm).' },
-      { id: 'Z3-2', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Faixa Superior Direita Itapuã até Parede Leste', qtd: 1, l: 1850, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1785..3635, y=2265..2800 — largura exata de 1,85m (1850 mm) encostada na parede Leste.' },
+      // Zona 3 - Parede Sul (V6 Orgânico Curvo em L c/ sancas de 5 mm nas juntas Itapuã + 8 sarrafos + Painel Claro até o piso, SEM rack e SEM LED)
+      { id: 'Z3-1', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Faixa Vertical Esquerda Itapuã Inferior c/ Sancas', qtd: 1, l: 500, a: 2048, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=925..1425 (50 cm), y=0..2048 (sanca de 5 mm / 0,5 cm na junta superior y=2048..2053). 3 sancas verticais de 1 cm (10 mm): 1ª a 10 cm da borda esq. e 6 cm entre elas.' },
+      { id: 'Z3-1S', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Painel Superior Esquerdo Itapuã (s/ emenda no arco)', qtd: 1, l: 858, a: 747, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=925..1783, y=2053..2800 — peça contínua cobrindo o canto do arco, com sancas de 5 mm (0,5 cm) nas juntas inferior (y=2048..2053) e direita (x=1783..1788).' },
+      { id: 'Z3-2', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Moldura L Orgânica', peca: 'Faixa Superior Direita Itapuã até Parede Leste', qtd: 1, l: 1847, a: 535, e: 15, mat: 'Duratex Itapuã', cor: '#c8ae8d', fita: '4L', obs: 'x=1788..3635, y=2265..2800 — largura 1847 mm com sanca de 5 mm (0,5 cm) na junta esquerda (x=1783..1788) até a parede Leste.' },
       { id: 'Z3-3', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Interno TV', peca: 'Painel Principal Off-White c/ Arco R=380 (1,70m)', qtd: 1, l: 1700, a: 2480, e: 18, mat: 'Duratex Off-White Acetinado', cor: '#f6f7f4', fita: '4L', obs: 'x=1425..3125, y=0..2480 — largura 1700 mm (50 cm após a parede), TV centralizada sem emenda. Sanca de 1 cm na junta direita.' },
       { id: 'Z3-3B', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Interno TV', peca: 'Faixa Intermediária Off-White (20 cm)', qtd: 1, l: 200, a: 2480, e: 18, mat: 'Duratex Off-White Acetinado', cor: '#f6f7f4', fita: '4L', obs: 'x=3125..3325, y=0..2480 — corte vertical intermediário de 200 mm com sancas de 1 cm nas juntas.' },
       { id: 'Z3-3C', elev: 'parede-tv', zona: 'Zona 3 - Parede TV', modulo: 'Painel Interno TV', peca: 'Faixa Canto Leste Off-White (31 cm)', qtd: 1, l: 310, a: 2480, e: 18, mat: 'Duratex Off-White Acetinado', cor: '#f6f7f4', fita: '4L', obs: 'x=3325..3635, y=0..2480 — fechamento restante até a parede Leste (310 mm) com sanca de 1 cm na junta esquerda.' },
@@ -796,17 +796,19 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
       let content = '';
 
       if (elevId === 'cabeceira') {
-        // Topo Oeste Itapua (liso, sem ripado)
-        content += pieceRect('Z1A-8', ox, oy, mm(560), mm(535), '#bfa380', 'Topo Sup.', '560×535');
-        content += pieceRect('Z1A-7', ox, oy+mm(535), mm(560), mm(2265), '#bfa380', 'Topo Inf.', '560×2265');
+        // Topo Oeste Itapua (liso, c/ sanca horizontal de 5 mm em y=2262..2267)
+        content += `<rect x="${ox}" y="${oy}" width="${mm(560)}" height="${mm(2800)}" fill="#3b2f23" pointer-events="none"/>`;
+        content += pieceRect('Z1A-8', ox, oy, mm(560), mm(533), '#bfa380', 'Topo Sup.', '545×533');
+        content += pieceRect('Z1A-7', ox, oy+mm(538), mm(560), mm(2262), '#bfa380', 'Topo Inf.', '545×2262');
         const px = ox + mm(750);
-        // Painel Liso Continuo Itapua piso-teto (emenda 2265 mm, SEM ripado)
-        content += pieceRect('Z1A-4', px, oy, mm(920), mm(535), '#c8ae8d', 'Maleiro Esq', '920×535');
-        content += pieceRect('Z1A-5', px+mm(920), oy, mm(925), mm(535), '#c8ae8d', 'Maleiro Centro', '925×535');
-        content += pieceRect('Z1A-4', px+mm(1845), oy, mm(920), mm(535), '#c8ae8d', 'Maleiro Dir', '920×535');
-        content += pieceRect('Z1A-1', px, oy+mm(535), mm(920), mm(2265), '#c8ae8d', 'Painel Liso Esq', '920×2265');
-        content += pieceRect('Z1A-2', px+mm(920), oy+mm(535), mm(925), mm(2265), '#c8ae8d', 'Painel Liso Centro', '925×2265');
-        content += pieceRect('Z1A-3', px+mm(1845), oy+mm(535), mm(920), mm(2265), '#c8ae8d', 'Painel Liso Dir', '920×2265');
+        // Painel Liso Itapua piso-teto c/ sancas de 5 mm (0,5 cm) entre todas as peças
+        content += `<rect x="${px}" y="${oy}" width="${mm(2780)}" height="${mm(2800)}" fill="#3b2f23" pointer-events="none"/>`;
+        content += pieceRect('Z1A-4', px, oy, mm(932), mm(533), '#c8ae8d', 'Maleiro Esq', '932×533');
+        content += pieceRect('Z1A-5', px+mm(937), oy, mm(921), mm(533), '#c8ae8d', 'Maleiro Centro', '921×533');
+        content += pieceRect('Z1A-4', px+mm(1863), oy, mm(917), mm(533), '#c8ae8d', 'Maleiro Dir', '917×533');
+        content += pieceRect('Z1A-1', px, oy+mm(538), mm(932), mm(2262), '#c8ae8d', 'Painel Liso Esq', '932×2262');
+        content += pieceRect('Z1A-2', px+mm(937), oy+mm(538), mm(921), mm(2262), '#c8ae8d', 'Painel Liso Centro', '921×2262');
+        content += pieceRect('Z1A-3', px+mm(1863), oy+mm(538), mm(917), mm(2262), '#c8ae8d', 'Painel Liso Dir', '917×2262');
         // 2 Quadros decorativos minimalistas
         [px+mm(680), px+mm(1380)].forEach(qx => {
           content += `<rect x="${qx}" y="${oy+mm(620)}" width="${mm(580)}" height="${mm(680)}" fill="#fbfbf9" stroke="#8c7150" stroke-width="2" pointer-events="none"/>`;
@@ -895,10 +897,11 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
         content += `<rect x="${ox+mm(445)}" y="${oy+mm(2800-2205)}" width="${mm(465)}" height="${mm(2095)}" fill="#c8ae8d" fill-opacity="0.22" stroke="#8c7150" stroke-width="1.5" stroke-dasharray="6 4" pointer-events="none"/>`;
         content += `<text x="${ox+mm(462)}" y="${oy+mm(2800-1150)}" font-size="11" font-weight="700" fill="#6b5235" text-anchor="middle" pointer-events="none">2 Portas de Correr Itapuã (trilhos sup./inf.)</text>`;
       } else if (elevId === 'parede-tv') {
-        // Moldura Itapua (faixa 500x2050 + topo esq 860x750 s/ emenda no arco + topo dir 1850x535) + Painel Off-White (1700 + 200 + 310)
-        content += pieceRect('Z3-1', ox, oy+mm(750), mm(500), mm(2050), '#c8ae8d', 'Faixa Vert. Itapuã', '500×2050');
-        content += pieceRect('Z3-1S', ox, oy, mm(860), mm(750), '#c8ae8d', 'Topo Esq. Itapuã (s/ emenda arco)', '860×750');
-        content += pieceRect('Z3-2', ox+mm(860), oy, mm(1850), mm(535), '#c8ae8d', 'Topo Dir. Itapuã (1,85m)', '1850×535');
+        // Moldura Itapua c/ sancas de 5 mm (0,5 cm) nas juntas + Painel Off-White (1700 + 200 + 310)
+        content += `<rect x="${ox}" y="${oy}" width="${mm(2710)}" height="${mm(2800)}" fill="#3b2f23" pointer-events="none"/>`;
+        content += pieceRect('Z3-1', ox, oy+mm(752), mm(500), mm(2048), '#c8ae8d', 'Faixa Vert. Itapuã', '500×2048');
+        content += pieceRect('Z3-1S', ox, oy, mm(858), mm(747), '#c8ae8d', 'Topo Esq. Itapuã (s/ emenda arco)', '858×747');
+        content += pieceRect('Z3-2', ox+mm(863), oy, mm(1847), mm(535), '#c8ae8d', 'Topo Dir. Itapuã', '1847×535');
         // 3 sancas verticais de 1 cm (10 mm) no Itapua: 1a a 10 cm, vao de 6 cm entre elas (100..110, 170..180, 240..250 mm)
         [100, 170, 240].forEach(fx => {
           content += `<rect x="${ox+mm(fx)}" y="${oy}" width="${mm(10)}" height="${mm(2800)}" fill="#5c4730" opacity="0.72" pointer-events="none"/>`;
@@ -1489,17 +1492,36 @@ function init3D() {
         clickableMeshes.push(mesh);
       }
 
-      // === ZONA 1: DIVISÓRIA CABECEIRA x CLOSET V4 (Painel Liso Itapuã Piso-Teto, SEM Ripado) ===
-      // Topo Oeste Itapuã (z=1485..2030, encosta atrás do painel da cabeceira p/ não marcar a face da cama)
-      addBoard('Z1A-7', 855, 0, 1485, 15, 2265, 545, matNodo);
-      addBoard('Z1A-8', 855, 2265, 1485, 15, 535, 545, matNodo);
-      // Face Sul Lisa Contínua Itapuã (x=855..3635, emenda planejada a 2265 mm)
-      addBoard('Z1A-1', 855, 0, 2030, 935, 2265, 15, matNodo);
-      addBoard('Z1A-2', 1790, 0, 2030, 925, 2265, 15, matNodo);
-      addBoard('Z1A-3', 2715, 0, 2030, 920, 2265, 15, matNodo);
-      addBoard('Z1A-4', 855, 2265, 2030, 935, 535, 15, matNodo);
-      addBoard('Z1A-5', 1790, 2265, 2030, 925, 535, 15, matNodo);
-      addBoard('Z1A-4', 2715, 2265, 2030, 920, 535, 15, matNodo);
+      // === ZONA 1: DIVISÓRIA CABECEIRA x CLOSET V6 (Painel Liso Itapuã Piso-Teto c/ sancas de 5 mm nas juntas) ===
+      const matSancaItapua = new THREE.MeshStandardMaterial({ color: 0x261e17, roughness: 0.88, metalness: 0.02 });
+      // Topo Oeste Itapuã (z=1485..2030, sanca horizontal 5 mm em y=2262..2267)
+      addBoard('Z1A-7', 855, 0, 1485, 15, 2262, 545, matNodo);
+      addBoard('Z1A-8', 855, 2267, 1485, 15, 533, 545, matNodo);
+      {
+        const sTopo = new THREE.Mesh(new THREE.BoxGeometry(M(4), M(5), M(545)), matSancaItapua);
+        sTopo.position.set(M(868), M(2264.5), M(1485 + 545 / 2));
+        scene3D.add(sTopo);
+      }
+      // Face Sul Lisa Itapuã (x=855..3635) com sancas de 5 mm (0,5 cm) entre todas as peças:
+      // Colunas: Esq 932 (855..1787) | 5 mm | Centro 921 (1792..2713) | 5 mm | Dir 917 (2718..3635)
+      // Linhas:  Inf 2262 (0..2262)  | 5 mm | Sup 533 (2267..2800)
+      addBoard('Z1A-1', 855, 0, 2030, 932, 2262, 15, matNodo);
+      addBoard('Z1A-2', 1792, 0, 2030, 921, 2262, 15, matNodo);
+      addBoard('Z1A-3', 2718, 0, 2030, 917, 2262, 15, matNodo);
+      addBoard('Z1A-4', 855, 2267, 2030, 932, 533, 15, matNodo);
+      addBoard('Z1A-5', 1792, 2267, 2030, 921, 533, 15, matNodo);
+      addBoard('Z1A-4', 2718, 2267, 2030, 917, 533, 15, matNodo);
+      // Fundo escuro recuado nas juntas de 5 mm da cabeceira (gera efeito real de sanca seca)
+      [1789.5, 2715.5].forEach(sx => {
+        const sv = new THREE.Mesh(new THREE.BoxGeometry(M(5), M(2800), M(3)), matSancaItapua);
+        sv.position.set(M(sx), M(1400), M(2031.5));
+        scene3D.add(sv);
+      });
+      {
+        const sh = new THREE.Mesh(new THREE.BoxGeometry(M(2780), M(5), M(3)), matSancaItapua);
+        sh.position.set(M(855 + 2780 / 2), M(2264.5), M(2031.5));
+        scene3D.add(sh);
+      }
       // Fundo Estrutural 18mm (z=2012..2030)
       addBoard('Z1B-0', 870, 0, 2012, 2765, 2800, 18, matBrancoTx);
       // Rodapé 100mm (para no início da sapateira em x=3239 + fechamento lateral 30 mm)
@@ -1652,10 +1674,20 @@ function init3D() {
       [955, 1322, 1689, 2056, 2423, 2790, 3157, 3525].forEach(sx => {
         addBoard('Z3-7', sx, 75, 4968, 80, 2650, 18, matBrancoTx);
       });
-      // Fundo Duratex Itapuã recuado (z=4953..4968): faixa esquerda 500x2050 + topo esq contínuo 860x750 + topo dir 1850x535
-      addBoard('Z3-1', 925, 0, 4953, 500, 2050, 15, matNodo);
-      addBoard('Z3-1S', 925, 2050, 4953, 860, 750, 15, matNodo);
-      addBoard('Z3-2', 1785, 2265, 4953, 1850, 535, 15, matNodo);
+      // Fundo Duratex Itapuã recuado (z=4953..4968) com sancas de 5 mm (0,5 cm) nas juntas entre peças:
+      // Faixa esquerda 500×2048 (y=0..2048) | 5 mm | Topo esq 858×747 (x=925..1783, y=2053..2800) | 5 mm | Topo dir 1847×535 (x=1788..3635, y=2265..2800)
+      addBoard('Z3-1', 925, 0, 4953, 500, 2048, 15, matNodo);
+      addBoard('Z3-1S', 925, 2053, 4953, 858, 747, 15, matNodo);
+      addBoard('Z3-2', 1788, 2265, 4953, 1847, 535, 15, matNodo);
+      // Fundo escuro recuado nas juntas de 5 mm do Itapuã da TV (sanca horizontal y=2048..2053 + vertical x=1783..1788)
+      {
+        const tvSh = new THREE.Mesh(new THREE.BoxGeometry(M(500), M(5), M(3)), matSancaItapua);
+        tvSh.position.set(M(925 + 250), M(2050.5), M(4966.5));
+        scene3D.add(tvSh);
+        const tvSv = new THREE.Mesh(new THREE.BoxGeometry(M(5), M(535), M(3)), matSancaItapua);
+        tvSv.position.set(M(1785.5), M(2265 + 535 / 2), M(4966.5));
+        scene3D.add(tvSv);
+      }
       // 3 sancas verticais de 1 cm (10 mm) na faixa esquerda Itapuã: 1ª a 10 cm da borda e 6 cm entre elas (centros x=1030, 1100, 1170)
       [1030, 1100, 1170].forEach(fx => {
         const sanca = new THREE.Mesh(new THREE.BoxGeometry(M(10), M(2800), M(3)), matPreto);
