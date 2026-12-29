@@ -15,7 +15,7 @@
 2. **Parede da TV até a Parede Leste (`2710 mm`) — Painel Branco Avançado c/ Arco LED (Sem Rack):**
    - Fundo **Duratex Itapuã (`15 mm`)** recuado (`z = 4953..4968`) cobrindo toda a parede (`x = 925..3635`), com 3 frisos verticais sutis à esquerda (sem ripado).
    - **Painel Branco Ártico Tx (`18 mm`)** avançado na frente (`z = 4930..4948`, `x = 1525..3635`) até a parede Leste, com canto superior esquerdo arredondado (`R = 380 mm`) e fita **LED Stella `2700K`** oculta atrás da borda iluminando a madeira Itapuã.
-   - **Sem rack/hack** abaixo da TV (`~780 mm` livres de circulação). Cortina dupla (**Blackout + Voal**) na janela Leste (`z = 2630..4830`) com abertura/fechamento interativo no 3D.
+   - **Sem rack/hack** abaixo da TV (`~905 mm` livres de circulação até a cama `1580 × 1980 mm`). Cortina dupla (**Blackout + Voal**) na janela Leste (`z = 2630..4830`) com abertura/fechamento interativo no 3D.
 3. **Cotas 3D Visíveis:** Botão **Medidas 3D** ativo por padrão no visualizador, exibindo todas as dimensões principais diretamente na cena 3D e nas elevações 2D.
 
 ---
@@ -36,7 +36,7 @@
   - Na face Sul da divisória, tanto o ripado inferior (`y = 0..1200`) quanto o painel superior liso (`y = 1220..2800`) cobrem integralmente `2765 mm` (`x = 870..3635`) em `3` módulos (`920 + 925 + 920 mm`).
 - **Eixo Z (Closet Norte → Divisória):** `560 mm` (Armário Norte) + `925 mm` (Corredor livre / Sapateira) = **`1485 mm` exatos**.
 - **Eixo Z (Divisória `560 mm`):** `527 mm` (caixaria closet) + `18 mm` (miolo estrutural) + `15 mm` (painel cabeceira) = **`560 mm` exatos**.
-- **Eixo Z (Quarto até Parede TV `4986 mm`):** `1485 + 560` (`2045 mm`) + `2108 mm` (cama Queen até `4153 mm`) + `520 mm` (circulação livre na altura do rack slim `280 mm`, ou `800 mm` acima de `y = 540 mm`) + `280 mm` (rack `z = 4673..4953`) + `33 mm` (`18 mm` sarrafo + `15 mm` painel fundo) = **`4986 mm` exatos**.
+- **Eixo Z (Quarto até Parede TV `4986 mm`):** `1485 + 560` (`2045 mm`) + `1980 mm` (cama Queen `1580 × 1980 mm` até `4025 mm`) + `905 mm` (circulação livre até o painel Off-White avançado em `z = 4930 mm`) + `18 mm` (painel Off-White `z = 4930..4948`) + `5 mm` (afastamento) + `33 mm` (`15 mm` painel fundo Itapuã + `18 mm` sarrafo) = **`4986 mm` exatos**.
 - **Eixo X (Parede TV `2710 mm`):** `925..1375` (`450 mm` Ripado Esq.) + `1375..3030` (`1655 mm` Painel Central Liso c/ Moldura LED) + `3030..3510` (`480 mm` Torre de Nichos Iluminados) + `3510..3635` (`125 mm` folga livre p/ cortina Leste) = **`2710 mm` exatos**.
 
 ---

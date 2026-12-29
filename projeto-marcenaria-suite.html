@@ -1060,12 +1060,12 @@ function inspectPlantaZona(titulo, dim, desc, elevId, el) {
         <g opacity="0.95">
           <rect x="${ox+mm(910)}" y="${oy+mm(2045)}" width="${mm(450)}" height="${mm(350)}" fill="#f6f7f4" stroke="#d4af37" stroke-width="2" />
           <rect x="${ox+mm(3145)}" y="${oy+mm(2045)}" width="${mm(450)}" height="${mm(350)}" fill="#f6f7f4" stroke="#d4af37" stroke-width="2" />
-          <rect x="${ox+mm(1412)}" y="${oy+mm(2045)}" width="${mm(1680)}" height="${mm(2108)}" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="2" />
-          <text x="${ox+mm(2252)}" y="${oy+mm(3100)}" font-size="13" text-anchor="middle" font-weight="700" fill="#475569">Cama Queen (1680×2108)</text>
+          <rect x="${ox+mm(1462)}" y="${oy+mm(2045)}" width="${mm(1580)}" height="${mm(1980)}" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="2" />
+          <text x="${ox+mm(2252)}" y="${oy+mm(3035)}" font-size="13" text-anchor="middle" font-weight="700" fill="#475569">Cama Queen (1580×1980)</text>
           <text x="${ox+mm(1135)}" y="${oy+mm(2240)}" font-size="9" text-anchor="middle" font-weight="700" fill="#854d0e">450×350</text>
           <text x="${ox+mm(3370)}" y="${oy+mm(2240)}" font-size="9" text-anchor="middle" font-weight="700" fill="#854d0e">450×350</text>
         </g>
-        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 3 — Parede Sul V4 (Painel Claro Avançado até Parede Leste · Sem Rack)', '2710 × 2800 mm · Circulação livre ~780 mm', 'Moldura Duratex Itapuã (faixa 500 mm c/ 3 sancas de 1 cm: início 10 cm e vão 6 cm + topo 860+1850 mm sem emenda no arco) + Painel Off-White avançado (1700 + 200 + 310 mm c/ sancas de 1 cm nas juntas) com canto curvo R=380 mm. Sem rack e sem LED.', 'parede-tv', this)">
+        <g class="clickable-piece" onclick="inspectPlantaZona('Zona 3 — Parede Sul V4 (Painel Claro Avançado até Parede Leste · Sem Rack)', '2710 × 2800 mm · Circulação livre ~905 mm', 'Moldura Duratex Itapuã (faixa 500 mm c/ 3 sancas de 1 cm: início 10 cm e vão 6 cm + topo 860+1850 mm sem emenda no arco) + Painel Off-White avançado (1700 + 200 + 310 mm c/ sancas de 1 cm nas juntas) com canto curvo R=380 mm. Sem rack e sem LED.', 'parede-tv', this)">
           <rect x="${ox+mm(925)}" y="${oy+mm(4953)}" width="${mm(2710)}" height="${mm(18)}" fill="#c8ae8d" stroke="#1e293b" stroke-width="1.5" />
           <rect x="${ox+mm(1425)}" y="${oy+mm(4930)}" width="${mm(2210)}" height="${mm(20)}" fill="#f8fafc" stroke="#475569" stroke-width="1.2" />
           <text x="${ox+mm(2280)}" y="${oy+mm(4915)}" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="700">Painel TV V4 até Parede Leste (Off-White 2210 mm · Sem Rack)</text>
@@ -2170,8 +2170,8 @@ function init3D() {
         art.position.set(M(qx), M(1960), M(2057));
         bedGroup.add(art);
       });
-      const mattress = new THREE.Mesh(new THREE.BoxGeometry(M(1680), M(550), M(2108)), matBed);
-      mattress.position.set(M(2252), M(275), M(2060 + 2108/2));
+      const mattress = new THREE.Mesh(new THREE.BoxGeometry(M(1580), M(550), M(1980)), matBed);
+      mattress.position.set(M(2252), M(275), M(2045 + 1980/2));
       bedGroup.add(mattress);
       bedGroup.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
       scene3D.add(bedGroup);
@@ -2419,8 +2419,8 @@ function init3D() {
   }
   addDim3D(925, 2900, 4920, 3635, 2900, 4920, 'Parede TV: 2710 mm');
   addDim3D(870, 2900, 2045, 3635, 2900, 2045, 'Cabeceira: 2765 mm');
-  addDim3D(1412, 620, 4153, 3092, 620, 4153, 'Cama Queen: 1680×2108');
-  addDim3D(2252, 80, 4153, 2252, 80, 4930, 'Circulação: 780 mm');
+  addDim3D(1462, 620, 4025, 3042, 620, 4025, 'Cama Queen: 1580×1980');
+  addDim3D(2252, 80, 4025, 2252, 80, 4930, 'Circulação: 905 mm');
   addDim3D(910, 660, 2235, 1360, 660, 2235, 'Mesa: 450×600×350');
   addDim3D(0, 80, 2045, 855, 80, 2045, 'Corredor: 855 mm');
   addDim3D(1800, 80, 560, 1800, 80, 1485, 'Closet: 925 mm');
@@ -2538,7 +2538,7 @@ function init3D() {
   const walkState = { active: false, pickFloor: false, yaw: 0, pitch: 0, dragging: false, lastX: 0, lastY: 0 };
   const WALK_SPAWNS = {
     entrada:   { x: 0.46, z: 5.45, yaw: 0.0,  pitch: -0.04, label: 'Entrada do quarto' },
-    tv:        { x: 2.25, z: 4.30, yaw: Math.PI, pitch: -0.05, label: 'Pé da cama (olhando TV)' },
+    tv:        { x: 2.25, z: 4.18, yaw: Math.PI, pitch: -0.05, label: 'Pé da cama (olhando TV)' },
     cabeceira: { x: 2.25, z: 3.40, yaw: 0.0,  pitch: -0.06, label: 'Quarto (olhando cabeceira)' },
     closet:    { x: 1.95, z: 1.02, yaw: -Math.PI / 2, pitch: -0.05, label: 'Corredor do closet' }
   };
