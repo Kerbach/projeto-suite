@@ -1,59 +1,67 @@
 ﻿Zona;Modulo;Peca;Qtd;Largura_mm;Altura_Comp_mm;Espessura_mm;Material;Fita_Borda;Observacao
-Zona 1 - Divisoria;Cabeceira Face Sul;Painel Cabeceira Inferior Liso (Esq);1;932;2262;15;Duratex Itapua;4L;x=855..1787, y=0..2262. Cobre o topo Oeste na face da cabeceira; junta/sanca de 5 mm (0,5 cm) nas divisas.
-Zona 1 - Divisoria;Cabeceira Face Sul;Painel Cabeceira Inferior Liso (Centro);1;921;2262;15;Duratex Itapua;4L;x=1792..2713, y=0..2262. Chapa lisa continua atras da cama com sancas de 5 mm (0,5 cm) nas juntas.
-Zona 1 - Divisoria;Cabeceira Face Sul;Painel Cabeceira Inferior Liso (Dir);1;917;2262;15;Duratex Itapua;4L;x=2718..3635, y=0..2262. Chapa lisa com sancas de 5 mm (0,5 cm) nas juntas.
-Zona 1 - Divisoria;Cabeceira Face Sul (Maleiro);Painel Maleiro Cabeceira Itapua (Esq 932 / Dir 917);2;932;533;15;Duratex Itapua;4L;y=2267..2800 (esq 932 mm cobrindo topo Oeste; dir 917 mm). Junta/sanca de 5 mm (0,5 cm) horizontal e vertical.
-Zona 1 - Divisoria;Cabeceira Face Sul (Maleiro);Painel Maleiro Cabeceira Itapua (Centro);1;921;533;15;Duratex Itapua;4L;x=1792..2713, y=2267..2800. Junta/sanca de 5 mm (0,5 cm) horizontal e vertical.
-Zona 1 - Divisoria;Topo Corredor Oeste;Topo Lateral Oeste Inferior (Itapua);1;543;2262;15;Duratex Itapua;4L;x=855..870, z=1487..2030, y=0..2262. Recorte encosta atras do painel da cabeceira (sancas 5 mm / 0,5 cm nas juntas).
-Zona 1 - Divisoria;Topo Corredor Oeste;Topo Lateral Oeste Superior (Itapua);1;543;533;15;Duratex Itapua;4L;x=855..870, z=1487..2030, y=2267..2800. Continuacao superior do topo Oeste com sancas de 5 mm (0,5 cm).
-Zona 1 - Divisoria;Mesas de Cabeceira;Tampos + Bases Mesas de Cabeceira (4x);4;450;335;15;Duratex Off-White Acetinado;4L;Caixaria externa 450x440x350 mm (y=160..600) sobre base dourada.
-Zona 1 - Divisoria;Mesas de Cabeceira;Laterais Mesas de Cabeceira (4x);4;335;410;15;Duratex Off-White Acetinado;1C;Entre base (y=175) e tampo (y=585).
-Zona 1 - Divisoria;Mesas de Cabeceira;Fundos 6 mm Mesas de Cabeceira (2x);2;420;410;6;Duratex Off-White Acetinado;Nenhuma;z=2060..2066 contra o painel Itapua.
-Zona 1 - Divisoria;Mesas de Cabeceira;Frentes de Gaveta Off-White Provencal (4x);4;446;217;15;Duratex Off-White Acetinado;4L;2 gavetas por mesa c/ rebaixo central estilo provencal (borda 30 mm), puxadores concha dourados e corredica oculta 300 mm.
-Zona 1 - Divisoria;Mesas de Cabeceira;Laterais Gaveta Mesa Cabeceira (8x);8;300;150;15;Duratex Off-White Acetinado;1C;Recuo 12 mm p/ corredica oculta invisivel Blum Tandem 300 mm.
-Zona 1 - Divisoria;Mesas de Cabeceira;Traseiras + Contra-frentes Mesas (8x);8;348;150;15;Duratex Off-White Acetinado;1C;Caixote largura externa 378 mm (folga 21 mm/lado).
-Zona 1 - Divisoria;Mesas de Cabeceira;Fundos 6 mm Gavetas Mesas (4x);4;364;290;6;Duratex Off-White Acetinado;Nenhuma;Encaixado sob o caixote p/ corredica invisivel.
-Zona 1 - Divisoria;Mesas de Cabeceira;Base Metalica Tubular Dourada (2x);2;450;350;20;Metalon Dourado / Latao;Nenhuma;Estrutura tubular 20x20 mm altura 160 mm fechada nas laterais e atras, frente aberta no piso p/ robo aspirador.
-Zona 1 - Divisoria;Miolo Estrutural;Fundo Estrutural Central (3x Inf + 3x Sup);6;922;2265;18;Duratex Off-White Acetinado;Nenhuma;z=2012..2030. Camara tecnica p/ sanca LED e tomadas.
-Zona 1 - Divisoria;Closet Face Norte;Divisorias Verticais Closet (4x Inf + 4x Sup);8;527;2150;15;Duratex Off-White Acetinado;1C;z=1485..2012. Divide os 3 vaos: 800 (entrada) / 535 / 1370 mm.
-Zona 1 - Divisoria;Closet Face Norte;Bases / Maleiros (800 / 535 / 1370);6;1370;527;15;Duratex Off-White Acetinado;1C;Canaleta 12x8 mm recuada 35 mm para Perfil LED Stella 3000K.
-Zona 1 - Divisoria;Closet Face Norte;4 Prateleiras Vao Entrada (800 mm);4;800;527;15;Duratex Off-White Acetinado;1C;Tampo do gaveteiro (y=835) + 3 prateleiras (y=1179, 1523, 1867) em vaos iguais (~329 mm).
-Zona 1 - Divisoria;Gaveteiro Oculto;Frentes de Gaveta c/ Cava (3x);3;780;230;15;Duratex Off-White Acetinado;4L;Recorte cava reta no topo (260x32 mm). Corredicas telescopicas ocultas/invisiveis sob o fundo.
-Zona 1 - Divisoria;Gaveteiro Oculto;Laterais de Gaveta (3x pares);6;450;170;15;Duratex Off-White Acetinado;1C;Recuo inferior de 12 mm p/ embutir corredica invisivel (Blum Tandem 450 mm).
-Zona 1 - Divisoria;Gaveteiro Oculto;Traseiras + Contra-frentes Gaveta (6x);6;728;170;15;Duratex Off-White Acetinado;1C;Caixote largura externa 758 mm (folga 21 mm/lado p/ corredica oculta).
-Zona 1 - Divisoria;Gaveteiro Oculto;Fundos de Gaveta 6 mm (3x);3;744;440;6;Duratex Off-White Acetinado;Nenhuma;Encaixado em rasgo a 12 mm da base p/ corredica oculta invisivel.
-Zona 1 - Divisoria;Closet Face Norte;5 Prateleiras Alinhadas Vao Central (6 vaos, 535);5;535;527;15;Duratex Off-White Acetinado;1C;Vao central (535 mm): alinhadas as do vao 800 (y=491, 835, 1179, 1523, 1867) - 5x329 mm + vao inf 376 mm.
-Zona 1 - Divisoria;Closet Face Norte;Prateleira Inferior Cabideiro (1370 mm);1;1370;527;15;Duratex Off-White Acetinado;1C;y=330..345 (215 mm de altura util abaixo sobre a base y=115).
-Zona 1 - Divisoria;Closet Face Norte;Tampo Superior + Regua Teto (2x);2;1382;545;15;Duratex Off-White Acetinado;1C;y=2780 mm + regua ajuste 20 mm. Acesso tecnico fontes LED.
-Zona 1 - Divisoria;Base;Rodape / Base Recuada (2x);2;1194;100;18;Duratex Off-White Acetinado;1C;x=870..3257 (para no inicio da sapateira, 0..100 mm) + fechamento 30x100 mm.
-Zona 1 - Divisoria;Entrada Closet;Painel Fixo Superior Entrada Closet (Itapua);1;919;533;15;Duratex Itapua;4L;x=855..870, z=563..1482, y=2267..2800 (bandeira fixa sobre as portas com sancas de 5 mm / 0,5 cm nas juntas).
-Zona 1 - Divisoria;Entrada Closet;Portas de Correr Entrada Closet Itapua (2x);2;460;2245;15;Duratex Itapua;4L;Alinhadas no mesmo plano (trilho simples x=830..845), folga central de 5 mm (0,5 cm) fechadas. Puxador cava vertical (35x200 mm).
-Zona 1 - Divisoria;Entrada Closet;Bando Itapua + Trilho Simples Entrada Closet (1 via);1;2045;45;27;Duratex Itapua;4L;Trilho superior 1 via oculto por bando em Duratex Itapua na face Oeste (x=828..855, y=2245..2290, z=0..2045).
-Zona 2 - Armario Norte;Topo Corredor Oeste;Topo Lateral Oeste (Inf. 2262 + Sup. 533);2;558;2262;15;Duratex Itapua;4L;x=855..870, z=0..558. Sancas de 5 mm (0,5 cm) horizontal (y=2262..2267) e vertical contra a bandeira (z=558..563).
-Zona 2 - Armario Norte;Caixaria Norte;Divisorias Verticais Norte (4x Inf + 4x Sup);8;554;2150;15;Duratex Off-White Acetinado;1C;z=6..560. Espelho da divisoria (vaos 800 / 535 / 1370).
-Zona 2 - Armario Norte;Caixaria Norte;Bases / Maleiros (800 / 535 / 1370);6;1370;554;15;Duratex Off-White Acetinado;1C;Canaleta 12x8 mm para Perfil LED Stella 3000K.
-Zona 2 - Armario Norte;Caixaria Norte;4 Prateleiras Vao Entrada (800 mm);4;800;554;15;Duratex Off-White Acetinado;1C;Tampo do gaveteiro (y=835) + 3 prateleiras (y=1179, 1523, 1867) em vaos iguais (~329 mm).
-Zona 2 - Armario Norte;Gaveteiro Oculto;Frentes de Gaveta c/ Cava (3x);3;780;230;15;Duratex Off-White Acetinado;4L;Recorte cava reta no topo (260x32 mm). Corredicas telescopicas ocultas/invisiveis sob o fundo.
-Zona 2 - Armario Norte;Gaveteiro Oculto;Laterais de Gaveta (3x pares);6;450;170;15;Duratex Off-White Acetinado;1C;Recuo inferior de 12 mm p/ embutir corredica invisivel (Blum Tandem 450 mm).
-Zona 2 - Armario Norte;Gaveteiro Oculto;Traseiras + Contra-frentes Gaveta (6x);6;728;170;15;Duratex Off-White Acetinado;1C;Caixote largura externa 758 mm (folga 21 mm/lado p/ corredica oculta).
-Zona 2 - Armario Norte;Gaveteiro Oculto;Fundos de Gaveta 6 mm (3x);3;744;440;6;Duratex Off-White Acetinado;Nenhuma;Encaixado em rasgo a 12 mm da base p/ corredica oculta invisivel.
-Zona 2 - Armario Norte;Caixaria Norte;5 Prateleiras Alinhadas Vao Central (6 vaos, 535);5;535;554;15;Duratex Off-White Acetinado;1C;Vao central (535 mm): alinhadas as do vao 800 (y=491, 835, 1179, 1523, 1867) - 5x329 mm + vao inf 376 mm.
-Zona 2 - Armario Norte;Caixaria Norte;Prateleira Inferior Cabideiro (1370 mm);1;1370;554;15;Duratex Off-White Acetinado;1C;y=330..345 (215 mm de altura util abaixo sobre a base y=115).
-Zona 2 - Armario Norte;Caixaria Norte;Tampo Superior + Regua Teto (2x);2;1382;527;15;Duratex Off-White Acetinado;1C;x=870..3635 + regua de ajuste 20 mm.
-Zona 2 - Armario Norte;Base;Rodape / Base Recuada (2x);2;1194;100;18;Duratex Off-White Acetinado;1C;x=870..3257 (para no inicio da sapateira, 0..100 mm) + fechamento 30x100 mm.
-Zona 2 - Fundos;Fundo;Fundo 6 mm contra alvenaria (2x);2;1382;2720;6;Duratex Off-White Acetinado;Nenhuma;z=0..6, encostado na parede Norte.
-Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Laterais Sapateira (2x Inf + 2x Sup);4;396;2150;15;Duratex Off-White Acetinado;1C;x=3239..3635 (inclui 40 mm p/ embutir trilhos e portas), sem LED interno.
-Zona 2 - Torre Sapateira;Torre Sapateira (fundo);10 Prateleiras Sapateira (350 mm uteis);10;895;350;15;Duratex Off-White Acetinado;1C;x=3279..3629 (350 mm uteis atras dos trilhos), 10x175 mm uteis + vao inf 200 mm.
-Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Base + Maleiro Sapateira (c/ area trilho);2;895;390;15;Duratex Off-White Acetinado;1C;x=3239..3629: base y=100 e maleiro y=2215 avancados 40 mm p/ embutir trilhos (maleiro 550 mm).
-Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Tampo + Regua Teto Sapateira;1;396;925;15;Duratex Off-White Acetinado;1C;x=3239..3635, y=2780 + regua 20 mm.
-Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Rodape Sapateira;1;895;100;18;Duratex Off-White Acetinado;1C;Base recuada 0..100 mm (x=3269..3629).
-Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Fundo 6 mm Sapateira;1;895;2720;6;Duratex Off-White Acetinado;Nenhuma;x=3629..3635 contra a parede Leste.
-Zona 2 - Torre Sapateira;Portas Sapateira;Portas de Correr Sapateira Itapua (2x);2;465;2088;15;Duratex Itapua;4L;Embutidas em x=3243..3276, y=120..2208 (abaixo do maleiro, que fica aberto). Puxador cava vertical (35x200 mm) + sobreposicao 35 mm.
-Zona 2 - Torre Sapateira;Portas Sapateira;Trilhos 2 Vias Sapateira (Sup + Inf);2;895;38;12;Aluminio Anodizado / Fosco;Nenhuma;Embutidos dentro do movel (x=3241..3279): inferior sobre base y=115 + superior sob maleiro y=2215.
-Zona 3 - Parede TV;Moldura L Organica;Faixa Vertical Esquerda Itapua Inferior c/ Sancas;1;500;2048;15;Duratex Itapua;4L;x=925..1425 (50 cm), y=0..2048 (sanca de 5 mm / 0,5 cm na junta superior y=2048..2053). 3 sancas verticais de 1 cm (10 mm): 1a a 10 cm da borda esq. e 6 cm entre elas.
-Zona 3 - Parede TV;Moldura L Organica;Painel Superior Esquerdo Itapua (s/ emenda no arco);1;858;747;15;Duratex Itapua;4L;x=925..1783, y=2053..2800 - peca continua cobrindo o canto do arco, com sancas de 5 mm (0,5 cm) nas juntas inferior (y=2048..2053) e direita (x=1783..1788).
-Zona 3 - Parede TV;Moldura L Organica;Faixa Superior Direita Itapua ate Parede Leste;1;1847;535;15;Duratex Itapua;4L;x=1788..3635, y=2265..2800 - largura 1847 mm com sanca de 5 mm (0,5 cm) na junta esquerda (x=1783..1788) ate a parede Leste.
-Zona 3 - Parede TV;Painel Interno TV;Painel Principal Off-White c/ Arco R=380 (1,70m);1;1700;2480;18;Duratex Off-White Acetinado;4L;x=1425..3125, y=0..2480 - largura 1700 mm (50 cm apos a parede), TV centralizada sem emenda. Sanca de 1 cm na junta direita.
-Zona 3 - Parede TV;Painel Interno TV;Faixa Intermediaria Off-White (20 cm);1;200;2480;18;Duratex Off-White Acetinado;4L;x=3125..3325, y=0..2480 - corte vertical intermediario de 200 mm com sancas de 1 cm nas juntas.
-Zona 3 - Parede TV;Painel Interno TV;Faixa Canto Leste Off-White (31 cm);1;310;2480;18;Duratex Off-White Acetinado;4L;x=3325..3635, y=0..2480 - fechamento restante ate a parede Leste (310 mm) com sanca de 1 cm na junta esquerda.
-Zona 3 - Parede TV;Estrutura;Sarrafos de Afastamento + Acesso Fontes (8x);8;80;2650;18;Duratex Off-White Acetinado;Nenhuma;Afastamento 18 mm p/ cabos HDMI/rede e fonte 24V Stella.
+Zona 1 - Divisória;Cabeceira Face Sul;Painel Cabeceira Inferior Liso (Esq);1;932;2262;18;Duratex Itapuã;4L;x=855..1787, y=0..2262, z=2027..2045. Cobre topo Oeste e fecha bolso da porta; sancas 5 mm nas divisas.
+Zona 1 - Divisória;Cabeceira Face Sul;Painel Cabeceira Inferior Liso (Centro);1;921;2262;18;Duratex Itapuã;4L;x=1792..2713, y=0..2262, z=2027..2045. Chapa lisa contínua atrás da cama com sancas de 5 mm nas juntas.
+Zona 1 - Divisória;Cabeceira Face Sul;Painel Cabeceira Inferior Liso (Dir);1;917;2262;18;Duratex Itapuã;4L;x=2718..3635, y=0..2262, z=2027..2045. Chapa lisa com sancas de 5 mm nas juntas.
+Zona 1 - Divisória;Cabeceira Face Sul (Maleiro);Painel Maleiro Cabeceira Itapuã (Esq 932 / Dir 917);2;932;533;18;Duratex Itapuã;4L;y=2267..2800 (esq 932 mm; dir 917 mm), z=2027..2045. Sanca de 5 mm horizontal e vertical.
+Zona 1 - Divisória;Cabeceira Face Sul (Maleiro);Painel Maleiro Cabeceira Itapuã (Centro);1;921;533;18;Duratex Itapuã;4L;x=1792..2713, y=2267..2800, z=2027..2045. Sanca de 5 mm horizontal e vertical.
+Zona 1 - Divisória;Topo Corredor Oeste;Topo Lateral Oeste Inferior (Itapuã);1;540;2262;18;Duratex Itapuã;4L;x=855..873, z=1487..2027, y=0..2262. Cobre a frente do bolso embutido (35 mm atrás) da porta Sul.
+Zona 1 - Divisória;Topo Corredor Oeste;Topo Lateral Oeste Superior (Itapuã);1;540;533;18;Duratex Itapuã;4L;x=855..873, z=1487..2027, y=2267..2800. Sanca de 5 mm horizontal.
+Zona 1 - Divisória;Mesas de Cabeceira;Tampos + Bases Mesas de Cabeceira (4x);4;450;332;18;Duratex Off-White Suave (Sense);4L;Caixaria externa 450×440×350 mm (y=160..600) sobre base dourada.
+Zona 1 - Divisória;Mesas de Cabeceira;Laterais Mesas de Cabeceira (4x);4;332;404;18;Duratex Off-White Suave (Sense);1C;Entre base (y=178) e tampo (y=582).
+Zona 1 - Divisória;Mesas de Cabeceira;Fundos 6 mm Mesas de Cabeceira (2x);2;414;404;6;Duratex Off-White Suave (Sense);Nenhuma;z=2045..2051 contra o painel Itapuã.
+Zona 1 - Divisória;Mesas de Cabeceira;Frentes de Gaveta Off-White Suave Provençal (4x);4;446;217;18;Duratex Off-White Suave (Sense);4L;2 gavetas por mesa em peça única usinada CNC (sem cortes/emendas nos cantos, borda 30 mm), puxadores concha dourados e corrediça oculta 300 mm.
+Zona 1 - Divisória;Mesas de Cabeceira;Laterais Gaveta Mesa Cabeceira (8x);8;300;150;18;Duratex Off-White Suave (Sense);1C;Chapa 18 mm c/ recuo 12 mm p/ corrediça oculta Blum Tandem 300 mm.
+Zona 1 - Divisória;Mesas de Cabeceira;Traseiras + Contra-frentes Mesas (8x);8;342;150;18;Duratex Off-White Suave (Sense);1C;Caixote largura externa 378 mm (laterais 18 mm, folga 21 mm/lado).
+Zona 1 - Divisória;Mesas de Cabeceira;Fundos 6 mm Gavetas Mesas (4x);4;358;290;6;Duratex Off-White Suave (Sense);Nenhuma;Encaixado sob o caixote p/ corrediça invisível.
+Zona 1 - Divisória;Mesas de Cabeceira;Base Metálica Tubular Dourada (2x);2;450;350;20;Metalon Dourado / Latão;Nenhuma;Estrutura tubular 20×20 mm altura 160 mm fechada nas laterais e atrás, frente aberta no piso p/ robô aspirador.
+Zona 1 - Divisória;Miolo Estrutural;Fundo Estrutural Central Inf. (3x);3;909;2265;18;Duratex Branco Tx;Nenhuma;x=908..3635, z=2009..2027 (para antes do bolso 35 mm da porta). Câmara técnica p/ sanca LED e tomadas.
+Zona 1 - Divisória;Miolo Estrutural;Fundo Estrutural Central Sup. (3x);3;909;535;18;Duratex Branco Tx;Nenhuma;x=908..3635, y=2265..2800, z=2009..2027.
+Zona 1 - Divisória;Closet Face Norte;Divisórias Verticais Closet Inf. (4x);4;524;2110;18;Duratex Branco Tx;1C;x=908, 1726, 2279, 3617; z=1485..2009; y=100..2210. Divide os 3 vãos: 800 / 535 / 1320 mm.
+Zona 1 - Divisória;Closet Face Norte;Divisórias Verticais Closet Maleiro (4x);4;524;552;18;Duratex Branco Tx;1C;z=1485..2009; y=2228..2780 (acima do maleiro).
+Zona 1 - Divisória;Closet Face Norte;Base + Maleiro Cabideiro (1320 mm, 2x);2;1320;524;18;Duratex Branco Tx;1C;Base y=100..118 e Maleiro y=2210..2228. Canaleta 12×8 mm para Perfil LED Stella 3000K.
+Zona 1 - Divisória;Closet Face Norte;Base + Maleiro Vão Entrada (800 mm, 2x);2;800;524;18;Duratex Branco Tx;1C;Base y=100..118 e Maleiro y=2210..2228 do vão 800 mm.
+Zona 1 - Divisória;Closet Face Norte;Base + Maleiro Vão Central (535 mm, 2x);2;535;524;18;Duratex Branco Tx;1C;Base y=100..118 e Maleiro y=2210..2228 do vão 535 mm.
+Zona 1 - Divisória;Closet Face Norte;4 Prateleiras Vão Entrada (800 mm);4;800;524;18;Duratex Branco Tx;1C;Tampo do gaveteiro (y=843) + 3 prateleiras (y=1185, 1527, 1869) — 4 vãos de 324/324/324/323 mm.
+Zona 1 - Divisória;Gaveteiro Oculto;Frentes de Gaveta c/ Cava (3x);3;780;230;18;Duratex Branco Tx;4L;Recorte cava reta no topo (260×32 mm). Corrediças ocultas Blum Tandem 450 mm.
+Zona 1 - Divisória;Gaveteiro Oculto;Laterais de Gaveta (3x pares);6;450;170;18;Duratex Branco Tx;1C;Chapa 18 mm c/ recuo inferior de 12 mm p/ corrediça invisível Blum Tandem 450 mm.
+Zona 1 - Divisória;Gaveteiro Oculto;Traseiras + Contra-frentes Gaveta (6x);6;722;170;18;Duratex Branco Tx;1C;Caixote largura externa 758 mm (laterais 18 mm, folga 21 mm/lado).
+Zona 1 - Divisória;Gaveteiro Oculto;Fundos de Gaveta 6 mm (3x);3;738;440;6;Duratex Branco Tx;Nenhuma;Encaixado em rasgo a 12 mm da base p/ corrediça oculta invisível.
+Zona 1 - Divisória;Closet Face Norte;5 Prateleiras Alinhadas Vão Central (6 vãos, 535);5;535;524;18;Duratex Branco Tx;1C;Vão central 535 mm (y=500, 843, 1185, 1527, 1869) — vão inf. 382 mm + 325 + 3×324 + 323 mm.
+Zona 1 - Divisória;Closet Face Norte;Prateleira Inferior Cabideiro (1320 mm);1;1320;524;18;Duratex Branco Tx;1C;y=333..351 (215 mm de altura útil abaixo sobre a base y=118).
+Zona 1 - Divisória;Closet Face Norte;Tampo Superior + Régua Teto (2x);2;1364;524;18;Duratex Branco Tx;1C;x=908..3635, y=2780 mm + régua ajuste 20 mm. Acesso técnico fontes LED.
+Zona 1 - Divisória;Base;Rodapé / Base Recuada (2x);2;1163;100;18;Duratex Branco Tx;1C;x=908..3234 (após bolso da porta até o início da sapateira, y=0..100 mm) + fechamento 30×100 mm.
+Zona 1 - Divisória;Entrada Closet;Painel Fixo Superior Entrada Closet (Itapuã);1;919;533;18;Duratex Itapuã;4L;x=855..873, z=563..1482, y=2267..2800 (bandeira fixa ocultando trilho embutido, sancas de 5 mm nas juntas).
+Zona 1 - Divisória;Entrada Closet;Portas de Correr Embutidas Closet Itapuã (2x);2;460;2245;18;Duratex Itapuã;4L;Embutidas no bolso de 35 mm atrás do topo Oeste (x=881..899), folga central 5 mm. Puxador cava vertical (35×200 mm).
+Zona 1 - Divisória;Entrada Closet;Trilho Superior Embutido 1 Via (Closet);1;2027;40;35;Alumínio Anodizado / Fosco;Nenhuma;Trilho embutido atrás do topo Oeste e bandeira (x=873..908, y=2245..2285, z=0..2027), corredor 855 mm totalmente livre.
+Zona 2 - Armário Norte;Topo Corredor Oeste;Topo Lateral Oeste Inf. (Itapuã);1;558;2262;18;Duratex Itapuã;4L;x=855..873, z=0..558, y=0..2262. Cobre frente do bolso embutido (35 mm atrás) da porta Norte.
+Zona 2 - Armário Norte;Topo Corredor Oeste;Topo Lateral Oeste Sup. (Itapuã);1;558;533;18;Duratex Itapuã;4L;x=855..873, z=0..558, y=2267..2800. Sancas de 5 mm horizontal e vertical.
+Zona 2 - Armário Norte;Caixaria Norte;Divisórias Verticais Norte Inf. (4x);4;554;2110;18;Duratex Branco Tx;1C;x=908, 1726, 2279, 3617; z=6..560; y=100..2210. Espelho da divisória (vãos 800 / 535 / 1320).
+Zona 2 - Armário Norte;Caixaria Norte;Divisórias Verticais Norte Maleiro (4x);4;554;552;18;Duratex Branco Tx;1C;z=6..560; y=2228..2780.
+Zona 2 - Armário Norte;Caixaria Norte;Base + Maleiro Cabideiro Norte (1320 mm, 2x);2;1320;554;18;Duratex Branco Tx;1C;Canaleta 12×8 mm para Perfil LED Stella 3000K.
+Zona 2 - Armário Norte;Caixaria Norte;Base + Maleiro Vão Entrada Norte (800 mm, 2x);2;800;554;18;Duratex Branco Tx;1C;Base y=100..118 e Maleiro y=2210..2228.
+Zona 2 - Armário Norte;Caixaria Norte;Base + Maleiro Vão Central Norte (535 mm, 2x);2;535;554;18;Duratex Branco Tx;1C;Base y=100..118 e Maleiro y=2210..2228.
+Zona 2 - Armário Norte;Caixaria Norte;4 Prateleiras Vão Entrada (800 mm);4;800;554;18;Duratex Branco Tx;1C;Tampo do gaveteiro (y=843) + 3 prateleiras (y=1185, 1527, 1869) — 4 vãos de 324/324/324/323 mm.
+Zona 2 - Armário Norte;Gaveteiro Oculto;Frentes de Gaveta c/ Cava (3x);3;780;230;18;Duratex Branco Tx;4L;Recorte cava reta no topo (260×32 mm). Corrediças ocultas Blum Tandem 450 mm.
+Zona 2 - Armário Norte;Gaveteiro Oculto;Laterais de Gaveta (3x pares);6;450;170;18;Duratex Branco Tx;1C;Chapa 18 mm c/ recuo inferior de 12 mm p/ corrediça invisível Blum Tandem 450 mm.
+Zona 2 - Armário Norte;Gaveteiro Oculto;Traseiras + Contra-frentes Gaveta (6x);6;722;170;18;Duratex Branco Tx;1C;Caixote largura externa 758 mm (laterais 18 mm, folga 21 mm/lado).
+Zona 2 - Armário Norte;Gaveteiro Oculto;Fundos de Gaveta 6 mm (3x);3;738;440;6;Duratex Branco Tx;Nenhuma;Encaixado em rasgo a 12 mm da base p/ corrediça oculta invisível.
+Zona 2 - Armário Norte;Caixaria Norte;5 Prateleiras Alinhadas Vão Central (6 vãos, 535);5;535;554;18;Duratex Branco Tx;1C;Vão central 535 mm (y=500, 843, 1185, 1527, 1869) — vão inf. 382 mm + 325 + 3×324 + 323 mm.
+Zona 2 - Armário Norte;Caixaria Norte;Prateleira Inferior Cabideiro (1320 mm);1;1320;554;18;Duratex Branco Tx;1C;y=333..351 (215 mm de altura útil abaixo sobre a base y=118).
+Zona 2 - Armário Norte;Caixaria Norte;Tampo Superior + Régua Teto (2x);2;1364;560;18;Duratex Branco Tx;1C;x=908..3635 + régua de ajuste 20 mm.
+Zona 2 - Armário Norte;Base;Rodapé / Base Recuada (2x);2;1163;100;18;Duratex Branco Tx;1C;x=908..3234 (para no início da sapateira, 0..100 mm) + fechamento 30×100 mm.
+Zona 2 - Fundos;Fundo;Fundo 6 mm contra alvenaria (2x);2;1364;2780;6;Duratex Branco Tx;Nenhuma;z=0..6, encostado na parede Norte (x=908..3635).
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Laterais Sapateira Inf. (2x);2;360;2115;18;Duratex Branco Tx;1C;x=3275..3635 (354 mm úteis + 6 mm fundo), y=100..2215.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Laterais Sapateira Maleiro (2x);2;360;547;18;Duratex Branco Tx;1C;x=3275..3635, y=2233..2780 (acima do maleiro).
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);10 Prateleiras Sapateira (354 mm úteis);10;889;354;18;Duratex Branco Tx;1C;x=3275..3629 (354 mm úteis), vão inf. 200 mm + 9×172 mm + 169 mm sup.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Base + Maleiro Sapateira;2;889;354;18;Duratex Branco Tx;1C;x=3275..3629: base y=100..118 e maleiro y=2215..2233 (vão maleiro aberto 547 mm).
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Tampo + Régua Teto Sapateira;1;360;925;18;Duratex Branco Tx;1C;x=3275..3635, y=2780 + régua 20 mm.
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Rodapé Sapateira;1;889;100;18;Duratex Branco Tx;1C;Base recuada 0..100 mm (x=3305..3629).
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Fundo 6 mm Sapateira;1;889;2780;6;Duratex Branco Tx;Nenhuma;x=3629..3635 contra a parede Leste.
+Zona 2 - Torre Sapateira;Portas Sapateira;Portas de Abrir Sapateira Itapuã (2x);2;459;2111;18;Duratex Itapuã;4L;2 portas de abrir sobrepostas (x=3255..3273, y=102..2213, abaixo do maleiro aberto) c/ dobradiças Blum Clip Top 110° e puxador cava vertical (35×200 mm).
+Zona 3 - Parede TV;Moldura L Orgânica;Faixa Vertical Esquerda Itapuã Inferior c/ Sancas;1;500;2048;18;Duratex Itapuã;4L;x=925..1425 (50 cm), y=0..2048, z=4950..4968 (sanca 5 mm em y=2048..2053). 3 sancas verticais de 1 cm.
+Zona 3 - Parede TV;Moldura L Orgânica;Painel Superior Esquerdo Itapuã (s/ emenda no arco);1;858;747;18;Duratex Itapuã;4L;x=925..1783, y=2053..2800, z=4950..4968 — cobre o canto do arco sem emenda, sancas de 5 mm.
+Zona 3 - Parede TV;Moldura L Orgânica;Faixa Superior Direita Itapuã até Parede Leste;1;1847;535;18;Duratex Itapuã;4L;x=1788..3635, y=2265..2800, z=4950..4968 — sanca 5 mm na junta esquerda até parede Leste.
+Zona 3 - Parede TV;Painel Interno TV;Painel Principal Off-White Suave c/ Arco R=380 (1,70m);1;1700;2480;18;Duratex Off-White Suave (Sense);4L;x=1425..3125, y=0..2480, z=4932..4950 — TV centralizada sem emenda, sanca de 1 cm na junta direita.
+Zona 3 - Parede TV;Painel Interno TV;Faixa Intermediária Off-White Suave (20 cm);1;200;2480;18;Duratex Off-White Suave (Sense);4L;x=3125..3325, y=0..2480, z=4932..4950 — corte vertical de 200 mm c/ sancas de 1 cm nas juntas.
+Zona 3 - Parede TV;Painel Interno TV;Faixa Canto Leste Off-White Suave (31 cm);1;310;2480;18;Duratex Off-White Suave (Sense);4L;x=3325..3635, y=0..2480, z=4932..4950 — fechamento até parede Leste (310 mm) c/ sanca de 1 cm.
+Zona 3 - Parede TV;Estrutura;Sarrafos de Afastamento + Acesso Fontes (8x);8;80;2650;18;Duratex Branco Tx;Nenhuma;z=4968..4986. Afastamento 18 mm p/ cabos HDMI/rede e fonte 24V Stella.

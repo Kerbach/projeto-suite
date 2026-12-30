@@ -1,28 +1,33 @@
-﻿# Spec: Projeto Executivo de Marcenaria & Luminotécnica — Suíte Casal (V4)
+﻿# Spec: Projeto Executivo de Marcenaria & Luminotécnica — Suíte Casal (V7)
 
-**Branch:** `main` (evolução direta da V3 com feedback da Michele)  
-**Versão Anterior Preservada (V1):** [`projeto-marcenaria-suite-v1.html`](../projeto-marcenaria-suite-v1.html) | [`spec-marcenaria-suite-v1.md`](./spec-marcenaria-suite-v1.md) | [`plano-de-corte-marceneiro-v1.csv`](../plano-de-corte-marceneiro-v1.csv) | Branch git `backup/v1-original`  
-**Status:** V4 Consolidada — Cabeceira Lisa Itapuã + Mesas Off-White/Dourado + Painel TV Orgânico em L c/ LED (Sem Rack) + Cotas 3D  
-**Última atualização:** 2026-12-14
+**Branch:** `main` (evolução direta da V6)  
+**Versões Anteriores Preservadas:** [`projeto-marcenaria-suite-v6.html`](../projeto-marcenaria-suite-v6.html) | [`projeto-marcenaria-suite-v5.html`](../projeto-marcenaria-suite-v5.html) | [`projeto-marcenaria-suite-v4.html`](../projeto-marcenaria-suite-v4.html) | [`projeto-marcenaria-suite-v1.html`](../projeto-marcenaria-suite-v1.html)  
+**Status:** V7 Consolidada — Chapas Estruturais 18 mm · Off-White Suave (Sense) no Painel TV e Criados · Branco Tx no Closet · Portas do Closet Embutidas (-3,5 cm) · Cotas Interativas em Planta e Elevação  
+**Última atualização:** 2026-12-29
 
 ---
 
-## 1. O que Evoluiu na V4 (Feedback Michele)
+## 1. O que Evoluiu na V7
 
-1. **Cabeceira Mantida Lisa (Sem Ripado) + Novas Mesas de Cabeceira:**
-   - Painel da cabeceira revertido para o padrão liso contínuo **Duratex Itapuã (`15 mm`)** piso-teto (`2765 × 2800 mm`, emenda planejada a `2265 mm`), sem ripado e sem divisão meia-parede.
-   - **2× Mesas de Cabeceira (`480 × 560 × 400 mm`):** Caixaria **Branco Ártico Tx / Off-White** com **2 gavetas** (corrediças ocultas Blum Tandem) + **4× puxadores concha dourados** + **base metálica tubular dourada/latão (`160 mm` A)** apoiada no piso.
-2. **Parede da TV até a Parede Leste (`2710 mm`) — Painel Branco Avançado c/ Arco LED (Sem Rack):**
-   - Fundo **Duratex Itapuã (`15 mm`)** recuado (`z = 4953..4968`) cobrindo toda a parede (`x = 925..3635`), com 3 frisos verticais sutis à esquerda (sem ripado).
-   - **Painel Branco Ártico Tx (`18 mm`)** avançado na frente (`z = 4930..4948`, `x = 1525..3635`) até a parede Leste, com canto superior esquerdo arredondado (`R = 380 mm`) e fita **LED Stella `2700K`** oculta atrás da borda iluminando a madeira Itapuã.
-   - **Sem rack/hack** abaixo da TV (`~905 mm` livres de circulação até a cama `1580 × 1980 mm`). Cortina dupla (**Blackout + Voal**) na janela Leste (`z = 2630..4830`) com abertura/fechamento interativo no 3D.
-3. **Cotas 3D Visíveis:** Botão **Medidas 3D** ativo por padrão no visualizador, exibindo todas as dimensões principais diretamente na cena 3D e nas elevações 2D.
+1. **Chapas Estruturais de `15 mm` → `18 mm`:**
+   - Todas as peças que utilizavam `15 mm` (painéis, caixaria do closet, divisórias, prateleiras, portas de correr, frentes e caixotes de gaveta, mesas de cabeceira e moldura Itapuã) passaram para **`18 mm`** (mantendo apenas **`6 mm`** nos fundos contra alvenaria e fundos de gaveta).
+2. **Definição de Materiais Duratex:**
+   - **Duratex Off-White Suave (Sense) (`18 mm` e `6 mm`):** Painel Interno da TV (`1700 + 200 + 310 mm`) e 2× Mesas de Cabeceira (estilo provençal c/ base e puxadores dourados).
+   - **Duratex Branco Tx (`18 mm` e `6 mm`):** Toda a caixaria interna do closet (Armário Norte, Divisória face closet, Gaveteiros internos, Torre Sapateira, rodapés, miolo estrutural e sarrafos da parede da TV).
+   - **Duratex Itapuã (`18 mm`):** Painel liso piso-teto da cabeceira, topos Oeste, bandeira e portas de correr do closet e da sapateira, e moldura em L orgânica da parede da TV.
+3. **Porta de Correr do Closet Embutida (`-3,5 cm` / `35 mm` internos):**
+   - Os topos laterais Oeste em Duratex Itapuã (`18 mm`) permanecem alinhados em `x = 855..873 mm`.
+   - Atrás deles, cria-se um **bolso/canal interno de `35 mm` (`x = 873..908 mm`)** onde correm as **2 portas de correr Itapuã (`18 mm`)**, deixando o corredor Oeste de `855 mm` totalmente livre (sem bandô externo).
+   - A redução de `35 mm` do bolso somada aos `+15 mm` do aumento de espessura das 5 chapas verticais (`15 → 18 mm`) é absorvida exclusivamente no vão do cabideiro (`1370 mm → 1320 mm`), mantendo intactos os vãos de gaveteiro (`800 mm`) e prateleiras (`535 mm`).
+4. **Cotas Interativas e Exibição Completa (Plantas e Elevações):**
+   - **Planta Baixa** e **Elevações** exibem todas as medidas por padrão (com botão para ligar/desligar a qualquer momento).
+   - Ao clicar em **qualquer peça** na Elevação, Planta, Modelo 3D ou Lista de Corte, o marceneiro vê imediatamente as **distâncias exatas até as peças superior, inferior, esquerda e direita** (além de piso, teto e paredes), tanto desenhadas sobre o esquema quanto na Etiqueta da peça.
 
 ---
 
 ## 2. Geometria do Ambiente e Reconciliação de Medidas
 
-- **Pé-direito:** `2800 mm` de projeto (`2810 mm` Mooble, com régua de ajuste superior `20–30 mm`).
+- **Pé-direito:** `2800 mm` de projeto (`2810 mm` Mooble, com régua de ajuste superior `20 mm`).
 - **Parede Norte:** `3635 mm` (`z = 0`), Porta NW `847 × 2100 mm`.
 - **Parede Leste:** `4986 mm` Mooble / `4920 mm` planta à mão (`x = 3635`), Janela Deslizante `2070 × 1680 mm` (`z = 2696..4766`, peitoril `461 mm`).
 - **Parede Sul (TV):** `2710 mm` (`x = 925..3635`, `z = 4986`).
@@ -32,63 +37,27 @@
 
 ## 3. Auditoria Milimétrica Sem Sobreposições (Eixos X, Y, Z)
 
-- **Eixo X (Divisória e Armário Norte):** `855 mm` (corredor) + `15 mm` (topo Oeste) + `920 + 925 + 920 mm` (`2765 mm`) = **`3635 mm` exatos**.
-  - Na face Sul da divisória, tanto o ripado inferior (`y = 0..1200`) quanto o painel superior liso (`y = 1220..2800`) cobrem integralmente `2765 mm` (`x = 870..3635`) em `3` módulos (`920 + 925 + 920 mm`).
-- **Eixo Z (Closet Norte → Divisória):** `560 mm` (Armário Norte) + `925 mm` (Corredor livre / Sapateira) = **`1485 mm` exatos**.
-- **Eixo Z (Divisória `560 mm`):** `527 mm` (caixaria closet) + `18 mm` (miolo estrutural) + `15 mm` (painel cabeceira) = **`560 mm` exatos**.
-- **Eixo Z (Quarto até Parede TV `4986 mm`):** `1485 + 560` (`2045 mm`) + `1980 mm` (cama Queen `1580 × 1980 mm` até `4025 mm`) + `905 mm` (circulação livre até o painel Off-White avançado em `z = 4930 mm`) + `18 mm` (painel Off-White `z = 4930..4948`) + `5 mm` (afastamento) + `33 mm` (`15 mm` painel fundo Itapuã + `18 mm` sarrafo) = **`4986 mm` exatos**.
-- **Eixo X (Parede TV `2710 mm`):** `925..1375` (`450 mm` Ripado Esq.) + `1375..3030` (`1655 mm` Painel Central Liso c/ Moldura LED) + `3030..3510` (`480 mm` Torre de Nichos Iluminados) + `3510..3635` (`125 mm` folga livre p/ cortina Leste) = **`2710 mm` exatos**.
+- **Eixo X (Parede Norte e Divisória `3635 mm`):**
+  `855 mm` (corredor Oeste) + `18 mm` (topo Oeste Itapuã, `855..873`) + `35 mm` (bolso embutido das portas do closet, `873..908`) + `18 mm` (divisória 1, `908..926`) + `800 mm` (vão entrada, `926..1726`) + `18 mm` (divisória 2, `1726..1744`) + `535 mm` (vão central, `1744..2279`) + `18 mm` (divisória 3, `2279..2297`) + `1320 mm` (vão cabideiro, `2297..3617`) + `18 mm` (divisória 4, `3617..3635`) = **`3635 mm` exatos**.
+- **Eixo X — Torre Sapateira (`z = 560..1485`, total `380 mm` com portas de abrir):**
+  `3255..3273` (`18 mm` 2 portas de abrir Itapuã sobrepostas + `2 mm` folga) + `3275..3629` (`354 mm` úteis das prateleiras/caixaria) + `3629..3635` (`6 mm` fundo contra alvenaria) = **`380 mm`** (`x = 3255..3635`).
+- **Eixo Z (Armário Norte → Divisória):**
+  - **Armário Norte (`560 mm`):** `6 mm` fundo (`z = 0..6`) + `554 mm` caixaria (`z = 6..560`).
+  - **Corredor Closet (`925 mm`):** `z = 560..1485`.
+  - **Divisória (`560 mm`):** `524 mm` caixaria closet (`z = 1485..2009`) + `18 mm` miolo estrutural (`z = 2009..2027`, `x = 908..3635`) + `18 mm` painel cabeceira Itapuã (`z = 2027..2045`, `x = 855..3635`) = **`560 mm` exatos**.
+- **Eixo Z (Quarto até Parede TV `4986 mm`):**
+  `2045 mm` (até face cabeceira) + `1980 mm` (Cama Queen `1580 × 1980 mm` até `4025 mm`) + **`907 mm`** (circulação livre até painel TV em `z = 4932`) + `18 mm` (Painel Off-White Suave Sense `z = 4932..4950`) + `18 mm` (Moldura L Itapuã `z = 4950..4968`) + `18 mm` (8 sarrafos Branco Tx `z = 4968..4986`) = **`4986 mm` exatos**.
+- **Eixo Y (Closet `0..2800 mm` com prateleiras `18 mm`):**
+  - Rodapé `0..100 mm` (`100 mm`), Base `100..118 mm` (`18 mm`).
+  - Vão `800 mm`: 3 gavetas (`y = 123..833`), tampo gaveteiro `843..861`, 3 prateleiras (`1185`, `1527`, `1869`) → **4 vãos úteis de `324 / 324 / 324 / 323 mm`** até o maleiro (`2210..2228`).
+  - Vão `535 mm`: 5 prateleiras alinhadas (`500`, `843`, `1185`, `1527`, `1869`) → **6 vãos úteis (`382 mm` inf + `325 / 324 / 324 / 324 / 323 mm`)**.
+  - Vão `1320 mm`: prateleira inferior `333..351` (`215 mm` úteis abaixo) + cabideiro duplo.
+  - Maleiro `2228..2780`: **`552 mm` úteis**; tampo + régua teto `2780..2800`.
+  - Sapateira: base `100..118`, 10 prateleiras `y = 318 + i × 190` (`200 mm` inf + `9 × 172 mm` + `169 mm` sup), maleiro `2215..2233` (`547 mm` úteis).
 
 ---
 
-## 4. Análise de Arquiteto — Projeto Luminotécnico (Stella Iluminação)
+## 4. Luminotécnica & Ferragens
 
-> **Padrão técnico recomendado:** Linha **Stella** (`24V` nas fitas LED para evitar queda de tensão em trechos longos, `IRC ≥ 90`, difusor leitoso em alumínio anodizado preto/branco, fontes *driver* Stella bivolt ocultas no maleiro do closet e atrás do painel da TV com acesso por tampa articulada).
-
-| Zona | Ponto Luminotécnico | Tipo / Modelo Referência Stella | Temp. Cor | Acionamento / Função |
-| :--- | :--- | :--- | :---: | :--- |
-| **Cabeceira (Sanca Horizontal)** | Friso contínuo a `y = 1200 mm` (`2765 mm` L) | Perfil Embutir `17×8 mm` + Fita LED `14W/m 24V` | `2700K` | Interruptor paralelo cabeceira / cena *Aconchego* (lava painel claro superior) |
-| **Cabeceira (Criados-Mudos)** | Sob a base dos 2 criados flutuantes (`y = 315 mm`) | Perfil Micro `12×8 mm` + Fita LED `4,8W/m` | `2700K` | Luz guia noturna (balizamento sem ofuscar) |
-| **Parede TV (Moldura 3 Lados)** | Topo + laterais esq./dir. do painel liso (`1655 × 2265 mm`) | Perfil Embutir `17×8 mm` + Fita LED `24V 10W/m` | `2700K` | Cena *Cinema* (moldura arquitetônica limpa, zero reflexo na tela) |
-| **Parede TV (Rack + Nichos)** | Sob o rack reto (`y = 215 mm`) + topo dos 4 nichos | Perfil Micro `12×8 mm` + Fita `4,8W/m` | `2700K` | Destaque decorativo + efeito flutuante |
-| **Closet (Armários + Maleiro Sapateira)** | Embutidos rente ao MDF: verticais nos vãos `800`/`535` + horizontais sob maleiro/tampo do vão `1370` + sob tampo do maleiro da sapateira | Perfil Embutir `12×8 mm` usinado rente ao MDF | `3000K` | Sensor de presença / porta (`IRC 90` p/ fidelidade de cor das roupas) |
-
----
-
-## 5. Especificação Detalhada por Zona
-
-### Zona 1 — Divisória Cabeceira × Closet (`x = 855..3635`, `z = 1485..2045`)
-- **Face Sul (Cama):**
-  - **Inferior (`y = 0..1200 mm`):** **Duratex Itapuã (`15 mm`)**, dividido em `920 + 925 + 920 mm`, revestido por **ripado vertical contínuo** (`60 ripas 30×15 mm`, passo `45 mm`).
-  - **Friso LED (`y = 1200..1220 mm`):** Perfil LED Stella embutido apontado para cima.
-  - **Superior (`y = 1220..2800 mm`):** **Duratex Off-White Acetinado (`15 mm`)** liso contínuo (`920 + 925 + 920 mm`), com emenda planejada a `2265 mm`, recebendo `2×` quadros minimalistas centralizados.
-  - **Painel Liso Duratex Itapuã piso-teto (`x = 855..3635`):** sem ripado e sem cabeceira estofada, com `2×` quadros minimalistas centralizados.
-  - **2× Mesas de Cabeceira Off-White Acetinado (`450 × 600 × 350 mm`, `y = 160..600 mm` sobre base dourada):** caixaria real (`tampo, base, laterais 15 mm + fundo 6 mm`) + **2 gavetas reais estilo provençal** (frentes com rebaixo central) + **corrediças ocultas Blum Tandem 300 mm** + 4 puxadores concha dourados + base metálica fechada nas laterais (frente livre no piso para robô aspirador).
-- **Face Norte (Closet):**
-  - Vãos `800 / 535 / 1370 mm` em **Duratex Off-White Acetinado (`15 mm`)** (espelhado no Armário Norte):
-    - **Vão Esquerdo / Entrada (`800 mm`):** `3` gavetas completas (`15 mm` frentes `780 × 230`, laterais `450 × 170`, traseira/contra-frente `728 × 170` + fundo `6 mm` `744 × 440`) com **puxador cava reta oca (`260 × 32 mm`)** e **corrediças telescópicas ocultas/invisíveis** sob o fundo + `4` prateleiras acima (`~329 mm` úteis).
-    - **Vão Central (`535 mm`):** base + `5` prateleiras alinhadas às do vão `800` (`5 × 329 mm` + vão inferior maior de `376 mm`).
-    - **Vão Direito / Fundo (`1370 mm`):** cabideiro duplo + prateleira inferior (`y = 330..345 mm`, `215 mm` úteis abaixo).
-
-### Zona 2 — Armário Norte + Torre Sapateira
-- Espelho exato da face closet da divisória (`x = 855..3635`, `z = 0..560`), também com **gaveteiro de 3 gavetas** no vão central e **perfis LED Stella** internos.
-- **Torre Sapateira (`x = 3239..3635`, `z = 560..1485`, `350 mm` úteis + `40 mm` trilho embutido = `396 mm` total):** rodapé `100 mm`, base e maleiro avançados (`390 mm`), vão inferior `200 mm`, `10` prateleiras com `175 mm` úteis cada + maleiro `550 mm` (aberto) + **2 portas de correr em Duratex Itapuã** embutidas abaixo do maleiro (`y = 120..2208 mm`) com trilhos `2 vias` internos (sem LED interno).
-- **Entrada do Closet (`x = 828..855`, `z = 560..1485`):** painel **Fixo** superior em Duratex Itapuã (`y = 2265..2800 mm`) + **2 portas de correr em Duratex Itapuã alinhadas no mesmo plano** (`462 × 2245 mm`, abrindo do centro para os lados sobre as laterais Oeste do closet) com trilho simples `1 via`, bandô Itapuã e puxador cava vertical usinado na madeira (`35 × 200 mm`).
-
-### Zona 3 — Parede Sul / TV (`x = 925..3635`, `z = 4673..4986`)
-- **Módulo Esquerdo (`x = 925..1375`, `450 mm`):** Painel fundo + **ripado vertical em Duratex Itapuã (`15 mm`)** até o teto (`10 ripas 30×15 mm`, emenda `2265 mm`).
-- **Módulo Central + Direito (`x = 1525..3635`):** **Faixa superior Itapuã (`2× 1055 × 370 mm`)** + **recorte canto curvo (`430 × 430 mm`)** apenas nos trechos visíveis (sem desperdiçar chapa inteira atrás do painel branco) + **Painel Branco Ártico Tx (`18 mm`)** avançado com arco `R = 380 mm` e LED oculto.
-- **Módulo Direito — Torre de Nichos Iluminados (`x = 3030..3510`, `480 mm`):** Caixaria em **Duratex Itapuã (`15 mm`)** com `260 mm` de profundidade, base fechada (`y = 0..540 mm` alinhada ao rack), **4 nichos abertos (`y = 540..2520 mm`)** com **LED Stella `2700K`** embutido no topo de cada vão e fechamento superior até `2800 mm`. Mantém **`125 mm` de folga livre** até a parede Leste (`x = 3635`) para cortina.
-- **Rack Suspenso Reto Slim (`2105 × 320 × 280 mm`, `x = 925..3030`, `y = 220..540 mm`):** 100% reto (`R = 0`), tampo/base em **Itapuã `25 mm`**, `2` gavetões laterais (**Blum Tandem**) + `1` porta basculante central (**Blum Clip Top Blumotion + Aventos HK-S**) em **Itapuã `15 mm`**, com perfil LED inferior.
-
----
-
-## 6. Ferragens e Metais Premium (Especificação Obrigatória)
-
-| Categoria | Especificação Recomendada | Qtd Est. | Aplicação |
-| :--- | :--- | :---: | :--- |
-| **Corrediças Ocultas / Telescópicas** | **Blum Tandem Plus Blumotion** (ou *Hettich Quadro V6 Silent System*) `400–450 mm` extração total c/ amortecedor | `10 pares` | `2` gavetas criados-mudos + `2` gavetões rack TV + `6` gavetas internas closet |
-| **Dobradiças c/ Amortecedor** | **Blum Clip Top Blumotion 110°** (ou *Hettich Sensys*) + calços click | `8 un.` | Porta basculante rack TV + portas de acesso técnico às fontes LED no maleiro |
-| **Articulador Basculante** | **Blum Aventos HK-S** (fechamento suave) | `1 par` | Porta central do rack suspenso da TV |
-| **Cabideiros** | Tubo oblongo alumínio anodizado preto fosco + suportes reforçados | `5 barras` | Vãos do Armário Norte e Divisória Closet |
-| **Montagem & Nivelamento** | Sistema Minifix + Cavilha + Pés niveladores pesados + Suportes invisíveis `Ø12 mm` | `1 kit` | Montagem limpa sem parafusos aparentes |
+- **Iluminação:** Perfis LED Stella `24V 3000K IRC 90` de baixo lúmen embutidos no closet (verticais na lateral Oeste/entrada dos vãos `800`/`535`, horizontais sob maleiro e tampo do vão `1320` e sob tampo do maleiro da sapateira) + luminárias reais de teto (perfis lineares corredor Oeste e U do closet, plafon quadrado e 3 spots TV).
+- **Ferragens:** `10 pares` corrediças ocultas **Blum Tandem Plus Blumotion** (`4` mesas de cabeceira `300 mm` + `6` closet `450 mm`), sistema deslizante embutido `1 via` (portas do closet atrás do topo Oeste), `8` dobradiças **Blum Clip Top Blumotion 110°** (2 portas de abrir da sapateira) + `4` tampas técnicas, `4` cabideiros oblongos preto fosco, puxadores concha dourados (`4×`) e bases metálicas tubulares em latão dourado (`2×`).
