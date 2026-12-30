@@ -2698,10 +2698,12 @@ function init3D() {
 
   [1480, 2280, 3080].forEach(sx => addCeilingSpot(sx, 4680, 32, 44, glowCeilNeutral));
 
-  // Barras físicas dos LEDs internos do closet (verticais no lado Oeste / entrada para evitar ofuscamento)
+  // Barras físicas dos LEDs internos do closet (verticais no lado Oeste/entrada, segmentadas por vão para não atravessar prateleiras nem o maleiro)
+  const ledSegs800 = [[861, 1185], [1203, 1527], [1545, 1869], [1887, 2210], [2228, 2780]];
+  const ledSegs535 = [[118, 500], [518, 843], ...ledSegs800];
   [520, 1525].forEach(lz => {
-    addLedBar(928, 1445, lz, 4, 2640, 12, glowCloset, '+x');
-    addLedBar(1746, 1445, lz, 4, 2640, 12, glowCloset, '+x');
+    ledSegs800.forEach(([y1, y2]) => addLedBar(928, (y1 + y2) / 2, lz, 4, (y2 - y1) - 4, 12, glowCloset, '+x'));
+    ledSegs535.forEach(([y1, y2]) => addLedBar(1746, (y1 + y2) / 2, lz, 4, (y2 - y1) - 4, 12, glowCloset, '+x'));
     addLedBar(2957, 2207, lz, 1290, 4, 12, glowCloset, '-y');
     addLedBar(2957, 2777, lz, 1290, 4, 12, glowCloset, '-y');
   });
