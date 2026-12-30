@@ -16,8 +16,7 @@ Zona 1 - Divisória;Mesas de Cabeceira;Fundos 6 mm Gavetas Mesas (4x);4;358;290;
 Zona 1 - Divisória;Mesas de Cabeceira;Base Metálica Tubular Dourada (2x);2;450;350;20;Metalon Dourado / Latão;Nenhuma;Estrutura tubular 20×20 mm altura 160 mm fechada nas laterais e atrás, frente aberta no piso p/ robô aspirador.
 Zona 1 - Divisória;Miolo Estrutural;Fundo Estrutural Central Inf. (3x);3;909;2265;18;Duratex Branco Tx;Nenhuma;x=908..3635, z=2009..2027 (para antes do bolso 35 mm da porta). Câmara técnica p/ sanca LED e tomadas.
 Zona 1 - Divisória;Miolo Estrutural;Fundo Estrutural Central Sup. (3x);3;909;535;18;Duratex Branco Tx;Nenhuma;x=908..3635, y=2265..2800, z=2009..2027.
-Zona 1 - Divisória;Closet Face Norte;Divisórias Verticais Closet Inf. (4x);4;524;2110;18;Duratex Branco Tx;1C;x=908, 1726, 2279, 3617; z=1485..2009; y=100..2210. Divide os 3 vãos: 800 / 535 / 1320 mm.
-Zona 1 - Divisória;Closet Face Norte;Divisórias Verticais Closet Maleiro (4x);4;524;552;18;Duratex Branco Tx;1C;z=1485..2009; y=2228..2780 (acima do maleiro).
+Zona 1 - Divisória;Closet Face Norte;Divisórias Verticais Closet (4x inteiriças);4;524;2680;18;Duratex Branco Tx;1C;x=908, 1726, 2279, 3617; z=1485..2009; y=100..2780 (chapa única contínua sem emenda no maleiro, < 2750 mm). Divide vãos 800 / 535 / 1320.
 Zona 1 - Divisória;Closet Face Norte;Base + Maleiro Cabideiro (1320 mm, 2x);2;1320;524;18;Duratex Branco Tx;1C;Base y=100..118 e Maleiro y=2210..2228. Canaleta 12×8 mm para Perfil LED Stella 3000K.
 Zona 1 - Divisória;Closet Face Norte;Base + Maleiro Vão Entrada (800 mm, 2x);2;800;524;18;Duratex Branco Tx;1C;Base y=100..118 e Maleiro y=2210..2228 do vão 800 mm.
 Zona 1 - Divisória;Closet Face Norte;Base + Maleiro Vão Central (535 mm, 2x);2;535;524;18;Duratex Branco Tx;1C;Base y=100..118 e Maleiro y=2210..2228 do vão 535 mm.
@@ -29,14 +28,13 @@ Zona 1 - Divisória;Gaveteiro Oculto;Fundos de Gaveta 6 mm (3x);3;738;440;6;Dura
 Zona 1 - Divisória;Closet Face Norte;5 Prateleiras Alinhadas Vão Central (6 vãos, 535);5;535;524;18;Duratex Branco Tx;1C;Vão central 535 mm (y=500, 843, 1185, 1527, 1869) — vão inf. 382 mm + 325 + 3×324 + 323 mm.
 Zona 1 - Divisória;Closet Face Norte;Prateleira Inferior Cabideiro (1320 mm);1;1320;524;18;Duratex Branco Tx;1C;y=333..351 (215 mm de altura útil abaixo sobre a base y=118).
 Zona 1 - Divisória;Closet Face Norte;Tampo Superior + Régua Teto (2x);2;1364;524;18;Duratex Branco Tx;1C;x=908..3635, y=2780 mm + régua ajuste 20 mm. Acesso técnico fontes LED.
-Zona 1 - Divisória;Base;Rodapé / Base Recuada (2x);2;1163;100;18;Duratex Branco Tx;1C;x=908..3234 (após bolso da porta até o início da sapateira, y=0..100 mm) + fechamento 30×100 mm.
+Zona 1 - Divisória;Base;Rodapé / Base Recuada (2x);2;1184;100;18;Duratex Branco Tx;1C;x=908..3275 (até o início da sapateira, y=0..100 mm) + fechamento 30×100 mm.
 Zona 1 - Divisória;Entrada Closet;Painel Fixo Superior Entrada Closet (Itapuã);1;919;533;18;Duratex Itapuã;4L;x=855..873, z=563..1482, y=2267..2800 (bandeira fixa ocultando trilho embutido, sancas de 5 mm nas juntas).
 Zona 1 - Divisória;Entrada Closet;Portas de Correr Embutidas Closet Itapuã (2x);2;460;2245;18;Duratex Itapuã;4L;Embutidas no bolso de 35 mm atrás do topo Oeste (x=881..899), folga central 5 mm. Puxador cava vertical (35×200 mm).
 Zona 1 - Divisória;Entrada Closet;Trilho Superior Embutido 1 Via (Closet);1;2027;40;35;Alumínio Anodizado / Fosco;Nenhuma;Trilho embutido atrás do topo Oeste e bandeira (x=873..908, y=2245..2285, z=0..2027), corredor 855 mm totalmente livre.
 Zona 2 - Armário Norte;Topo Corredor Oeste;Topo Lateral Oeste Inf. (Itapuã);1;558;2262;18;Duratex Itapuã;4L;x=855..873, z=0..558, y=0..2262. Cobre frente do bolso embutido (35 mm atrás) da porta Norte.
 Zona 2 - Armário Norte;Topo Corredor Oeste;Topo Lateral Oeste Sup. (Itapuã);1;558;533;18;Duratex Itapuã;4L;x=855..873, z=0..558, y=2267..2800. Sancas de 5 mm horizontal e vertical.
-Zona 2 - Armário Norte;Caixaria Norte;Divisórias Verticais Norte Inf. (4x);4;554;2110;18;Duratex Branco Tx;1C;x=908, 1726, 2279, 3617; z=6..560; y=100..2210. Espelho da divisória (vãos 800 / 535 / 1320).
-Zona 2 - Armário Norte;Caixaria Norte;Divisórias Verticais Norte Maleiro (4x);4;554;552;18;Duratex Branco Tx;1C;z=6..560; y=2228..2780.
+Zona 2 - Armário Norte;Caixaria Norte;Divisórias Verticais Norte (4x inteiriças);4;554;2680;18;Duratex Branco Tx;1C;x=908, 1726, 2279, 3617; z=6..560; y=100..2780 (peça contínua sem emenda no maleiro). Espelho da divisória.
 Zona 2 - Armário Norte;Caixaria Norte;Base + Maleiro Cabideiro Norte (1320 mm, 2x);2;1320;554;18;Duratex Branco Tx;1C;Canaleta 12×8 mm para Perfil LED Stella 3000K.
 Zona 2 - Armário Norte;Caixaria Norte;Base + Maleiro Vão Entrada Norte (800 mm, 2x);2;800;554;18;Duratex Branco Tx;1C;Base y=100..118 e Maleiro y=2210..2228.
 Zona 2 - Armário Norte;Caixaria Norte;Base + Maleiro Vão Central Norte (535 mm, 2x);2;535;554;18;Duratex Branco Tx;1C;Base y=100..118 e Maleiro y=2210..2228.
@@ -48,10 +46,9 @@ Zona 2 - Armário Norte;Gaveteiro Oculto;Fundos de Gaveta 6 mm (3x);3;738;440;6;
 Zona 2 - Armário Norte;Caixaria Norte;5 Prateleiras Alinhadas Vão Central (6 vãos, 535);5;535;554;18;Duratex Branco Tx;1C;Vão central 535 mm (y=500, 843, 1185, 1527, 1869) — vão inf. 382 mm + 325 + 3×324 + 323 mm.
 Zona 2 - Armário Norte;Caixaria Norte;Prateleira Inferior Cabideiro (1320 mm);1;1320;554;18;Duratex Branco Tx;1C;y=333..351 (215 mm de altura útil abaixo sobre a base y=118).
 Zona 2 - Armário Norte;Caixaria Norte;Tampo Superior + Régua Teto (2x);2;1364;560;18;Duratex Branco Tx;1C;x=908..3635 + régua de ajuste 20 mm.
-Zona 2 - Armário Norte;Base;Rodapé / Base Recuada (2x);2;1163;100;18;Duratex Branco Tx;1C;x=908..3234 (para no início da sapateira, 0..100 mm) + fechamento 30×100 mm.
+Zona 2 - Armário Norte;Base;Rodapé / Base Recuada (2x);2;1184;100;18;Duratex Branco Tx;1C;x=908..3275 (até o início da sapateira, 0..100 mm) + fechamento 30×100 mm.
 Zona 2 - Fundos;Fundo;Fundo 6 mm contra alvenaria (2x);2;1364;2780;6;Duratex Branco Tx;Nenhuma;z=0..6, encostado na parede Norte (x=908..3635).
-Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Laterais Sapateira Inf. (2x);2;360;2115;18;Duratex Branco Tx;1C;x=3275..3635 (354 mm úteis + 6 mm fundo), y=100..2215.
-Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Laterais Sapateira Maleiro (2x);2;360;547;18;Duratex Branco Tx;1C;x=3275..3635, y=2233..2780 (acima do maleiro).
+Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Laterais Sapateira (2x inteiriças);2;360;2680;18;Duratex Branco Tx;1C;x=3275..3635 (354 mm úteis + 6 mm fundo), y=100..2780 (peça única contínua sem recorte no maleiro).
 Zona 2 - Torre Sapateira;Torre Sapateira (fundo);10 Prateleiras Sapateira (354 mm úteis);10;889;354;18;Duratex Branco Tx;1C;x=3275..3629 (354 mm úteis), vão inf. 200 mm + 9×172 mm + 169 mm sup.
 Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Base + Maleiro Sapateira;2;889;354;18;Duratex Branco Tx;1C;x=3275..3629: base y=100..118 e maleiro y=2215..2233 (vão maleiro aberto 547 mm).
 Zona 2 - Torre Sapateira;Torre Sapateira (fundo);Tampo + Régua Teto Sapateira;1;360;925;18;Duratex Branco Tx;1C;x=3275..3635, y=2780 + régua 20 mm.
